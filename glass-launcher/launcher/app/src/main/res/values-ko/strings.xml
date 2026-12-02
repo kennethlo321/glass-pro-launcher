@@ -7,10 +7,8 @@
     <string name="net_ethernet">"유선 LAN"</string>
     <string name="net_wifi">"Wi-Fi"</string>
     <string name="net_connected">"연결됨"</string>
-    <string name="media_open">"%s 열기  ›"</string>
     <string name="media_nothing">"재생 중인 항목 없음"</string>
     <string name="media_paused">"일시정지됨"</string>
-    <string name="notice_no_spotify">"Spotify가 설치되어 있지 않고 앱 스토어도 찾을 수 없습니다"</string>
     <string name="notice_cant_open_app">"해당 앱을 열 수 없습니다"</string>
     <string name="notice_cant_open">"여기서는 열 수 없습니다"</string>
 

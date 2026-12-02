@@ -7,10 +7,8 @@
     <string name="net_ethernet">"Ethernet"</string>
     <string name="net_wifi">"Wi-Fi"</string>
     <string name="net_connected">"Connecté"</string>
-    <string name="media_open">"Ouvrir %s  ›"</string>
     <string name="media_nothing">"Rien en lecture"</string>
     <string name="media_paused">"En pause"</string>
-    <string name="notice_no_spotify">"Spotify n'est pas installé et aucune boutique d'apps n'a été trouvée"</string>
     <string name="notice_cant_open_app">"Impossible d'ouvrir cette app"</string>
     <string name="notice_cant_open">"Impossible d'ouvrir ceci ici"</string>
 

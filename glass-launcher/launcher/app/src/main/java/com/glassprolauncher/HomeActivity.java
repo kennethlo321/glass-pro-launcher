@@ -77,7 +77,6 @@ public class HomeActivity extends Activity {
     private static final int COLUMNS = 4;
     private static final int PILL_MEDIA = 0, PILL_WIFI = 1, PILL_BLUETOOTH = 2, PILL_SHORTCUTS = 3, PILL_SETTINGS = 4;
     /** Opened by the Now Playing pill when nothing is playing. */
-    private static final String MUSIC_APP = "com.spotify.tv.android";
     private static final int NEUTRAL_GLOW = 0xFF8E8E9E;
 
     private View root, page, band, glow, pillRow;
@@ -237,6 +236,9 @@ public class HomeActivity extends Activity {
         date.setTypeface(Fonts.outfit(this, 300));
         // Weekday and date in Glass's language and that language's order ("Tuesday, 2 December", "12月2日 星期二")
         String datePattern = android.text.format.DateFormat.getBestDateTimePattern(Locale.getDefault(), "EEEEdMMMM");
+        // Chinese and Japanese run the weekday straight on ("12月2日星期三"): a space, as 繁體中文 has
+        // (not inside the run of E's: "EEEE" split up shows the weekday twice, "週三 週三")
+        datePattern = datePattern.replaceAll("([^\\sE,])(E+)$", "$1 $2");
         date.setFormat12Hour(datePattern);
         date.setFormat24Hour(datePattern);
         dockTitle.setTypeface(Fonts.outfit(this, 250));
@@ -261,6 +263,7 @@ public class HomeActivity extends Activity {
         // The Wi-Fi pill changes width with the network name: keep the highlight on it
         header.addOnLayoutChangeListener((v, l, t, r, b, ol, ot, or, ob) -> alignClock());
         clock.addOnLayoutChangeListener((v, l, t, r, b, ol, ot, or, ob) -> alignClock()); // new minute, new width
+        date.addOnLayoutChangeListener((v, l, t, r, b, ol, ot, or, ob) -> alignClock()); // new day, new width
         pillRow.addOnLayoutChangeListener((v, l, t, r, b, ol, ot, or, ob) -> {
             alignClock();
             if (zone == TOP) moveHighlight();
@@ -513,7 +516,7 @@ public class HomeActivity extends Activity {
     }
 
     private void left() {
-        if (zone == TOP && topIdx > 0) topIdx--;
+        if (zone == TOP && topIdx > firstPill()) topIdx--;
         else if (zone == DOCK && dockIdx > 0) dockIdx--;
         else if (zone == GRID && gridIdx % COLUMNS > 0) gridIdx--;
         else { nudge(-1, 0); return; }
@@ -1263,17 +1266,11 @@ public class HomeActivity extends Activity {
         MediaMetadata meta = media == null ? null : media.getMetadata();
         CharSequence title = meta == null ? null : meta.getText(MediaMetadata.METADATA_KEY_TITLE);
         if (TextUtils.isEmpty(title)) {
-            // Nothing playing: say what Select will do
-            mediaArt.setImageResource(R.drawable.ic_music);
-            mediaArt.setAlpha(0.85f);
-            mediaPaused.setVisibility(View.GONE);
-            CharSequence app = musicAppLabel();
-            mediaText.setMinWidth(0); // just its words: Select leaves for the music app, nothing to keep still
-            mediaText.setText(app != null ? getString(R.string.media_open, app) : getString(R.string.media_nothing));
-            mediaText.setAlpha(1f);
-            updateHintBar();
+            // Nothing playing or paused: the pill steps aside, leaving the four round buttons
+            showMediaPill(false);
             return;
         }
+        showMediaPill(true);
         PlaybackState now = media.getPlaybackState();
         boolean isPlaying = now != null && now.getState() == PlaybackState.STATE_PLAYING;
         mediaText.setWidth(mediaCap);
@@ -1295,14 +1292,20 @@ public class HomeActivity extends Activity {
         updateHintBar();
     }
 
-    /** The label of the app the pill opens when nothing is playing, or null if it isn't installed. */
-    private CharSequence musicAppLabel() {
-        try {
-            PackageManager pm = getPackageManager();
-            return pm.getApplicationLabel(pm.getApplicationInfo(MUSIC_APP, 0));
-        } catch (PackageManager.NameNotFoundException e) {
-            return null;
+    /** Now Playing is only there while something plays or is paused; focus on it moves to Wi-Fi when it goes. */
+    private void showMediaPill(boolean show) {
+        View pill = pills[PILL_MEDIA];
+        if ((pill.getVisibility() == View.VISIBLE) == show) return;
+        pill.setVisibility(show ? View.VISIBLE : View.GONE);
+        if (!show && topIdx == PILL_MEDIA) {
+            topIdx = PILL_WIFI;
+            applyFocus(false);
         }
+        updateHintBar();
+    }
+
+    private int firstPill() {
+        return pills[PILL_MEDIA].getVisibility() == View.VISIBLE ? PILL_MEDIA : PILL_WIFI;
     }
 
     /** Menu on the pill: play/pause what's loaded (Select opens the app instead). */
@@ -1318,22 +1321,16 @@ public class HomeActivity extends Activity {
     }
 
     private void openMediaApp() {
-        String pkg = media != null ? media.getPackageName() : MUSIC_APP;
+        String pkg = media != null ? media.getPackageName() : null;
+        if (pkg == null) {
+            notice(getString(R.string.media_nothing));
+            return;
+        }
         PackageManager pm = getPackageManager();
         Intent open = pm.getLeanbackLaunchIntentForPackage(pkg);
         if (open == null) open = pm.getLaunchIntentForPackage(pkg);
-        if (open == null && pkg.equals(MUSIC_APP)) {
-            // Spotify isn't installed: open its store page (Amazon Appstore on Fire TV, Play elsewhere)
-            for (String store : new String[] {"amzn://apps/android?p=" + MUSIC_APP, "market://details?id=" + MUSIC_APP}) {
-                Intent page = new Intent(Intent.ACTION_VIEW, Uri.parse(store));
-                if (page.resolveActivity(pm) != null) {
-                    launch(page);
-                    return;
-                }
-            }
-        }
         if (open == null) {
-            notice(getString(pkg.equals(MUSIC_APP) ? R.string.notice_no_spotify : R.string.notice_cant_open_app));
+            notice(getString(R.string.notice_cant_open_app));
             return;
         }
         launch(open);
@@ -1344,7 +1341,7 @@ public class HomeActivity extends Activity {
     /**
      * Moves the clock so the tops of its digits are level with the top of the pills on the right,
      * and its left edge is as far from the screen's edge as the last pill is from the right one
-     * The date sits centred under the time's digits. Measured from the font, so it holds whatever
+     * (the date under it, as wide as the time). Measured from the font, so it holds whatever
      * the digits' size.
      */
     private void alignClock() {
@@ -1359,9 +1356,21 @@ public class HomeActivity extends Activity {
         float rightGap = ((View) pillRow.getParent()).getWidth() - pillRow.getRight();
         float inkLeft = header.getLeft() + clock.getLeft() + clock.getPaddingLeft() + ink.left;
         header.setTranslationX(rightGap - inkLeft);
-        // Centre the date under the time (its width changes with the digits)
-        float timeMiddle = clock.getLeft() + clock.getPaddingLeft() + (ink.left + ink.right) / 2f;
-        date.setTranslationX(timeMiddle - (date.getLeft() + date.getWidth() / 2f));
+        // The date exactly as wide as the time, in every language: drawn at its layout size and
+        // scaled from its first letter (a scale, not a new text size, so nothing lays out again
+        // and a long date is never cut off), with that letter on the time's left edge
+        CharSequence day = date.getText();
+        Rect dateInk = new Rect();
+        date.getPaint().getTextBounds(day.toString(), 0, day.length(), dateInk);
+        if (dateInk.width() <= 0 || ink.width() <= 0) return;
+        float scale = (float) ink.width() / dateInk.width();
+        float inkStart = date.getPaddingLeft() + dateInk.left;
+        date.setPivotX(inkStart);
+        date.setPivotY(0);
+        date.setScaleX(scale);
+        date.setScaleY(scale);
+        float timeLeft = clock.getLeft() + clock.getPaddingLeft() + ink.left;
+        date.setTranslationX(timeLeft - (date.getLeft() + inkStart));
     }
 
     private final ConnectivityManager.NetworkCallback networkCallback = new ConnectivityManager.NetworkCallback() {

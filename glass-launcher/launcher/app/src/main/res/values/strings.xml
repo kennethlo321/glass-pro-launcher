@@ -13,10 +13,8 @@
     <string name="net_ethernet">"Ethernet"</string>
     <string name="net_wifi">"Wi-Fi"</string>
     <string name="net_connected">"Connected"</string>
-    <string name="media_open">"Open %s  ›"</string>
     <string name="media_nothing">"Nothing playing"</string>
     <string name="media_paused">"Paused"</string>
-    <string name="notice_no_spotify">"Spotify isn't installed and no app store was found"</string>
     <string name="notice_cant_open_app">"Can't open that app"</string>
     <string name="notice_cant_open">"Can't open that here"</string>
 

@@ -7,10 +7,8 @@
     <string name="net_ethernet">"有線 LAN"</string>
     <string name="net_wifi">"Wi-Fi"</string>
     <string name="net_connected">"接続済み"</string>
-    <string name="media_open">"%s を開く  ›"</string>
     <string name="media_nothing">"再生中のコンテンツはありません"</string>
     <string name="media_paused">"一時停止中"</string>
-    <string name="notice_no_spotify">"Spotify がインストールされておらず、アプリストアも見つかりません"</string>
     <string name="notice_cant_open_app">"そのアプリを開けません"</string>
     <string name="notice_cant_open">"ここでは開けません"</string>
 

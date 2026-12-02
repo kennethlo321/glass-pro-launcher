@@ -7,10 +7,8 @@
     <string name="net_ethernet">"有線網絡"</string>
     <string name="net_wifi">"Wi-Fi"</string>
     <string name="net_connected">"已連線"</string>
-    <string name="media_open">"開啟 %s  ›"</string>
     <string name="media_nothing">"沒有播放中的內容"</string>
     <string name="media_paused">"已暫停"</string>
-    <string name="notice_no_spotify">"未安裝 Spotify，亦找不到應用程式商店"</string>
     <string name="notice_cant_open_app">"無法開啟該應用程式"</string>
     <string name="notice_cant_open">"無法在這裡開啟"</string>
 
