@@ -24,8 +24,8 @@ cd glass-launcher\launcher
 .\gradlew.bat assembleDebug
 ```
 
-- `gradlew.bat` and `gradle.properties` point at JDK 21 (`%USERPROFILE%\.jdks\jbr-21.0.11`): Android Studio's bundled
-  JDK 25 can't run Gradle 8.14.
+- Gradle needs JDK 17 to 21 (Android Studio's bundled JDK 25 can't run Gradle 8.14): set `JAVA_HOME`, or
+  `org.gradle.java.home` in your own `%USERPROFILE%\.gradle\gradle.properties`.
 - `local.properties` points at the Android SDK (`%LOCALAPPDATA%\Android\Sdk`).
 - The APK lands in `app\build\outputs\apk\debug\app-debug.apk`.
 
