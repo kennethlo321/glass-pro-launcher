@@ -66,7 +66,7 @@ final class SettingsMenus {
                 AppLoader.readList(activity, "hidden.txt").isEmpty() ? R.string.hidden_none : R.string.hidden_some),
                 this::openHiddenApps));
         int adbRow = items.size();
-        items.add(new MenuItem(activity.getString(R.string.menu_adb, AdbShell.isSetUp(activity) ? "🟢" : "🔴"),
+        items.add(new MenuItem(statusDot(activity.getString(R.string.menu_adb, "●"), AdbShell.isSetUp(activity)),
                 activity.getString(R.string.menu_adb_detail),
                 this::openAdb));
         int select = returnTo == null ? -1 : returnTo.equals("hidden") ? hiddenRow
@@ -74,7 +74,27 @@ final class SettingsMenus {
         host.showSettingsMenu(items, null, select);
     }
 
-    /** The Shortcuts pill: the apps added with a tile's Menu › More › Add to Shortcuts, or how to add one. */
+    /**
+     * Swaps the "●" in label for a dot Glass draws itself, green when done and red when not, so it
+     * looks the same on every TV whatever emoji font (if any) it has.
+     */
+    private CharSequence statusDot(String label, boolean ok) {
+        int at = label.indexOf('●');
+        if (at < 0) return label;
+        int size = Math.round(12 * activity.getResources().getDisplayMetrics().density);
+        android.graphics.drawable.GradientDrawable dot = new android.graphics.drawable.GradientDrawable();
+        dot.setShape(android.graphics.drawable.GradientDrawable.OVAL);
+        dot.setColor(ok ? 0xFF34C759 : 0xFFFF453A);
+        dot.setSize(size, size);
+        dot.setBounds(0, 0, size, size);
+        int align = android.os.Build.VERSION.SDK_INT >= 29
+                ? android.text.style.DynamicDrawableSpan.ALIGN_CENTER : android.text.style.DynamicDrawableSpan.ALIGN_BASELINE;
+        android.text.SpannableString text = new android.text.SpannableString(label);
+        text.setSpan(new android.text.style.ImageSpan(dot, align), at, at + 1, android.text.Spanned.SPAN_EXCLUSIVE_EXCLUSIVE);
+        return text;
+    }
+
+    /** The Shortcuts pill:the apps added with a tile's Menu › More › Add to Shortcuts, or how to add one. */
     void openShortcuts() {
         List<MenuItem> items = new ArrayList<>();
         items.add(MenuItem.caption(activity.getString(R.string.shortcuts_caption)));

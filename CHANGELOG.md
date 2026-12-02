@@ -16,7 +16,7 @@ What changed in each version. From 1.3.0 this is a personal fork: versions are b
   refuses adb connections from the TV itself, so the commands go through a VPN that routes only one made-up address
   and closes when they end. The connection code comes from [Stickman](https://github.com/MohamedNofal/stickman) (MIT).
   ADB debugging has to stay on in Fire TV's Developer options.
-  The ADB Shell row shows 🟢 once Glass has everything (however it got it) and 🔴 until then.
+  The ADB Shell row shows a green dot once Glass has everything (however it got it) and a red one until then.
 
 ### Changed
 
