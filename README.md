@@ -2,16 +2,16 @@
 
 # Glass Pro Launcher
 
-### A calm, ad-free home screen for Fire TV and Android TV
+### Your TV, minus the billboard.
 
-No sponsored rows, no tracking, a clean grid of your own apps, and a koi pond that swims across the TV when it's idle.
+A clean, ad-free home screen for Fire TV and Android TV. Just your apps, and a koi pond when you look away.
 
-[![Fire TV](https://img.shields.io/badge/Fire_TV-Stick-FF9900?style=flat-square)](#what-you-need)
-[![Android 7.1+](https://img.shields.io/badge/Android-7.1%2B_(API_25)-3DDC84?style=flat-square&logo=android&logoColor=white)](glass-launcher/launcher)
-[![No root](https://img.shields.io/badge/root-not_needed-blue?style=flat-square)](#undoing-everything)
-[![Licence](https://img.shields.io/badge/licence-MIT_%2B_PolyForm_NC-lightgrey?style=flat-square)](#credits-and-licences)
+<sub>Built on [Glass TV](https://github.com/R4maa/glass-tv-launcher) and [Fire TV Glass](https://github.com/ivantrj/firetv-glass-launcher) · [credits](#credits-and-licences)</sub>
 
-[**Features**](#features) · [**Install**](#install) · [**Changelog**](CHANGELOG.md) · [**Undo**](#undoing-everything) · [**Credits**](#credits-and-licences)
+[![Fire TV](https://img.shields.io/badge/Fire_TV-Stick-FF9900?style=flat-square)](#get-it)
+[![Android TV](https://img.shields.io/badge/Android_TV-7.1%2B-3DDC84?style=flat-square&logo=android&logoColor=white)](#get-it)
+[![No root](https://img.shields.io/badge/root-not_needed-blue?style=flat-square)](#undo)
+[![No computer](https://img.shields.io/badge/after_install-no_computer_needed-8A2BE2?style=flat-square)](#why-glass-pro)
 
 <br>
 
@@ -21,135 +21,102 @@ No sponsored rows, no tracking, a clean grid of your own apps, and a koi pond th
 
 </div>
 
-<br>
-
-Glass Pro Launcher (package `com.glassprolauncher`) is a home screen for Fire TV Sticks and other Android TVs. It
-replaces the stock home screen without root: the Home button opens Glass, and the stock launcher (Amazon's, Google
-TV's) stays installed one tile away.
-
-It is a personal fork of [**Glass TV**](https://github.com/R4maa/glass-tv-launcher) 1.2.2, which itself builds on
-[**Fire TV Glass**](https://github.com/ivantrj/firetv-glass-launcher). See [Credits](#credits-and-licences).
-
-> [!NOTE]
-> **No root, nothing uninstalled.** Amazon's packages are only disabled (if you choose to debloat), and one script
-> turns everything back on.
-
-## Features
-
-### Home screen
-
-- **Your apps, your order.** A four-app dock and an alphabetical grid. Menu (☰) on a tile › **Move** rearranges it.
-- **Rename and re-icon any app.** Menu › More › **Rename**, or **Change Icon ›** with a picture from the TV's
-  Downloads folder (a wide picture fills the tile like a banner, a square one sits in the middle like an icon).
-- **Hide** apps you never use; Settings › Hidden Apps brings them back.
-- **System Home** tile: the TV's own home screen (Amazon's, Google TV's, …), for when you actually want it. Home
-  brings you back to Glass.
-- **Koi Pond** tile: starts the screensaver now.
-
-### Top bar
-
-- **Clock and date**, in Glass's language.
-- **Now Playing**: album art and "Title · Artist" for whatever is playing (Spotify, YouTube, …). Select pauses and
-  resumes, Menu opens the app.
-- Round icon buttons:
-  - **Network**: Wi-Fi, Ethernet or offline; opens Wi-Fi settings.
-  - **Bluetooth**: on or off; opens the TV's Bluetooth page.
-  - **Shortcuts** (🔗): apps you add with a tile's Menu › More › **Add to Shortcuts**, one click away.
-  - **Settings**: System Settings, Language, Screensaver, Hidden Apps and ADB Shell.
-
-### Languages
-
-English by default (whatever the TV's own language), plus 繁體中文, 简体中文, Français, 日本語 and 한국어 in
-Settings › Language.
-
-### ADB without a computer
-
-On first launch Glass gives itself its permissions: accept the TV's VPN request, then tick **Always allow** on
-"Allow USB debugging?". Fire OS refuses adb connections from the TV itself, so Glass talks to it through a VPN that
-routes a single made-up address and closes when it's done (the technique and code come from
-[Stickman](https://github.com/MohamedNofal/stickman)).
-
-**Settings › ADB Shell** shows a green dot when Glass has everything and a red one when it doesn't, can set the
-permissions up again, and can run any adb shell command on the TV and show what it printed.
-
-This needs adb on port 5555 ("ADB debugging" on Fire TV, "Network debugging" on many Android TVs). Newer Google TV
-devices that only have "Wireless debugging" (pairing code, changing port) aren't supported; give the permissions from
-a computer there (see [Install](#install)).
-
-### Koi pond screensaver
-
-Starts after 2 to 30 idle minutes (your choice, or off) and never while something is playing or being mirrored.
-Every start is a new pond, and one time in twenty a **giant gold or platinum koi** appears. The sky follows your
-local sunrise, sunset and weather. Any key closes it.
+## Why Glass Pro
 
 <table>
   <tr>
-    <td><img src="docs/pond-sunny.jpg" alt="Koi pond on a sunny day"><p align="center"><sub>Sunny</sub></p></td>
-    <td><img src="docs/pond-sunset.jpg" alt="Koi pond at sunset"><p align="center"><sub>Sunset</sub></p></td>
+    <td width="50%" valign="top">
+      <h4>🚫 No ads, no sponsored rows</h4>
+      Only the apps you installed. Nothing to scroll past.
+    </td>
+    <td width="50%" valign="top">
+      <h4>🏠 Home means Glass</h4>
+      The Home button always lands here. The stock home is one tile away.
+    </td>
   </tr>
   <tr>
-    <td><img src="docs/pond-mist.jpg" alt="Koi pond in the mist"><p align="center"><sub>Mist</sub></p></td>
-    <td><img src="docs/pond-moonlight-rain.jpg" alt="Koi pond by moonlight in the rain"><p align="center"><sub>Moonlight and rain</sub></p></td>
+    <td valign="top">
+      <h4>🎨 Make it yours</h4>
+      Move, hide, rename any app, or give it your own icon.
+    </td>
+    <td valign="top">
+      <h4>🎵 Now Playing</h4>
+      What's playing, with album art. One click to pause.
+    </td>
+  </tr>
+  <tr>
+    <td valign="top">
+      <h4>🔗 Shortcuts</h4>
+      Your favourite tools, one click from the top bar.
+    </td>
+    <td valign="top">
+      <h4>🛠️ ADB on the TV</h4>
+      Sets itself up and runs adb commands. No computer.
+    </td>
+  </tr>
+  <tr>
+    <td valign="top">
+      <h4>🌏 Six languages</h4>
+      English, 繁體中文, 简体中文, Français, 日本語, 한국어.
+    </td>
+    <td valign="top">
+      <h4>🎏 Koi pond screensaver</h4>
+      Real sunrise, sunset and weather. Rare golden koi.
+    </td>
   </tr>
 </table>
 
-### Debloat (optional, not part of the app)
+<table>
+  <tr>
+    <td><img src="docs/pond-sunny.jpg" alt="Koi pond on a sunny day"></td>
+    <td><img src="docs/pond-sunset.jpg" alt="Koi pond at sunset"></td>
+  </tr>
+  <tr>
+    <td><img src="docs/pond-mist.jpg" alt="Koi pond in the mist"></td>
+    <td><img src="docs/pond-moonlight-rain.jpg" alt="Koi pond by moonlight in the rain"></td>
+  </tr>
+</table>
 
-Glass itself doesn't debloat anything. Two ways to switch off Amazon's telemetry, ads, recommendations and preloaded
-apps:
+## Get it
 
-- **Recommended on Fire TV: [Stickman](https://github.com/MohamedNofal/stickman).** An app that runs on the TV and
-  does it from there, no computer needed.
-- **Computer scripts in this repo**, kept from Fire TV Glass: [`glass-launcher/debloat.sh`](glass-launcher/debloat.sh)
-  disables the 39 packages in [`debloat/disable-list.txt`](glass-launcher/debloat/disable-list.txt) over adb. It's a
-  shell script (macOS / Linux, or Git Bash on Windows) and uses Python for `tools/tv`. Packages are disabled, not
-  removed, and [`firestick-restore.ps1`](firestick-restore.ps1) / [`restore.sh`](glass-launcher/restore.sh) turn
-  them back on.
+No prebuilt download yet: build it once from source, then everything else happens on the TV.
 
-## What you need
+1. **On the TV:** Settings › My Fire TV › About, click the name 7 times, then turn on **ADB debugging** in Developer
+   Options.
+2. **Build and install** from a computer (below).
+3. **Open Glass**, accept the VPN request and tick **Always allow**. Done: press Home.
 
-| | |
-|---|---|
-| **A Fire TV Stick** | Fire OS 6 or newer (Android 7.1+). Built and tested on a Fire TV Stick 4K Max (2nd gen, Fire OS 8.1) |
-| **Or another Android TV** | Android 7.1+. Untested; the Home button and System Home tile handle Google TV and other stock launchers, the debloat scripts are Fire TV only |
-| **A computer, once** | To build and install the APK: **git**, **JDK 17+**, the **Android SDK** and `adb` ([platform-tools](https://developer.android.com/tools/releases/platform-tools)) |
+<details>
+<summary><b>Build and install, step by step</b></summary>
 
-## Install
+<br>
 
-There are no prebuilt releases yet: build it from source.
-
-**1. On the TV**
-
-1. **Settings › My Fire TV › About**: click the device name **7 times** to unlock Developer Options.
-2. **Settings › My Fire TV › Developer Options**: turn on **ADB debugging**.
-3. **Settings › My Fire TV › About › Network**: note the **IP address**.
-
-**2. Build**
+Needs **git**, **JDK 17+**, the **Android SDK** and `adb` ([platform-tools](https://developer.android.com/tools/releases/platform-tools)).
+Replace `192.168.1.50` with your TV's IP (Settings › My Fire TV › About › Network).
 
 ```powershell
 git clone https://github.com/kennethlo321/glass-pro-launcher.git
 cd glass-pro-launcher\glass-launcher\launcher
 "sdk.dir=$($env:LOCALAPPDATA -replace '\\','/')/Android/Sdk" | Set-Content local.properties -Encoding ascii
-.\gradlew.bat assembleDebug
-```
-
-Builds are signed with `glass-launcher/launcher/keystore/glass.keystore`, which is kept out of git. Make your own
-once (any build signed with the same key installs over the last one):
-
-```powershell
 mkdir keystore
 keytool -genkeypair -keystore keystore\glass.keystore -alias androiddebugkey -storepass android -keypass android -keyalg RSA -validity 10000 -dname "CN=Glass"
-```
-
-**3. Install** (replace `192.168.1.50` with your TV's IP)
-
-```bash
+.\gradlew.bat assembleDebug
 adb connect 192.168.1.50:5555
-adb -s 192.168.1.50:5555 install -r app/build/outputs/apk/debug/app-debug.apk
+adb -s 192.168.1.50:5555 install -r app\build\outputs\apk\debug\app-debug.apk
 ```
 
-Tick **Always allow** when the TV asks "Allow USB debugging?". Then open Glass: it sets up its own permissions (see
-[ADB without a computer](#adb-without-a-computer)). If that can't work on your TV, give them from the computer:
+Builds are signed with `keystore/glass.keystore` (kept out of git). Keep it: every build signed with it installs over
+the last one and keeps your settings.
+
+</details>
+
+<details>
+<summary><b>Self-setup didn't work? Give the permissions from the computer</b></summary>
+
+<br>
+
+Self-setup needs adb on port 5555 ("ADB debugging" on Fire TV, "Network debugging" on many Android TVs). Newer
+Google TVs with only "Wireless debugging" need this instead:
 
 ```bash
 adb -s 192.168.1.50:5555 shell settings put secure enabled_accessibility_services com.glassprolauncher/com.glassprolauncher.HomeButtonService
@@ -160,15 +127,22 @@ adb -s 192.168.1.50:5555 shell pm grant com.glassprolauncher android.permission.
 adb -s 192.168.1.50:5555 shell pm grant com.glassprolauncher android.permission.READ_EXTERNAL_STORAGE
 ```
 
-- **Glass Home button** (an accessibility service) is how Glass takes over the Home button. Fire OS and Google TV
-  don't let you pick another launcher, so this is the standard workaround.
-- **Notification access** lets Now Playing read other apps' media sessions.
-- **Write secure settings** lets Glass switch the Home button service back on if Android stops it.
-- **Location** shows the Wi-Fi network's name; **photos and media** lets Change Icon read the Downloads folder.
+| Permission | Why |
+|---|---|
+| Glass Home button (accessibility) | Takes over the Home button: Fire OS and Google TV don't let you pick a launcher |
+| Notification access | Now Playing reads what other apps are playing |
+| Write secure settings | Switches the Home button service back on if Android stops it |
+| Location | Shows your Wi-Fi network's name |
+| Photos and media | Change Icon reads pictures from Downloads |
 
-Press Home on the remote: you should land in Glass.
+Settings › ADB Shell shows a green dot once Glass has them all.
 
-**4. Screensaver (optional)**
+</details>
+
+<details>
+<summary><b>Use the koi pond as your screensaver</b></summary>
+
+<br>
 
 In **Fire TV Settings › Display & Sounds › Screensaver**, set **Start Time** to **Never**, then pick the idle time in
 Glass's **Settings › Screensaver**. *Never* also stops Fire OS sleeping; to keep the usual 15-minute sleep:
@@ -178,55 +152,46 @@ adb -s 192.168.1.50:5555 shell settings put system screen_off_timeout 900000
 adb -s 192.168.1.50:5555 shell settings put secure contextual_screen_off_timeout 900000
 ```
 
-**5. Debloat (optional)**
-
-On a Fire TV the easy way is [Stickman](https://github.com/MohamedNofal/stickman), on the TV itself. To use this
-repo's computer script instead, read
-[`glass-launcher/debloat/disable-list.txt`](glass-launcher/debloat/disable-list.txt), remove anything you use, then
-run [`glass-launcher/debloat.sh`](glass-launcher/debloat.sh) from macOS, Linux or Git Bash. See
-[glass-launcher/README.md](glass-launcher/README.md) for the walkthrough.
-
-## Undoing everything
-
-| Where | How |
-|---|---|
-| **On the TV** | The **System Home** tile opens the stock home. To stop Glass taking Home: **Settings › Accessibility › Glass Home button › Off** |
-| **Windows** | [`firestick-restore.ps1`](firestick-restore.ps1) re-enables disabled packages, turns Amazon's screensaver back on and gives Home back |
-| **macOS / Linux** | [`glass-launcher/restore.sh`](glass-launcher/restore.sh) |
-
-```powershell
-.\firestick-restore.ps1 -Stick 192.168.1.50          # everything
-.\firestick-restore.ps1 -Stick 192.168.1.50 -Glass   # just give Home back
-```
-
-> [!WARNING]
-> Switch **ADB debugging** off again in Developer Options when you're done, unless you use Settings › ADB Shell.
-
-## Good to know
-
-- The pond looks up your rough location from your IP ([ipwho.is](https://ipwho.is)) and the weather from
-  [Open-Meteo](https://open-meteo.com). Offline, it falls back to the clock.
-- Amazon's sponsored rows come from Amazon's servers and can't be removed by debloating; with Glass as your home
-  screen you just don't see them.
-- Some Amazon packages are "protected" and can't be disabled, and a Fire OS update may switch disabled ones back on.
-- Builds are marked *debuggable* so `configure.sh` can write Glass's settings over adb. That only matters while ADB
-  debugging is on.
+</details>
 
 <details>
-<summary><b>Repository layout</b></summary>
+<summary><b>Debloat Amazon (optional, not part of the app)</b></summary>
 
 <br>
 
+Glass doesn't remove anything. On a Fire TV the easy way is [Stickman](https://github.com/MohamedNofal/stickman),
+right on the TV. This repo also keeps a computer script from Fire TV Glass:
+[`glass-launcher/debloat.sh`](glass-launcher/debloat.sh) disables the 39 packages in
+[`debloat/disable-list.txt`](glass-launcher/debloat/disable-list.txt) (read it first). It runs from macOS, Linux or
+Git Bash and needs Python. Packages are disabled, not removed.
+
+</details>
+
+## Undo
+
+- **Just for now:** the **System Home** tile opens the stock home.
+- **Turn Glass off:** Settings › Accessibility › Glass Home button › Off.
+- **Undo a debloat:** [`firestick-restore.ps1`](firestick-restore.ps1) (Windows) or
+  [`glass-launcher/restore.sh`](glass-launcher/restore.sh).
+
+<details>
+<summary><b>Good to know</b></summary>
+
+<br>
+
+- Tested on a Fire TV Stick 4K Max (2nd gen, Fire OS 8.1). Other Fire TVs (Fire OS 6+) and Android TVs should work
+  but are untested.
+- The pond gets your rough location from your IP ([ipwho.is](https://ipwho.is)) and the weather from
+  [Open-Meteo](https://open-meteo.com). Offline, it follows the clock.
+- Amazon's sponsored rows come from Amazon's servers; with Glass as your home you just don't see them.
+- Switch **ADB debugging** off when you're done, unless you use Settings › ADB Shell.
+
 | Path | What it is |
 |---|---|
-| [`glass-launcher/`](glass-launcher) | The launcher: Android project (Java, Gradle) plus the debloat, install and restore scripts |
-| [`glass-launcher/launcher/app/src/main/java/com/glassprolauncher/adb/`](glass-launcher/launcher/app/src/main/java/com/glassprolauncher/adb) | The on-device adb client and VPN bridge, from Stickman |
-| [`screensaver/nagomi/`](screensaver/nagomi) | The koi pond, a vendored copy of [nagomi](https://github.com/msk1039/nagomi) with a `?tv=1` screensaver mode ([changes](screensaver/nagomi/GLASS-CHANGES.md)) |
-| [`screensaver/build.ps1`](screensaver/build.ps1) | Rebuilds the pond into the launcher's assets (needs Node; only after editing the pond) |
-| [`demo-player/`](demo-player) | A tiny fake music player for testing Now Playing in an emulator |
-| [`firestick-restore.ps1`](firestick-restore.ps1) | Undo script for Windows |
-| [`CHANGELOG.md`](CHANGELOG.md) | What changed in each version |
-| [`RELEASING.md`](RELEASING.md) | How a new version is built and installed on the TV |
+| [`glass-launcher/`](glass-launcher) | The launcher (Java, Gradle) and the debloat, install and restore scripts |
+| [`screensaver/nagomi/`](screensaver/nagomi) | The koi pond, adapted for TV ([changes](screensaver/nagomi/GLASS-CHANGES.md)) |
+| [`demo-player/`](demo-player) | A fake music player for testing Now Playing in an emulator |
+| [`CHANGELOG.md`](CHANGELOG.md) · [`RELEASING.md`](RELEASING.md) | What changed, and how a version is built |
 
 </details>
 
