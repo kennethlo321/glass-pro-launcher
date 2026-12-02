@@ -45,9 +45,16 @@ No ads, no clutter, no computer needed.
       Rename any app and give it your own icon, straight from the Downloads folder.
     </td>
   </tr>
+  <tr>
+    <td colspan="2" valign="top">
+      <h3>🔗 Shortcuts: out of sight, still one click away</h3>
+      Some apps you don't want on your home screen, but still need now and then: a file sender, a cleaner, a VPN.
+      Add them to <b>Shortcuts</b> and hide their tiles. They wait behind the 🔗 button in the top bar instead.
+    </td>
+  </tr>
 </table>
 
-**Also:** 🏠 Home always opens Glass · 🎵 Now Playing with album art · 🔗 one-click shortcuts ·
+**Also:** 🏠 Home always opens Glass · 🎵 Now Playing with album art ·
 🌏 English, 繁體中文, 简体中文, Français, 日本語, 한국어 · 🛠️ run adb commands on the TV ·
 🎏 a koi pond screensaver that follows the real sky:
 
