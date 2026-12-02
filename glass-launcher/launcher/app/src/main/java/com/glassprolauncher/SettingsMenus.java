@@ -79,18 +79,23 @@ final class SettingsMenus {
      * looks the same on every TV whatever emoji font (if any) it has.
      */
     private CharSequence statusDot(String label, boolean ok) {
-        int at = label.indexOf('●');
-        if (at < 0) return label;
         int size = Math.round(12 * activity.getResources().getDisplayMetrics().density);
         android.graphics.drawable.GradientDrawable dot = new android.graphics.drawable.GradientDrawable();
         dot.setShape(android.graphics.drawable.GradientDrawable.OVAL);
         dot.setColor(ok ? 0xFF34C759 : 0xFFFF453A);
         dot.setSize(size, size);
-        dot.setBounds(0, 0, size, size);
+        return inline(label, '●', dot);
+    }
+
+    /** Swaps the marker character in label for a picture Glass draws (no emoji font involved). */
+    private static CharSequence inline(String label, char marker, android.graphics.drawable.Drawable picture) {
+        int at = label.indexOf(marker);
+        if (at < 0 || picture == null) return label;
+        picture.setBounds(0, 0, picture.getIntrinsicWidth(), picture.getIntrinsicHeight());
         int align = android.os.Build.VERSION.SDK_INT >= 29
                 ? android.text.style.DynamicDrawableSpan.ALIGN_CENTER : android.text.style.DynamicDrawableSpan.ALIGN_BASELINE;
         android.text.SpannableString text = new android.text.SpannableString(label);
-        text.setSpan(new android.text.style.ImageSpan(dot, align), at, at + 1, android.text.Spanned.SPAN_EXCLUSIVE_EXCLUSIVE);
+        text.setSpan(new android.text.style.ImageSpan(picture, align), at, at + 1, android.text.Spanned.SPAN_EXCLUSIVE_EXCLUSIVE);
         return text;
     }
 
@@ -195,7 +200,8 @@ final class SettingsMenus {
             items.add(MenuItem.option(label, minutes == current, () -> setScreensaver(minutes)));
         }
         items.add(MenuItem.divider());
-        items.add(new MenuItem(activity.getString(R.string.screensaver_preview), () -> ScreensaverActivity.start(activity)));
+        items.add(new MenuItem(inline(activity.getString(R.string.screensaver_preview), '▶',
+                activity.getDrawable(R.drawable.ic_play)), () -> ScreensaverActivity.start(activity)));
         host.showSettingsMenu(items, () -> open("screensaver"), selected);
     }
 
