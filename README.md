@@ -93,9 +93,18 @@ local sunrise, sunset and weather. Any key closes it.
   </tr>
 </table>
 
-### Debloat (optional)
+### Debloat (optional, not part of the app)
 
-Scripts that switch off Amazon's telemetry, ads, recommendations and preloaded apps. Every change can be undone.
+Glass itself doesn't debloat anything. Two ways to switch off Amazon's telemetry, ads, recommendations and preloaded
+apps:
+
+- **Recommended on Fire TV: [Stickman](https://github.com/MohamedNofal/stickman).** An app that runs on the TV and
+  does it from there, no computer needed.
+- **Computer scripts in this repo**, kept from Fire TV Glass: [`glass-launcher/debloat.sh`](glass-launcher/debloat.sh)
+  disables the 39 packages in [`debloat/disable-list.txt`](glass-launcher/debloat/disable-list.txt) over adb. It's a
+  shell script (macOS / Linux, or Git Bash on Windows) and uses Python for `tools/tv`. Packages are disabled, not
+  removed, and [`firestick-restore.ps1`](firestick-restore.ps1) / [`restore.sh`](glass-launcher/restore.sh) turn
+  them back on.
 
 ## What you need
 
@@ -171,9 +180,11 @@ adb -s 192.168.1.50:5555 shell settings put secure contextual_screen_off_timeout
 
 **5. Debloat (optional)**
 
-[`glass-launcher/debloat.sh`](glass-launcher/debloat.sh) disables the packages listed, with notes, in
-[`glass-launcher/debloat/disable-list.txt`](glass-launcher/debloat/disable-list.txt). Read the list and remove anything
-you use first. See [glass-launcher/README.md](glass-launcher/README.md) for the walkthrough.
+On a Fire TV the easy way is [Stickman](https://github.com/MohamedNofal/stickman), on the TV itself. To use this
+repo's computer script instead, read
+[`glass-launcher/debloat/disable-list.txt`](glass-launcher/debloat/disable-list.txt), remove anything you use, then
+run [`glass-launcher/debloat.sh`](glass-launcher/debloat.sh) from macOS, Linux or Git Bash. See
+[glass-launcher/README.md](glass-launcher/README.md) for the walkthrough.
 
 ## Undoing everything
 
@@ -238,7 +249,8 @@ Glass Pro Launcher stands on other people's open-source work. Please go give the
   Required Notice: Copyright 2026 Mayank Kadam (https://github.com/msk1039)
 - **[Stickman](https://github.com/MohamedNofal/stickman)** by [MohamedNofal](https://github.com/MohamedNofal), MIT
   ([licence](glass-launcher/launcher/app/src/main/java/com/glassprolauncher/adb/LICENSE-stickman.txt)): the on-device
-  adb client, the user-space TCP stack and the VPN technique behind ADB without a computer.
+  adb client, the user-space TCP stack and the VPN technique behind ADB without a computer. Also the recommended
+  way to debloat a Fire TV.
 - **[CleanYourTV](https://github.com/Gathin23/cleanyourtv)** by Gathin23: the inspiration for the debloat list.
 - **Outfit** font, SIL Open Font License ([licence](glass-launcher/launcher/app/src/main/assets/fonts/OFL.txt)).
 - Icons based on Google's **Material Icons**, Apache License 2.0.
