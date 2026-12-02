@@ -64,7 +64,7 @@ No ads, no clutter, no computer needed.
   </tr>
 </table>
 
-**Also:** 🏠 Home always opens Glass · 🎵 Now Playing with album art ·
+**Also:** 🏠 Home always opens Glass · ⬆️ updates itself from GitHub · 🎵 Now Playing with album art ·
 🌏 English, 繁體中文, 简体中文, Français, 日本語, 한국어 · 🛠️ run adb commands on the TV ·
 🎏 a koi pond screensaver that follows the real sky:
 
@@ -128,6 +128,7 @@ adb -s 192.168.1.50:5555 shell cmd notification allow_listener com.glassprolaunc
 adb -s 192.168.1.50:5555 shell pm grant com.glassprolauncher android.permission.WRITE_SECURE_SETTINGS
 adb -s 192.168.1.50:5555 shell pm grant com.glassprolauncher android.permission.ACCESS_FINE_LOCATION
 adb -s 192.168.1.50:5555 shell pm grant com.glassprolauncher android.permission.READ_EXTERNAL_STORAGE
+adb -s 192.168.1.50:5555 shell appops set com.glassprolauncher REQUEST_INSTALL_PACKAGES allow
 ```
 
 | Permission | Why |
@@ -137,6 +138,7 @@ adb -s 192.168.1.50:5555 shell pm grant com.glassprolauncher android.permission.
 | Write secure settings | Switches the Home button service back on if Android stops it |
 | Location | Shows your Wi-Fi network's name |
 | Photos and media | Change Icon reads pictures from Downloads |
+| Install apps | Settings › Update installs new versions of Glass |
 
 Settings › ADB Shell shows a green dot once Glass has them all.
 

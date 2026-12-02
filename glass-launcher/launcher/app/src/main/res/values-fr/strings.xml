@@ -99,4 +99,28 @@
     <string name="notice_adb_busy">"ADB est occupé · réessayez dans un instant"</string>
     <string name="notice_adb_running">"En cours · la première fois, cochez Toujours autoriser sur le téléviseur"</string>
     <string name="notice_adb_failed">"Échec : %s"</string>
+    <!-- Updates (Settings › Updates) -->
+    <string name="menu_update_to">"Mettre à jour vers Glass Pro %s"</string>
+    <string name="menu_update_to_detail">"L'installe · le téléviseur demande de confirmer"</string>
+    <string name="menu_updates">"Mises à jour  ›"</string>
+    <string name="updates_daily_detail">"Vérifie chaque jour"</string>
+    <string name="updates_off_detail">"Désactivé · vérifie seulement à la demande"</string>
+    <string name="updates_caption">"Mises à jour · Glass Pro %s"</string>
+    <string name="updates_daily">"Vérifier chaque jour"</string>
+    <string name="updates_off">"Désactivé"</string>
+    <string name="updates_check_now">"Vérifier maintenant"</string>
+    <string name="notice_updates_daily">"✓  Glass vérifie les nouvelles versions chaque jour"</string>
+    <string name="notice_updates_off">"✓  Vérifications automatiques désactivées"</string>
+    <string name="notice_updated_to">"✓  Mis à jour vers Glass Pro %s"</string>
+    <string name="notice_update_checking">"Recherche de mises à jour…"</string>
+    <string name="notice_update_available">"Glass Pro %s est disponible · Paramètres › Mettre à jour"</string>
+    <string name="notice_update_check_failed">"Impossible de vérifier · le téléviseur est-il en ligne ?"</string>
+    <string name="notice_update_latest">"✓  Glass Pro %s est la dernière version"</string>
+    <string name="notice_update_downloading">"Téléchargement de Glass Pro %s…"</string>
+    <string name="notice_update_downloading_percent">"Téléchargement de Glass Pro %1$s · %2$d %%"</string>
+    <string name="notice_update_download_failed">"Échec du téléchargement · réessayez depuis Paramètres"</string>
+    <string name="update_failed_cancelled">"Mise à jour annulée"</string>
+    <string name="update_failed_key">"Cette mise à jour est signée avec une autre clé : elle ne peut pas remplacer ce Glass"</string>
+    <string name="update_failed_space">"Pas assez d'espace pour la mise à jour"</string>
+    <string name="update_failed">"La mise à jour ne s'est pas installée"</string>
 </resources>

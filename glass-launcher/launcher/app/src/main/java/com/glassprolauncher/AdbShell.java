@@ -90,6 +90,8 @@ final class AdbShell {
         String script = "pm grant " + pkg + " android.permission.WRITE_SECURE_SETTINGS"
                 + " && pm grant " + pkg + " android.permission.ACCESS_FINE_LOCATION"
                 + " && pm grant " + pkg + " android.permission.READ_EXTERNAL_STORAGE"
+                // Settings › Update installs straight away instead of first sending you to "unknown apps"
+                + " && appops set " + pkg + " REQUEST_INSTALL_PACKAGES allow"
                 // The Bluetooth pill's on / off icon: a runtime permission from Android 12, nothing to grant before
                 + " && { [ \"$(getprop ro.build.version.sdk)\" -lt 31 ] || pm grant " + pkg + " android.permission.BLUETOOTH_CONNECT; }"
                 + " && cmd notification allow_listener " + listener

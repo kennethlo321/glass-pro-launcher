@@ -132,6 +132,9 @@ public class HomeActivity extends Activity {
         @Override public void reloadApps() { loadApps(); }
         @Override public void showShortcutsMenu(List<MenuItem> items) { openMenu(pills[PILL_SHORTCUTS], items); }
         @Override public AdbShell adb() { return adbShell; }
+        @Override public void checkForUpdate(boolean asked) { HomeActivity.this.checkForUpdate(asked); }
+        @Override public void installUpdate(Updater.Release update) { HomeActivity.this.installUpdate(update); }
+        @Override public void updateDotChanged() { showUpdateDot(); }
     });
 
     /** Glass's own adb (first-run setup, Settings › ADB Shell). */
@@ -275,6 +278,7 @@ public class HomeActivity extends Activity {
         loadApps();
         // Just installed: Glass gives itself its permissions (VPN request, then "Allow USB debugging?" on the TV)
         main.postDelayed(adbShell::setupOnFirstRun, 1500);
+        handleUpdateFailed(getIntent());
     }
 
     @Override
@@ -288,6 +292,66 @@ public class HomeActivity extends Activity {
         loadWallpaper();
         startMedia();
         if (configStamp() != loadedConfigStamp) loadApps(); // dock.txt / hidden.txt edited
+        showUpdateDot();
+        if (Updater.due(this)) checkForUpdate(false);
+        String version = Updater.currentVersion(this), last = prefs.getString("lastVersion", null);
+        if (!version.equals(last)) { // the first start after an update says so
+            prefs.edit().putString("lastVersion", version).apply();
+            if (last != null) main.postDelayed(() -> notice(getString(R.string.notice_updated_to, version)), 600);
+        }
+    }
+
+    // ---------------------------------------------------------------- updates (Settings › Updates)
+
+    /** Asks GitHub in the background: quiet unless asked (Check now) or a new version turned up. */
+    private void checkForUpdate(boolean asked) {
+        if (asked) notice(getString(R.string.notice_update_checking));
+        Context app = getApplicationContext();
+        io.execute(() -> {
+            Updater.Release known = Updater.available(app);
+            Updater.Check result = Updater.check(app);
+            main.post(() -> {
+                showUpdateDot();
+                Updater.Release update = Updater.available(this);
+                boolean news = update != null && (known == null || !known.version.equals(update.version));
+                if (result == Updater.Check.NEWER && update != null && (asked || news)) {
+                    notice(getString(R.string.notice_update_available, update.version));
+                } else if (asked) {
+                    notice(result == Updater.Check.FAILED ? getString(R.string.notice_update_check_failed)
+                            : getString(R.string.notice_update_latest, Updater.currentVersion(this)));
+                }
+            });
+        });
+    }
+
+    private void installUpdate(Updater.Release update) {
+        notice(getString(R.string.notice_update_downloading, update.version));
+        Context app = getApplicationContext();
+        io.execute(() -> {
+            try {
+                // Each step re-shows the notice, so it stays up for as long as the download runs
+                Updater.install(app, update, percent -> main.post(() -> notice(percent < 0
+                        ? getString(R.string.notice_update_downloading, update.version)
+                        : getString(R.string.notice_update_downloading_percent, update.version, percent))));
+                // the TV's confirm screen follows
+            } catch (Exception e) {
+                main.post(() -> notice(getString(R.string.notice_update_download_failed)));
+            }
+        });
+    }
+
+    /** The small blue dot on the Settings button while a newer Glass is waiting. */
+    private void showUpdateDot() {
+        findViewById(R.id.updateDot).setVisibility(Updater.available(this) == null ? View.GONE : View.VISIBLE);
+    }
+
+    /** A failed update install comes back here with why. True if the intent was that. */
+    private boolean handleUpdateFailed(Intent intent) {
+        String failed = intent.getStringExtra("updateFailed");
+        if (failed == null) return false;
+        intent.removeExtra("updateFailed");
+        main.postDelayed(() -> notice(failed), 600);
+        return true;
     }
 
     @Override
@@ -323,6 +387,7 @@ public class HomeActivity extends Activity {
     @Override
     protected void onNewIntent(Intent intent) {
         super.onNewIntent(intent);
+        if (handleUpdateFailed(intent)) return;
         if (intent.getBooleanExtra("reload", false)) { // sent by configure.sh
             loadApps();
             wallpaperStamp = -1;

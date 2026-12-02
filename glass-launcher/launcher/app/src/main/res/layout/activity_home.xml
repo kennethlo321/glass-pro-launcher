@@ -157,6 +157,10 @@
 
             <FrameLayout android:id="@+id/pillSettings" style="@style/IconPill">
                 <ImageView style="@style/IconPillIcon" android:src="@drawable/ic_settings" />
+                <!-- A newer Glass is waiting: Settings › Update to Glass Pro x.y.z -->
+                <View android:id="@+id/updateDot" android:layout_width="10dp" android:layout_height="10dp"
+                    android:layout_gravity="top|end" android:layout_marginTop="2dp" android:layout_marginEnd="2dp"
+                    android:background="@drawable/update_dot" android:visibility="gone" />
             </FrameLayout>
         </LinearLayout>
     </FrameLayout>

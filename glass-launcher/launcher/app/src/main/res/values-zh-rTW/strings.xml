@@ -99,4 +99,28 @@
     <string name="notice_adb_busy">"ADB 忙碌中 · 請稍後再試"</string>
     <string name="notice_adb_running">"執行中 · 第一次請在電視上剔選「一律允許」"</string>
     <string name="notice_adb_failed">"未能執行：%s"</string>
+    <!-- Updates (Settings › Updates) -->
+    <string name="menu_update_to">"更新至 Glass Pro %s"</string>
+    <string name="menu_update_to_detail">"安裝更新 · 電視會請你確認"</string>
+    <string name="menu_updates">"更新  ›"</string>
+    <string name="updates_daily_detail">"每日檢查新版本"</string>
+    <string name="updates_off_detail">"已關閉 · 只在你要求時檢查"</string>
+    <string name="updates_caption">"更新 · Glass Pro %s"</string>
+    <string name="updates_daily">"每日檢查"</string>
+    <string name="updates_off">"關閉"</string>
+    <string name="updates_check_now">"立即檢查"</string>
+    <string name="notice_updates_daily">"✓  Glass 會每日檢查新版本"</string>
+    <string name="notice_updates_off">"✓  已關閉自動檢查"</string>
+    <string name="notice_updated_to">"✓  已更新至 Glass Pro %s"</string>
+    <string name="notice_update_checking">"正在檢查更新…"</string>
+    <string name="notice_update_available">"有新版 Glass Pro %s · 設定 › 更新"</string>
+    <string name="notice_update_check_failed">"未能檢查更新 · 電視有連上網絡嗎？"</string>
+    <string name="notice_update_latest">"✓  Glass Pro %s 已是最新版本"</string>
+    <string name="notice_update_downloading">"正在下載 Glass Pro %s…"</string>
+    <string name="notice_update_downloading_percent">"正在下載 Glass Pro %1$s · %2$d%%"</string>
+    <string name="notice_update_download_failed">"下載失敗 · 請到設定再試"</string>
+    <string name="update_failed_cancelled">"已取消更新"</string>
+    <string name="update_failed_key">"此更新使用不同的金鑰簽署，無法覆蓋安裝目前的 Glass"</string>
+    <string name="update_failed_space">"空間不足，無法更新"</string>
+    <string name="update_failed">"更新未能安裝"</string>
 </resources>

@@ -99,4 +99,28 @@
     <string name="notice_adb_busy">"ADB は使用中です · しばらくしてから再試行"</string>
     <string name="notice_adb_running">"実行中 · 初回はテレビで「常に許可」にチェック"</string>
     <string name="notice_adb_failed">"実行できませんでした：%s"</string>
+    <!-- Updates (Settings › Updates) -->
+    <string name="menu_update_to">"Glass Pro %s にアップデート"</string>
+    <string name="menu_update_to_detail">"インストール · テレビで確認します"</string>
+    <string name="menu_updates">"アップデート  ›"</string>
+    <string name="updates_daily_detail">"毎日新しいバージョンを確認"</string>
+    <string name="updates_off_detail">"オフ · 指示したときだけ確認"</string>
+    <string name="updates_caption">"アップデート · Glass Pro %s"</string>
+    <string name="updates_daily">"毎日確認"</string>
+    <string name="updates_off">"オフ"</string>
+    <string name="updates_check_now">"今すぐ確認"</string>
+    <string name="notice_updates_daily">"✓  Glass は毎日新しいバージョンを確認します"</string>
+    <string name="notice_updates_off">"✓  自動確認をオフにしました"</string>
+    <string name="notice_updated_to">"✓  Glass Pro %s にアップデートしました"</string>
+    <string name="notice_update_checking">"アップデートを確認中…"</string>
+    <string name="notice_update_available">"Glass Pro %s があります · 設定 › アップデート"</string>
+    <string name="notice_update_check_failed">"確認できませんでした · テレビはオンラインですか？"</string>
+    <string name="notice_update_latest">"✓  Glass Pro %s は最新です"</string>
+    <string name="notice_update_downloading">"Glass Pro %s をダウンロード中…"</string>
+    <string name="notice_update_downloading_percent">"Glass Pro %1$s をダウンロード中 · %2$d%%"</string>
+    <string name="notice_update_download_failed">"ダウンロードに失敗 · 設定から再試行"</string>
+    <string name="update_failed_cancelled">"アップデートをキャンセルしました"</string>
+    <string name="update_failed_key">"このアップデートは別のキーで署名されているため、この Glass に上書きできません"</string>
+    <string name="update_failed_space">"アップデートの空き容量が足りません"</string>
+    <string name="update_failed">"アップデートをインストールできませんでした"</string>
 </resources>

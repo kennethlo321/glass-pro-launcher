@@ -25,10 +25,16 @@ final class SettingsMenus {
         void launch(Intent intent);
         /** The grid / dock changed on disk (an app was unhidden): load them again. */
         void reloadApps();
-        /** Glass's own adb, for ADB Shell ›. */
         /** Shows items under the Shortcuts pill. */
         void showShortcutsMenu(List<MenuItem> items);
+        /** Glass's own adb, for ADB Shell ›. */
         AdbShell adb();
+        /** Asks GitHub for a newer Glass in the background; asked: say what came of it even if nothing new. */
+        void checkForUpdate(boolean asked);
+        /** Downloads and installs a newer Glass (the TV asks to confirm). */
+        void installUpdate(Updater.Release update);
+        /** Update checks were switched on or off: the Settings button's update dot may change. */
+        void updateDotChanged();
     }
 
     private static final int[] SCREENSAVER_MINUTES = {0, 2, 5, 10, 15, 30};
@@ -49,10 +55,16 @@ final class SettingsMenus {
         open(null);
     }
 
-    /** returnTo: the submenu ("language" / "screensaver" / "hidden" / "adb") being left, so its row comes back selected. */
+    /** returnTo: the submenu ("language" / "screensaver" / "hidden" / "adb" / "updates") being left, so its row comes back selected. */
     private void open(String returnTo) {
         int minutes = HomeButtonService.screensaverMinutes(activity);
         List<MenuItem> items = new ArrayList<>();
+        Updater.Release update = Updater.available(activity);
+        if (update != null) { // on top while a newer Glass is waiting
+            items.add(new MenuItem(activity.getString(R.string.menu_update_to, update.version),
+                    activity.getString(R.string.menu_update_to_detail), () -> host.installUpdate(update)));
+            items.add(MenuItem.divider());
+        }
         items.add(new MenuItem(activity.getString(R.string.menu_system_settings), this::openSystemSettings));
         items.add(MenuItem.divider());
         int languageRow = items.size();
@@ -69,8 +81,12 @@ final class SettingsMenus {
         items.add(new MenuItem(statusDot(activity.getString(R.string.menu_adb, "●"), AdbShell.isSetUp(activity)),
                 activity.getString(R.string.menu_adb_detail),
                 this::openAdb));
+        int updatesRow = items.size();
+        items.add(new MenuItem(activity.getString(R.string.menu_updates), activity.getString(
+                Updater.enabled(activity) ? R.string.updates_daily_detail : R.string.updates_off_detail), this::openUpdates));
         int select = returnTo == null ? -1 : returnTo.equals("hidden") ? hiddenRow
-                : returnTo.equals("language") ? languageRow : returnTo.equals("adb") ? adbRow : screensaverRow;
+                : returnTo.equals("language") ? languageRow : returnTo.equals("adb") ? adbRow
+                : returnTo.equals("updates") ? updatesRow : screensaverRow;
         host.showSettingsMenu(items, null, select);
     }
 
@@ -169,6 +185,28 @@ final class SettingsMenus {
             }));
         }
         host.showSettingsMenu(items, () -> open("language"), selected);
+    }
+
+    // ---------------------------------------------------------------- Updates ›
+
+    /** Check daily or never (✓ on the current one), and a check right now. */
+    private void openUpdates() {
+        boolean on = Updater.enabled(activity);
+        List<MenuItem> items = new ArrayList<>();
+        items.add(MenuItem.caption(activity.getString(R.string.updates_caption, Updater.currentVersion(activity))));
+        items.add(MenuItem.divider());
+        items.add(MenuItem.option(activity.getString(R.string.updates_daily), on, () -> setUpdateChecks(true)));
+        items.add(MenuItem.option(activity.getString(R.string.updates_off), !on, () -> setUpdateChecks(false)));
+        items.add(MenuItem.divider());
+        items.add(new MenuItem(activity.getString(R.string.updates_check_now), () -> host.checkForUpdate(true)));
+        host.showSettingsMenu(items, () -> open("updates"), on ? 2 : 3);
+    }
+
+    private void setUpdateChecks(boolean on) {
+        Updater.setEnabled(activity, on);
+        host.updateDotChanged();
+        host.notice(activity.getString(on ? R.string.notice_updates_daily : R.string.notice_updates_off));
+        if (on) host.checkForUpdate(false);
     }
 
     // ---------------------------------------------------------------- ADB Shell ›
