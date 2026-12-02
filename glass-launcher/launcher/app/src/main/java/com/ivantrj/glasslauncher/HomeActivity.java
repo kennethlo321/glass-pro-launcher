@@ -82,6 +82,9 @@ public class HomeActivity extends Activity {
     private View[] pills;
     private GlassHighlight highlight;
     private TextView greeting, dockTitle, wifiName, mediaText, moveHint;
+    private ImageView wifiIcon;
+    /** The network pill's icon now: ic_wifi, ic_ethernet or ic_wifi_off (0 before the first update). */
+    private int wifiIconRes;
     private ImageView mediaArt, mediaPaused;
     private MediaSessionManager sessions;
     private MediaController media;
@@ -156,6 +159,7 @@ public class HomeActivity extends Activity {
         greeting = findViewById(R.id.greeting);
         dockTitle = findViewById(R.id.dockTitle);
         wifiName = findViewById(R.id.wifiName);
+        wifiIcon = findViewById(R.id.wifiIcon);
         dockRow = findViewById(R.id.dockRow);
         grid = findViewById(R.id.grid);
         inputsMenu = findViewById(R.id.inputsMenu);
@@ -1179,10 +1183,13 @@ public class HomeActivity extends Activity {
         Network network = connectivity.getActiveNetwork();
         NetworkCapabilities caps = network == null ? null : connectivity.getNetworkCapabilities(network);
         String text;
+        int icon = R.drawable.ic_wifi; // Wi-Fi and any other connection keep the Wi-Fi fan
         if (caps == null) {
             text = "Offline";
+            icon = R.drawable.ic_wifi_off;
         } else if (caps.hasTransport(NetworkCapabilities.TRANSPORT_ETHERNET)) {
             text = "Ethernet";
+            icon = R.drawable.ic_ethernet;
         } else if (caps.hasTransport(NetworkCapabilities.TRANSPORT_WIFI)) {
             WifiInfo info = wifiManager.getConnectionInfo();
             String ssid = info == null ? null : info.getSSID();
@@ -1195,6 +1202,10 @@ public class HomeActivity extends Activity {
             text = "Connected";
         }
         if (!text.contentEquals(wifiName.getText())) wifiName.setText(text);
+        if (icon != wifiIconRes) {
+            wifiIconRes = icon;
+            wifiIcon.setImageResource(icon);
+        }
     }
 
     /** Optional wallpaper: wallpaper.jpg or wallpaper.png in the app's files dir (see configure.sh). */

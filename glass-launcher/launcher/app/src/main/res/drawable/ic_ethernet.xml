@@ -1,0 +1,11 @@
+<!-- An Ethernet (RJ45) port, for the network pill on a wired connection; same size as ic_wifi -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="18dp" android:height="18dp" android:viewportWidth="24" android:viewportHeight="24">
+    <!-- The socket: wide top, the narrower latch slot below -->
+    <path android:strokeColor="#FFFFFFFF" android:strokeWidth="2" android:strokeLineJoin="round"
+        android:fillColor="#00000000"
+        android:pathData="M3,5h18v12h-5v3h-8v-3h-5z" />
+    <!-- Contact pins -->
+    <path android:strokeColor="#FFFFFFFF" android:strokeWidth="2" android:strokeLineCap="round"
+        android:pathData="M8,8.5v3M12,8.5v3M16,8.5v3" />
+</vector>

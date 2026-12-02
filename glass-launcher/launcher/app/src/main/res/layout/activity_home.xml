@@ -151,7 +151,7 @@
             </LinearLayout>
 
             <LinearLayout android:id="@+id/pillWifi" style="@style/Pill">
-                <ImageView style="@style/PillIcon" android:src="@drawable/ic_wifi" />
+                <ImageView android:id="@+id/wifiIcon" style="@style/PillIcon" android:src="@drawable/ic_wifi" />
                 <TextView android:id="@+id/wifiName" style="@style/PillText" android:text="Wi-Fi" />
             </LinearLayout>
 

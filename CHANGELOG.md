@@ -3,6 +3,14 @@
 What changed in each version. From 1.3.0 this is a personal fork: versions are built and installed here (see
 [RELEASING.md](RELEASING.md)); 1.2.2 and earlier are upstream Glass TV releases.
 
+## 1.4.0 · 2026-12-02
+
+### Added
+
+- **The network pill's icon follows the connection:** an Ethernet port on a wired connection, the Wi-Fi fan on Wi-Fi,
+  and a struck-through Wi-Fi fan with **Offline** when there's no network. It switches by itself when the cable is
+  plugged in or pulled out.
+
 ## 1.3.0 · 2026-12-02
 
 ### Added

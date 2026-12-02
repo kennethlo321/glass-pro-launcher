@@ -21,8 +21,8 @@ android {
         applicationId 'com.ivantrj.glasslauncher'
         minSdk 25          // Fire OS 6 is Android 7.1 / API 25; Fire OS 7 is API 28; Fire OS 8 is API 30
         targetSdk 30
-        versionCode 8
-        versionName '1.3.0'
+        versionCode 9
+        versionName '1.4.0'
     }
 
     signingConfigs {
