@@ -2,9 +2,10 @@
 
 # Glass Pro Launcher
 
-### Your TV, minus the billboard.
+### The Apple TV feel, on your Fire TV.
 
-A clean, ad-free home screen for Fire TV and Android TV. Just your apps, and a koi pond when you look away.
+A calm, minimal home screen in the style of Apple TV, for Fire TV and Android TV.
+No ads, no clutter, no computer needed.
 
 <sub>Built on [Glass TV](https://github.com/R4maa/glass-tv-launcher) and [Fire TV Glass](https://github.com/ivantrj/firetv-glass-launcher) · [credits](#credits-and-licences)</sub>
 
@@ -26,45 +27,29 @@ A clean, ad-free home screen for Fire TV and Android TV. Just your apps, and a k
 <table>
   <tr>
     <td width="50%" valign="top">
-      <h4>🚫 No ads, no sponsored rows</h4>
-      Only the apps you installed. Nothing to scroll past.
+      <h3>✨ Apple TV-style, clean</h3>
+      Big glassy tiles, a quiet dock and a clock. No sponsored rows, no ads, nothing to scroll past.
     </td>
     <td width="50%" valign="top">
-      <h4>🏠 Home means Glass</h4>
-      The Home button always lands here. The stock home is one tile away.
+      <h3>💻 No computer, no adb</h3>
+      Glass sets up its own permissions on the TV. Tick <b>Always allow</b> once and you're done.
     </td>
   </tr>
   <tr>
     <td valign="top">
-      <h4>🎨 Make it yours</h4>
-      Move, hide, rename any app, or give it your own icon.
+      <h3>🙈 Hide any app</h3>
+      Preloaded junk you never open? Hide it. One click brings it back.
     </td>
     <td valign="top">
-      <h4>🎵 Now Playing</h4>
-      What's playing, with album art. One click to pause.
-    </td>
-  </tr>
-  <tr>
-    <td valign="top">
-      <h4>🔗 Shortcuts</h4>
-      Your favourite tools, one click from the top bar.
-    </td>
-    <td valign="top">
-      <h4>🛠️ ADB on the TV</h4>
-      Sets itself up and runs adb commands. No computer.
-    </td>
-  </tr>
-  <tr>
-    <td valign="top">
-      <h4>🌏 Six languages</h4>
-      English, 繁體中文, 简体中文, Français, 日本語, 한국어.
-    </td>
-    <td valign="top">
-      <h4>🎏 Koi pond screensaver</h4>
-      Real sunrise, sunset and weather. Rare golden koi.
+      <h3>🎨 Your icons, your names</h3>
+      Rename any app and give it your own icon, straight from the Downloads folder.
     </td>
   </tr>
 </table>
+
+**Also:** 🏠 Home always opens Glass · 🎵 Now Playing with album art · 🔗 one-click shortcuts ·
+🌏 English, 繁體中文, 简体中文, Français, 日本語, 한국어 · 🛠️ run adb commands on the TV ·
+🎏 a koi pond screensaver that follows the real sky:
 
 <table>
   <tr>
@@ -222,5 +207,5 @@ Glass Pro Launcher stands on other people's open-source work. Please go give the
 
 <div align="center">
 <br>
-<sub>Not affiliated with Amazon or Google. Fire TV is a trademark of Amazon.com, Inc.; Google TV and Android TV are trademarks of Google LLC.</sub>
+<sub>Not affiliated with Apple, Amazon or Google. Apple TV is a trademark of Apple Inc.; Fire TV is a trademark of Amazon.com, Inc.; Google TV and Android TV are trademarks of Google LLC.</sub>
 </div>
