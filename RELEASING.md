@@ -1,4 +1,4 @@
-﻿# Building and installing a new version
+# Building and installing a new version
 
 This fork has no updater: a new version is built here and installed on the TV over adb.
 
@@ -42,7 +42,7 @@ adb -s 192.168.1.50:5555 install -r glass-launcher\launcher\app\build\outputs\ap
 
 1. Bump the version in `glass-launcher/launcher/app/build.gradle`: `versionCode` up by 1, `versionName` following
    [semantic versioning](https://semver.org) (`1.4.0` for new features, `1.3.1` for fixes).
-2. Add a `## <versionName> Â· <YYYY-MM-DD>` section at the top of [CHANGELOG.md](CHANGELOG.md).
+2. Add a `## <versionName> · <YYYY-MM-DD>` section at the top of [CHANGELOG.md](CHANGELOG.md).
 3. Build, install, and commit.
 
 ## Notes
