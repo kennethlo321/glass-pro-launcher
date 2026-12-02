@@ -528,7 +528,7 @@ public class HomeActivity extends Activity {
         items.add(new MenuItem("Move", this::startMove));
         customizeMenus.addItems(items, app);
         // Glass's own shortcut tiles aren't real apps, so they have no info page
-        if (!AppLoader.isShortcut(app.packageName)) items.add(new MenuItem("App info", this::openAppInfo));
+        if (!AppLoader.isShortcut(app.packageName)) items.add(new MenuItem("App Info", this::openAppInfo));
         items.add(new MenuItem("Hide", this::hideFocused));
         openMenu(focusedTileView(), items);
     }
