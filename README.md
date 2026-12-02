@@ -16,13 +16,13 @@ No ads, no clutter, no computer needed.
 
 <br>
 
-<img src="docs/home.png" alt="Glass home screen: clock, top bar and the app dock" width="900">
+<img src="docs/home.png" alt="Glass Pro Launcher home screen: clock, top bar and the app dock" width="900">
 
 <sub>Screenshot from an earlier version; the top bar now has round icon buttons.</sub>
 
 </div>
 
-## Why Glass Pro
+## Why Glass Pro Launcher
 
 <table>
   <tr>
@@ -32,9 +32,9 @@ No ads, no clutter, no computer needed.
     </td>
     <td width="50%" valign="top">
       <h3>💻 No computer, no adb</h3>
-      Glass sets up its own permissions on the TV. Tick <b>Always allow</b> once and you're done.
+      Glass Pro Launcher sets up its own permissions on the TV. Tick <b>Always allow</b> once and you're done.
       <br><br>
-      <sub>To do it, Glass turns on a VPN only while setup runs (just to reach the TV's own adb, no traffic leaves the
+      <sub>To do it, Glass Pro Launcher turns on a VPN only while setup runs (just to reach the TV's own adb, no traffic leaves the
       TV) and switches it off straight after; it never stays on. If setup fails on your TV, give the permissions
       <a href="#get-it">from a computer</a> instead.</sub>
     </td>
@@ -64,7 +64,7 @@ No ads, no clutter, no computer needed.
   </tr>
 </table>
 
-**Also:** 🏠 Home always opens Glass · ⬆️ updates itself from GitHub · 🎵 Now Playing with album art ·
+**Also:** 🏠 Home always opens Glass Pro Launcher · ⬆️ updates itself from GitHub · 🎵 Now Playing with album art ·
 🌏 English, 繁體中文, 简体中文, Français, 日本語, 한국어 · 🛠️ run adb commands on the TV ·
 🎏 a koi pond screensaver that follows the real sky:
 
@@ -86,7 +86,7 @@ No prebuilt download yet: build it once from source, then everything else happen
 1. **On the TV:** Settings › My Fire TV › About, click the name 7 times, then turn on **ADB debugging** in Developer
    Options.
 2. **Build and install** from a computer (below).
-3. **Open Glass**, accept the VPN request (it only lasts while setup runs) and tick **Always allow**. Done: press Home.
+3. **Open Glass Pro Launcher**, accept the VPN request (it only lasts while setup runs) and tick **Always allow**. Done: press Home.
    If that fails, use the computer commands below.
 
 <details>
@@ -133,14 +133,14 @@ adb -s 192.168.1.50:5555 shell appops set com.glassprolauncher REQUEST_INSTALL_P
 
 | Permission | Why |
 |---|---|
-| Glass Home button (accessibility) | Takes over the Home button: Fire OS and Google TV don't let you pick a launcher |
+| Glass Pro Launcher Home button (accessibility) | Takes over the Home button: Fire OS and Google TV don't let you pick a launcher |
 | Notification access | Now Playing reads what other apps are playing |
 | Write secure settings | Switches the Home button service back on if Android stops it |
 | Location | Shows your Wi-Fi network's name |
 | Photos and media | Change Icon reads pictures from Downloads |
-| Install apps | Settings › Update installs new versions of Glass |
+| Install apps | Settings › Update installs new versions of Glass Pro Launcher |
 
-Settings › ADB Shell shows a green dot once Glass has them all.
+Settings › ADB Shell shows a green dot once Glass Pro Launcher has them all.
 
 </details>
 
@@ -150,7 +150,7 @@ Settings › ADB Shell shows a green dot once Glass has them all.
 <br>
 
 In **Fire TV Settings › Display & Sounds › Screensaver**, set **Start Time** to **Never**, then pick the idle time in
-Glass's **Settings › Screensaver**. *Never* also stops Fire OS sleeping; to keep the usual 15-minute sleep:
+Glass Pro Launcher's **Settings › Screensaver**. *Never* also stops Fire OS sleeping; to keep the usual 15-minute sleep:
 
 ```bash
 adb -s 192.168.1.50:5555 shell settings put system screen_off_timeout 900000
@@ -164,7 +164,7 @@ adb -s 192.168.1.50:5555 shell settings put secure contextual_screen_off_timeout
 
 <br>
 
-Glass doesn't remove anything. On a Fire TV the easy way is [Stickman](https://github.com/MohamedNofal/stickman),
+Glass Pro Launcher doesn't remove anything. On a Fire TV the easy way is [Stickman](https://github.com/MohamedNofal/stickman),
 right on the TV. This repo also keeps a computer script from Fire TV Glass:
 [`glass-launcher/debloat.sh`](glass-launcher/debloat.sh) disables the 39 packages in
 [`debloat/disable-list.txt`](glass-launcher/debloat/disable-list.txt) (read it first). It runs from macOS, Linux or
@@ -175,7 +175,7 @@ Git Bash and needs Python. Packages are disabled, not removed.
 ## Undo
 
 - **Just for now:** the **System Home** tile opens the stock home.
-- **Turn Glass off:** Settings › Accessibility › Glass Home button › Off.
+- **Turn Glass Pro Launcher off:** Settings › Accessibility › Glass Pro Launcher Home button › Off.
 - **Undo a debloat:** [`firestick-restore.ps1`](firestick-restore.ps1) (Windows) or
   [`glass-launcher/restore.sh`](glass-launcher/restore.sh).
 
@@ -188,7 +188,7 @@ Git Bash and needs Python. Packages are disabled, not removed.
   but are untested.
 - The pond gets your rough location from your IP ([ipwho.is](https://ipwho.is)) and the weather from
   [Open-Meteo](https://open-meteo.com). Offline, it follows the clock.
-- Amazon's sponsored rows come from Amazon's servers; with Glass as your home you just don't see them.
+- Amazon's sponsored rows come from Amazon's servers; with Glass Pro Launcher as your home you just don't see them.
 - Switch **ADB debugging** off when you're done, unless you use Settings › ADB Shell.
 
 | Path | What it is |

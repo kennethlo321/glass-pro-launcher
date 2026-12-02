@@ -80,7 +80,7 @@ public class AdbVpnService extends VpnService {
         NotificationManager nm = getSystemService(NotificationManager.class);
         nm.createNotificationChannel(new NotificationChannel(CHANNEL, "ADB", NotificationManager.IMPORTANCE_MIN));
         startForeground(1, new Notification.Builder(this, CHANNEL)
-                .setContentTitle("Glass").setContentText("ADB")
+                .setContentTitle("Glass Pro Launcher").setContentText("ADB")
                 .setSmallIcon(android.R.drawable.ic_menu_manage).build());
         List<String> commands;
         Callback callback;
@@ -162,7 +162,7 @@ public class AdbVpnService extends VpnService {
             if (VpnService.prepare(this) != null) throw new IOException("VPN not allowed");
         }
         Builder b = new Builder();
-        b.setSession("Glass ADB");
+        b.setSession("Glass Pro Launcher ADB");
         b.addAddress("10.99.0.1", 32);
         b.addRoute("10.99.0.2", 32);
         b.setMtu(1500);
