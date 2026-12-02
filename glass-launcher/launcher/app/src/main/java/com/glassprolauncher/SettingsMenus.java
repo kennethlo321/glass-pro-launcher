@@ -66,7 +66,10 @@ final class SettingsMenus {
             items.add(MenuItem.divider());
         }
         items.add(new MenuItem(activity.getString(R.string.menu_system_settings), this::openSystemSettings));
-        items.add(MenuItem.divider());
+        int adbRow = items.size();
+        items.add(new MenuItem(statusDot(activity.getString(R.string.menu_adb, "●"), AdbShell.isSetUp(activity)),
+                activity.getString(R.string.menu_adb_detail),
+                this::openAdb));
         int languageRow = items.size();
         items.add(new MenuItem(activity.getString(R.string.menu_language), Lang.name(activity), this::openLanguage));
         int screensaverRow = items.size();
@@ -77,10 +80,6 @@ final class SettingsMenus {
         items.add(new MenuItem(activity.getString(R.string.menu_hidden_apps), activity.getString(
                 AppLoader.readList(activity, "hidden.txt").isEmpty() ? R.string.hidden_none : R.string.hidden_some),
                 this::openHiddenApps));
-        int adbRow = items.size();
-        items.add(new MenuItem(statusDot(activity.getString(R.string.menu_adb, "●"), AdbShell.isSetUp(activity)),
-                activity.getString(R.string.menu_adb_detail),
-                this::openAdb));
         int updatesRow = items.size();
         items.add(new MenuItem(activity.getString(R.string.menu_updates), activity.getString(
                 Updater.enabled(activity) ? R.string.updates_daily_detail : R.string.updates_off_detail), this::openUpdates));

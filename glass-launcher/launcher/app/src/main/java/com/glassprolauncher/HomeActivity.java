@@ -1380,11 +1380,16 @@ public class HomeActivity extends Activity {
 
     /** Bluetooth pill › Select: the TV's Bluetooth (remotes, headphones) page, else its main settings. */
     private void openBluetoothSettings() {
-        try {
-            startActivity(new Intent(Settings.ACTION_BLUETOOTH_SETTINGS).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK));
-        } catch (ActivityNotFoundException | SecurityException e) {
-            settingsMenus.openSystemSettings();
+        // Android's own Bluetooth page; Fire OS has none and calls it "Controllers and Bluetooth Devices"
+        for (String action : new String[] {Settings.ACTION_BLUETOOTH_SETTINGS,
+                "android.settings.CONTROLLERS_SETTINGS", "com.amazon.device.settings.action.CONTROLLERS"}) {
+            try {
+                startActivity(new Intent(action).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK));
+                return;
+            } catch (ActivityNotFoundException | SecurityException ignored) {
+            }
         }
+        settingsMenus.openSystemSettings();
     }
 
     /** Optional wallpaper: wallpaper.jpg or wallpaper.png in the app's files dir (see configure.sh). */
