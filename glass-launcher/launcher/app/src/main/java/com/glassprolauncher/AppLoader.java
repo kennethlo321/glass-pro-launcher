@@ -27,31 +27,17 @@ import java.util.Set;
 /** Finds launchable apps and splits them into the dock and the grid. Runs off the main thread. */
 final class AppLoader {
 
-    /** Pseudo package of the "Fire TV Home" tile, which opens Amazon's home screen (see HomeButtonService). */
-    static final String FIRE_HOME = "glass.firetv-home";
+    /** Pseudo package of the "Original Home" tile: the TV's own home screen (Amazon's on a Fire TV, see HomeButtonService). */
+    static final String ORIGINAL_HOME = "glass.original-home";
     /** Pseudo package of the "Koi Pond" tile, which starts the screensaver on demand. */
     static final String KOI_POND = "glass.koi-pond";
 
-    /** Pseudo package of the "Cast" tile, which opens Fire TV's screen-mirroring receiver. */
-    static final String CAST = "glass.cast";
-    /** Fire TV's Miracast receiver: phones and laptops can only connect while its screen is open. */
+    /** Fire TV's Miracast receiver: a phone or laptop is being mirrored while its screen is open. */
     static final String CAST_SINK = "com.amazon.cast.sink";
-    private static final String CAST_SINK_ACTIVITY = "com.amazon.cast.sink.DisplayMirroringSinkActivity";
 
     /** Tiles that are Glass's own shortcuts rather than installed apps (no App info page). */
     static boolean isShortcut(String pkg) {
-        return FIRE_HOME.equals(pkg) || KOI_POND.equals(pkg) || CAST.equals(pkg);
-    }
-
-    /** Opens the installed AirPlay receiver app (for iPhones, see airplay_packages), or null. */
-    static Intent airplayIntent(Context context) {
-        PackageManager pm = context.getPackageManager();
-        for (String pkg : context.getResources().getStringArray(R.array.airplay_packages)) {
-            Intent launch = pm.getLeanbackLaunchIntentForPackage(pkg);
-            if (launch == null) launch = pm.getLaunchIntentForPackage(pkg);
-            if (launch != null) return launch.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
-        }
-        return null;
+        return ORIGINAL_HOME.equals(pkg) || KOI_POND.equals(pkg);
     }
 
     /** A screen that is being cast to: nobody presses the remote, but it isn't idle. */
@@ -81,10 +67,8 @@ final class AppLoader {
             AppInfo app = toApp(pm, ai);
             if (app != null) apps.put(app.packageName, app);
         }
-        apps.put(FIRE_HOME, fireHomeTile(context));
+        if (HomeButtonService.originalHome(context) != null) apps.put(ORIGINAL_HOME, originalHomeTile(context));
         apps.put(KOI_POND, koiPondTile(context));
-        AppInfo cast = castTile(context);
-        if (cast != null) apps.put(CAST, cast);
         // hidden.txt already removed installed apps above; this covers Glass's own shortcut tiles
         apps.keySet().removeAll(userHidden);
         // The user's own names and icons (tile menu › Rename / Change icon); sorting below uses the new names
@@ -143,9 +127,8 @@ final class AppLoader {
         List<AppInfo> out = new ArrayList<>();
         for (String pkg : readList(context, "hidden.txt")) {
             AppInfo app = null;
-            if (FIRE_HOME.equals(pkg)) app = fireHomeTile(context);
+            if (ORIGINAL_HOME.equals(pkg)) app = originalHomeTile(context);
             else if (KOI_POND.equals(pkg)) app = koiPondTile(context);
-            else if (CAST.equals(pkg)) app = castTile(context);
             else {
                 ActivityInfo ai = activities.get(pkg);
                 if (ai != null) app = toApp(pm, ai);
@@ -209,30 +192,15 @@ final class AppLoader {
     }
 
     /** Takes part in the dock, grid order and Move like an app; HomeActivity opens it specially. */
-    private static AppInfo fireHomeTile(Context context) {
-        Drawable icon = context.getDrawable(R.drawable.icon_firetv_home);
-        return new AppInfo(FIRE_HOME, context.getString(R.string.tile_fire_home), null, icon, sampleColor(icon), new Intent());
+    private static AppInfo originalHomeTile(Context context) {
+        Drawable icon = context.getDrawable(R.drawable.icon_original_home);
+        return new AppInfo(ORIGINAL_HOME, context.getString(R.string.tile_original_home), null, icon, sampleColor(icon), new Intent());
     }
 
     private static AppInfo koiPondTile(Context context) {
         Drawable icon = context.getDrawable(R.drawable.icon_koi_pond);
         Intent pond = new Intent(context, ScreensaverActivity.class).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
         return new AppInfo(KOI_POND, context.getString(R.string.tile_koi_pond), null, icon, sampleColor(icon), pond);
-    }
-
-    /** Null on devices without the mirroring receiver (or with it disabled), so no dead tile. */
-    private static AppInfo castTile(Context context) {
-        Intent mirror = new Intent().setClassName(CAST_SINK, CAST_SINK_ACTIVITY)
-                .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
-        // Intent.resolveActivity trusts an explicit component blindly, so ask the package manager
-        try {
-            ActivityInfo ai = context.getPackageManager().getActivityInfo(mirror.getComponent(), 0);
-            if (!ai.exported || !ai.isEnabled() || !ai.applicationInfo.enabled) return null;
-        } catch (PackageManager.NameNotFoundException e) {
-            return null;
-        }
-        Drawable icon = context.getDrawable(R.drawable.icon_cast);
-        return new AppInfo(CAST, context.getString(R.string.tile_cast), null, icon, sampleColor(icon), mirror);
     }
 
     private static AppInfo toApp(PackageManager pm, ActivityInfo ai) {

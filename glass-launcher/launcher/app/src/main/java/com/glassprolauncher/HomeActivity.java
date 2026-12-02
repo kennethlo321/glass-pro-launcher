@@ -505,7 +505,7 @@ public class HomeActivity extends Activity {
             else settingsMenus.open();
         } else {
             AppInfo app = focusedApp();
-            if (app != null && app.packageName.equals(AppLoader.FIRE_HOME)) openFireHome();
+            if (app != null && app.packageName.equals(AppLoader.ORIGINAL_HOME)) openOriginalHome();
             else if (app != null) launch(app.launchIntent);
         }
     }
@@ -519,9 +519,9 @@ public class HomeActivity extends Activity {
         loadApps(); // focus stays on the same position, now the next tile
     }
 
-    /** The "Fire TV Home" tile: Amazon's home until the next Home press. */
-    private void openFireHome() {
-        if (!HomeButtonService.visitFireHome(this)) notice(getString(R.string.notice_fire_home_missing));
+    /** The "Original Home" tile: the TV's own home screen (Amazon's on a Fire TV); Home comes back. */
+    private void openOriginalHome() {
+        if (!HomeButtonService.visitOriginalHome(this)) notice(getString(R.string.notice_original_home_missing));
     }
 
     /** Menu (☰): Now Playing pauses/resumes, Settings opens its menu, a tile gets App Info / Move / Hide / More ›. */
@@ -540,16 +540,8 @@ public class HomeActivity extends Activity {
         if (app == null) return;
         List<MenuItem> items = new ArrayList<>();
         items.add(MenuItem.caption(app.label)); // which app this menu is for
-        if (app.packageName.equals(AppLoader.FIRE_HOME)) {
-            items.add(new MenuItem(getString(R.string.fire_home_info), null));
-        }
-        if (app.packageName.equals(AppLoader.CAST)) {
-            items.add(new MenuItem(getString(R.string.cast_info), null));
-            Intent airplay = AppLoader.airplayIntent(this);
-            if (airplay != null) {
-                items.add(MenuItem.divider());
-                items.add(new MenuItem(getString(R.string.cast_airplay), () -> launch(airplay)));
-            }
+        if (app.packageName.equals(AppLoader.ORIGINAL_HOME)) {
+            items.add(new MenuItem(getString(R.string.original_home_info), null));
         }
         items.add(MenuItem.divider());
         // Glass's own shortcut tiles aren't real apps, so they have no info page

@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- App-style icon of the "Fire TV Home" tile: shown on the same dark card as other icon-only apps -->
+<!-- App-style icon of the "Original Home" tile (the TV's own home screen): shown on the same dark card as other icon-only apps -->
 <layer-list xmlns:android="http://schemas.android.com/apk/res/android">
     <item android:width="96dp" android:height="96dp">
         <shape android:shape="rectangle">

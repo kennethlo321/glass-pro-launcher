@@ -1,9 +1,7 @@
 <resources>
     <!-- 日本語 -->
-    <string name="inputs">"入力"</string>
     <string name="settings">"設定"</string>
     <string name="music">"音楽"</string>
-    <string name="no_inputs">"このデバイスには外部入力がありません"</string>
 
     <string name="net_offline">"オフライン"</string>
     <string name="net_ethernet">"有線 LAN"</string>
@@ -16,14 +14,10 @@
     <string name="notice_cant_open_app">"そのアプリを開けません"</string>
     <string name="notice_cant_open">"ここでは開けません"</string>
 
-    <string name="tile_fire_home">"Fire TV ホーム"</string>
+    <string name="tile_original_home">"元のホーム"</string>
     <string name="tile_koi_pond">"鯉の池"</string>
-    <string name="tile_cast">"キャスト"</string>
-    <string name="live_tv">"ライブ TV"</string>
-    <string name="fire_home_info">"Amazon のホームを開く  ·  Home でここに戻る"</string>
-    <string name="notice_fire_home_missing">"このデバイスでは Fire TV ホームを使用できません"</string>
-    <string name="cast_info">"スマホやパソコンの画面をこのテレビにミラーリング"</string>
-    <string name="cast_airplay">"AirPlay レシーバー（iPhone）"</string>
+    <string name="original_home_info">"テレビ本来のホーム画面を開く  ·  Home でここに戻る"</string>
+    <string name="notice_original_home_missing">"このテレビには他のホーム画面がありません"</string>
 
     <string name="menu_app_info">"アプリ情報"</string>
     <string name="menu_move">"移動"</string>

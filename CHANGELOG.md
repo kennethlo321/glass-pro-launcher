@@ -27,6 +27,14 @@ What changed in each version. From 1.3.0 this is a personal fork: versions are b
 - The tile menu opens beside the tile when it fits neither under nor over it.
 - Settings: **FireTV Settings** is now **System Settings**, with a line above and below the app shortcuts.
 - The greeting above the clock is gone, and the clock now sits level with the pills on the right.
+- The **Fire TV Home** tile is now **Original Home**: it opens the TV's own home screen on any Android TV (Amazon's
+  on a Fire TV; Google TV or the maker's launcher elsewhere). Home brings Glass back.
+
+### Removed
+
+- The **Cast** tile. Mirroring still works from the TV's own settings, and the screensaver still stays off while a
+  phone or laptop is mirrored.
+- The unused Inputs / Live TV code.
 
 ## 1.5.0 · 2026-12-02
 

@@ -68,24 +68,56 @@ public class HomeButtonService extends AccessibilityService {
     private boolean pondShowing;
 
     /**
-     * Set by the "Fire TV Home" tile: Amazon's home screen is left alone until the next Home
-     * press or until another app's screen opens, so it can be browsed. The stick's remote doesn't
-     * always reach the key filter, and without the second way out the visit never ended.
+     * Set by the "Original Home" tile on a Fire TV: Amazon's home screen is left alone until the
+     * next Home press or until another app's screen opens, so it can be browsed. The stick's remote
+     * doesn't always reach the key filter, and without the second way out the visit never ended.
      * In memory only, so a restart always brings Glass back.
      */
     private static volatile boolean visitingFireHome;
 
-    /** Opens Amazon's home screen without the redirect bouncing it back. False if there is none. */
-    static boolean visitFireHome(Context context) {
-        Intent amazonHome = new Intent(Intent.ACTION_MAIN).addCategory(Intent.CATEGORY_HOME)
-                .setPackage(AMAZON_LAUNCHER).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
-        if (amazonHome.resolveActivity(context.getPackageManager()) == null) return false;
-        visitingFireHome = true;
+    /** Home screens that are only there for boot or setup, never the TV's real home. */
+    private static final java.util.Set<String> NOT_A_HOME = new java.util.HashSet<>(java.util.Arrays.asList(
+            "com.android.settings", "com.android.tv.settings", "com.android.provision",
+            "com.google.android.setupwizard", "com.google.android.tungsten.setupwraith"));
+
+    /**
+     * The TV's own home screen: Amazon's on a Fire TV; elsewhere the other installed home app
+     * (Google TV, Android TV's launcher, a maker's own), preferring the one that came with the TV.
+     * Null if there is none.
+     */
+    static ComponentName originalHome(Context context) {
+        PackageManager pm = context.getPackageManager();
+        Intent home = new Intent(Intent.ACTION_MAIN).addCategory(Intent.CATEGORY_HOME);
+        ComponentName best = null;
+        boolean bestIsSystem = false;
+        for (android.content.pm.ResolveInfo ri : pm.queryIntentActivities(home, 0)) {
+            android.content.pm.ActivityInfo ai = ri.activityInfo;
+            if (ai == null || ai.packageName.equals(context.getPackageName())
+                    || NOT_A_HOME.contains(ai.packageName) || !ai.exported || !ai.enabled) continue;
+            ComponentName c = new ComponentName(ai.packageName, ai.name);
+            if (AMAZON_LAUNCHER.equals(ai.packageName)) return c;
+            boolean system = (ai.applicationInfo.flags & android.content.pm.ApplicationInfo.FLAG_SYSTEM) != 0;
+            if (best == null || (system && !bestIsSystem)) {
+                best = c;
+                bestIsSystem = system;
+            }
+        }
+        return best;
+    }
+
+    /** Opens the TV's own home screen without the redirect bouncing it back. False if there is none. */
+    static boolean visitOriginalHome(Context context) {
+        ComponentName target = originalHome(context);
+        if (target == null) return false;
+        Intent intent = new Intent(Intent.ACTION_MAIN).addCategory(Intent.CATEGORY_HOME)
+                .setComponent(target).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
+        boolean amazon = AMAZON_LAUNCHER.equals(target.getPackageName());
+        if (amazon) visitingFireHome = true;
         try {
-            context.startActivity(amazonHome);
+            context.startActivity(intent);
             return true;
         } catch (ActivityNotFoundException | SecurityException e) {
-            visitingFireHome = false;
+            if (amazon) visitingFireHome = false;
             return false;
         }
     }

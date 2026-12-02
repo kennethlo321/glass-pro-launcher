@@ -1,9 +1,7 @@
 <resources>
     <!-- Français -->
-    <string name="inputs">"Entrées"</string>
     <string name="settings">"Paramètres"</string>
     <string name="music">"Musique"</string>
-    <string name="no_inputs">"Aucune entrée externe sur cet appareil"</string>
 
     <string name="net_offline">"Hors ligne"</string>
     <string name="net_ethernet">"Ethernet"</string>
@@ -16,14 +14,10 @@
     <string name="notice_cant_open_app">"Impossible d'ouvrir cette app"</string>
     <string name="notice_cant_open">"Impossible d'ouvrir ceci ici"</string>
 
-    <string name="tile_fire_home">"Accueil Fire TV"</string>
+    <string name="tile_original_home">"Accueil d'origine"</string>
     <string name="tile_koi_pond">"Étang aux koïs"</string>
-    <string name="tile_cast">"Caster"</string>
-    <string name="live_tv">"TV en direct"</string>
-    <string name="fire_home_info">"Ouvre l'accueil Amazon  ·  Home pour revenir ici"</string>
-    <string name="notice_fire_home_missing">"L'accueil Fire TV n'est pas disponible sur cet appareil"</string>
-    <string name="cast_info">"Dupliquer l'écran d'un téléphone ou d'un ordinateur sur ce téléviseur"</string>
-    <string name="cast_airplay">"Récepteur AirPlay (iPhone)"</string>
+    <string name="original_home_info">"Ouvre l'accueil d'origine du téléviseur  ·  Home pour revenir ici"</string>
+    <string name="notice_original_home_missing">"Ce téléviseur n'a pas d'autre écran d'accueil"</string>
 
     <string name="menu_app_info">"Infos sur l'app"</string>
     <string name="menu_move">"Déplacer"</string>

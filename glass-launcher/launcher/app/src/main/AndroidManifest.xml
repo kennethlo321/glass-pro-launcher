@@ -21,8 +21,11 @@
         tools:ignore="ProtectedPermissions" />
 
     <queries>
-        <!-- Fire TV's screen-mirroring receiver, for the Cast tile (it has no launcher entry) -->
-        <package android:name="com.amazon.cast.sink" />
+        <!-- The TV's own home screen, for the Original Home tile -->
+        <intent>
+            <action android:name="android.intent.action.MAIN" />
+            <category android:name="android.intent.category.HOME" />
+        </intent>
         <!-- App-store pages, for "get Spotify" when it isn't installed -->
         <intent>
             <action android:name="android.intent.action.VIEW" />

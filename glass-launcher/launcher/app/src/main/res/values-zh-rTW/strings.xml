@@ -1,9 +1,7 @@
 <resources>
     <!-- 繁體中文 (香港用字) -->
-    <string name="inputs">"輸入來源"</string>
     <string name="settings">"設定"</string>
     <string name="music">"音樂"</string>
-    <string name="no_inputs">"這部裝置沒有外接輸入來源"</string>
 
     <string name="net_offline">"離線"</string>
     <string name="net_ethernet">"有線網絡"</string>
@@ -16,14 +14,10 @@
     <string name="notice_cant_open_app">"無法開啟該應用程式"</string>
     <string name="notice_cant_open">"無法在這裡開啟"</string>
 
-    <string name="tile_fire_home">"Fire TV 主頁"</string>
+    <string name="tile_original_home">"原本主頁"</string>
     <string name="tile_koi_pond">"錦鯉池"</string>
-    <string name="tile_cast">"投放"</string>
-    <string name="live_tv">"直播電視"</string>
-    <string name="fire_home_info">"開啟 Amazon 主頁  ·  按 Home 返回這裡"</string>
-    <string name="notice_fire_home_missing">"這部裝置沒有 Fire TV 主頁"</string>
-    <string name="cast_info">"將手機或電腦畫面投放到這部電視"</string>
-    <string name="cast_airplay">"AirPlay 接收器（iPhone）"</string>
+    <string name="original_home_info">"開啟電視原本的主頁  ·  按 Home 返回這裡"</string>
+    <string name="notice_original_home_missing">"這部電視沒有其他主頁"</string>
 
     <string name="menu_app_info">"應用程式資訊"</string>
     <string name="menu_move">"移動"</string>

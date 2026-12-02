@@ -1,9 +1,7 @@
 <resources>
     <!-- 한국어 -->
-    <string name="inputs">"입력"</string>
     <string name="settings">"설정"</string>
     <string name="music">"음악"</string>
-    <string name="no_inputs">"이 기기에는 외부 입력이 없습니다"</string>
 
     <string name="net_offline">"오프라인"</string>
     <string name="net_ethernet">"유선 LAN"</string>
@@ -16,14 +14,10 @@
     <string name="notice_cant_open_app">"해당 앱을 열 수 없습니다"</string>
     <string name="notice_cant_open">"여기서는 열 수 없습니다"</string>
 
-    <string name="tile_fire_home">"Fire TV 홈"</string>
+    <string name="tile_original_home">"원래 홈"</string>
     <string name="tile_koi_pond">"잉어 연못"</string>
-    <string name="tile_cast">"캐스트"</string>
-    <string name="live_tv">"실시간 TV"</string>
-    <string name="fire_home_info">"Amazon 홈 열기  ·  Home을 누르면 여기로 돌아옴"</string>
-    <string name="notice_fire_home_missing">"이 기기에서는 Fire TV 홈을 사용할 수 없습니다"</string>
-    <string name="cast_info">"휴대폰이나 노트북 화면을 이 TV에 미러링"</string>
-    <string name="cast_airplay">"AirPlay 수신기(iPhone)"</string>
+    <string name="original_home_info">"TV 원래 홈 화면 열기  ·  Home을 누르면 여기로 돌아옴"</string>
+    <string name="notice_original_home_missing">"이 TV에는 다른 홈 화면이 없습니다"</string>
 
     <string name="menu_app_info">"앱 정보"</string>
     <string name="menu_move">"이동"</string>
