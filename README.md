@@ -40,20 +40,26 @@ No ads, no clutter, no computer needed.
     </td>
   </tr>
   <tr>
+    <td colspan="2" valign="top">
+      <h3>🪶 Open source and tiny</h3>
+      About <b>2.7 MB</b>, plain Java, no trackers and no ads. Every line is here to read, build and change.
+    </td>
+  </tr>
+  <tr>
     <td valign="top">
       <h3>🙈 Hide any app</h3>
       Preloaded junk you never open? Hide it. One click brings it back.
     </td>
     <td valign="top">
-      <h3>🎨 Your icons, your names</h3>
-      Rename any app and give it your own icon, straight from the Downloads folder.
+      <h3>🔗 Shortcuts</h3>
+      Apps you don't want on your home screen but still need now and then (a file sender, a cleaner, a VPN): add them
+      to <b>Shortcuts</b>, hide their tiles, and they wait behind the 🔗 button in the top bar.
     </td>
   </tr>
   <tr>
     <td colspan="2" valign="top">
-      <h3>🔗 Shortcuts: out of sight, still one click away</h3>
-      Some apps you don't want on your home screen, but still need now and then: a file sender, a cleaner, a VPN.
-      Add them to <b>Shortcuts</b> and hide their tiles. They wait behind the 🔗 button in the top bar instead.
+      <h3>🎨 Your icons, your names</h3>
+      Rename any app and give it your own icon, straight from the Downloads folder.
     </td>
   </tr>
 </table>
