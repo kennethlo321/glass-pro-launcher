@@ -66,7 +66,7 @@ final class SettingsMenus {
                 AppLoader.readList(activity, "hidden.txt").isEmpty() ? R.string.hidden_none : R.string.hidden_some),
                 this::openHiddenApps));
         int adbRow = items.size();
-        items.add(new MenuItem(activity.getString(R.string.menu_adb, AdbShell.isSetUp(activity) ? "✅" : "❎"),
+        items.add(new MenuItem(activity.getString(R.string.menu_adb, AdbShell.isSetUp(activity) ? "✅" : "❌"),
                 activity.getString(R.string.menu_adb_detail),
                 this::openAdb));
         int select = returnTo == null ? -1 : returnTo.equals("hidden") ? hiddenRow
