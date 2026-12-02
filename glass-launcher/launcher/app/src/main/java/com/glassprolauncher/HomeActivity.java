@@ -1314,15 +1314,18 @@ public class HomeActivity extends Activity {
     // ---------------------------------------------------------------- clock, wifi, wallpaper
 
     /**
-     * Moves the clock so its digits sit level with the middle of the pills on the right (the
-     * date stays under it). Measured from the font, so it holds whatever the digits' size.
+     * Moves the clock so the tops of its digits are level with the top of the pills on the right,
+     * and its left edge is as far from the screen's edge as the last pill is from the right one
+     * (the date stays under it). Measured from the font, so it holds whatever the digits' size.
      */
     private void alignClock() {
         Rect digits = new Rect();
         clock.getPaint().getTextBounds("0123456789", 0, 10, digits);
-        float digitsMiddle = header.getTop() + clock.getTop() + clock.getBaseline() + (digits.top + digits.bottom) / 2f;
-        float pillsMiddle = pillRow.getTop() + pillRow.getHeight() / 2f;
-        header.setTranslationY(pillsMiddle - digitsMiddle);
+        float digitsTop = header.getTop() + clock.getTop() + clock.getBaseline() + digits.top;
+        header.setTranslationY(pillRow.getTop() - digitsTop);
+        float rightGap = ((View) pillRow.getParent()).getWidth() - pillRow.getRight();
+        float digitsLeft = header.getLeft() + clock.getLeft() + clock.getPaddingLeft() + digits.left;
+        header.setTranslationX(rightGap - digitsLeft);
     }
 
     private final ConnectivityManager.NetworkCallback networkCallback = new ConnectivityManager.NetworkCallback() {
