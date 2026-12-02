@@ -25,7 +25,8 @@ import android.view.accessibility.AccessibilityNodeInfo;
  * home. This service makes Glass the effective home screen instead:
  *  - the remote's Home button is consumed and opens Glass;
  *  - whenever the Amazon launcher comes to the front anyway (after boot, or when
- *    an app exits), Glass is brought straight back on top;
+ *    an app exits), Glass is brought straight back on top; on other TVs (Google TV, Android TV)
+ *    the same is done for their stock launcher's home screen, which can't be disabled without adb either;
  *  - if that moment was missed (the service connected just after Amazon's home appeared
  *    at boot, or the screen comes on with Amazon's home still up), Glass opens then;
  *  - when Android gives up on this service (see ensureRunning), Glass switches it back on.
@@ -68,7 +69,7 @@ public class HomeButtonService extends AccessibilityService {
     private boolean pondShowing;
 
     /**
-     * Set by the "Original Home" tile on a Fire TV: Amazon's home screen is left alone until the
+     * Set by the "System Home" tile: the stock home screen (Amazon's on a Fire TV) is left alone until the
      * next Home press or until another app's screen opens, so it can be browsed. The stick's remote
      * doesn't always reach the key filter, and without the second way out the visit never ended.
      * In memory only, so a restart always brings Glass back.
@@ -111,13 +112,12 @@ public class HomeButtonService extends AccessibilityService {
         if (target == null) return false;
         Intent intent = new Intent(Intent.ACTION_MAIN).addCategory(Intent.CATEGORY_HOME)
                 .setComponent(target).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
-        boolean amazon = AMAZON_LAUNCHER.equals(target.getPackageName());
-        if (amazon) visitingFireHome = true;
+        visitingFireHome = true; // the redirect leaves it alone until Home or another app
         try {
             context.startActivity(intent);
             return true;
         } catch (ActivityNotFoundException | SecurityException e) {
-            if (amazon) visitingFireHome = false;
+            visitingFireHome = false;
             return false;
         }
     }
@@ -227,7 +227,7 @@ public class HomeButtonService extends AccessibilityService {
         if (root == null) return;
         CharSequence pkg = root.getPackageName();
         root.recycle();
-        if (pkg != null && AMAZON_LAUNCHER.contentEquals(pkg)) openGlass();
+        if (pkg != null && (AMAZON_LAUNCHER.contentEquals(pkg) || isOtherHome(pkg, null))) openGlass();
     }
 
     @Override
@@ -333,6 +333,12 @@ public class HomeButtonService extends AccessibilityService {
             pondShowing = cls.toString().equals(ScreensaverActivity.class.getName());
         }
         if (!AMAZON_LAUNCHER.contentEquals(pkg)) {
+            // Google TV and others: their Home button and app exits land on the stock launcher too
+            if (isOtherHome(pkg, cls)) {
+                fireHomeOnTop = true;
+                if (!visitingFireHome) openGlass();
+                return;
+            }
             boolean ownScreen = pkg.toString().equals(getPackageName()) && isActivity(pkg.toString(), cls.toString());
             if (ownScreen || isOtherAppsScreen(pkg.toString(), cls.toString())) {
                 fireHomeOnTop = false;
@@ -392,8 +398,41 @@ public class HomeButtonService extends AccessibilityService {
             if (intent.getData() == null) return;
             String prefix = intent.getData().getSchemeSpecificPart() + '/';
             activityCache.keySet().removeIf(k -> k.startsWith(prefix));
+            otherHomeKnown = false; // a launcher may have come or gone
         }
     };
+
+    /**
+     * On TVs other than Fire TV (Google TV, Android TV, a maker's own launcher): the stock home
+     * screen's package and its activity class names (an alias and the activity it points to).
+     * Null on a Fire TV, so Amazon's own handling above stays exactly as it was.
+     */
+    private String otherHomePkg;
+    private final java.util.Set<String> otherHomeClasses = new java.util.HashSet<>();
+    private boolean otherHomeKnown;
+
+    private void findOtherHome() {
+        if (otherHomeKnown) return;
+        otherHomeKnown = true;
+        otherHomePkg = null;
+        otherHomeClasses.clear();
+        ComponentName home = originalHome(this);
+        if (home == null || AMAZON_LAUNCHER.equals(home.getPackageName())) return;
+        otherHomePkg = home.getPackageName();
+        otherHomeClasses.add(home.getClassName());
+        try {
+            android.content.pm.ActivityInfo ai = getPackageManager().getActivityInfo(home, 0);
+            if (ai.targetActivity != null) otherHomeClasses.add(ai.targetActivity);
+        } catch (PackageManager.NameNotFoundException ignored) {
+        }
+    }
+
+    /** The stock launcher's home screen itself (not its settings or search screens), on a TV that isn't a Fire TV. */
+    private boolean isOtherHome(CharSequence pkg, CharSequence cls) {
+        findOtherHome();
+        return otherHomePkg != null && otherHomePkg.contentEquals(pkg)
+                && (cls == null || otherHomeClasses.contains(cls.toString()));
+    }
 
     private void openGlass() {
         long now = SystemClock.uptimeMillis();
