@@ -11,7 +11,7 @@
 set -e
 DIR="$(cd "$(dirname "$0")" && pwd)"
 TV="$DIR/tools/tv"
-PKG=com.ivantrj.glasslauncher
+PKG=com.glassprolauncher
 
 # put <local-file> <name-in-files-dir>
 put() {

@@ -288,16 +288,18 @@ adb -s 192.168.1.50:5555 install -r -g glass.apk
 
 > [!NOTE]
 > **`INSTALL_FAILED_UPDATE_INCOMPATIBLE`?** You have an older Glass that was built from source. Uninstall it first
-> (`adb -s 192.168.1.50:5555 uninstall com.ivantrj.glasslauncher`; your dock order and Glass settings start fresh), then
+> (`adb -s 192.168.1.50:5555 uninstall com.glassprolauncher`; your dock order and Glass settings start fresh), then
 > run the install again and give the permissions below once more.
 
 Then give Glass the permissions it needs, once:
 
 ```bash
-adb -s 192.168.1.50:5555 shell settings put secure enabled_accessibility_services com.ivantrj.glasslauncher/com.ivantrj.glasslauncher.HomeButtonService
+adb -s 192.168.1.50:5555 shell settings put secure enabled_accessibility_services com.glassprolauncher/com.glassprolauncher.HomeButtonService
 adb -s 192.168.1.50:5555 shell settings put secure accessibility_enabled 1
-adb -s 192.168.1.50:5555 shell cmd notification allow_listener com.ivantrj.glasslauncher/com.ivantrj.glasslauncher.MediaListener
-adb -s 192.168.1.50:5555 shell pm grant com.ivantrj.glasslauncher android.permission.WRITE_SECURE_SETTINGS
+adb -s 192.168.1.50:5555 shell cmd notification allow_listener com.glassprolauncher/com.glassprolauncher.MediaListener
+adb -s 192.168.1.50:5555 shell pm grant com.glassprolauncher android.permission.WRITE_SECURE_SETTINGS
+adb -s 192.168.1.50:5555 shell pm grant com.glassprolauncher android.permission.ACCESS_FINE_LOCATION
+adb -s 192.168.1.50:5555 shell pm grant com.glassprolauncher android.permission.READ_EXTERNAL_STORAGE
 ```
 
 - **Glass Home button** (an accessibility service) is how Glass takes over the Home button. Fire OS doesn't let you

@@ -37,7 +37,7 @@
             android:layout_marginTop="327dp"
             android:background="@drawable/band_bg" />
 
-        <com.ivantrj.glasslauncher.GlassHighlight
+        <com.glassprolauncher.GlassHighlight
             android:id="@+id/highlight"
             android:layout_width="match_parent"
             android:layout_height="match_parent" />

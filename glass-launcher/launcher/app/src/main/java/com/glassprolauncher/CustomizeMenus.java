@@ -1,4 +1,4 @@
-package com.ivantrj.glasslauncher;
+package com.glassprolauncher;
 
 import android.Manifest;
 import android.app.Activity;

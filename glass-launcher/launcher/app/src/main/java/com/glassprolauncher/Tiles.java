@@ -1,4 +1,4 @@
-package com.ivantrj.glasslauncher;
+package com.glassprolauncher;
 
 import android.view.View;
 import android.view.animation.DecelerateInterpolator;

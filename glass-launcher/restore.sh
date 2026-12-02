@@ -21,7 +21,7 @@ enable com.amazon.firehomestarter
 "$TV" shell "cmd package set-home-activity com.amazon.tv.launcher/.ui.HomeActivity_vNext"
 
 # Turn off Glass's Home-button accessibility service, keeping any others you enabled
-SVC=com.ivantrj.glasslauncher/com.ivantrj.glasslauncher.HomeButtonService
+SVC=com.glassprolauncher/com.glassprolauncher.HomeButtonService
 CUR=$("$TV" shell "settings get secure enabled_accessibility_services" | tr -d '\r\n')
 REST=$(printf '%s' "$CUR" | tr ':' '\n' | grep -v "^$SVC\$" | grep -v '^null$' | paste -sd: -)
 if [ -z "$REST" ]; then
@@ -32,4 +32,4 @@ else
 fi
 echo
 echo "Done. Optional: uninstall the custom launcher with"
-echo "  $TV shell 'pm uninstall com.ivantrj.glasslauncher'"
+echo "  $TV shell 'pm uninstall com.glassprolauncher'"

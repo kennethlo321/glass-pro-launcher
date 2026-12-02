@@ -31,12 +31,12 @@ $Disabled = @(
 
 adb connect $Stick | Out-Null
 
-# Fire TV Glass (com.ivantrj.glasslauncher) takes Home through an accessibility service; nothing else used one.
+# Fire TV Glass (com.glassprolauncher) takes Home through an accessibility service; nothing else used one.
 if ($Glass -or (-not $Only -and -not $Dns -and -not $Screensaver)) {
   adb -s $Stick shell settings delete secure enabled_accessibility_services | Out-Null
   adb -s $Stick shell settings put secure accessibility_enabled 0
   # Notification access for the Now Playing pill
-  adb -s $Stick shell cmd notification disallow_listener com.ivantrj.glasslauncher/com.ivantrj.glasslauncher.MediaListener
+  adb -s $Stick shell cmd notification disallow_listener com.glassprolauncher/com.glassprolauncher.MediaListener
   "Glass Home button and Now Playing access => off (Home opens Amazon's launcher; uninstall Glass in Settings > Applications if wanted)"
   if ($Glass) { return }
 }

@@ -1,4 +1,4 @@
-package com.ivantrj.glasslauncher;
+package com.glassprolauncher;
 
 import android.view.Choreographer;
 

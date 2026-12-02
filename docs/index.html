@@ -201,9 +201,9 @@ adb -s {ip}:5555 install -r -g glass.apk</code></pre>
           <h3 class="title-1">Give Glass the Home button</h3>
           <p class="body-6 muted">These let Glass catch the Home button, and show Now Playing. Then press Home on the remote.</p>
           <div class="code">
-            <pre><code data-cmd>adb -s {ip}:5555 shell settings put secure enabled_accessibility_services com.ivantrj.glasslauncher/com.ivantrj.glasslauncher.HomeButtonService
+            <pre><code data-cmd>adb -s {ip}:5555 shell settings put secure enabled_accessibility_services com.glassprolauncher/com.glassprolauncher.HomeButtonService
 adb -s {ip}:5555 shell settings put secure accessibility_enabled 1
-adb -s {ip}:5555 shell cmd notification allow_listener com.ivantrj.glasslauncher/com.ivantrj.glasslauncher.MediaListener</code></pre>
+adb -s {ip}:5555 shell cmd notification allow_listener com.glassprolauncher/com.glassprolauncher.MediaListener</code></pre>
             <button class="copy button-xsm" type="button"><i class="ph ph-copy" aria-hidden="true"></i><span>Copy</span></button>
           </div>
         </div>

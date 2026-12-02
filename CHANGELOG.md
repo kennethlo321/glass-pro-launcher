@@ -3,6 +3,17 @@
 What changed in each version. From 1.3.0 this is a personal fork: versions are built and installed here (see
 [RELEASING.md](RELEASING.md)); 1.2.2 and earlier are upstream Glass TV releases.
 
+## 2.0.0 · 2026-12-02
+
+### Changed
+
+- **A new app: Glass Pro Launcher, package `com.glassprolauncher`.** It installs next to the old Glass
+  (`com.ivantrj.glasslauncher`) instead of over it, so the Home button service, Now Playing access and the other
+  permissions have to be given to it once (see the README), and the old Glass uninstalled.
+- A tile's Menu (☰) is shorter: **App Info**, **Move**, **Hide** and **More ›**; **Rename**, **Change Icon ›** and
+  **Add to Settings** moved into **More ›**. Back in **More ›** returns to the tile's menu.
+- The tile menu opens beside the tile when it fits neither under nor over it.
+
 ## 1.5.0 · 2026-12-02
 
 ### Added
@@ -17,7 +28,7 @@ What changed in each version. From 1.3.0 this is a personal fork: versions are b
 
 ### Changed
 
-- The app is now called **Glass Launcher Pro**, with a new banner: a glass tile with **Glass** and a **PRO** badge.
+- The app is now called **Glass Launcher Pro** (Glass Pro Launcher from 2.0.0), with a new banner: a glass tile with **Glass** and a **PRO** badge.
   Its package name is unchanged, so it installs over the old Glass and keeps everything.
 
 ## 1.4.0 · 2026-12-02

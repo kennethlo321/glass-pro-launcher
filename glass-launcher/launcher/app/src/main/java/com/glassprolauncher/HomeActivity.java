@@ -1,4 +1,4 @@
-package com.ivantrj.glasslauncher;
+package com.glassprolauncher;
 
 import android.animation.ValueAnimator;
 import android.app.Activity;
@@ -488,7 +488,7 @@ public class HomeActivity extends Activity {
         }
     }
 
-    /** Menu › Hide from Home: the tile leaves the dock/grid (the app stays installed); Settings › Hidden apps restores it. */
+    /** Menu › Hide: the tile leaves the dock/grid (the app stays installed); Settings › Hidden apps restores it. */
     private void hideFocused() {
         AppInfo app = focusedApp();
         if (app == null) return;
@@ -502,7 +502,7 @@ public class HomeActivity extends Activity {
         if (!HomeButtonService.visitFireHome(this)) notice("Fire TV Home isn't available on this device");
     }
 
-    /** Menu (☰): Now Playing pauses/resumes, Settings opens its menu, a tile gets App Info / Move / Hide from Home / More ›. */
+    /** Menu (☰): Now Playing pauses/resumes, Settings opens its menu, a tile gets App Info / Move / Hide / More ›. */
     private void menuKey() {
         tileMenu(false);
     }
@@ -533,7 +533,7 @@ public class HomeActivity extends Activity {
         // Glass's own shortcut tiles aren't real apps, so they have no info page
         if (!AppLoader.isShortcut(app.packageName)) items.add(new MenuItem("App Info", this::openAppInfo));
         items.add(new MenuItem("Move", this::startMove));
-        items.add(new MenuItem("Hide from Home", this::hideFocused));
+        items.add(new MenuItem("Hide", this::hideFocused));
         int moreRow = items.size();
         items.add(new MenuItem("More  ›", () -> customizeMenus.openMore(app)));
         openMenu(focusedTileView(), items);

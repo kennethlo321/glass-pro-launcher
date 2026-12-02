@@ -14,7 +14,7 @@ for arg in "$@"; do
 done
 DIR="$(cd "$(dirname "$0")" && pwd)"
 TV="$DIR/tools/tv"
-PKG=com.ivantrj.glasslauncher
+PKG=com.glassprolauncher
 APK="$DIR/launcher/app/build/outputs/apk/debug/app-debug.apk"
 
 echo "== Building"

@@ -1,4 +1,4 @@
-package com.ivantrj.glasslauncher;
+package com.glassprolauncher;
 
 import android.accessibilityservice.AccessibilityService;
 import android.content.ActivityNotFoundException;
