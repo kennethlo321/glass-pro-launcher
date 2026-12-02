@@ -59,7 +59,7 @@
                 android:format24Hour="HH:mm"
                 android:includeFontPadding="false"
                 android:textColor="#FFFFFFFF"
-                android:textSize="100sp" />
+                android:textSize="88sp" />
 
             <TextClock
                 android:id="@+id/date"
