@@ -80,7 +80,7 @@
     <string name="language_caption">"Langue"</string>
     <string name="page_previous">"‹  Page précédente"</string>
     <string name="page_next">"Page suivante  ›"</string>
-    <string name="menu_adb">"ADB Shell  ›"</string>
+    <string name="menu_adb">"ADB Shell  %1$s  ›"</string>
     <string name="menu_adb_detail">"Des commandes sur ce téléviseur, sans ordinateur"</string>
     <string name="adb_caption">"ADB Shell"</string>
     <string name="adb_setup_again">"Refaire les autorisations"</string>

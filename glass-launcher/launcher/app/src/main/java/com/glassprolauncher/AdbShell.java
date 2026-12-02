@@ -47,6 +47,31 @@ final class AdbShell {
     }
 
     /** The first time Glass opens after being installed: set it up by itself. Asked once; Settings › ADB Shell repeats it. */
+    /**
+     * What setUp gives Glass is all in place now, however it got there (this setup, or adb from a
+     * computer): the Home button service on, Now Playing access, and the settings permission.
+     */
+    static boolean isSetUp(android.content.Context context) {
+        String pkg = context.getPackageName();
+        android.content.ContentResolver cr = context.getContentResolver();
+        String services = android.provider.Settings.Secure.getString(cr, "enabled_accessibility_services");
+        String listeners = android.provider.Settings.Secure.getString(cr, "enabled_notification_listeners");
+        return context.checkSelfPermission(android.Manifest.permission.WRITE_SECURE_SETTINGS)
+                        == android.content.pm.PackageManager.PERMISSION_GRANTED
+                && listed(services, new android.content.ComponentName(pkg, HomeButtonService.class.getName()))
+                && android.provider.Settings.Secure.getInt(cr, android.provider.Settings.Secure.ACCESSIBILITY_ENABLED, 0) == 1
+                && listed(listeners, new android.content.ComponentName(pkg, MediaListener.class.getName()));
+    }
+
+    /** In a ":"-separated settings list, written in full ("pkg/pkg.Cls") or short ("pkg/.Cls"). */
+    private static boolean listed(String list, android.content.ComponentName c) {
+        if (list == null) return false;
+        for (String entry : list.split(":")) {
+            if (entry.equals(c.flattenToString()) || entry.equals(c.flattenToShortString())) return true;
+        }
+        return false;
+    }
+
     void setupOnFirstRun() {
         if (activity.getSharedPreferences(PREFS, Activity.MODE_PRIVATE).getBoolean(ASKED, false)) return;
         activity.getSharedPreferences(PREFS, Activity.MODE_PRIVATE).edit().putBoolean(ASKED, true).apply();

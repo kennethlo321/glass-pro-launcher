@@ -93,7 +93,7 @@
     <string name="page_previous">"‹  Previous page"</string>
     <string name="page_next">"Next page  ›"</string>
     <!-- ADB Shell -->
-    <string name="menu_adb">"ADB Shell  ›"</string>
+    <string name="menu_adb">"ADB Shell  %1$s  ›"</string>
     <string name="menu_adb_detail">"Commands on this TV, no computer"</string>
     <string name="adb_caption">"ADB Shell"</string>
     <string name="adb_setup_again">"Set up permissions again"</string>

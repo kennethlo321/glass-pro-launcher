@@ -80,7 +80,7 @@
     <string name="language_caption">"语言"</string>
     <string name="page_previous">"‹  上一页"</string>
     <string name="page_next">"下一页  ›"</string>
-    <string name="menu_adb">"ADB Shell  ›"</string>
+    <string name="menu_adb">"ADB Shell  %1$s  ›"</string>
     <string name="menu_adb_detail">"直接在电视上执行命令，无需电脑"</string>
     <string name="adb_caption">"ADB Shell"</string>
     <string name="adb_setup_again">"重新设置权限"</string>

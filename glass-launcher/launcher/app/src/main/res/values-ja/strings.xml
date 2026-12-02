@@ -80,7 +80,7 @@
     <string name="language_caption">"言語"</string>
     <string name="page_previous">"‹  前のページ"</string>
     <string name="page_next">"次のページ  ›"</string>
-    <string name="menu_adb">"ADB Shell  ›"</string>
+    <string name="menu_adb">"ADB Shell  %1$s  ›"</string>
     <string name="menu_adb_detail">"パソコンなしでこのテレビでコマンドを実行"</string>
     <string name="adb_caption">"ADB Shell"</string>
     <string name="adb_setup_again">"権限をもう一度設定"</string>

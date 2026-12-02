@@ -80,7 +80,7 @@
     <string name="language_caption">"언어"</string>
     <string name="page_previous">"‹  이전 페이지"</string>
     <string name="page_next">"다음 페이지  ›"</string>
-    <string name="menu_adb">"ADB Shell  ›"</string>
+    <string name="menu_adb">"ADB Shell  %1$s  ›"</string>
     <string name="menu_adb_detail">"컴퓨터 없이 이 TV에서 명령 실행"</string>
     <string name="adb_caption">"ADB Shell"</string>
     <string name="adb_setup_again">"권한 다시 설정"</string>
