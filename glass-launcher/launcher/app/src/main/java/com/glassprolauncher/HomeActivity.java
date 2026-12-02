@@ -129,6 +129,13 @@ public class HomeActivity extends Activity {
         @Override public void notice(CharSequence text) { HomeActivity.this.notice(text); }
         @Override public void launch(Intent intent) { HomeActivity.this.launch(intent); }
         @Override public void reloadApps() { loadApps(); }
+        @Override public AdbShell adb() { return adbShell; }
+    });
+
+    /** Glass's own adb (first-run setup, Settings › ADB Shell). */
+    private final AdbShell adbShell = new AdbShell(this, new AdbShell.Host() {
+        @Override public void notice(CharSequence text) { HomeActivity.this.notice(text); }
+        @Override public void reloadApps() { loadApps(); }
     });
 
     /** A tile's Menu › More ›: Rename, Change Icon ›, Add to / Remove from Settings. */
@@ -263,6 +270,8 @@ public class HomeActivity extends Activity {
         registerReceiver(packageReceiver, pkgFilter);
 
         loadApps();
+        // Just installed: Glass gives itself its permissions (VPN request, then "Allow USB debugging?" on the TV)
+        main.postDelayed(adbShell::setupOnFirstRun, 1500);
     }
 
     @Override
@@ -554,6 +563,12 @@ public class HomeActivity extends Activity {
             menuIdx = moreRow;
             updateMenuSelection();
         }
+    }
+
+    @Override
+    protected void onActivityResult(int requestCode, int resultCode, Intent data) {
+        super.onActivityResult(requestCode, resultCode, data);
+        if (requestCode == AdbShell.VPN_REQUEST) adbShell.onVpnResult(resultCode == RESULT_OK);
     }
 
     @Override

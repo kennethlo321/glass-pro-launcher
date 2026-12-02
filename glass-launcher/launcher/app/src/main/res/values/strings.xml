@@ -93,4 +93,24 @@
     <string name="language_caption">"Language"</string>
     <string name="page_previous">"‹  Previous page"</string>
     <string name="page_next">"Next page  ›"</string>
+    <!-- ADB Shell -->
+    <string name="menu_adb">"ADB Shell  ›"</string>
+    <string name="menu_adb_detail">"Commands on this TV, no computer"</string>
+    <string name="adb_caption">"ADB Shell"</string>
+    <string name="adb_setup_again">"Set up permissions again"</string>
+    <string name="adb_setup_again_detail">"Home button, Now Playing, Wi-Fi name, pictures"</string>
+    <string name="adb_run_command">"Run a command"</string>
+    <string name="adb_command_title">"Run a command"</string>
+    <string name="adb_command_hint">"e.g. pm list packages"</string>
+    <string name="adb_run">"Run"</string>
+    <string name="adb_run_another">"Another"</string>
+    <string name="adb_close">"Close"</string>
+    <string name="adb_output_empty">"(no output)"</string>
+    <string name="notice_adb_setup_start">"Setting up Glass · on the TV, tick Always allow, then OK"</string>
+    <string name="notice_adb_setup_done">"✓  Glass is set up: Home button, Now Playing and permissions"</string>
+    <string name="notice_adb_setup_failed">"Setup didn't finish · Settings › ADB Shell to try again"</string>
+    <string name="notice_adb_vpn_denied">"Glass needs the VPN request accepted to use ADB"</string>
+    <string name="notice_adb_busy">"ADB is busy · try again in a moment"</string>
+    <string name="notice_adb_running">"Running · the first time, tick Always allow on the TV"</string>
+    <string name="notice_adb_failed">"Didn't run: %s"</string>
 </resources>

@@ -291,7 +291,9 @@ adb -s 192.168.1.50:5555 install -r -g glass.apk
 > (`adb -s 192.168.1.50:5555 uninstall com.glassprolauncher`; your dock order and Glass settings start fresh), then
 > run the install again and give the permissions below once more.
 
-Then give Glass the permissions it needs, once:
+Glass Pro Launcher does this by itself the first time it opens (accept the VPN request, then tick **Always allow** on
+"Allow USB debugging?"); **Settings › ADB Shell › Set up permissions again** repeats it. From a computer instead:
+
 
 ```bash
 adb -s 192.168.1.50:5555 shell settings put secure enabled_accessibility_services com.glassprolauncher/com.glassprolauncher.HomeButtonService

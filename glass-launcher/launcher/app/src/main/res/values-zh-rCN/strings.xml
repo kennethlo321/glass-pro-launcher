@@ -81,4 +81,23 @@
     <string name="language_caption">"语言"</string>
     <string name="page_previous">"‹  上一页"</string>
     <string name="page_next">"下一页  ›"</string>
+    <string name="menu_adb">"ADB Shell  ›"</string>
+    <string name="menu_adb_detail">"直接在电视上执行命令，无需电脑"</string>
+    <string name="adb_caption">"ADB Shell"</string>
+    <string name="adb_setup_again">"重新设置权限"</string>
+    <string name="adb_setup_again_detail">"Home 键、正在播放、Wi-Fi 名称、图片"</string>
+    <string name="adb_run_command">"执行命令"</string>
+    <string name="adb_command_title">"执行命令"</string>
+    <string name="adb_command_hint">"例如 pm list packages"</string>
+    <string name="adb_run">"执行"</string>
+    <string name="adb_run_another">"再执行"</string>
+    <string name="adb_close">"关闭"</string>
+    <string name="adb_output_empty">"（没有输出）"</string>
+    <string name="notice_adb_setup_start">"正在设置 Glass · 请在电视上勾选“始终允许”，再按确定"</string>
+    <string name="notice_adb_setup_done">"✓  Glass 设置完成：Home 键、正在播放和权限"</string>
+    <string name="notice_adb_setup_failed">"设置未完成 · 可在“设置 › ADB Shell”中重试"</string>
+    <string name="notice_adb_vpn_denied">"Glass 需要你接受 VPN 请求才能使用 ADB"</string>
+    <string name="notice_adb_busy">"ADB 正忙 · 请稍后再试"</string>
+    <string name="notice_adb_running">"执行中 · 第一次请在电视上勾选“始终允许”"</string>
+    <string name="notice_adb_failed">"未能执行：%s"</string>
 </resources>

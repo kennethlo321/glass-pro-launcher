@@ -81,4 +81,23 @@
     <string name="language_caption">"Langue"</string>
     <string name="page_previous">"‹  Page précédente"</string>
     <string name="page_next">"Page suivante  ›"</string>
+    <string name="menu_adb">"ADB Shell  ›"</string>
+    <string name="menu_adb_detail">"Des commandes sur ce téléviseur, sans ordinateur"</string>
+    <string name="adb_caption">"ADB Shell"</string>
+    <string name="adb_setup_again">"Refaire les autorisations"</string>
+    <string name="adb_setup_again_detail">"Bouton Home, lecture en cours, nom du Wi-Fi, images"</string>
+    <string name="adb_run_command">"Lancer une commande"</string>
+    <string name="adb_command_title">"Lancer une commande"</string>
+    <string name="adb_command_hint">"p. ex. pm list packages"</string>
+    <string name="adb_run">"Lancer"</string>
+    <string name="adb_run_another">"Une autre"</string>
+    <string name="adb_close">"Fermer"</string>
+    <string name="adb_output_empty">"(aucune sortie)"</string>
+    <string name="notice_adb_setup_start">"Configuration de Glass · sur le téléviseur, cochez Toujours autoriser, puis OK"</string>
+    <string name="notice_adb_setup_done">"✓  Glass est configuré : bouton Home, lecture en cours et autorisations"</string>
+    <string name="notice_adb_setup_failed">"Configuration inachevée · Paramètres › ADB Shell pour réessayer"</string>
+    <string name="notice_adb_vpn_denied">"Glass a besoin que la demande de VPN soit acceptée pour utiliser ADB"</string>
+    <string name="notice_adb_busy">"ADB est occupé · réessayez dans un instant"</string>
+    <string name="notice_adb_running">"En cours · la première fois, cochez Toujours autoriser sur le téléviseur"</string>
+    <string name="notice_adb_failed">"Échec : %s"</string>
 </resources>

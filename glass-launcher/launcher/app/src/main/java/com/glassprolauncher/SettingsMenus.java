@@ -25,6 +25,8 @@ final class SettingsMenus {
         void launch(Intent intent);
         /** The grid / dock changed on disk (an app was unhidden): load them again. */
         void reloadApps();
+        /** Glass's own adb, for ADB Shell ›. */
+        AdbShell adb();
     }
 
     private static final int[] SCREENSAVER_MINUTES = {0, 2, 5, 10, 15, 30};
@@ -45,7 +47,7 @@ final class SettingsMenus {
         open(null);
     }
 
-    /** returnTo: the submenu ("language" / "screensaver" / "hidden") being left, so its row comes back selected. */
+    /** returnTo: the submenu ("language" / "screensaver" / "hidden" / "adb") being left, so its row comes back selected. */
     private void open(String returnTo) {
         int minutes = HomeButtonService.screensaverMinutes(activity);
         List<MenuItem> items = new ArrayList<>();
@@ -64,8 +66,11 @@ final class SettingsMenus {
         items.add(new MenuItem(activity.getString(R.string.menu_hidden_apps), activity.getString(
                 AppLoader.readList(activity, "hidden.txt").isEmpty() ? R.string.hidden_none : R.string.hidden_some),
                 this::openHiddenApps));
+        int adbRow = items.size();
+        items.add(new MenuItem(activity.getString(R.string.menu_adb), activity.getString(R.string.menu_adb_detail),
+                this::openAdb));
         int select = returnTo == null ? -1 : returnTo.equals("hidden") ? hiddenRow
-                : returnTo.equals("language") ? languageRow : screensaverRow;
+                : returnTo.equals("language") ? languageRow : returnTo.equals("adb") ? adbRow : screensaverRow;
         host.showSettingsMenu(items, null, select);
     }
 
@@ -126,6 +131,19 @@ final class SettingsMenus {
             }));
         }
         host.showSettingsMenu(items, () -> open("language"), selected);
+    }
+
+    // ---------------------------------------------------------------- ADB Shell ›
+
+    /** Glass's own adb: give Glass its permissions again, or run any command. */
+    private void openAdb() {
+        List<MenuItem> items = new ArrayList<>();
+        items.add(MenuItem.caption(activity.getString(R.string.adb_caption)));
+        items.add(MenuItem.divider());
+        items.add(new MenuItem(activity.getString(R.string.adb_setup_again), activity.getString(R.string.adb_setup_again_detail),
+                () -> host.adb().setUp()));
+        items.add(new MenuItem(activity.getString(R.string.adb_run_command), () -> host.adb().askForCommand()));
+        host.showSettingsMenu(items, () -> open("adb"), -1);
     }
 
     // ---------------------------------------------------------------- Screensaver ›

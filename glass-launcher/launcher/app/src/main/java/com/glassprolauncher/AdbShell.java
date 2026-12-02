@@ -1,0 +1,174 @@
+package com.glassprolauncher;
+
+import android.app.Activity;
+import android.app.AlertDialog;
+import android.content.Intent;
+import android.graphics.Typeface;
+import android.net.VpnService;
+import android.text.InputType;
+import android.view.WindowManager;
+import android.view.inputmethod.EditorInfo;
+import android.widget.EditText;
+import android.widget.FrameLayout;
+import android.widget.ScrollView;
+import android.widget.TextView;
+
+import com.glassprolauncher.adb.AdbVpnService;
+
+import java.util.Collections;
+import java.util.List;
+
+/**
+ * Glass's own adb, without a computer (see adb/AdbVpnService). Used once by itself the first time
+ * Glass opens, to give Glass its permissions, and from Settings › ADB Shell to do that again or to
+ * run any command.
+ */
+final class AdbShell {
+
+    interface Host {
+        void notice(CharSequence text);
+        void reloadApps();
+    }
+
+    static final int VPN_REQUEST = 43;
+    private static final String PREFS = "adb", ASKED = "setupAsked";
+    /** Printed by the setup script when every step worked. */
+    private static final String SETUP_OK = "GLASS_SETUP_OK";
+    private static final int OUTPUT_MAX_CHARS = 6000;
+
+    private final Activity activity;
+    private final Host host;
+    /** What to do once the TV's VPN request is accepted. */
+    private Runnable afterVpn;
+
+    AdbShell(Activity activity, Host host) {
+        this.activity = activity;
+        this.host = host;
+    }
+
+    /** The first time Glass opens after being installed: set it up by itself. Asked once; Settings › ADB Shell repeats it. */
+    void setupOnFirstRun() {
+        if (activity.getSharedPreferences(PREFS, Activity.MODE_PRIVATE).getBoolean(ASKED, false)) return;
+        activity.getSharedPreferences(PREFS, Activity.MODE_PRIVATE).edit().putBoolean(ASKED, true).apply();
+        setUp();
+    }
+
+    /**
+     * Gives Glass what a computer's adb used to: secure settings (to keep its Home button service on),
+     * location (the Wi-Fi name), photos (Change Icon), the Home button service and Now Playing.
+     */
+    void setUp() {
+        String pkg = activity.getPackageName();
+        String service = pkg + "/" + HomeButtonService.class.getName();
+        String listener = pkg + "/" + MediaListener.class.getName();
+        // The accessibility list keeps whatever else is in it (Glass is added, not swapped in)
+        String script = "pm grant " + pkg + " android.permission.WRITE_SECURE_SETTINGS"
+                + " && pm grant " + pkg + " android.permission.ACCESS_FINE_LOCATION"
+                + " && pm grant " + pkg + " android.permission.READ_EXTERNAL_STORAGE"
+                + " && cmd notification allow_listener " + listener
+                + " && e=$(settings get secure enabled_accessibility_services)"
+                + " && case \"$e\" in *" + service + "*) ;;"
+                + " ''|null) settings put secure enabled_accessibility_services " + service + " ;;"
+                + " *) settings put secure enabled_accessibility_services \"$e:" + service + "\" ;; esac"
+                + " && settings put secure accessibility_enabled 1"
+                + " && echo " + SETUP_OK;
+        withVpn(() -> start(Collections.singletonList(script), activity.getString(R.string.notice_adb_setup_start),
+                (outputs, error) -> {
+                    boolean ok = error == null && !outputs.isEmpty() && outputs.get(0).contains(SETUP_OK);
+                    host.notice(activity.getString(ok ? R.string.notice_adb_setup_done : R.string.notice_adb_setup_failed));
+                    if (ok) host.reloadApps();
+                }));
+    }
+
+    /** Settings › ADB Shell › Run a command: type it, see what it printed. */
+    void askForCommand() {
+        EditText input = new EditText(activity);
+        input.setSingleLine(true);
+        input.setHint(R.string.adb_command_hint);
+        input.setTypeface(Typeface.MONOSPACE);
+        input.setInputType(InputType.TYPE_CLASS_TEXT | InputType.TYPE_TEXT_FLAG_NO_SUGGESTIONS);
+        input.setImeOptions(EditorInfo.IME_ACTION_GO);
+        FrameLayout box = new FrameLayout(activity);
+        int pad = Math.round(20 * activity.getResources().getDisplayMetrics().density);
+        box.setPadding(pad, pad / 2, pad, 0);
+        box.addView(input);
+        AlertDialog dialog = new AlertDialog.Builder(activity, android.R.style.Theme_DeviceDefault_Dialog_Alert)
+                .setTitle(R.string.adb_command_title)
+                .setView(box)
+                .setPositiveButton(R.string.adb_run, (d, w) -> runCommand(input.getText().toString()))
+                .setNegativeButton(R.string.rename_cancel, null)
+                .create();
+        input.setOnEditorActionListener((v, actionId, event) -> {
+            if (actionId != EditorInfo.IME_ACTION_GO) return false;
+            dialog.dismiss();
+            runCommand(input.getText().toString());
+            return true;
+        });
+        dialog.getWindow().setSoftInputMode(WindowManager.LayoutParams.SOFT_INPUT_STATE_ALWAYS_VISIBLE);
+        dialog.show();
+        input.requestFocus();
+    }
+
+    private void runCommand(String command) {
+        String cmd = command.trim();
+        if (cmd.isEmpty()) return;
+        withVpn(() -> start(Collections.singletonList(cmd), activity.getString(R.string.notice_adb_running),
+                (outputs, error) -> showOutput(cmd, error != null
+                        ? activity.getString(R.string.notice_adb_failed, error)
+                        : outputs.isEmpty() || outputs.get(0).isEmpty() ? activity.getString(R.string.adb_output_empty)
+                        : outputs.get(0))));
+    }
+
+    private void showOutput(String cmd, String output) {
+        if (activity.isFinishing() || activity.isDestroyed()) return;
+        if (output.length() > OUTPUT_MAX_CHARS) output = output.substring(0, OUTPUT_MAX_CHARS) + "\n…";
+        TextView text = new TextView(activity);
+        text.setText(output);
+        text.setTypeface(Typeface.MONOSPACE);
+        text.setTextIsSelectable(false);
+        text.setFocusable(true); // so the remote's Up / Down scroll it
+        int pad = Math.round(20 * activity.getResources().getDisplayMetrics().density);
+        text.setPadding(pad, pad / 2, pad, pad / 2);
+        ScrollView scroll = new ScrollView(activity);
+        scroll.addView(text);
+        new AlertDialog.Builder(activity, android.R.style.Theme_DeviceDefault_Dialog_Alert)
+                .setTitle("$ " + cmd)
+                .setView(scroll)
+                .setPositiveButton(R.string.adb_close, null)
+                .setNeutralButton(R.string.adb_run_another, (d, w) -> askForCommand())
+                .show();
+    }
+
+    private void start(List<String> commands, String startNotice, AdbVpnService.Callback callback) {
+        if (!AdbVpnService.run(activity, commands, callback)) {
+            host.notice(activity.getString(R.string.notice_adb_busy));
+            return;
+        }
+        host.notice(startNotice);
+    }
+
+    /** Runs r once the TV's VPN request is accepted (asks for it the first time). */
+    private void withVpn(Runnable r) {
+        Intent consent = VpnService.prepare(activity);
+        if (consent == null) {
+            r.run();
+            return;
+        }
+        afterVpn = r;
+        try {
+            activity.startActivityForResult(consent, VPN_REQUEST);
+        } catch (Exception e) {
+            afterVpn = null;
+            host.notice(activity.getString(R.string.notice_adb_vpn_denied));
+        }
+    }
+
+    /** From HomeActivity.onActivityResult. */
+    void onVpnResult(boolean accepted) {
+        Runnable r = afterVpn;
+        afterVpn = null;
+        if (r == null) return;
+        if (accepted) r.run();
+        else host.notice(activity.getString(R.string.notice_adb_vpn_denied));
+    }
+}

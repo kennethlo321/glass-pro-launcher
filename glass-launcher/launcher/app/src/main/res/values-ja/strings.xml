@@ -81,4 +81,23 @@
     <string name="language_caption">"言語"</string>
     <string name="page_previous">"‹  前のページ"</string>
     <string name="page_next">"次のページ  ›"</string>
+    <string name="menu_adb">"ADB Shell  ›"</string>
+    <string name="menu_adb_detail">"パソコンなしでこのテレビでコマンドを実行"</string>
+    <string name="adb_caption">"ADB Shell"</string>
+    <string name="adb_setup_again">"権限をもう一度設定"</string>
+    <string name="adb_setup_again_detail">"Home ボタン、再生中、Wi-Fi 名、画像"</string>
+    <string name="adb_run_command">"コマンドを実行"</string>
+    <string name="adb_command_title">"コマンドを実行"</string>
+    <string name="adb_command_hint">"例：pm list packages"</string>
+    <string name="adb_run">"実行"</string>
+    <string name="adb_run_another">"もう一度"</string>
+    <string name="adb_close">"閉じる"</string>
+    <string name="adb_output_empty">"（出力なし）"</string>
+    <string name="notice_adb_setup_start">"Glass を設定中 · テレビで「常に許可」にチェックして OK"</string>
+    <string name="notice_adb_setup_done">"✓  Glass の設定完了：Home ボタン、再生中、権限"</string>
+    <string name="notice_adb_setup_failed">"設定が完了しませんでした · 設定 › ADB Shell から再試行"</string>
+    <string name="notice_adb_vpn_denied">"ADB を使うには VPN のリクエストを許可してください"</string>
+    <string name="notice_adb_busy">"ADB は使用中です · しばらくしてから再試行"</string>
+    <string name="notice_adb_running">"実行中 · 初回はテレビで「常に許可」にチェック"</string>
+    <string name="notice_adb_failed">"実行できませんでした：%s"</string>
 </resources>
