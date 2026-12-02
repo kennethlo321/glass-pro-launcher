@@ -117,9 +117,7 @@ final class SettingsMenus {
     /** The Shortcuts pill:the apps added with a tile's Menu › More › Add to Shortcuts, or how to add one. */
     void openShortcuts() {
         List<MenuItem> items = new ArrayList<>();
-        items.add(MenuItem.caption(activity.getString(R.string.shortcuts_caption)));
-        items.add(MenuItem.divider());
-        int before = items.size();
+        int before = items.size(); // no heading: the link button already says what this is
         addShortcuts(items);
         if (items.size() == before) {
             items.add(new MenuItem(activity.getString(R.string.shortcuts_empty), activity.getString(R.string.shortcuts_empty_detail), () -> {}));

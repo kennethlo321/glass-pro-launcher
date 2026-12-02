@@ -58,7 +58,6 @@
     <string name="notice_icon_back">"✓  Icône d'origine rétablie pour %s"</string>
 
     <string name="menu_system_settings">"Paramètres système"</string>
-    <string name="shortcuts_caption">"Raccourcis"</string>
     <string name="shortcuts_empty">"Aucun raccourci"</string>
     <string name="shortcuts_empty_detail">"Sur une tuile : Menu › Plus › Ajouter aux raccourcis"</string>
     <string name="bluetooth_on">"Bluetooth activé"</string>

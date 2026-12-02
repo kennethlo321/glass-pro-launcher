@@ -86,6 +86,8 @@ public class HomeActivity extends Activity {
     private View header;
     private TextClock clock, date;
     private TextView dockTitle, mediaText, moveHint;
+    /** Now Playing's text width while something plays or is paused. */
+    private int mediaCap;
     private ImageView wifiIcon, bluetoothIcon;
     /** The network pill's icon now: ic_wifi, ic_ethernet or ic_wifi_off (0 before the first update). */
     private int wifiIconRes;
@@ -214,9 +216,11 @@ public class HomeActivity extends Activity {
         pills = new View[] {findViewById(R.id.pillMedia), findViewById(R.id.pillWifi), findViewById(R.id.pillBluetooth),
                 findViewById(R.id.pillShortcuts), findViewById(R.id.pillSettings)};
         mediaText = findViewById(R.id.mediaText);
-        // Fixed at the cap width: the pill no longer grows or shrinks with playing / paused / idle,
-        // so its left edge (and the caption under it) stays put when Select is pressed
-        mediaText.setWidth(mediaText.getMaxWidth());
+        // While something plays or is paused the text is fixed at the cap width, so the pill's left
+        // edge (and the caption under it) stays put when Select pauses or plays. With nothing
+        // playing it fits its few words instead of trailing empty space (see updateMedia).
+        mediaCap = mediaText.getMaxWidth();
+        mediaText.setWidth(mediaCap);
         mediaArt = findViewById(R.id.mediaArt);
         mediaPaused = findViewById(R.id.mediaPaused);
         moveHint = findViewById(R.id.moveHint);
@@ -757,6 +761,7 @@ public class HomeActivity extends Activity {
         dockTitle.animate().cancel();
         if (!app.label.contentEquals(dockTitle.getText())) {
             dockTitle.setText(app.label);
+            alignDockTitle();
             if (animate) {
                 dockTitle.setAlpha(0f);
                 dockTitle.setTranslationX(dp(10));
@@ -768,6 +773,26 @@ public class HomeActivity extends Activity {
         } else {
             dockTitle.setAlpha(alpha);
             dockTitle.setTranslationX(0);
+        }
+    }
+
+    /**
+     * Puts the title's first letter on the dock's first tile edge: a font leaves a little room
+     * before each letter (more for some, like "B"), which would push the title right of the tiles.
+     */
+    private void alignDockTitle() {
+        CharSequence text = dockTitle.getText();
+        int left = 0;
+        if (text.length() > 0) {
+            Rect ink = new Rect();
+            dockTitle.getPaint().getTextBounds(text.toString(), 0, Math.min(text.length(), 1), ink);
+            left = ink.left;
+        }
+        ViewGroup.MarginLayoutParams lp = (ViewGroup.MarginLayoutParams) dockTitle.getLayoutParams();
+        int start = Math.round(dp(84)) - left;
+        if (lp.getMarginStart() != start) {
+            lp.setMarginStart(start);
+            dockTitle.setLayoutParams(lp);
         }
     }
 
@@ -1243,6 +1268,7 @@ public class HomeActivity extends Activity {
             mediaArt.setAlpha(0.85f);
             mediaPaused.setVisibility(View.GONE);
             CharSequence app = musicAppLabel();
+            mediaText.setMinWidth(0); // just its words: Select leaves for the music app, nothing to keep still
             mediaText.setText(app != null ? getString(R.string.media_open, app) : getString(R.string.media_nothing));
             mediaText.setAlpha(1f);
             updateHintBar();
@@ -1250,6 +1276,7 @@ public class HomeActivity extends Activity {
         }
         PlaybackState now = media.getPlaybackState();
         boolean isPlaying = now != null && now.getState() == PlaybackState.STATE_PLAYING;
+        mediaText.setWidth(mediaCap);
         mediaText.setText(mediaLabel(isPlaying ? "" : getString(R.string.media_paused) + SEPARATOR, title,
                 meta.getText(MediaMetadata.METADATA_KEY_ARTIST)));
 
@@ -1325,13 +1352,14 @@ public class HomeActivity extends Activity {
         clock.getPaint().getTextBounds("0123456789", 0, 10, digits);
         float digitsTop = header.getTop() + clock.getTop() + clock.getBaseline() + digits.top;
         header.setTranslationY(pillRow.getTop() - digitsTop);
-        float rightGap = ((View) pillRow.getParent()).getWidth() - pillRow.getRight();
-        float digitsLeft = header.getLeft() + clock.getLeft() + clock.getPaddingLeft() + digits.left;
-        header.setTranslationX(rightGap - digitsLeft);
-        // Centre the date under what the time shows now (its width changes with the digits)
+        // Left edge from what the time shows now: a "1" starts further in than a "0"
         CharSequence time = clock.getText();
         Rect ink = new Rect();
         clock.getPaint().getTextBounds(time.toString(), 0, time.length(), ink);
+        float rightGap = ((View) pillRow.getParent()).getWidth() - pillRow.getRight();
+        float inkLeft = header.getLeft() + clock.getLeft() + clock.getPaddingLeft() + ink.left;
+        header.setTranslationX(rightGap - inkLeft);
+        // Centre the date under the time (its width changes with the digits)
         float timeMiddle = clock.getLeft() + clock.getPaddingLeft() + (ink.left + ink.right) / 2f;
         date.setTranslationX(timeMiddle - (date.getLeft() + date.getWidth() / 2f));
     }

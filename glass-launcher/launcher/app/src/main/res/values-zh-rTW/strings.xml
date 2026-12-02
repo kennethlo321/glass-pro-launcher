@@ -58,7 +58,6 @@
     <string name="notice_icon_back">"✓  已還原 %s 的原本圖示"</string>
 
     <string name="menu_system_settings">"系統設定"</string>
-    <string name="shortcuts_caption">"捷徑"</string>
     <string name="shortcuts_empty">"未有捷徑"</string>
     <string name="shortcuts_empty_detail">"在 App 上按選單 › 更多 › 加入捷徑"</string>
     <string name="bluetooth_on">"藍牙已開啟"</string>

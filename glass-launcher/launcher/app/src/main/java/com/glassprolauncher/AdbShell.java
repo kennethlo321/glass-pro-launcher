@@ -142,12 +142,18 @@ final class AdbShell {
             return;
         }
         if (activity.isFinishing() || activity.isDestroyed()) return;
-        new AlertDialog.Builder(activity, android.R.style.Theme_DeviceDefault_Dialog_Alert)
+        AlertDialog dialog = new AlertDialog.Builder(activity, android.R.style.Theme_DeviceDefault_Dialog_Alert)
                 .setTitle(R.string.adb_prompt_closed_title)
                 .setMessage(R.string.adb_prompt_closed_message)
                 .setPositiveButton(R.string.adb_open_developer_options, (d, w) -> openDeveloperOptions())
                 .setNegativeButton(R.string.adb_close, null)
                 .show();
+        // Fire OS centres each line of a dialog's message: numbered steps read better from one edge
+        TextView message = dialog.findViewById(android.R.id.message);
+        if (message != null) {
+            message.setGravity(android.view.Gravity.START);
+            message.setTextAlignment(android.view.View.TEXT_ALIGNMENT_VIEW_START);
+        }
     }
 
     private void openDeveloperOptions() {

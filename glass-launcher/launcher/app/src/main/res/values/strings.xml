@@ -70,7 +70,6 @@
 
     <!-- Settings menu -->
     <string name="menu_system_settings">"System Settings"</string>
-    <string name="shortcuts_caption">"Shortcuts"</string>
     <string name="shortcuts_empty">"No shortcuts yet"</string>
     <string name="shortcuts_empty_detail">"On a tile: Menu › More › Add to Shortcuts"</string>
     <string name="bluetooth_on">"Bluetooth on"</string>

@@ -58,7 +58,6 @@
     <string name="notice_icon_back">"✓  已恢复 %s 的原图标"</string>
 
     <string name="menu_system_settings">"系统设置"</string>
-    <string name="shortcuts_caption">"快捷方式"</string>
     <string name="shortcuts_empty">"还没有快捷方式"</string>
     <string name="shortcuts_empty_detail">"在应用上按菜单 › 更多 › 添加到快捷方式"</string>
     <string name="bluetooth_on">"蓝牙已开启"</string>
