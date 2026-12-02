@@ -30,7 +30,7 @@ What changed in each version. From 1.3.0 this is a personal fork: versions are b
 - The **Fire TV Home** tile is now **System Home**: it opens the TV's own home screen on any Android TV (Amazon's
   on a Fire TV; Google TV or the maker's launcher elsewhere). Home brings Glass back.
 - **Top bar:** Now Playing, then four round icon-only buttons: network (Wi-Fi, Ethernet or offline), **Bluetooth**
-  (on / off; Select opens the TV's Bluetooth page), **Shortcuts** (⚡) and **Settings**. The apps added with a tile's
+  (on / off; Select opens the TV's Bluetooth page), **Shortcuts** (🔗) and **Settings**. The apps added with a tile's
   Menu › More › **Add to Shortcuts** (was Add to Settings) now live under Shortcuts instead of in the Settings menu.
 
 ### Removed
