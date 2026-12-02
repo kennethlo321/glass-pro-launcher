@@ -49,9 +49,11 @@ final class SettingsMenus {
     private void open(String returnTo) {
         int minutes = HomeButtonService.screensaverMinutes(activity);
         List<MenuItem> items = new ArrayList<>();
-        items.add(new MenuItem("FireTV Settings", this::openFireSettings));
-        addShortcuts(items);
+        items.add(new MenuItem("System Settings", this::openFireSettings));
         items.add(MenuItem.divider());
+        int beforeShortcuts = items.size();
+        addShortcuts(items);
+        if (items.size() > beforeShortcuts) items.add(MenuItem.divider()); // no shortcuts: one line, not two
         int screensaverRow = items.size();
         items.add(new MenuItem("Screensaver  ›", minutes == 0 ? "Off" : "Koi pond after " + minutes + " min idle",
                 this::openScreensaver));

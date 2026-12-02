@@ -13,6 +13,7 @@ What changed in each version. From 1.3.0 this is a personal fork: versions are b
 - A tile's Menu (☰) is shorter: **App Info**, **Move**, **Hide** and **More ›**; **Rename**, **Change Icon ›** and
   **Add to Settings** moved into **More ›**. Back in **More ›** returns to the tile's menu.
 - The tile menu opens beside the tile when it fits neither under nor over it.
+- Settings: **FireTV Settings** is now **System Settings**, with a line above and below the app shortcuts.
 
 ## 1.5.0 · 2026-12-02
 
@@ -24,7 +25,7 @@ What changed in each version. From 1.3.0 this is a personal fork: versions are b
   deleted from Downloads afterwards. **Original name** and **Original icon** put the app's own back. The first time,
   the TV asks to let Glass read photos and media.
 - **Any app in the Settings menu.** **More ›** also has **Add to Settings** / **Remove from Settings**; added
-  apps sit under **FireTV Settings**. Stickman and LANDrop are there to start with and can be removed the same way.
+  apps sit under **System Settings**. Stickman and LANDrop are there to start with and can be removed the same way.
 
 ### Changed
 
