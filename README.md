@@ -33,6 +33,10 @@ No ads, no clutter, no computer needed.
     <td width="50%" valign="top">
       <h3>💻 No computer, no adb</h3>
       Glass sets up its own permissions on the TV. Tick <b>Always allow</b> once and you're done.
+      <br><br>
+      <sub>To do it, Glass turns on a VPN only while setup runs (just to reach the TV's own adb, no traffic leaves the
+      TV) and switches it off straight after; it never stays on. If setup fails on your TV, give the permissions
+      <a href="#get-it">from a computer</a> instead.</sub>
     </td>
   </tr>
   <tr>
@@ -76,7 +80,8 @@ No prebuilt download yet: build it once from source, then everything else happen
 1. **On the TV:** Settings › My Fire TV › About, click the name 7 times, then turn on **ADB debugging** in Developer
    Options.
 2. **Build and install** from a computer (below).
-3. **Open Glass**, accept the VPN request and tick **Always allow**. Done: press Home.
+3. **Open Glass**, accept the VPN request (it only lasts while setup runs) and tick **Always allow**. Done: press Home.
+   If that fails, use the computer commands below.
 
 <details>
 <summary><b>Build and install, step by step</b></summary>
