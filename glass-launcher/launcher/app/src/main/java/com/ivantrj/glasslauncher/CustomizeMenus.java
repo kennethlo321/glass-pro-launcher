@@ -56,7 +56,7 @@ final class CustomizeMenus {
 
     /** The tile menu's rows for this app (after Move). */
     void addItems(List<MenuItem> items, AppInfo app) {
-        items.add(new MenuItem("Rename…", () -> rename(app)));
+        items.add(new MenuItem("Rename", () -> rename(app)));
         items.add(new MenuItem("Change Icon  ›", () -> pickIcon(app)));
         if (!AppLoader.isShortcut(app.packageName)) { // Glass's own tiles can't be opened from Settings
             boolean listed = Custom.isShortcut(activity, app.packageName);
