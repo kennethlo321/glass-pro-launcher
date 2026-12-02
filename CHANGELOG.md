@@ -7,12 +7,12 @@ What changed in each version. From 1.3.0 this is a personal fork: versions are b
 
 ### Added
 
-- **Your own name and icon for any tile.** A tile's Menu (☰) has **Rename** and **Change Icon ›**. Change Icon lists
+- **Your own name and icon for any tile.** A tile's Menu (☰) › **More ›** has **Rename** and **Change Icon ›**. Change Icon lists
   the pictures in the TV's Downloads folder (PNG, JPG, WebP), with a preview of each. A wide picture fills the tile
   like a TV banner; a square one sits in the middle like an icon. Glass keeps its own shrunk copy, so the picture can be
   deleted from Downloads afterwards. **Original name** and **Original icon** put the app's own back. The first time,
   the TV asks to let Glass read photos and media.
-- **Any app in the Settings menu.** A tile's Menu has **Add to Settings** / **Remove from Settings**; added
+- **Any app in the Settings menu.** **More ›** also has **Add to Settings** / **Remove from Settings**; added
   apps sit under **FireTV Settings**. Stickman and LANDrop are there to start with and can be removed the same way.
 
 ### Changed

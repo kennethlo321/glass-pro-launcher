@@ -128,7 +128,7 @@ public class HomeActivity extends Activity {
         @Override public void reloadApps() { loadApps(); }
     });
 
-    /** A tile's Rename… / Change icon › / Settings menu rows (Menu on a tile). */
+    /** A tile's Menu › More ›: Rename, Change Icon ›, Add to / Remove from Settings. */
     private final CustomizeMenus customizeMenus = new CustomizeMenus(this, new CustomizeMenus.Host() {
         @Override public void showTileMenu(List<MenuItem> items, Runnable back, int selectRow) {
             openMenu(focusedTileView(), items);
@@ -138,7 +138,7 @@ public class HomeActivity extends Activity {
                 updateMenuSelection();
             }
         }
-        @Override public void reopenTileMenu() { menuKey(); }
+        @Override public void reopenTileMenu() { tileMenu(true); }
         @Override public void notice(CharSequence text) { HomeActivity.this.notice(text); }
         @Override public void reloadApps() { loadApps(); }
         @Override public void background(Runnable work, Runnable done) {
@@ -502,8 +502,13 @@ public class HomeActivity extends Activity {
         if (!HomeButtonService.visitFireHome(this)) notice("Fire TV Home isn't available on this device");
     }
 
-    /** Menu (☰): Now Playing pauses/resumes, Settings opens its menu, a tile gets Move / Rename / Change icon / Settings menu / App info / Hide. */
+    /** Menu (☰): Now Playing pauses/resumes, Settings opens its menu, a tile gets App Info / Move / Hide from Home / More ›. */
     private void menuKey() {
+        tileMenu(false);
+    }
+
+    /** selectMore: start on More › (Back from it). */
+    private void tileMenu(boolean selectMore) {
         if (zone == TOP) {
             if (topIdx == PILL_MEDIA) toggleMedia();
             else if (topIdx == PILL_SETTINGS) settingsMenus.open();
@@ -525,12 +530,17 @@ public class HomeActivity extends Activity {
             }
         }
         items.add(MenuItem.divider());
-        items.add(new MenuItem("Move", this::startMove));
-        customizeMenus.addItems(items, app);
         // Glass's own shortcut tiles aren't real apps, so they have no info page
         if (!AppLoader.isShortcut(app.packageName)) items.add(new MenuItem("App Info", this::openAppInfo));
+        items.add(new MenuItem("Move", this::startMove));
         items.add(new MenuItem("Hide from Home", this::hideFocused));
+        int moreRow = items.size();
+        items.add(new MenuItem("More  ›", () -> customizeMenus.openMore(app)));
         openMenu(focusedTileView(), items);
+        if (selectMore) {
+            menuIdx = moreRow;
+            updateMenuSelection();
+        }
     }
 
     @Override
