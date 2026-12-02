@@ -127,7 +127,7 @@ final class SettingsMenus {
 
     // ---------------------------------------------------------------- Hidden Apps ›
 
-    /** Every tile hidden via Menu › Hide; selecting one brings it back. */
+    /** Every tile hidden via Menu › Hide from Home; selecting one brings it back. */
     private void openHiddenApps() {
         hiddenList = new ArrayList<>(AppLoader.loadHidden(activity));
         showHiddenApps(0, 0);

@@ -488,7 +488,7 @@ public class HomeActivity extends Activity {
         }
     }
 
-    /** Menu › Hide: the tile leaves the dock/grid (the app stays installed); Settings › Hidden apps restores it. */
+    /** Menu › Hide from Home: the tile leaves the dock/grid (the app stays installed); Settings › Hidden apps restores it. */
     private void hideFocused() {
         AppInfo app = focusedApp();
         if (app == null) return;
@@ -529,7 +529,7 @@ public class HomeActivity extends Activity {
         customizeMenus.addItems(items, app);
         // Glass's own shortcut tiles aren't real apps, so they have no info page
         if (!AppLoader.isShortcut(app.packageName)) items.add(new MenuItem("App Info", this::openAppInfo));
-        items.add(new MenuItem("Hide", this::hideFocused));
+        items.add(new MenuItem("Hide from Home", this::hideFocused));
         openMenu(focusedTileView(), items);
     }
 
