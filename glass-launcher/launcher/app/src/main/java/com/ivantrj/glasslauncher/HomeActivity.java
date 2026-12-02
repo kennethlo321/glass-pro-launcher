@@ -762,9 +762,19 @@ public class HomeActivity extends Activity {
         // Under a top-bar pill the menu hangs from the pill's right edge; under a tile, its left
         if (zone == TOP) x += anchor.getWidth() * anchor.getScaleX() - inputsMenu.getMeasuredWidth();
         x = Math.max(dp(24), Math.min(x, root.getWidth() - inputsMenu.getMeasuredWidth() - dp(24)));
-        float y = a[1] - r[1] + anchor.getHeight() * anchor.getScaleY() + dp(12);
-        if (y + inputsMenu.getMeasuredHeight() > root.getHeight() - dp(16)) {
-            y = a[1] - r[1] - inputsMenu.getMeasuredHeight() - dp(12);
+        int menuW = inputsMenu.getMeasuredWidth(), menuH = inputsMenu.getMeasuredHeight();
+        float anchorX = a[0] - r[0], anchorY = a[1] - r[1];
+        float anchorW = anchor.getWidth() * anchor.getScaleX(), anchorH = anchor.getHeight() * anchor.getScaleY();
+        float y = anchorY + anchorH + dp(12);
+        if (y + menuH > root.getHeight() - dp(16)) {
+            y = anchorY - menuH - dp(12);
+            if (y < dp(16)) {
+                // Fits neither under nor over the tile (a long tile menu on a middle row): beside it,
+                // on whichever side has room, kept on screen
+                float right = anchorX + anchorW + dp(4);
+                x = right + menuW <= root.getWidth() - dp(24) ? right : Math.max(dp(24), anchorX - menuW + dp(8));
+                y = Math.max(dp(16), Math.min(anchorY, root.getHeight() - menuH - dp(16)));
+            }
         }
         inputsMenu.setX(x);
         inputsMenu.setY(y - dp(8));
