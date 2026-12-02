@@ -1,0 +1,88 @@
+<resources>
+    <!-- Français -->
+    <string name="inputs">"Entrées"</string>
+    <string name="settings">"Paramètres"</string>
+    <string name="music">"Musique"</string>
+    <string name="no_inputs">"Aucune entrée externe sur cet appareil"</string>
+
+    <string name="greeting_morning">"Bonjour"</string>
+    <string name="greeting_afternoon">"Bon après-midi"</string>
+    <string name="greeting_evening">"Bonsoir"</string>
+    <string name="greeting_night">"Bonne nuit"</string>
+    <string name="net_offline">"Hors ligne"</string>
+    <string name="net_ethernet">"Ethernet"</string>
+    <string name="net_wifi">"Wi-Fi"</string>
+    <string name="net_connected">"Connecté"</string>
+    <string name="media_open">"Ouvrir %s  ›"</string>
+    <string name="media_nothing">"Rien en lecture"</string>
+    <string name="media_paused">"En pause"</string>
+    <string name="notice_no_spotify">"Spotify n'est pas installé et aucune boutique d'apps n'a été trouvée"</string>
+    <string name="notice_cant_open_app">"Impossible d'ouvrir cette app"</string>
+    <string name="notice_cant_open">"Impossible d'ouvrir ceci ici"</string>
+
+    <string name="tile_fire_home">"Accueil Fire TV"</string>
+    <string name="tile_koi_pond">"Étang aux koïs"</string>
+    <string name="tile_cast">"Caster"</string>
+    <string name="live_tv">"TV en direct"</string>
+    <string name="fire_home_info">"Ouvre l'accueil Amazon  ·  Home pour revenir ici"</string>
+    <string name="notice_fire_home_missing">"L'accueil Fire TV n'est pas disponible sur cet appareil"</string>
+    <string name="cast_info">"Dupliquer l'écran d'un téléphone ou d'un ordinateur sur ce téléviseur"</string>
+    <string name="cast_airplay">"Récepteur AirPlay (iPhone)"</string>
+
+    <string name="menu_app_info">"Infos sur l'app"</string>
+    <string name="menu_move">"Déplacer"</string>
+    <string name="menu_hide">"Masquer"</string>
+    <string name="menu_more">"Plus  ›"</string>
+    <string name="menu_rename">"Renommer"</string>
+    <string name="menu_change_icon">"Changer l'icône  ›"</string>
+    <string name="menu_add_settings">"Ajouter aux Paramètres"</string>
+    <string name="menu_remove_settings">"Retirer des Paramètres"</string>
+    <string name="notice_hidden">"✓  %s masquée · Paramètres › Apps masquées pour la réafficher"</string>
+    <string name="notice_added_settings">"✓  %s ajoutée au menu Paramètres"</string>
+    <string name="notice_removed_settings">"✓  %s retirée du menu Paramètres"</string>
+
+    <string name="move_hint">"Déplacement de %1$s   ·   %2$sFlèches : déplacer   ·   OK : placer   ·   Retour : annuler"</string>
+    <string name="move_hint_down">"Bas : vers la grille   ·   "</string>
+    <string name="move_hint_up">"Haut : vers le dock   ·   "</string>
+    <string name="move_hint_app">"l'app"</string>
+    <string name="notice_move_cancelled">"✕  Déplacement annulé · ordre inchangé"</string>
+    <string name="notice_placed">"✓  %1$s placée%2$s"</string>
+    <string name="notice_placed_no_app">"✓  Placée%s"</string>
+    <string name="placed_order_saved">" · ordre enregistré"</string>
+    <string name="placed_moved_to_grid">" · %s → grille"</string>
+
+    <string name="rename_title">"Renommer %s"</string>
+    <string name="rename_save">"Enregistrer"</string>
+    <string name="rename_original">"Nom d'origine"</string>
+    <string name="rename_cancel">"Annuler"</string>
+    <string name="notice_name_back">"✓  Nom d'origine rétabli"</string>
+    <string name="notice_renamed">"✓  Renommée en %s"</string>
+
+    <string name="icon_caption">"Icône de %s · depuis Téléchargements"</string>
+    <string name="icon_original">"Icône d'origine"</string>
+    <string name="icon_none">"Aucune image dans Téléchargements"</string>
+    <string name="icon_none_detail">"PNG, JPG ou WebP ; les images larges remplissent la tuile"</string>
+    <string name="notice_storage_needed">"Glass a besoin de l'autorisation de stockage pour lire les images de Téléchargements"</string>
+    <string name="notice_icon_failed">"Impossible d'utiliser %s comme icône"</string>
+    <string name="notice_new_icon">"✓  Nouvelle icône pour %s"</string>
+    <string name="notice_icon_back">"✓  Icône d'origine rétablie pour %s"</string>
+
+    <string name="menu_system_settings">"Paramètres système"</string>
+    <string name="menu_screensaver">"Économiseur d'écran  ›"</string>
+    <string name="menu_hidden_apps">"Apps masquées  ›"</string>
+    <string name="menu_language">"Langue  ›"</string>
+    <string name="screensaver_caption">"Économiseur d'écran"</string>
+    <string name="screensaver_off">"Désactivé"</string>
+    <string name="screensaver_idle">"Étang aux koïs après %d min d'inactivité"</string>
+    <string name="screensaver_after">"Après %d min"</string>
+    <string name="screensaver_preview">"▶  Aperçu"</string>
+    <string name="notice_screensaver_off">"✓  Économiseur d'écran désactivé"</string>
+    <string name="notice_screensaver_on">"✓  Étang aux koïs après %d min d'inactivité"</string>
+    <string name="hidden_none">"Aucune app masquée"</string>
+    <string name="hidden_some">"Afficher les apps que vous avez masquées"</string>
+    <string name="hidden_caption">"Apps masquées · OK pour la réafficher"</string>
+    <string name="hidden_empty">"Aucune app masquée  ·  OK pour revenir"</string>
+    <string name="language_caption">"Langue"</string>
+    <string name="page_previous">"‹  Page précédente"</string>
+    <string name="page_next">"Page suivante  ›"</string>
+</resources>

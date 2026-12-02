@@ -211,13 +211,13 @@ final class AppLoader {
     /** Takes part in the dock, grid order and Move like an app; HomeActivity opens it specially. */
     private static AppInfo fireHomeTile(Context context) {
         Drawable icon = context.getDrawable(R.drawable.icon_firetv_home);
-        return new AppInfo(FIRE_HOME, "Fire TV Home", null, icon, sampleColor(icon), new Intent());
+        return new AppInfo(FIRE_HOME, context.getString(R.string.tile_fire_home), null, icon, sampleColor(icon), new Intent());
     }
 
     private static AppInfo koiPondTile(Context context) {
         Drawable icon = context.getDrawable(R.drawable.icon_koi_pond);
         Intent pond = new Intent(context, ScreensaverActivity.class).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
-        return new AppInfo(KOI_POND, "Koi Pond", null, icon, sampleColor(icon), pond);
+        return new AppInfo(KOI_POND, context.getString(R.string.tile_koi_pond), null, icon, sampleColor(icon), pond);
     }
 
     /** Null on devices without the mirroring receiver (or with it disabled), so no dead tile. */
@@ -232,7 +232,7 @@ final class AppLoader {
             return null;
         }
         Drawable icon = context.getDrawable(R.drawable.icon_cast);
-        return new AppInfo(CAST, "Cast", null, icon, sampleColor(icon), mirror);
+        return new AppInfo(CAST, context.getString(R.string.tile_cast), null, icon, sampleColor(icon), mirror);
     }
 
     private static AppInfo toApp(PackageManager pm, ActivityInfo ai) {

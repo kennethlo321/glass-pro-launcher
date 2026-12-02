@@ -45,23 +45,27 @@ final class SettingsMenus {
         open(null);
     }
 
-    /** returnTo: the submenu ("screensaver" / "hidden") being left, so its row comes back selected. */
+    /** returnTo: the submenu ("language" / "screensaver" / "hidden") being left, so its row comes back selected. */
     private void open(String returnTo) {
         int minutes = HomeButtonService.screensaverMinutes(activity);
         List<MenuItem> items = new ArrayList<>();
-        items.add(new MenuItem("System Settings", this::openFireSettings));
+        items.add(new MenuItem(activity.getString(R.string.menu_system_settings), this::openFireSettings));
         items.add(MenuItem.divider());
         int beforeShortcuts = items.size();
         addShortcuts(items);
         if (items.size() > beforeShortcuts) items.add(MenuItem.divider()); // no shortcuts: one line, not two
+        int languageRow = items.size();
+        items.add(new MenuItem(activity.getString(R.string.menu_language), Lang.name(activity), this::openLanguage));
         int screensaverRow = items.size();
-        items.add(new MenuItem("Screensaver  ›", minutes == 0 ? "Off" : "Koi pond after " + minutes + " min idle",
+        items.add(new MenuItem(activity.getString(R.string.menu_screensaver), minutes == 0
+                ? activity.getString(R.string.screensaver_off) : activity.getString(R.string.screensaver_idle, minutes),
                 this::openScreensaver));
         int hiddenRow = items.size();
-        items.add(new MenuItem("Hidden Apps  ›",
-                AppLoader.readList(activity, "hidden.txt").isEmpty() ? "None hidden" : "Show the apps you've hidden",
+        items.add(new MenuItem(activity.getString(R.string.menu_hidden_apps), activity.getString(
+                AppLoader.readList(activity, "hidden.txt").isEmpty() ? R.string.hidden_none : R.string.hidden_some),
                 this::openHiddenApps));
-        int select = returnTo == null ? -1 : returnTo.equals("hidden") ? hiddenRow : screensaverRow;
+        int select = returnTo == null ? -1 : returnTo.equals("hidden") ? hiddenRow
+                : returnTo.equals("language") ? languageRow : screensaverRow;
         host.showSettingsMenu(items, null, select);
     }
 
@@ -103,28 +107,51 @@ final class SettingsMenus {
         }
     }
 
+    // ---------------------------------------------------------------- Language ›
+
+    /** Glass's languages, each in its own name (✓ on the current one). Picking one redraws the home screen in it. */
+    private void openLanguage() {
+        String current = Lang.get(activity);
+        List<MenuItem> items = new ArrayList<>();
+        items.add(MenuItem.caption(activity.getString(R.string.language_caption)));
+        items.add(MenuItem.divider());
+        int selected = -1;
+        for (String[] language : Lang.LANGUAGES) {
+            boolean on = language[0].equals(current);
+            if (on) selected = items.size();
+            items.add(MenuItem.option(language[1], on, () -> {
+                if (on) return;
+                Lang.set(activity, language[0]);
+                activity.recreate(); // every view, menu and tile name again, in the new language
+            }));
+        }
+        host.showSettingsMenu(items, () -> open("language"), selected);
+    }
+
     // ---------------------------------------------------------------- Screensaver ›
 
     /** The idle time (✓ on the current one) and a preview. */
     private void openScreensaver() {
         int current = HomeButtonService.screensaverMinutes(activity);
         List<MenuItem> items = new ArrayList<>();
-        items.add(MenuItem.caption("Screensaver"));
+        items.add(MenuItem.caption(activity.getString(R.string.screensaver_caption)));
         items.add(MenuItem.divider());
         int selected = -1;
         for (int minutes : SCREENSAVER_MINUTES) {
-            String label = minutes == 0 ? "Off" : "After " + minutes + " min";
+            String label = minutes == 0 ? activity.getString(R.string.screensaver_off)
+                    : activity.getString(R.string.screensaver_after, minutes);
             if (minutes == current) selected = items.size(); // start on the current choice
             items.add(MenuItem.option(label, minutes == current, () -> setScreensaver(minutes)));
         }
         items.add(MenuItem.divider());
-        items.add(new MenuItem("▶  Preview now", () -> ScreensaverActivity.start(activity)));
+        items.add(new MenuItem(activity.getString(R.string.screensaver_preview), () -> ScreensaverActivity.start(activity)));
         host.showSettingsMenu(items, () -> open("screensaver"), selected);
     }
 
     private void setScreensaver(int minutes) {
         HomeButtonService.setScreensaverMinutes(activity, minutes);
-        host.notice(minutes == 0 ? "✓  Screensaver off" : "✓  Koi pond after " + minutes + " min idle");
+        host.notice(minutes == 0 ? activity.getString(R.string.notice_screensaver_off)
+                : activity.getString(R.string.notice_screensaver_on, minutes));
     }
 
     // ---------------------------------------------------------------- Hidden Apps ›
@@ -140,12 +167,12 @@ final class SettingsMenus {
         int pages = Math.max(1, (hiddenList.size() + HIDDEN_PAGE_SIZE - 1) / HIDDEN_PAGE_SIZE);
         final int page = Math.max(0, Math.min(requestedPage, pages - 1));
         List<MenuItem> items = new ArrayList<>();
-        items.add(MenuItem.caption("Hidden Apps · OK shows it again" + (pages > 1 ? " · " + (page + 1) + "/" + pages : "")));
+        items.add(MenuItem.caption(activity.getString(R.string.hidden_caption) + (pages > 1 ? " · " + (page + 1) + "/" + pages : "")));
         items.add(MenuItem.divider());
         int prevRow = -1, nextRow = -1;
         if (hiddenList.isEmpty()) {
             // A menu needs at least one selectable row (OK on an empty selection would crash)
-            items.add(new MenuItem("Nothing hidden  ·  OK to go back", () -> open("hidden")));
+            items.add(new MenuItem(activity.getString(R.string.hidden_empty), () -> open("hidden")));
         } else {
             int from = page * HIDDEN_PAGE_SIZE, to = Math.min(from + HIDDEN_PAGE_SIZE, hiddenList.size());
             for (AppInfo hiddenApp : hiddenList.subList(from, to)) {
@@ -155,11 +182,11 @@ final class SettingsMenus {
                 items.add(MenuItem.divider());
                 if (page > 0) {
                     prevRow = items.size();
-                    items.add(new MenuItem("‹  Previous page", () -> showHiddenApps(page - 1, -1)));
+                    items.add(new MenuItem(activity.getString(R.string.page_previous), () -> showHiddenApps(page - 1, -1)));
                 }
                 if (page < pages - 1) {
                     nextRow = items.size();
-                    items.add(new MenuItem("Next page  ›", () -> showHiddenApps(page + 1, 1)));
+                    items.add(new MenuItem(activity.getString(R.string.page_next), () -> showHiddenApps(page + 1, 1)));
                 }
             }
         }

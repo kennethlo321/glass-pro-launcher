@@ -162,6 +162,12 @@ public class HomeActivity extends Activity {
 
     // ---------------------------------------------------------------- lifecycle
 
+    /** Glass's own language (Settings › Language), English unless another was picked. */
+    @Override
+    protected void attachBaseContext(Context base) {
+        super.attachBaseContext(Lang.wrap(base));
+    }
+
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
@@ -313,7 +319,7 @@ public class HomeActivity extends Activity {
 
     private void loadApps() {
         loadedConfigStamp = configStamp();
-        Context app = getApplicationContext();
+        Context app = Lang.wrap(getApplicationContext()); // tile names (Fire TV Home...) in Glass's language
         io.execute(() -> {
             AppLoader.Result result = AppLoader.load(app);
             main.post(() -> onAppsLoaded(result));
@@ -493,13 +499,13 @@ public class HomeActivity extends Activity {
         AppInfo app = focusedApp();
         if (app == null) return;
         AppLoader.hide(this, app.packageName);
-        notice("✓  " + app.label + " hidden · Settings › Hidden Apps shows it again");
+        notice(getString(R.string.notice_hidden, app.label));
         loadApps(); // focus stays on the same position, now the next tile
     }
 
     /** The "Fire TV Home" tile: Amazon's home until the next Home press. */
     private void openFireHome() {
-        if (!HomeButtonService.visitFireHome(this)) notice("Fire TV Home isn't available on this device");
+        if (!HomeButtonService.visitFireHome(this)) notice(getString(R.string.notice_fire_home_missing));
     }
 
     /** Menu (☰): Now Playing pauses/resumes, Settings opens its menu, a tile gets App Info / Move / Hide / More ›. */
@@ -519,23 +525,23 @@ public class HomeActivity extends Activity {
         List<MenuItem> items = new ArrayList<>();
         items.add(MenuItem.caption(app.label)); // which app this menu is for
         if (app.packageName.equals(AppLoader.FIRE_HOME)) {
-            items.add(new MenuItem("Opens Amazon's home  ·  Home returns here", null));
+            items.add(new MenuItem(getString(R.string.fire_home_info), null));
         }
         if (app.packageName.equals(AppLoader.CAST)) {
-            items.add(new MenuItem("Mirror a phone or laptop to this TV", null));
+            items.add(new MenuItem(getString(R.string.cast_info), null));
             Intent airplay = AppLoader.airplayIntent(this);
             if (airplay != null) {
                 items.add(MenuItem.divider());
-                items.add(new MenuItem("AirPlay receiver (iPhone)", () -> launch(airplay)));
+                items.add(new MenuItem(getString(R.string.cast_airplay), () -> launch(airplay)));
             }
         }
         items.add(MenuItem.divider());
         // Glass's own shortcut tiles aren't real apps, so they have no info page
-        if (!AppLoader.isShortcut(app.packageName)) items.add(new MenuItem("App Info", this::openAppInfo));
-        items.add(new MenuItem("Move", this::startMove));
-        items.add(new MenuItem("Hide", this::hideFocused));
+        if (!AppLoader.isShortcut(app.packageName)) items.add(new MenuItem(getString(R.string.menu_app_info), this::openAppInfo));
+        items.add(new MenuItem(getString(R.string.menu_move), this::startMove));
+        items.add(new MenuItem(getString(R.string.menu_hide), this::hideFocused));
         int moreRow = items.size();
-        items.add(new MenuItem("More  ›", () -> customizeMenus.openMore(app)));
+        items.add(new MenuItem(getString(R.string.menu_more), () -> customizeMenus.openMore(app)));
         openMenu(focusedTileView(), items);
         if (selectMore) {
             menuIdx = moreRow;
@@ -569,7 +575,7 @@ public class HomeActivity extends Activity {
         try {
             startActivity(intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK));
         } catch (ActivityNotFoundException | SecurityException e) {
-            notice("Can't open that here");
+            notice(getString(R.string.notice_cant_open));
         }
     }
 
@@ -891,7 +897,7 @@ public class HomeActivity extends Activity {
         gridIdx = moveGridIdxBefore;
         endMove();
         showOrder();
-        notice("✕  Move cancelled · order unchanged");
+        notice(getString(R.string.notice_move_cancelled));
     }
 
     private void endMove() {
@@ -908,10 +914,9 @@ public class HomeActivity extends Activity {
      */
     private String moveHintText() {
         AppInfo app = focusedApp();
-        String where = zone == DOCK ? "Down: into the grid   ·   "
-                : zone == GRID && gridIdx < COLUMNS ? "Up: into the dock   ·   " : "";
-        return "Moving " + (app != null ? app.label : "app") + "   ·   " + where
-                + "Arrows: move   ·   OK: place   ·   Back: cancel";
+        String where = zone == DOCK ? getString(R.string.move_hint_down)
+                : zone == GRID && gridIdx < COLUMNS ? getString(R.string.move_hint_up) : "";
+        return getString(R.string.move_hint, app != null ? app.label : getString(R.string.move_hint_app), where);
     }
     private boolean noticeShowing;
     private final Runnable endNotice = () -> {
@@ -1046,8 +1051,9 @@ public class HomeActivity extends Activity {
         // Name any app a full-dock swap pushed out, so it doesn't just vanish from the dock
         List<CharSequence> pushed = new ArrayList<>();
         for (AppInfo before : moveDockBefore) if (!dockApps.contains(before)) pushed.add(before.label);
-        String extra = pushed.isEmpty() ? " · order saved" : " · " + TextUtils.join(", ", pushed) + " moved to the grid";
-        notice("✓  " + (app != null ? app.label + " placed" : "Placed") + extra);
+        String extra = pushed.isEmpty() ? getString(R.string.placed_order_saved)
+                : getString(R.string.placed_moved_to_grid, TextUtils.join(", ", pushed));
+        notice(app != null ? getString(R.string.notice_placed, app.label, extra) : getString(R.string.notice_placed_no_app, extra));
     }
 
     // ---------------------------------------------------------------- now playing
@@ -1148,14 +1154,14 @@ public class HomeActivity extends Activity {
             mediaArt.setAlpha(0.85f);
             mediaPaused.setVisibility(View.GONE);
             CharSequence app = musicAppLabel();
-            mediaText.setText(app != null ? "Open " + app + "  ›" : "Nothing playing");
+            mediaText.setText(app != null ? getString(R.string.media_open, app) : getString(R.string.media_nothing));
             mediaText.setAlpha(1f);
             updateHintBar();
             return;
         }
         PlaybackState now = media.getPlaybackState();
         boolean isPlaying = now != null && now.getState() == PlaybackState.STATE_PLAYING;
-        mediaText.setText(mediaLabel(isPlaying ? "" : "Paused" + SEPARATOR, title,
+        mediaText.setText(mediaLabel(isPlaying ? "" : getString(R.string.media_paused) + SEPARATOR, title,
                 meta.getText(MediaMetadata.METADATA_KEY_ARTIST)));
 
         Bitmap art = meta.getBitmap(MediaMetadata.METADATA_KEY_ALBUM_ART);
@@ -1187,7 +1193,7 @@ public class HomeActivity extends Activity {
     private void toggleMedia() {
         PlaybackState state = media == null ? null : media.getPlaybackState();
         if (state == null || media.getMetadata() == null) {
-            notice("Nothing playing");
+            notice(getString(R.string.media_nothing));
         } else if (state.getState() == PlaybackState.STATE_PLAYING) {
             media.getTransportControls().pause();
         } else {
@@ -1211,7 +1217,7 @@ public class HomeActivity extends Activity {
             }
         }
         if (open == null) {
-            notice(pkg.equals(MUSIC_APP) ? "Spotify isn't installed and no app store was found" : "Can't open that app");
+            notice(getString(pkg.equals(MUSIC_APP) ? R.string.notice_no_spotify : R.string.notice_cant_open_app));
             return;
         }
         launch(open);
@@ -1225,8 +1231,8 @@ public class HomeActivity extends Activity {
 
     private void updateGreeting() {
         int hour = Calendar.getInstance().get(Calendar.HOUR_OF_DAY);
-        String text = hour < 5 ? "Good night" : hour < 12 ? "Good morning" : hour < 18 ? "Good afternoon"
-                : hour < 22 ? "Good evening" : "Good night";
+        String text = getString(hour < 5 ? R.string.greeting_night : hour < 12 ? R.string.greeting_morning
+                : hour < 18 ? R.string.greeting_afternoon : hour < 22 ? R.string.greeting_evening : R.string.greeting_night);
         greeting.setText(text);
     }
 
@@ -1242,21 +1248,21 @@ public class HomeActivity extends Activity {
         String text;
         int icon = R.drawable.ic_wifi; // Wi-Fi and any other connection keep the Wi-Fi fan
         if (caps == null) {
-            text = "Offline";
+            text = getString(R.string.net_offline);
             icon = R.drawable.ic_wifi_off;
         } else if (caps.hasTransport(NetworkCapabilities.TRANSPORT_ETHERNET)) {
-            text = "Ethernet";
+            text = getString(R.string.net_ethernet);
             icon = R.drawable.ic_ethernet;
         } else if (caps.hasTransport(NetworkCapabilities.TRANSPORT_WIFI)) {
             WifiInfo info = wifiManager.getConnectionInfo();
             String ssid = info == null ? null : info.getSSID();
             if (ssid == null || ssid.equals(WifiManager.UNKNOWN_SSID) || ssid.isEmpty()) {
-                text = "Wi-Fi"; // name hidden: location permission or location mode is off
+                text = getString(R.string.net_wifi); // name hidden: location permission or location mode is off
             } else {
                 text = ssid.startsWith("\"") && ssid.endsWith("\"") ? ssid.substring(1, ssid.length() - 1) : ssid;
             }
         } else {
-            text = "Connected";
+            text = getString(R.string.net_connected);
         }
         if (!text.contentEquals(wifiName.getText())) wifiName.setText(text);
         if (icon != wifiIconRes) {

@@ -1,0 +1,88 @@
+<resources>
+    <!-- 繁體中文 (香港用字) -->
+    <string name="inputs">"輸入來源"</string>
+    <string name="settings">"設定"</string>
+    <string name="music">"音樂"</string>
+    <string name="no_inputs">"這部裝置沒有外接輸入來源"</string>
+
+    <string name="greeting_morning">"早晨"</string>
+    <string name="greeting_afternoon">"午安"</string>
+    <string name="greeting_evening">"晚上好"</string>
+    <string name="greeting_night">"晚安"</string>
+    <string name="net_offline">"離線"</string>
+    <string name="net_ethernet">"有線網絡"</string>
+    <string name="net_wifi">"Wi-Fi"</string>
+    <string name="net_connected">"已連線"</string>
+    <string name="media_open">"開啟 %s  ›"</string>
+    <string name="media_nothing">"沒有播放中的內容"</string>
+    <string name="media_paused">"已暫停"</string>
+    <string name="notice_no_spotify">"未安裝 Spotify，亦找不到應用程式商店"</string>
+    <string name="notice_cant_open_app">"無法開啟該應用程式"</string>
+    <string name="notice_cant_open">"無法在這裡開啟"</string>
+
+    <string name="tile_fire_home">"Fire TV 主頁"</string>
+    <string name="tile_koi_pond">"錦鯉池"</string>
+    <string name="tile_cast">"投放"</string>
+    <string name="live_tv">"直播電視"</string>
+    <string name="fire_home_info">"開啟 Amazon 主頁  ·  按 Home 返回這裡"</string>
+    <string name="notice_fire_home_missing">"這部裝置沒有 Fire TV 主頁"</string>
+    <string name="cast_info">"將手機或電腦畫面投放到這部電視"</string>
+    <string name="cast_airplay">"AirPlay 接收器（iPhone）"</string>
+
+    <string name="menu_app_info">"應用程式資訊"</string>
+    <string name="menu_move">"移動"</string>
+    <string name="menu_hide">"隱藏"</string>
+    <string name="menu_more">"更多  ›"</string>
+    <string name="menu_rename">"重新命名"</string>
+    <string name="menu_change_icon">"更換圖示  ›"</string>
+    <string name="menu_add_settings">"加入設定"</string>
+    <string name="menu_remove_settings">"從設定移除"</string>
+    <string name="notice_hidden">"✓  已隱藏 %s · 可在「設定 › 已隱藏的應用程式」重新顯示"</string>
+    <string name="notice_added_settings">"✓  已將 %s 加入設定選單"</string>
+    <string name="notice_removed_settings">"✓  已將 %s 從設定選單移除"</string>
+
+    <string name="move_hint">"正在移動 %1$s   ·   %2$s方向鍵：移動   ·   OK：放下   ·   返回：取消"</string>
+    <string name="move_hint_down">"下：移到格子   ·   "</string>
+    <string name="move_hint_up">"上：移到 Dock   ·   "</string>
+    <string name="move_hint_app">"應用程式"</string>
+    <string name="notice_move_cancelled">"✕  已取消移動 · 次序不變"</string>
+    <string name="notice_placed">"✓  已放好 %1$s%2$s"</string>
+    <string name="notice_placed_no_app">"✓  已放好%s"</string>
+    <string name="placed_order_saved">" · 次序已儲存"</string>
+    <string name="placed_moved_to_grid">" · %s 已移到格子"</string>
+
+    <string name="rename_title">"重新命名 %s"</string>
+    <string name="rename_save">"儲存"</string>
+    <string name="rename_original">"原本名稱"</string>
+    <string name="rename_cancel">"取消"</string>
+    <string name="notice_name_back">"✓  已還原原本名稱"</string>
+    <string name="notice_renamed">"✓  已改名為 %s"</string>
+
+    <string name="icon_caption">"%s 的圖示 · 來自「下載」"</string>
+    <string name="icon_original">"原本圖示"</string>
+    <string name="icon_none">"「下載」中沒有圖片"</string>
+    <string name="icon_none_detail">"PNG、JPG 或 WebP；闊圖會填滿整格"</string>
+    <string name="notice_storage_needed">"Glass 需要儲存空間權限才能讀取「下載」中的圖片"</string>
+    <string name="notice_icon_failed">"無法使用 %s 作為圖示"</string>
+    <string name="notice_new_icon">"✓  已更換 %s 的圖示"</string>
+    <string name="notice_icon_back">"✓  已還原 %s 的原本圖示"</string>
+
+    <string name="menu_system_settings">"系統設定"</string>
+    <string name="menu_screensaver">"螢幕保護  ›"</string>
+    <string name="menu_hidden_apps">"已隱藏的應用程式  ›"</string>
+    <string name="menu_language">"語言  ›"</string>
+    <string name="screensaver_caption">"螢幕保護"</string>
+    <string name="screensaver_off">"關閉"</string>
+    <string name="screensaver_idle">"閒置 %d 分鐘後顯示錦鯉池"</string>
+    <string name="screensaver_after">"%d 分鐘後"</string>
+    <string name="screensaver_preview">"▶  立即預覽"</string>
+    <string name="notice_screensaver_off">"✓  已關閉螢幕保護"</string>
+    <string name="notice_screensaver_on">"✓  閒置 %d 分鐘後顯示錦鯉池"</string>
+    <string name="hidden_none">"沒有隱藏的應用程式"</string>
+    <string name="hidden_some">"顯示你隱藏了的應用程式"</string>
+    <string name="hidden_caption">"已隱藏的應用程式 · 按 OK 重新顯示"</string>
+    <string name="hidden_empty">"沒有隱藏的應用程式  ·  按 OK 返回"</string>
+    <string name="language_caption">"語言"</string>
+    <string name="page_previous">"‹  上一頁"</string>
+    <string name="page_next">"下一頁  ›"</string>
+</resources>

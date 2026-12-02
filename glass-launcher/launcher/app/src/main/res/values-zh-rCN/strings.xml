@@ -1,0 +1,88 @@
+<resources>
+    <!-- 简体中文 -->
+    <string name="inputs">"输入源"</string>
+    <string name="settings">"设置"</string>
+    <string name="music">"音乐"</string>
+    <string name="no_inputs">"此设备没有外接输入源"</string>
+
+    <string name="greeting_morning">"早上好"</string>
+    <string name="greeting_afternoon">"下午好"</string>
+    <string name="greeting_evening">"晚上好"</string>
+    <string name="greeting_night">"晚安"</string>
+    <string name="net_offline">"离线"</string>
+    <string name="net_ethernet">"有线网络"</string>
+    <string name="net_wifi">"Wi-Fi"</string>
+    <string name="net_connected">"已连接"</string>
+    <string name="media_open">"打开 %s  ›"</string>
+    <string name="media_nothing">"没有正在播放的内容"</string>
+    <string name="media_paused">"已暂停"</string>
+    <string name="notice_no_spotify">"未安装 Spotify，也找不到应用商店"</string>
+    <string name="notice_cant_open_app">"无法打开该应用"</string>
+    <string name="notice_cant_open">"无法在这里打开"</string>
+
+    <string name="tile_fire_home">"Fire TV 主页"</string>
+    <string name="tile_koi_pond">"锦鲤池"</string>
+    <string name="tile_cast">"投屏"</string>
+    <string name="live_tv">"直播电视"</string>
+    <string name="fire_home_info">"打开 Amazon 主页  ·  按 Home 返回这里"</string>
+    <string name="notice_fire_home_missing">"此设备没有 Fire TV 主页"</string>
+    <string name="cast_info">"将手机或电脑画面投屏到这台电视"</string>
+    <string name="cast_airplay">"AirPlay 接收器（iPhone）"</string>
+
+    <string name="menu_app_info">"应用信息"</string>
+    <string name="menu_move">"移动"</string>
+    <string name="menu_hide">"隐藏"</string>
+    <string name="menu_more">"更多  ›"</string>
+    <string name="menu_rename">"重命名"</string>
+    <string name="menu_change_icon">"更换图标  ›"</string>
+    <string name="menu_add_settings">"添加到设置"</string>
+    <string name="menu_remove_settings">"从设置中移除"</string>
+    <string name="notice_hidden">"✓  已隐藏 %s · 可在“设置 › 已隐藏的应用”中重新显示"</string>
+    <string name="notice_added_settings">"✓  已将 %s 添加到设置菜单"</string>
+    <string name="notice_removed_settings">"✓  已将 %s 从设置菜单移除"</string>
+
+    <string name="move_hint">"正在移动 %1$s   ·   %2$s方向键：移动   ·   OK：放下   ·   返回：取消"</string>
+    <string name="move_hint_down">"下：移到网格   ·   "</string>
+    <string name="move_hint_up">"上：移到 Dock   ·   "</string>
+    <string name="move_hint_app">"应用"</string>
+    <string name="notice_move_cancelled">"✕  已取消移动 · 顺序不变"</string>
+    <string name="notice_placed">"✓  已放好 %1$s%2$s"</string>
+    <string name="notice_placed_no_app">"✓  已放好%s"</string>
+    <string name="placed_order_saved">" · 顺序已保存"</string>
+    <string name="placed_moved_to_grid">" · %s 已移到网格"</string>
+
+    <string name="rename_title">"重命名 %s"</string>
+    <string name="rename_save">"保存"</string>
+    <string name="rename_original">"原名称"</string>
+    <string name="rename_cancel">"取消"</string>
+    <string name="notice_name_back">"✓  已恢复原名称"</string>
+    <string name="notice_renamed">"✓  已重命名为 %s"</string>
+
+    <string name="icon_caption">"%s 的图标 · 来自“下载”"</string>
+    <string name="icon_original">"原图标"</string>
+    <string name="icon_none">"“下载”中没有图片"</string>
+    <string name="icon_none_detail">"PNG、JPG 或 WebP；宽图会填满整格"</string>
+    <string name="notice_storage_needed">"Glass 需要存储权限才能读取“下载”中的图片"</string>
+    <string name="notice_icon_failed">"无法将 %s 用作图标"</string>
+    <string name="notice_new_icon">"✓  已更换 %s 的图标"</string>
+    <string name="notice_icon_back">"✓  已恢复 %s 的原图标"</string>
+
+    <string name="menu_system_settings">"系统设置"</string>
+    <string name="menu_screensaver">"屏幕保护  ›"</string>
+    <string name="menu_hidden_apps">"已隐藏的应用  ›"</string>
+    <string name="menu_language">"语言  ›"</string>
+    <string name="screensaver_caption">"屏幕保护"</string>
+    <string name="screensaver_off">"关闭"</string>
+    <string name="screensaver_idle">"闲置 %d 分钟后显示锦鲤池"</string>
+    <string name="screensaver_after">"%d 分钟后"</string>
+    <string name="screensaver_preview">"▶  立即预览"</string>
+    <string name="notice_screensaver_off">"✓  已关闭屏幕保护"</string>
+    <string name="notice_screensaver_on">"✓  闲置 %d 分钟后显示锦鲤池"</string>
+    <string name="hidden_none">"没有隐藏的应用"</string>
+    <string name="hidden_some">"显示你隐藏的应用"</string>
+    <string name="hidden_caption">"已隐藏的应用 · 按 OK 重新显示"</string>
+    <string name="hidden_empty">"没有隐藏的应用  ·  按 OK 返回"</string>
+    <string name="language_caption">"语言"</string>
+    <string name="page_previous">"‹  上一页"</string>
+    <string name="page_next">"下一页  ›"</string>
+</resources>

@@ -66,12 +66,12 @@ final class CustomizeMenus {
         List<MenuItem> items = new ArrayList<>();
         items.add(MenuItem.caption(app.label));
         items.add(MenuItem.divider());
-        items.add(new MenuItem("Rename", () -> rename(app)));
+        items.add(new MenuItem(activity.getString(R.string.menu_rename), () -> rename(app)));
         int iconRow = items.size();
-        items.add(new MenuItem("Change Icon  ›", () -> pickIcon(app, iconRow)));
+        items.add(new MenuItem(activity.getString(R.string.menu_change_icon), () -> pickIcon(app, iconRow)));
         if (!AppLoader.isShortcut(app.packageName)) { // Glass's own tiles can't be opened from Settings
             boolean listed = Custom.isShortcut(activity, app.packageName);
-            items.add(new MenuItem(listed ? "Remove from Settings" : "Add to Settings",
+            items.add(new MenuItem(activity.getString(listed ? R.string.menu_remove_settings : R.string.menu_add_settings),
                     () -> setShortcut(app, !listed)));
         }
         host.showTileMenu(items, host::reopenTileMenu, selectRow);
@@ -81,8 +81,7 @@ final class CustomizeMenus {
 
     private void setShortcut(AppInfo app, boolean on) {
         Custom.setShortcut(activity, app.packageName, on);
-        host.notice(on ? "✓  " + app.label + " added to the Settings menu"
-                : "✓  " + app.label + " removed from the Settings menu");
+        host.notice(activity.getString(on ? R.string.notice_added_settings : R.string.notice_removed_settings, app.label));
     }
 
     // ---------------------------------------------------------------- Rename…
@@ -100,11 +99,11 @@ final class CustomizeMenus {
         box.addView(input);
 
         AlertDialog dialog = new AlertDialog.Builder(activity, android.R.style.Theme_DeviceDefault_Dialog_Alert)
-                .setTitle("Rename " + app.label)
+                .setTitle(activity.getString(R.string.rename_title, app.label))
                 .setView(box)
-                .setPositiveButton("Save", (d, w) -> saveName(app, input.getText().toString()))
-                .setNeutralButton("Original name", (d, w) -> saveName(app, null))
-                .setNegativeButton("Cancel", null)
+                .setPositiveButton(R.string.rename_save, (d, w) -> saveName(app, input.getText().toString()))
+                .setNeutralButton(R.string.rename_original, (d, w) -> saveName(app, null))
+                .setNegativeButton(R.string.rename_cancel, null)
                 .create();
         input.setOnEditorActionListener((v, actionId, event) -> {
             if (actionId != EditorInfo.IME_ACTION_DONE) return false;
@@ -121,7 +120,8 @@ final class CustomizeMenus {
         Custom.setName(activity, app.packageName, name);
         host.reloadApps();
         String shown = name == null ? "" : name.trim();
-        host.notice(shown.isEmpty() ? "✓  Original name back" : "✓  Renamed to " + shown);
+        host.notice(shown.isEmpty() ? activity.getString(R.string.notice_name_back)
+                : activity.getString(R.string.notice_renamed, shown));
     }
 
     // ---------------------------------------------------------------- Change icon ›
@@ -142,7 +142,7 @@ final class CustomizeMenus {
         if (granted) {
             loadPictures();
         } else {
-            host.notice("Glass needs storage permission to read pictures in Downloads");
+            host.notice(activity.getString(R.string.notice_storage_needed));
         }
     }
 
@@ -172,12 +172,13 @@ final class CustomizeMenus {
     private void showPage(AppInfo app, int page, int pages, List<File> shown, List<Bitmap> thumbs, int focusNav) {
         boolean custom = Custom.hasIcon(activity, app.packageName);
         List<MenuItem> items = new ArrayList<>();
-        items.add(MenuItem.caption("Icon for " + app.label + " · from Downloads" + (pages > 1 ? " · " + (page + 1) + "/" + pages : "")));
+        items.add(MenuItem.caption(activity.getString(R.string.icon_caption, app.label) + (pages > 1
+                ? " · " + (page + 1) + "/" + pages : "")));
         items.add(MenuItem.divider());
-        items.add(MenuItem.option("Original icon", !custom, () -> resetIcon(app)));
+        items.add(MenuItem.option(activity.getString(R.string.icon_original), !custom, () -> resetIcon(app)));
         items.add(MenuItem.divider());
         if (shown.isEmpty()) {
-            items.add(new MenuItem("No pictures in Downloads", "PNG, JPG or WebP; wide ones fill the tile", null));
+            items.add(new MenuItem(activity.getString(R.string.icon_none), activity.getString(R.string.icon_none_detail), null));
         }
         for (int i = 0; i < shown.size(); i++) {
             File picture = shown.get(i);
@@ -191,11 +192,11 @@ final class CustomizeMenus {
             items.add(MenuItem.divider());
             if (page > 0) {
                 prevRow = items.size();
-                items.add(new MenuItem("‹  Previous page", () -> showPage(page - 1, -1)));
+                items.add(new MenuItem(activity.getString(R.string.page_previous), () -> showPage(page - 1, -1)));
             }
             if (page < pages - 1) {
                 nextRow = items.size();
-                items.add(new MenuItem("Next page  ›", () -> showPage(page + 1, 1)));
+                items.add(new MenuItem(activity.getString(R.string.page_next), () -> showPage(page + 1, 1)));
             }
         }
         int nav = focusNav > 0 ? nextRow : focusNav < 0 ? prevRow : -1;
@@ -216,11 +217,11 @@ final class CustomizeMenus {
             }
         }, () -> {
             if (!ok[0]) {
-                host.notice("Couldn't use " + shortName(picture.getName()) + " as an icon");
+                host.notice(activity.getString(R.string.notice_icon_failed, shortName(picture.getName())));
                 return;
             }
             host.reloadApps();
-            host.notice("✓  New icon for " + app.label);
+            host.notice(activity.getString(R.string.notice_new_icon, app.label));
         });
     }
 
@@ -228,6 +229,6 @@ final class CustomizeMenus {
         if (!Custom.hasIcon(activity, app.packageName)) return;
         Custom.clearIcon(activity, app.packageName);
         host.reloadApps();
-        host.notice("✓  Original icon back for " + app.label);
+        host.notice(activity.getString(R.string.notice_icon_back, app.label));
     }
 }

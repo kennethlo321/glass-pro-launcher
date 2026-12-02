@@ -1,0 +1,88 @@
+<resources>
+    <!-- 한국어 -->
+    <string name="inputs">"입력"</string>
+    <string name="settings">"설정"</string>
+    <string name="music">"음악"</string>
+    <string name="no_inputs">"이 기기에는 외부 입력이 없습니다"</string>
+
+    <string name="greeting_morning">"좋은 아침입니다"</string>
+    <string name="greeting_afternoon">"좋은 오후입니다"</string>
+    <string name="greeting_evening">"좋은 저녁입니다"</string>
+    <string name="greeting_night">"좋은 밤 되세요"</string>
+    <string name="net_offline">"오프라인"</string>
+    <string name="net_ethernet">"유선 LAN"</string>
+    <string name="net_wifi">"Wi-Fi"</string>
+    <string name="net_connected">"연결됨"</string>
+    <string name="media_open">"%s 열기  ›"</string>
+    <string name="media_nothing">"재생 중인 항목 없음"</string>
+    <string name="media_paused">"일시정지됨"</string>
+    <string name="notice_no_spotify">"Spotify가 설치되어 있지 않고 앱 스토어도 찾을 수 없습니다"</string>
+    <string name="notice_cant_open_app">"해당 앱을 열 수 없습니다"</string>
+    <string name="notice_cant_open">"여기서는 열 수 없습니다"</string>
+
+    <string name="tile_fire_home">"Fire TV 홈"</string>
+    <string name="tile_koi_pond">"잉어 연못"</string>
+    <string name="tile_cast">"캐스트"</string>
+    <string name="live_tv">"실시간 TV"</string>
+    <string name="fire_home_info">"Amazon 홈 열기  ·  Home을 누르면 여기로 돌아옴"</string>
+    <string name="notice_fire_home_missing">"이 기기에서는 Fire TV 홈을 사용할 수 없습니다"</string>
+    <string name="cast_info">"휴대폰이나 노트북 화면을 이 TV에 미러링"</string>
+    <string name="cast_airplay">"AirPlay 수신기(iPhone)"</string>
+
+    <string name="menu_app_info">"앱 정보"</string>
+    <string name="menu_move">"이동"</string>
+    <string name="menu_hide">"숨기기"</string>
+    <string name="menu_more">"더보기  ›"</string>
+    <string name="menu_rename">"이름 바꾸기"</string>
+    <string name="menu_change_icon">"아이콘 변경  ›"</string>
+    <string name="menu_add_settings">"설정에 추가"</string>
+    <string name="menu_remove_settings">"설정에서 제거"</string>
+    <string name="notice_hidden">"✓  %s 숨김 · 설정 › 숨긴 앱에서 다시 표시"</string>
+    <string name="notice_added_settings">"✓  %s 설정 메뉴에 추가됨"</string>
+    <string name="notice_removed_settings">"✓  %s 설정 메뉴에서 제거됨"</string>
+
+    <string name="move_hint">"%1$s 이동 중   ·   %2$s화살표: 이동   ·   OK: 놓기   ·   뒤로: 취소"</string>
+    <string name="move_hint_down">"아래: 그리드로   ·   "</string>
+    <string name="move_hint_up">"위: 독으로   ·   "</string>
+    <string name="move_hint_app">"앱"</string>
+    <string name="notice_move_cancelled">"✕  이동 취소됨 · 순서 변경 없음"</string>
+    <string name="notice_placed">"✓  %1$s 배치됨%2$s"</string>
+    <string name="notice_placed_no_app">"✓  배치됨%s"</string>
+    <string name="placed_order_saved">" · 순서 저장됨"</string>
+    <string name="placed_moved_to_grid">" · %s 그리드로 이동됨"</string>
+
+    <string name="rename_title">"%s 이름 바꾸기"</string>
+    <string name="rename_save">"저장"</string>
+    <string name="rename_original">"원래 이름"</string>
+    <string name="rename_cancel">"취소"</string>
+    <string name="notice_name_back">"✓  원래 이름으로 복원됨"</string>
+    <string name="notice_renamed">"✓  이름 변경됨: %s"</string>
+
+    <string name="icon_caption">"%s 아이콘 · 다운로드에서"</string>
+    <string name="icon_original">"원래 아이콘"</string>
+    <string name="icon_none">"다운로드에 사진이 없습니다"</string>
+    <string name="icon_none_detail">"PNG, JPG 또는 WebP · 가로로 긴 사진은 타일을 가득 채움"</string>
+    <string name="notice_storage_needed">"다운로드의 사진을 읽으려면 Glass에 저장소 권한이 필요합니다"</string>
+    <string name="notice_icon_failed">"%s 파일을 아이콘으로 사용할 수 없습니다"</string>
+    <string name="notice_new_icon">"✓  %s 아이콘 변경됨"</string>
+    <string name="notice_icon_back">"✓  %s 원래 아이콘으로 복원됨"</string>
+
+    <string name="menu_system_settings">"시스템 설정"</string>
+    <string name="menu_screensaver">"화면 보호기  ›"</string>
+    <string name="menu_hidden_apps">"숨긴 앱  ›"</string>
+    <string name="menu_language">"언어  ›"</string>
+    <string name="screensaver_caption">"화면 보호기"</string>
+    <string name="screensaver_off">"끄기"</string>
+    <string name="screensaver_idle">"%d분 동안 사용하지 않으면 잉어 연못 표시"</string>
+    <string name="screensaver_after">"%d분 후"</string>
+    <string name="screensaver_preview">"▶  지금 미리보기"</string>
+    <string name="notice_screensaver_off">"✓  화면 보호기 꺼짐"</string>
+    <string name="notice_screensaver_on">"✓  %d분 동안 사용하지 않으면 잉어 연못 표시"</string>
+    <string name="hidden_none">"숨긴 앱 없음"</string>
+    <string name="hidden_some">"숨긴 앱 보기"</string>
+    <string name="hidden_caption">"숨긴 앱 · OK를 누르면 다시 표시"</string>
+    <string name="hidden_empty">"숨긴 앱 없음  ·  OK를 누르면 돌아가기"</string>
+    <string name="language_caption">"언어"</string>
+    <string name="page_previous">"‹  이전 페이지"</string>
+    <string name="page_next">"다음 페이지  ›"</string>
+</resources>

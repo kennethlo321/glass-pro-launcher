@@ -1,0 +1,88 @@
+<resources>
+    <!-- 日本語 -->
+    <string name="inputs">"入力"</string>
+    <string name="settings">"設定"</string>
+    <string name="music">"音楽"</string>
+    <string name="no_inputs">"このデバイスには外部入力がありません"</string>
+
+    <string name="greeting_morning">"おはようございます"</string>
+    <string name="greeting_afternoon">"こんにちは"</string>
+    <string name="greeting_evening">"こんばんは"</string>
+    <string name="greeting_night">"おやすみなさい"</string>
+    <string name="net_offline">"オフライン"</string>
+    <string name="net_ethernet">"有線 LAN"</string>
+    <string name="net_wifi">"Wi-Fi"</string>
+    <string name="net_connected">"接続済み"</string>
+    <string name="media_open">"%s を開く  ›"</string>
+    <string name="media_nothing">"再生中のコンテンツはありません"</string>
+    <string name="media_paused">"一時停止中"</string>
+    <string name="notice_no_spotify">"Spotify がインストールされておらず、アプリストアも見つかりません"</string>
+    <string name="notice_cant_open_app">"そのアプリを開けません"</string>
+    <string name="notice_cant_open">"ここでは開けません"</string>
+
+    <string name="tile_fire_home">"Fire TV ホーム"</string>
+    <string name="tile_koi_pond">"鯉の池"</string>
+    <string name="tile_cast">"キャスト"</string>
+    <string name="live_tv">"ライブ TV"</string>
+    <string name="fire_home_info">"Amazon のホームを開く  ·  Home でここに戻る"</string>
+    <string name="notice_fire_home_missing">"このデバイスでは Fire TV ホームを使用できません"</string>
+    <string name="cast_info">"スマホやパソコンの画面をこのテレビにミラーリング"</string>
+    <string name="cast_airplay">"AirPlay レシーバー（iPhone）"</string>
+
+    <string name="menu_app_info">"アプリ情報"</string>
+    <string name="menu_move">"移動"</string>
+    <string name="menu_hide">"非表示"</string>
+    <string name="menu_more">"その他  ›"</string>
+    <string name="menu_rename">"名前を変更"</string>
+    <string name="menu_change_icon">"アイコンを変更  ›"</string>
+    <string name="menu_add_settings">"設定に追加"</string>
+    <string name="menu_remove_settings">"設定から削除"</string>
+    <string name="notice_hidden">"✓  %s を非表示にしました · 設定 › 非表示のアプリで再表示"</string>
+    <string name="notice_added_settings">"✓  %s を設定メニューに追加しました"</string>
+    <string name="notice_removed_settings">"✓  %s を設定メニューから削除しました"</string>
+
+    <string name="move_hint">"%1$s を移動中   ·   %2$s矢印キー：移動   ·   OK：配置   ·   戻る：キャンセル"</string>
+    <string name="move_hint_down">"下：グリッドへ   ·   "</string>
+    <string name="move_hint_up">"上：ドックへ   ·   "</string>
+    <string name="move_hint_app">"アプリ"</string>
+    <string name="notice_move_cancelled">"✕  移動をキャンセル · 並び順は変更なし"</string>
+    <string name="notice_placed">"✓  %1$s を配置しました%2$s"</string>
+    <string name="notice_placed_no_app">"✓  配置しました%s"</string>
+    <string name="placed_order_saved">" · 並び順を保存しました"</string>
+    <string name="placed_moved_to_grid">" · %s をグリッドに移動しました"</string>
+
+    <string name="rename_title">"%s の名前を変更"</string>
+    <string name="rename_save">"保存"</string>
+    <string name="rename_original">"元の名前"</string>
+    <string name="rename_cancel">"キャンセル"</string>
+    <string name="notice_name_back">"✓  元の名前に戻しました"</string>
+    <string name="notice_renamed">"✓  名前を %s に変更しました"</string>
+
+    <string name="icon_caption">"%s のアイコン · ダウンロードから"</string>
+    <string name="icon_original">"元のアイコン"</string>
+    <string name="icon_none">"ダウンロードに画像がありません"</string>
+    <string name="icon_none_detail">"PNG、JPG、WebP · 横長の画像はタイル全体に表示"</string>
+    <string name="notice_storage_needed">"ダウンロードの画像を読み込むには、Glass にストレージの権限が必要です"</string>
+    <string name="notice_icon_failed">"%s をアイコンとして使用できません"</string>
+    <string name="notice_new_icon">"✓  %s のアイコンを変更しました"</string>
+    <string name="notice_icon_back">"✓  %s のアイコンを元に戻しました"</string>
+
+    <string name="menu_system_settings">"システム設定"</string>
+    <string name="menu_screensaver">"スクリーンセーバー  ›"</string>
+    <string name="menu_hidden_apps">"非表示のアプリ  ›"</string>
+    <string name="menu_language">"言語  ›"</string>
+    <string name="screensaver_caption">"スクリーンセーバー"</string>
+    <string name="screensaver_off">"オフ"</string>
+    <string name="screensaver_idle">"%d 分間操作がないと鯉の池を表示"</string>
+    <string name="screensaver_after">"%d 分後"</string>
+    <string name="screensaver_preview">"▶  今すぐプレビュー"</string>
+    <string name="notice_screensaver_off">"✓  スクリーンセーバーをオフにしました"</string>
+    <string name="notice_screensaver_on">"✓  %d 分間操作がないと鯉の池を表示"</string>
+    <string name="hidden_none">"非表示のアプリはありません"</string>
+    <string name="hidden_some">"非表示にしたアプリを表示"</string>
+    <string name="hidden_caption">"非表示のアプリ · OK で再表示"</string>
+    <string name="hidden_empty">"非表示のアプリはありません  ·  OK で戻る"</string>
+    <string name="language_caption">"言語"</string>
+    <string name="page_previous">"‹  前のページ"</string>
+    <string name="page_next">"次のページ  ›"</string>
+</resources>

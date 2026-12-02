@@ -5,6 +5,11 @@ What changed in each version. From 1.3.0 this is a personal fork: versions are b
 
 ## 2.0.0 · 2026-12-02
 
+### Added
+
+- **Languages:** Settings › **Language ›** (above Screensaver) switches Glass to 繁體中文, 简体中文, Français, 日本語 or
+  한국어. English is the default, whatever the TV's own language is. Apps' names stay as each app gives them.
+
 ### Changed
 
 - **A new app: Glass Pro Launcher, package `com.glassprolauncher`.** It installs next to the old Glass
