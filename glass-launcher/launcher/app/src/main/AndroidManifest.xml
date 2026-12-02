@@ -15,6 +15,9 @@
          (see HomeButtonService.ensureRunning); granted over adb by install.sh -->
     <!-- Tile menu › Change icon: pictures in the Downloads folder (asked for the first time it's used) -->
     <uses-permission android:name="android.permission.READ_EXTERNAL_STORAGE" />
+    <!-- The Bluetooth pill shows whether Bluetooth is on -->
+    <uses-permission android:name="android.permission.BLUETOOTH" android:maxSdkVersion="30" />
+    <uses-permission android:name="android.permission.BLUETOOTH_CONNECT" />
     <!-- Settings › ADB Shell and first-run setup: the short-lived VPN that carries Glass's own adb (adb/AdbVpnService) -->
     <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
     <uses-permission android:name="android.permission.WRITE_SECURE_SETTINGS"

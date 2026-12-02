@@ -77,7 +77,7 @@ final class CustomizeMenus {
         host.showTileMenu(items, host::reopenTileMenu, selectRow);
     }
 
-    // ---------------------------------------------------------------- Settings menu
+    // ---------------------------------------------------------------- Shortcuts pill
 
     private void setShortcut(AppInfo app, boolean on) {
         Custom.setShortcut(activity, app.packageName, on);

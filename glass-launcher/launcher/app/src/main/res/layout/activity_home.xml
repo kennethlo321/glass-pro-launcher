@@ -142,15 +142,22 @@
                     android:text="@string/music" />
             </LinearLayout>
 
-            <LinearLayout android:id="@+id/pillWifi" style="@style/Pill">
-                <ImageView android:id="@+id/wifiIcon" style="@style/PillIcon" android:src="@drawable/ic_wifi" />
-                <TextView android:id="@+id/wifiName" style="@style/PillText" android:text="Wi-Fi" />
-            </LinearLayout>
+            <!-- Icon-only pills, all the same 40dp circle and the same gap as Now Playing -->
+            <FrameLayout android:id="@+id/pillWifi" style="@style/IconPill">
+                <ImageView android:id="@+id/wifiIcon" style="@style/IconPillIcon" android:src="@drawable/ic_wifi" />
+            </FrameLayout>
 
-            <LinearLayout android:id="@+id/pillSettings" style="@style/Pill">
-                <ImageView style="@style/PillIcon" android:src="@drawable/ic_settings" />
-                <TextView style="@style/PillText" android:text="@string/settings" />
-            </LinearLayout>
+            <FrameLayout android:id="@+id/pillBluetooth" style="@style/IconPill">
+                <ImageView android:id="@+id/bluetoothIcon" style="@style/IconPillIcon" android:src="@drawable/ic_bluetooth" />
+            </FrameLayout>
+
+            <FrameLayout android:id="@+id/pillShortcuts" style="@style/IconPill">
+                <ImageView style="@style/IconPillIcon" android:src="@drawable/ic_shortcuts" />
+            </FrameLayout>
+
+            <FrameLayout android:id="@+id/pillSettings" style="@style/IconPill">
+                <ImageView style="@style/IconPillIcon" android:src="@drawable/ic_settings" />
+            </FrameLayout>
         </LinearLayout>
     </FrameLayout>
 

@@ -14,7 +14,7 @@
     <string name="notice_cant_open_app">"そのアプリを開けません"</string>
     <string name="notice_cant_open">"ここでは開けません"</string>
 
-    <string name="tile_original_home">"元のホーム"</string>
+    <string name="tile_original_home">"システムホーム"</string>
     <string name="tile_koi_pond">"鯉の池"</string>
     <string name="original_home_info">"テレビ本来のホーム画面を開く  ·  Home でここに戻る"</string>
     <string name="notice_original_home_missing">"このテレビには他のホーム画面がありません"</string>
@@ -25,11 +25,11 @@
     <string name="menu_more">"その他  ›"</string>
     <string name="menu_rename">"名前を変更"</string>
     <string name="menu_change_icon">"アイコンを変更  ›"</string>
-    <string name="menu_add_settings">"設定に追加"</string>
-    <string name="menu_remove_settings">"設定から削除"</string>
+    <string name="menu_add_settings">"ショートカットに追加"</string>
+    <string name="menu_remove_settings">"ショートカットから削除"</string>
     <string name="notice_hidden">"✓  %s を非表示にしました · 設定 › 非表示のアプリで再表示"</string>
-    <string name="notice_added_settings">"✓  %s を設定メニューに追加しました"</string>
-    <string name="notice_removed_settings">"✓  %s を設定メニューから削除しました"</string>
+    <string name="notice_added_settings">"✓  %s をショートカットに追加しました"</string>
+    <string name="notice_removed_settings">"✓  %s をショートカットから削除しました"</string>
 
     <string name="move_hint">"%1$s を移動中   ·   %2$s矢印キー：移動   ·   OK：配置   ·   戻る：キャンセル"</string>
     <string name="move_hint_down">"下：グリッドへ   ·   "</string>
@@ -58,6 +58,11 @@
     <string name="notice_icon_back">"✓  %s のアイコンを元に戻しました"</string>
 
     <string name="menu_system_settings">"システム設定"</string>
+    <string name="shortcuts_caption">"ショートカット"</string>
+    <string name="shortcuts_empty">"ショートカットはまだありません"</string>
+    <string name="shortcuts_empty_detail">"タイルでメニュー › その他 › ショートカットに追加"</string>
+    <string name="bluetooth_on">"Bluetooth オン"</string>
+    <string name="bluetooth_off">"Bluetooth オフ"</string>
     <string name="menu_screensaver">"スクリーンセーバー  ›"</string>
     <string name="menu_hidden_apps">"非表示のアプリ  ›"</string>
     <string name="menu_language">"言語  ›"</string>

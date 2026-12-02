@@ -26,7 +26,7 @@ import java.util.Map;
 /**
  * The user's own touches to tiles, kept in Glass's private files dir:
  * names.txt (package, tab, name), icons/&lt;package&gt;.png (a picture picked from Downloads,
- * already shrunk to tile size) and shortcuts.txt (apps listed in the Settings menu).
+ * already shrunk to tile size) and shortcuts.txt (apps listed under the Shortcuts pill).
  * Anything not set falls back to the app's own name and icon.
  */
 final class Custom {
@@ -34,7 +34,7 @@ final class Custom {
     private static final String NAMES = "names.txt";
     private static final String ICONS = "icons";
     private static final String SHORTCUTS = "shortcuts.txt";
-    /** The Settings menu's shortcuts until the user changes them (they used to be built in). */
+    /** The Shortcuts pill's apps until the user changes them (they used to be built in). */
     private static final List<String> DEFAULT_SHORTCUTS =
             Arrays.asList("com.clean.stickman", "app.landrop.landrop_flutter");
 
@@ -167,7 +167,7 @@ final class Custom {
         return new AppInfo(app.packageName, name != null ? name : app.label, banner, icon, glow, app.launchIntent);
     }
 
-    // ---------------------------------------------------------------- Settings menu shortcuts
+    // ---------------------------------------------------------------- Shortcuts pill
 
     static List<String> shortcuts(Context context) {
         File file = new File(context.getFilesDir(), SHORTCUTS);
@@ -178,7 +178,7 @@ final class Custom {
         return shortcuts(context).contains(pkg);
     }
 
-    /** Adds the app at the end of the Settings menu's shortcuts, or takes it out. */
+    /** Adds the app at the end of the Shortcuts pill's list, or takes it out. */
     static void setShortcut(Context context, String pkg, boolean on) {
         List<String> list = shortcuts(context);
         list.remove(pkg);

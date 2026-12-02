@@ -14,7 +14,7 @@
     <string name="notice_cant_open_app">"Impossible d'ouvrir cette app"</string>
     <string name="notice_cant_open">"Impossible d'ouvrir ceci ici"</string>
 
-    <string name="tile_original_home">"Accueil d'origine"</string>
+    <string name="tile_original_home">"Accueil système"</string>
     <string name="tile_koi_pond">"Étang aux koïs"</string>
     <string name="original_home_info">"Ouvre l'accueil d'origine du téléviseur  ·  Home pour revenir ici"</string>
     <string name="notice_original_home_missing">"Ce téléviseur n'a pas d'autre écran d'accueil"</string>
@@ -25,11 +25,11 @@
     <string name="menu_more">"Plus  ›"</string>
     <string name="menu_rename">"Renommer"</string>
     <string name="menu_change_icon">"Changer l'icône  ›"</string>
-    <string name="menu_add_settings">"Ajouter aux Paramètres"</string>
-    <string name="menu_remove_settings">"Retirer des Paramètres"</string>
+    <string name="menu_add_settings">"Ajouter aux raccourcis"</string>
+    <string name="menu_remove_settings">"Retirer des raccourcis"</string>
     <string name="notice_hidden">"✓  %s masquée · Paramètres › Apps masquées pour la réafficher"</string>
-    <string name="notice_added_settings">"✓  %s ajoutée au menu Paramètres"</string>
-    <string name="notice_removed_settings">"✓  %s retirée du menu Paramètres"</string>
+    <string name="notice_added_settings">"✓  %s ajoutée aux raccourcis"</string>
+    <string name="notice_removed_settings">"✓  %s retirée des raccourcis"</string>
 
     <string name="move_hint">"Déplacement de %1$s   ·   %2$sFlèches : déplacer   ·   OK : placer   ·   Retour : annuler"</string>
     <string name="move_hint_down">"Bas : vers la grille   ·   "</string>
@@ -58,6 +58,11 @@
     <string name="notice_icon_back">"✓  Icône d'origine rétablie pour %s"</string>
 
     <string name="menu_system_settings">"Paramètres système"</string>
+    <string name="shortcuts_caption">"Raccourcis"</string>
+    <string name="shortcuts_empty">"Aucun raccourci"</string>
+    <string name="shortcuts_empty_detail">"Sur une tuile : Menu › Plus › Ajouter aux raccourcis"</string>
+    <string name="bluetooth_on">"Bluetooth activé"</string>
+    <string name="bluetooth_off">"Bluetooth désactivé"</string>
     <string name="menu_screensaver">"Économiseur d'écran  ›"</string>
     <string name="menu_hidden_apps">"Apps masquées  ›"</string>
     <string name="menu_language">"Langue  ›"</string>

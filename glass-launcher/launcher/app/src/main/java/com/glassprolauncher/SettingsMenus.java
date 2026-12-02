@@ -11,8 +11,8 @@ import java.util.List;
 import java.util.Map;
 
 /**
- * The Settings pill's menus: the main list (Fire TV settings, the user's app shortcuts, Screensaver ›,
- * Hidden Apps ›) and its two submenus. HomeActivity draws the menu and handles its keys; this
+ * The Settings pill's menus (System Settings, Language ›, Screensaver ›, Hidden Apps ›, ADB Shell ›) and the
+ * Shortcuts pill's list. HomeActivity draws the menu and handles its keys; this
  * class only decides what's in it and what each row does.
  */
 final class SettingsMenus {
@@ -26,6 +26,8 @@ final class SettingsMenus {
         /** The grid / dock changed on disk (an app was unhidden): load them again. */
         void reloadApps();
         /** Glass's own adb, for ADB Shell ›. */
+        /** Shows items under the Shortcuts pill. */
+        void showShortcutsMenu(List<MenuItem> items);
         AdbShell adb();
     }
 
@@ -51,11 +53,8 @@ final class SettingsMenus {
     private void open(String returnTo) {
         int minutes = HomeButtonService.screensaverMinutes(activity);
         List<MenuItem> items = new ArrayList<>();
-        items.add(new MenuItem(activity.getString(R.string.menu_system_settings), this::openFireSettings));
+        items.add(new MenuItem(activity.getString(R.string.menu_system_settings), this::openSystemSettings));
         items.add(MenuItem.divider());
-        int beforeShortcuts = items.size();
-        addShortcuts(items);
-        if (items.size() > beforeShortcuts) items.add(MenuItem.divider()); // no shortcuts: one line, not two
         int languageRow = items.size();
         items.add(new MenuItem(activity.getString(R.string.menu_language), Lang.name(activity), this::openLanguage));
         int screensaverRow = items.size();
@@ -74,8 +73,21 @@ final class SettingsMenus {
         host.showSettingsMenu(items, null, select);
     }
 
+    /** The Shortcuts pill: the apps added with a tile's Menu › More › Add to Shortcuts, or how to add one. */
+    void openShortcuts() {
+        List<MenuItem> items = new ArrayList<>();
+        items.add(MenuItem.caption(activity.getString(R.string.shortcuts_caption)));
+        items.add(MenuItem.divider());
+        int before = items.size();
+        addShortcuts(items);
+        if (items.size() == before) {
+            items.add(new MenuItem(activity.getString(R.string.shortcuts_empty), activity.getString(R.string.shortcuts_empty_detail), () -> {}));
+        }
+        host.showShortcutsMenu(items);
+    }
+
     /**
-     * The apps added with a tile's Menu › Add to Settings menu (Custom.shortcuts), under their
+     * The apps added with a tile's Menu › More › Add to Shortcuts (Custom.shortcuts), under their
      * own or custom name. Uninstalled ones are left out but stay listed, so reinstalling brings them back.
      */
     private void addShortcuts(List<MenuItem> items) {
@@ -102,7 +114,7 @@ final class SettingsMenus {
      * Fire OS answers ACTION_SETTINGS with a stub that first sends Home and then opens Settings
      * inside the Amazon launcher, so open that Settings screen directly instead.
      */
-    private void openFireSettings() {
+    void openSystemSettings() {
         Intent fireSettings = new Intent().setClassName(
                 "com.amazon.tv.launcher", "com.amazon.tv.launcher.ui.MainSettingsActivity");
         try {

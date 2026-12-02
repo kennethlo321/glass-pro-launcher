@@ -15,6 +15,19 @@
         <item name="android:layout_marginEnd">8dp</item>
         <item name="android:alpha">0.85</item>
     </style>
+    <!-- A pill with only an icon: a 40dp circle (pill_bg's 20dp corners), icon in the middle -->
+    <style name="IconPill">
+        <item name="android:layout_width">40dp</item>
+        <item name="android:layout_height">40dp</item>
+        <item name="android:layout_marginStart">16dp</item>
+        <item name="android:background">@drawable/pill_bg</item>
+    </style>
+    <style name="IconPillIcon">
+        <item name="android:layout_width">20dp</item>
+        <item name="android:layout_height">20dp</item>
+        <item name="android:layout_gravity">center</item>
+        <item name="android:alpha">0.9</item>
+    </style>
     <style name="PillText">
         <item name="android:layout_width">wrap_content</item>
         <item name="android:layout_height">wrap_content</item>

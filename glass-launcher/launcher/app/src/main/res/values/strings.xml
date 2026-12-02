@@ -21,7 +21,7 @@
     <string name="notice_cant_open">"Can't open that here"</string>
 
     <!-- Glass's own tiles -->
-    <string name="tile_original_home">"Original Home"</string>
+    <string name="tile_original_home">"System Home"</string>
     <string name="tile_koi_pond">"Koi Pond"</string>
     <string name="original_home_info">"Opens the TV's own home screen  ·  Home returns here"</string>
     <string name="notice_original_home_missing">"This TV has no other home screen"</string>
@@ -33,11 +33,11 @@
     <string name="menu_more">"More  ›"</string>
     <string name="menu_rename">"Rename"</string>
     <string name="menu_change_icon">"Change Icon  ›"</string>
-    <string name="menu_add_settings">"Add to Settings"</string>
-    <string name="menu_remove_settings">"Remove from Settings"</string>
+    <string name="menu_add_settings">"Add to Shortcuts"</string>
+    <string name="menu_remove_settings">"Remove from Shortcuts"</string>
     <string name="notice_hidden">"✓  %s hidden · Settings › Hidden Apps shows it again"</string>
-    <string name="notice_added_settings">"✓  %s added to the Settings menu"</string>
-    <string name="notice_removed_settings">"✓  %s removed from the Settings menu"</string>
+    <string name="notice_added_settings">"✓  %s added to Shortcuts"</string>
+    <string name="notice_removed_settings">"✓  %s removed from Shortcuts"</string>
 
     <!-- Move -->
     <string name="move_hint">"Moving %1$s   ·   %2$sArrows: move   ·   OK: place   ·   Back: cancel"</string>
@@ -70,6 +70,11 @@
 
     <!-- Settings menu -->
     <string name="menu_system_settings">"System Settings"</string>
+    <string name="shortcuts_caption">"Shortcuts"</string>
+    <string name="shortcuts_empty">"No shortcuts yet"</string>
+    <string name="shortcuts_empty_detail">"On a tile: Menu › More › Add to Shortcuts"</string>
+    <string name="bluetooth_on">"Bluetooth on"</string>
+    <string name="bluetooth_off">"Bluetooth off"</string>
     <string name="menu_screensaver">"Screensaver  ›"</string>
     <string name="menu_hidden_apps">"Hidden Apps  ›"</string>
     <string name="menu_language">"Language  ›"</string>

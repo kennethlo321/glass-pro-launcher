@@ -14,7 +14,7 @@
     <string name="notice_cant_open_app">"無法開啟該應用程式"</string>
     <string name="notice_cant_open">"無法在這裡開啟"</string>
 
-    <string name="tile_original_home">"原本主頁"</string>
+    <string name="tile_original_home">"系統主頁"</string>
     <string name="tile_koi_pond">"錦鯉池"</string>
     <string name="original_home_info">"開啟電視原本的主頁  ·  按 Home 返回這裡"</string>
     <string name="notice_original_home_missing">"這部電視沒有其他主頁"</string>
@@ -25,11 +25,11 @@
     <string name="menu_more">"更多  ›"</string>
     <string name="menu_rename">"重新命名"</string>
     <string name="menu_change_icon">"更換圖示  ›"</string>
-    <string name="menu_add_settings">"加入設定"</string>
-    <string name="menu_remove_settings">"從設定移除"</string>
+    <string name="menu_add_settings">"加入捷徑"</string>
+    <string name="menu_remove_settings">"從捷徑移除"</string>
     <string name="notice_hidden">"✓  已隱藏 %s · 可在「設定 › 已隱藏的應用程式」重新顯示"</string>
-    <string name="notice_added_settings">"✓  已將 %s 加入設定選單"</string>
-    <string name="notice_removed_settings">"✓  已將 %s 從設定選單移除"</string>
+    <string name="notice_added_settings">"✓  已將 %s 加入捷徑"</string>
+    <string name="notice_removed_settings">"✓  已將 %s 從捷徑移除"</string>
 
     <string name="move_hint">"正在移動 %1$s   ·   %2$s方向鍵：移動   ·   OK：放下   ·   返回：取消"</string>
     <string name="move_hint_down">"下：移到格子   ·   "</string>
@@ -58,6 +58,11 @@
     <string name="notice_icon_back">"✓  已還原 %s 的原本圖示"</string>
 
     <string name="menu_system_settings">"系統設定"</string>
+    <string name="shortcuts_caption">"捷徑"</string>
+    <string name="shortcuts_empty">"未有捷徑"</string>
+    <string name="shortcuts_empty_detail">"在 App 上按選單 › 更多 › 加入捷徑"</string>
+    <string name="bluetooth_on">"藍牙已開啟"</string>
+    <string name="bluetooth_off">"藍牙已關閉"</string>
     <string name="menu_screensaver">"螢幕保護  ›"</string>
     <string name="menu_hidden_apps">"已隱藏的應用程式  ›"</string>
     <string name="menu_language">"語言  ›"</string>

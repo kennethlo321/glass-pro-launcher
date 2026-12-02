@@ -2,6 +2,7 @@ package com.glassprolauncher;
 
 import android.animation.ValueAnimator;
 import android.app.Activity;
+import android.bluetooth.BluetoothAdapter;
 import android.content.ActivityNotFoundException;
 import android.content.BroadcastReceiver;
 import android.content.ComponentName;
@@ -74,7 +75,7 @@ public class HomeActivity extends Activity {
 
     private static final int TOP = 0, DOCK = 1, GRID = 2;
     private static final int COLUMNS = 4;
-    private static final int PILL_MEDIA = 0, PILL_WIFI = 1, PILL_SETTINGS = 2;
+    private static final int PILL_MEDIA = 0, PILL_WIFI = 1, PILL_BLUETOOTH = 2, PILL_SHORTCUTS = 3, PILL_SETTINGS = 4;
     /** Opened by the Now Playing pill when nothing is playing. */
     private static final String MUSIC_APP = "com.spotify.tv.android";
     private static final int NEUTRAL_GLOW = 0xFF8E8E9E;
@@ -84,8 +85,8 @@ public class HomeActivity extends Activity {
     private GlassHighlight highlight;
     private View header;
     private TextClock clock;
-    private TextView dockTitle, wifiName, mediaText, moveHint;
-    private ImageView wifiIcon;
+    private TextView dockTitle, mediaText, moveHint;
+    private ImageView wifiIcon, bluetoothIcon;
     /** The network pill's icon now: ic_wifi, ic_ethernet or ic_wifi_off (0 before the first update). */
     private int wifiIconRes;
     private ImageView mediaArt, mediaPaused;
@@ -129,6 +130,7 @@ public class HomeActivity extends Activity {
         @Override public void notice(CharSequence text) { HomeActivity.this.notice(text); }
         @Override public void launch(Intent intent) { HomeActivity.this.launch(intent); }
         @Override public void reloadApps() { loadApps(); }
+        @Override public void showShortcutsMenu(List<MenuItem> items) { openMenu(pills[PILL_SHORTCUTS], items); }
         @Override public AdbShell adb() { return adbShell; }
     });
 
@@ -199,14 +201,15 @@ public class HomeActivity extends Activity {
         header = findViewById(R.id.header);
         clock = findViewById(R.id.clock);
         dockTitle = findViewById(R.id.dockTitle);
-        wifiName = findViewById(R.id.wifiName);
         wifiIcon = findViewById(R.id.wifiIcon);
+        bluetoothIcon = findViewById(R.id.bluetoothIcon);
         dockRow = findViewById(R.id.dockRow);
         grid = findViewById(R.id.grid);
         inputsMenu = findViewById(R.id.inputsMenu);
         wallpaper = findViewById(R.id.wallpaper);
         pillRow = findViewById(R.id.pills);
-        pills = new View[] {findViewById(R.id.pillMedia), findViewById(R.id.pillWifi), findViewById(R.id.pillSettings)};
+        pills = new View[] {findViewById(R.id.pillMedia), findViewById(R.id.pillWifi), findViewById(R.id.pillBluetooth),
+                findViewById(R.id.pillShortcuts), findViewById(R.id.pillSettings)};
         mediaText = findViewById(R.id.mediaText);
         // Fixed at the cap width: the pill no longer grows or shrinks with playing / paused / idle,
         // so its left edge (and the caption under it) stays put when Select is pressed
@@ -230,7 +233,7 @@ public class HomeActivity extends Activity {
         date.setFormat12Hour(datePattern);
         date.setFormat24Hour(datePattern);
         dockTitle.setTypeface(Fonts.outfit(this, 250));
-        for (View pill : pills) ((TextView) ((LinearLayout) pill).getChildAt(1)).setTypeface(Fonts.outfit(this, 400));
+        mediaText.setTypeface(Fonts.outfit(this, 400));
 
         glowDrawable = new GradientDrawable();
         glowDrawable.setGradientType(GradientDrawable.RADIAL_GRADIENT);
@@ -280,6 +283,8 @@ public class HomeActivity extends Activity {
         stopped = false;
         connectivity.registerDefaultNetworkCallback(networkCallback);
         updateWifi();
+        registerReceiver(bluetoothReceiver, new IntentFilter(BluetoothAdapter.ACTION_STATE_CHANGED));
+        updateBluetooth();
         loadWallpaper();
         startMedia();
         if (configStamp() != loadedConfigStamp) loadApps(); // dock.txt / hidden.txt edited
@@ -290,6 +295,7 @@ public class HomeActivity extends Activity {
         super.onStop();
         stopped = true;
         connectivity.unregisterNetworkCallback(networkCallback);
+        unregisterReceiver(bluetoothReceiver);
         stopMedia();
     }
 
@@ -502,6 +508,8 @@ public class HomeActivity extends Activity {
         if (zone == TOP) {
             if (topIdx == PILL_MEDIA) openMediaApp();
             else if (topIdx == PILL_WIFI) launch(new Intent(Settings.ACTION_WIFI_SETTINGS));
+            else if (topIdx == PILL_BLUETOOTH) openBluetoothSettings();
+            else if (topIdx == PILL_SHORTCUTS) settingsMenus.openShortcuts();
             else settingsMenus.open();
         } else {
             AppInfo app = focusedApp();
@@ -533,6 +541,7 @@ public class HomeActivity extends Activity {
     private void tileMenu(boolean selectMore) {
         if (zone == TOP) {
             if (topIdx == PILL_MEDIA) toggleMedia();
+            else if (topIdx == PILL_SHORTCUTS) settingsMenus.openShortcuts();
             else if (topIdx == PILL_SETTINGS) settingsMenus.open();
             return;
         }
@@ -1279,10 +1288,37 @@ public class HomeActivity extends Activity {
         } else {
             text = getString(R.string.net_connected);
         }
-        if (!text.contentEquals(wifiName.getText())) wifiName.setText(text);
+        pills[PILL_WIFI].setContentDescription(text); // icon only: the name is still there for TalkBack
         if (icon != wifiIconRes) {
             wifiIconRes = icon;
             wifiIcon.setImageResource(icon);
+        }
+    }
+
+    private final BroadcastReceiver bluetoothReceiver = new BroadcastReceiver() {
+        @Override public void onReceive(Context context, Intent intent) { updateBluetooth(); }
+    };
+
+    /** The Bluetooth pill: one icon while Bluetooth is on, a crossed-out one while it is off (or the TV has none). */
+    private void updateBluetooth() {
+        boolean on = false;
+        BluetoothAdapter adapter = BluetoothAdapter.getDefaultAdapter();
+        try {
+            on = adapter != null && adapter.isEnabled();
+        } catch (SecurityException e) {
+            on = true; // Android 12+ without BLUETOOTH_CONNECT (ADB Shell › Set up permissions gives it): can't tell
+        }
+        bluetoothIcon.setImageResource(on ? R.drawable.ic_bluetooth : R.drawable.ic_bluetooth_off);
+        bluetoothIcon.setAlpha(on ? 0.9f : 0.6f);
+        pills[PILL_BLUETOOTH].setContentDescription(getString(on ? R.string.bluetooth_on : R.string.bluetooth_off));
+    }
+
+    /** Bluetooth pill › Select: the TV's Bluetooth (remotes, headphones) page, else its main settings. */
+    private void openBluetoothSettings() {
+        try {
+            startActivity(new Intent(Settings.ACTION_BLUETOOTH_SETTINGS).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK));
+        } catch (ActivityNotFoundException | SecurityException e) {
+            settingsMenus.openSystemSettings();
         }
     }
 

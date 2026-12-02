@@ -23,12 +23,15 @@ What changed in each version. From 1.3.0 this is a personal fork: versions are b
   (`com.ivantrj.glasslauncher`) instead of over it, so the Home button service, Now Playing access and the other
   permissions have to be given to it once (see the README), and the old Glass uninstalled.
 - A tile's Menu (☰) is shorter: **App Info**, **Move**, **Hide** and **More ›**; **Rename**, **Change Icon ›** and
-  **Add to Settings** moved into **More ›**. Back in **More ›** returns to the tile's menu.
+  **Add to Shortcuts** moved into **More ›**. Back in **More ›** returns to the tile's menu.
 - The tile menu opens beside the tile when it fits neither under nor over it.
-- Settings: **FireTV Settings** is now **System Settings**, with a line above and below the app shortcuts.
+- Settings: **FireTV Settings** is now **System Settings**.
 - The greeting above the clock is gone, and the clock now sits level with the pills on the right.
-- The **Fire TV Home** tile is now **Original Home**: it opens the TV's own home screen on any Android TV (Amazon's
+- The **Fire TV Home** tile is now **System Home**: it opens the TV's own home screen on any Android TV (Amazon's
   on a Fire TV; Google TV or the maker's launcher elsewhere). Home brings Glass back.
+- **Top bar:** Now Playing, then four round icon-only buttons: network (Wi-Fi, Ethernet or offline), **Bluetooth**
+  (on / off; Select opens the TV's Bluetooth page), **Shortcuts** (⚡) and **Settings**. The apps added with a tile's
+  Menu › More › **Add to Shortcuts** (was Add to Settings) now live under Shortcuts instead of in the Settings menu.
 
 ### Removed
 

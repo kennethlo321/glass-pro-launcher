@@ -14,7 +14,7 @@
     <string name="notice_cant_open_app">"无法打开该应用"</string>
     <string name="notice_cant_open">"无法在这里打开"</string>
 
-    <string name="tile_original_home">"原本主页"</string>
+    <string name="tile_original_home">"系统主页"</string>
     <string name="tile_koi_pond">"锦鲤池"</string>
     <string name="original_home_info">"打开电视原本的主页  ·  按 Home 返回这里"</string>
     <string name="notice_original_home_missing">"这台电视没有其他主页"</string>
@@ -25,11 +25,11 @@
     <string name="menu_more">"更多  ›"</string>
     <string name="menu_rename">"重命名"</string>
     <string name="menu_change_icon">"更换图标  ›"</string>
-    <string name="menu_add_settings">"添加到设置"</string>
-    <string name="menu_remove_settings">"从设置中移除"</string>
+    <string name="menu_add_settings">"添加到快捷方式"</string>
+    <string name="menu_remove_settings">"从快捷方式移除"</string>
     <string name="notice_hidden">"✓  已隐藏 %s · 可在“设置 › 已隐藏的应用”中重新显示"</string>
-    <string name="notice_added_settings">"✓  已将 %s 添加到设置菜单"</string>
-    <string name="notice_removed_settings">"✓  已将 %s 从设置菜单移除"</string>
+    <string name="notice_added_settings">"✓  已将 %s 添加到快捷方式"</string>
+    <string name="notice_removed_settings">"✓  已将 %s 从快捷方式移除"</string>
 
     <string name="move_hint">"正在移动 %1$s   ·   %2$s方向键：移动   ·   OK：放下   ·   返回：取消"</string>
     <string name="move_hint_down">"下：移到网格   ·   "</string>
@@ -58,6 +58,11 @@
     <string name="notice_icon_back">"✓  已恢复 %s 的原图标"</string>
 
     <string name="menu_system_settings">"系统设置"</string>
+    <string name="shortcuts_caption">"快捷方式"</string>
+    <string name="shortcuts_empty">"还没有快捷方式"</string>
+    <string name="shortcuts_empty_detail">"在应用上按菜单 › 更多 › 添加到快捷方式"</string>
+    <string name="bluetooth_on">"蓝牙已开启"</string>
+    <string name="bluetooth_off">"蓝牙已关闭"</string>
     <string name="menu_screensaver">"屏幕保护  ›"</string>
     <string name="menu_hidden_apps">"已隐藏的应用  ›"</string>
     <string name="menu_language">"语言  ›"</string>

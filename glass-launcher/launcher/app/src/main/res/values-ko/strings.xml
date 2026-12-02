@@ -14,7 +14,7 @@
     <string name="notice_cant_open_app">"해당 앱을 열 수 없습니다"</string>
     <string name="notice_cant_open">"여기서는 열 수 없습니다"</string>
 
-    <string name="tile_original_home">"원래 홈"</string>
+    <string name="tile_original_home">"시스템 홈"</string>
     <string name="tile_koi_pond">"잉어 연못"</string>
     <string name="original_home_info">"TV 원래 홈 화면 열기  ·  Home을 누르면 여기로 돌아옴"</string>
     <string name="notice_original_home_missing">"이 TV에는 다른 홈 화면이 없습니다"</string>
@@ -25,11 +25,11 @@
     <string name="menu_more">"더보기  ›"</string>
     <string name="menu_rename">"이름 바꾸기"</string>
     <string name="menu_change_icon">"아이콘 변경  ›"</string>
-    <string name="menu_add_settings">"설정에 추가"</string>
-    <string name="menu_remove_settings">"설정에서 제거"</string>
+    <string name="menu_add_settings">"바로가기에 추가"</string>
+    <string name="menu_remove_settings">"바로가기에서 제거"</string>
     <string name="notice_hidden">"✓  %s 숨김 · 설정 › 숨긴 앱에서 다시 표시"</string>
-    <string name="notice_added_settings">"✓  %s 설정 메뉴에 추가됨"</string>
-    <string name="notice_removed_settings">"✓  %s 설정 메뉴에서 제거됨"</string>
+    <string name="notice_added_settings">"✓  %s 바로가기에 추가됨"</string>
+    <string name="notice_removed_settings">"✓  %s 바로가기에서 제거됨"</string>
 
     <string name="move_hint">"%1$s 이동 중   ·   %2$s화살표: 이동   ·   OK: 놓기   ·   뒤로: 취소"</string>
     <string name="move_hint_down">"아래: 그리드로   ·   "</string>
@@ -58,6 +58,11 @@
     <string name="notice_icon_back">"✓  %s 원래 아이콘으로 복원됨"</string>
 
     <string name="menu_system_settings">"시스템 설정"</string>
+    <string name="shortcuts_caption">"바로가기"</string>
+    <string name="shortcuts_empty">"바로가기가 없습니다"</string>
+    <string name="shortcuts_empty_detail">"타일에서 메뉴 › 더보기 › 바로가기에 추가"</string>
+    <string name="bluetooth_on">"블루투스 켜짐"</string>
+    <string name="bluetooth_off">"블루투스 꺼짐"</string>
     <string name="menu_screensaver">"화면 보호기  ›"</string>
     <string name="menu_hidden_apps">"숨긴 앱  ›"</string>
     <string name="menu_language">"언어  ›"</string>

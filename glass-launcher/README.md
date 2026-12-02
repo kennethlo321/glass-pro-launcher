@@ -96,8 +96,8 @@ list. Updates can still arrive, and a Fire OS update may switch things back on. 
 
 [![Glass app grid](docs/grid.png)](docs/grid.png)
 
-- **Top bar:** clock, Now Playing, Wi-Fi and Settings.
-- **Original Home** tile: the TV's own home screen (Amazon's, Google TV's, …); Home brings Glass back.
+- **Top bar:** clock, Now Playing, then icon buttons for the network, Bluetooth, Shortcuts and Settings.
+- **System Home** tile: the TV's own home screen (Amazon's, Google TV's, …); Home brings Glass back.
 - **Dock:** your four favourite apps. The big title and the background glow follow the focused app.
 - **Grid:** every other app, alphabetical, 4 columns. Press Down from the dock.
 - **D-pad:** Up and Down always move exactly one row, and the ends of a row never jump elsewhere.
