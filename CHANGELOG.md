@@ -9,6 +9,7 @@ What changed in each version. From 1.3.0 this is a personal fork: versions are b
 
 - **Languages:** Settings › **Language ›** (above Screensaver) switches Glass to 繁體中文, 简体中文, Français, 日本語 or
   한국어. English is the default, whatever the TV's own language is. Apps' names stay as each app gives them.
+  The date under the clock follows it too (weekday and month names, and their order).
 
 ### Changed
 
@@ -19,6 +20,7 @@ What changed in each version. From 1.3.0 this is a personal fork: versions are b
   **Add to Settings** moved into **More ›**. Back in **More ›** returns to the tile's menu.
 - The tile menu opens beside the tile when it fits neither under nor over it.
 - Settings: **FireTV Settings** is now **System Settings**, with a line above and below the app shortcuts.
+- The greeting above the clock is gone, and the clock now sits level with the pills on the right.
 
 ## 1.5.0 · 2026-12-02
 

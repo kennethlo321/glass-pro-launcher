@@ -14,6 +14,7 @@ import android.graphics.Bitmap;
 import android.graphics.BitmapFactory;
 import android.graphics.Color;
 import android.graphics.Outline;
+import android.graphics.Rect;
 import android.graphics.PorterDuff;
 import android.graphics.drawable.GradientDrawable;
 import android.media.MediaMetadata;
@@ -55,9 +56,9 @@ import androidx.recyclerview.widget.RecyclerView;
 
 import java.io.File;
 import java.util.ArrayList;
-import java.util.Calendar;
 import java.util.Collections;
 import java.util.List;
+import java.util.Locale;
 import java.util.regex.Pattern;
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
@@ -81,7 +82,9 @@ public class HomeActivity extends Activity {
     private View root, page, band, glow, pillRow;
     private View[] pills;
     private GlassHighlight highlight;
-    private TextView greeting, dockTitle, wifiName, mediaText, moveHint;
+    private View header;
+    private TextClock clock;
+    private TextView dockTitle, wifiName, mediaText, moveHint;
     private ImageView wifiIcon;
     /** The network pill's icon now: ic_wifi, ic_ethernet or ic_wifi_off (0 before the first update). */
     private int wifiIconRes;
@@ -165,7 +168,10 @@ public class HomeActivity extends Activity {
     /** Glass's own language (Settings › Language), English unless another was picked. */
     @Override
     protected void attachBaseContext(Context base) {
-        super.attachBaseContext(Lang.wrap(base));
+        Context wrapped = Lang.wrap(base);
+        // The clock's date and the A–Z order of the grid use the default locale: make it Glass's language too
+        Locale.setDefault(wrapped.getResources().getConfiguration().getLocales().get(0));
+        super.attachBaseContext(wrapped);
     }
 
     @Override
@@ -183,7 +189,8 @@ public class HomeActivity extends Activity {
         band = findViewById(R.id.band);
         glow = findViewById(R.id.glow);
         highlight = findViewById(R.id.highlight);
-        greeting = findViewById(R.id.greeting);
+        header = findViewById(R.id.header);
+        clock = findViewById(R.id.clock);
         dockTitle = findViewById(R.id.dockTitle);
         wifiName = findViewById(R.id.wifiName);
         wifiIcon = findViewById(R.id.wifiIcon);
@@ -208,9 +215,13 @@ public class HomeActivity extends Activity {
         mediaArt.setClipToOutline(true);
         sessions = getSystemService(MediaSessionManager.class);
 
-        greeting.setTypeface(Fonts.outfit(this, 300));
-        ((TextClock) findViewById(R.id.clock)).setTypeface(Fonts.outfit(this, 120));
-        ((TextClock) findViewById(R.id.date)).setTypeface(Fonts.outfit(this, 300));
+        clock.setTypeface(Fonts.outfit(this, 120));
+        TextClock date = findViewById(R.id.date);
+        date.setTypeface(Fonts.outfit(this, 300));
+        // Weekday and date in Glass's language and that language's order ("Tuesday, 2 December", "12月2日 星期二")
+        String datePattern = android.text.format.DateFormat.getBestDateTimePattern(Locale.getDefault(), "EEEEdMMMM");
+        date.setFormat12Hour(datePattern);
+        date.setFormat24Hour(datePattern);
         dockTitle.setTypeface(Fonts.outfit(this, 250));
         for (View pill : pills) ((TextView) ((LinearLayout) pill).getChildAt(1)).setTypeface(Fonts.outfit(this, 400));
 
@@ -231,7 +242,9 @@ public class HomeActivity extends Activity {
         grid.setAdapter(adapter);
 
         // The Wi-Fi pill changes width with the network name: keep the highlight on it
+        header.addOnLayoutChangeListener((v, l, t, r, b, ol, ot, or, ob) -> alignClock());
         pillRow.addOnLayoutChangeListener((v, l, t, r, b, ol, ot, or, ob) -> {
+            alignClock();
             if (zone == TOP) moveHighlight();
             updateHintBar(); // the caption under the Now Playing pill follows the pill's new left edge
         });
@@ -256,12 +269,7 @@ public class HomeActivity extends Activity {
     protected void onStart() {
         super.onStart();
         stopped = false;
-        IntentFilter timeFilter = new IntentFilter(Intent.ACTION_TIME_TICK);
-        timeFilter.addAction(Intent.ACTION_TIME_CHANGED);
-        timeFilter.addAction(Intent.ACTION_TIMEZONE_CHANGED);
-        registerReceiver(timeReceiver, timeFilter);
         connectivity.registerDefaultNetworkCallback(networkCallback);
-        updateGreeting();
         updateWifi();
         loadWallpaper();
         startMedia();
@@ -272,7 +280,6 @@ public class HomeActivity extends Activity {
     protected void onStop() {
         super.onStop();
         stopped = true;
-        unregisterReceiver(timeReceiver);
         connectivity.unregisterNetworkCallback(networkCallback);
         stopMedia();
     }
@@ -1223,17 +1230,18 @@ public class HomeActivity extends Activity {
         launch(open);
     }
 
-    // ---------------------------------------------------------------- clock, greeting, wifi, wallpaper
+    // ---------------------------------------------------------------- clock, wifi, wallpaper
 
-    private final BroadcastReceiver timeReceiver = new BroadcastReceiver() {
-        @Override public void onReceive(Context c, Intent i) { updateGreeting(); }
-    };
-
-    private void updateGreeting() {
-        int hour = Calendar.getInstance().get(Calendar.HOUR_OF_DAY);
-        String text = getString(hour < 5 ? R.string.greeting_night : hour < 12 ? R.string.greeting_morning
-                : hour < 18 ? R.string.greeting_afternoon : hour < 22 ? R.string.greeting_evening : R.string.greeting_night);
-        greeting.setText(text);
+    /**
+     * Moves the clock so its digits sit level with the middle of the pills on the right (the
+     * date stays under it). Measured from the font, so it holds whatever the digits' size.
+     */
+    private void alignClock() {
+        Rect digits = new Rect();
+        clock.getPaint().getTextBounds("0123456789", 0, 10, digits);
+        float digitsMiddle = header.getTop() + clock.getTop() + clock.getBaseline() + (digits.top + digits.bottom) / 2f;
+        float pillsMiddle = pillRow.getTop() + pillRow.getHeight() / 2f;
+        header.setTranslationY(pillsMiddle - digitsMiddle);
     }
 
     private final ConnectivityManager.NetworkCallback networkCallback = new ConnectivityManager.NetworkCallback() {

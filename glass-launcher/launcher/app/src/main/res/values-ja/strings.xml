@@ -5,10 +5,6 @@
     <string name="music">"音楽"</string>
     <string name="no_inputs">"このデバイスには外部入力がありません"</string>
 
-    <string name="greeting_morning">"おはようございます"</string>
-    <string name="greeting_afternoon">"こんにちは"</string>
-    <string name="greeting_evening">"こんばんは"</string>
-    <string name="greeting_night">"おやすみなさい"</string>
     <string name="net_offline">"オフライン"</string>
     <string name="net_ethernet">"有線 LAN"</string>
     <string name="net_wifi">"Wi-Fi"</string>

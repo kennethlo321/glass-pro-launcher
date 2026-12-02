@@ -11,10 +11,6 @@
     <string name="a11y_description" translatable="false">Opens the Glass home screen when you press Home, instead of the Amazon launcher.</string>
 
     <!-- Top bar -->
-    <string name="greeting_morning">"Good morning"</string>
-    <string name="greeting_afternoon">"Good afternoon"</string>
-    <string name="greeting_evening">"Good evening"</string>
-    <string name="greeting_night">"Good night"</string>
     <string name="net_offline">"Offline"</string>
     <string name="net_ethernet">"Ethernet"</string>
     <string name="net_wifi">"Wi-Fi"</string>

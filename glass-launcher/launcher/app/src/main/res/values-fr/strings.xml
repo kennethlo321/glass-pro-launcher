@@ -5,10 +5,6 @@
     <string name="music">"Musique"</string>
     <string name="no_inputs">"Aucune entrée externe sur cet appareil"</string>
 
-    <string name="greeting_morning">"Bonjour"</string>
-    <string name="greeting_afternoon">"Bon après-midi"</string>
-    <string name="greeting_evening">"Bonsoir"</string>
-    <string name="greeting_night">"Bonne nuit"</string>
     <string name="net_offline">"Hors ligne"</string>
     <string name="net_ethernet">"Ethernet"</string>
     <string name="net_wifi">"Wi-Fi"</string>

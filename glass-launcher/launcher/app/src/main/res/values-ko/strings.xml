@@ -5,10 +5,6 @@
     <string name="music">"음악"</string>
     <string name="no_inputs">"이 기기에는 외부 입력이 없습니다"</string>
 
-    <string name="greeting_morning">"좋은 아침입니다"</string>
-    <string name="greeting_afternoon">"좋은 오후입니다"</string>
-    <string name="greeting_evening">"좋은 저녁입니다"</string>
-    <string name="greeting_night">"좋은 밤 되세요"</string>
     <string name="net_offline">"오프라인"</string>
     <string name="net_ethernet">"유선 LAN"</string>
     <string name="net_wifi">"Wi-Fi"</string>

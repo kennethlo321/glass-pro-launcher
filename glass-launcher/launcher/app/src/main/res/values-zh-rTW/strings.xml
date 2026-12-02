@@ -5,10 +5,6 @@
     <string name="music">"音樂"</string>
     <string name="no_inputs">"這部裝置沒有外接輸入來源"</string>
 
-    <string name="greeting_morning">"早晨"</string>
-    <string name="greeting_afternoon">"午安"</string>
-    <string name="greeting_evening">"晚上好"</string>
-    <string name="greeting_night">"晚安"</string>
     <string name="net_offline">"離線"</string>
     <string name="net_ethernet">"有線網絡"</string>
     <string name="net_wifi">"Wi-Fi"</string>
