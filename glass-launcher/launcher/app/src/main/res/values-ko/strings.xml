@@ -95,6 +95,10 @@
     <string name="notice_adb_setup_start">"Glass 설정 중 · TV에서 항상 허용을 체크하고 확인"</string>
     <string name="notice_adb_setup_done">"✓  Glass 설정 완료: Home 버튼, 재생 중, 권한"</string>
     <string name="notice_adb_setup_failed">"설정을 마치지 못함 · 설정 › ADB Shell에서 다시 시도"</string>
+    <string name="notice_adb_prompt_again">"TV의 허용 창이 닫혔습니다 · Glass가 다시 요청하는 중"</string>
+    <string name="adb_prompt_closed_title">"허용 창이 닫혔습니다"</string>
+    <string name="adb_prompt_closed_message">"TV는 'USB 디버깅을 허용하시겠습니까?'를 한 번만 표시하며, ADB 디버깅을 다시 시작해야 다시 묻습니다.\n\n1. 개발자 옵션에서 ADB 디버깅을 껐다가 다시 켜세요.\n2. Glass로 돌아와 설정 › ADB Shell › 권한 다시 설정.\n3. TV가 물으면 항상 허용을 체크하고 확인을 누르세요(뒤로 누르지 마세요)."</string>
+    <string name="adb_open_developer_options">"개발자 옵션"</string>
     <string name="notice_adb_vpn_denied">"ADB를 사용하려면 VPN 요청을 허용해야 합니다"</string>
     <string name="notice_adb_busy">"ADB 사용 중 · 잠시 후 다시 시도"</string>
     <string name="notice_adb_running">"실행 중 · 처음에는 TV에서 항상 허용을 체크"</string>

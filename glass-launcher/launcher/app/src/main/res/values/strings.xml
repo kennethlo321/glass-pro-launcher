@@ -108,6 +108,10 @@
     <string name="notice_adb_setup_start">"Setting up Glass · on the TV, tick Always allow, then OK"</string>
     <string name="notice_adb_setup_done">"✓  Glass is set up: Home button, Now Playing and permissions"</string>
     <string name="notice_adb_setup_failed">"Setup didn't finish · Settings › ADB Shell to try again"</string>
+    <string name="notice_adb_prompt_again">"The TV's Allow prompt was closed · Glass is asking again"</string>
+    <string name="adb_prompt_closed_title">"The Allow prompt was closed"</string>
+    <string name="adb_prompt_closed_message">"The TV only shows \"Allow USB debugging?\" once, until ADB debugging restarts.\n\n1. In Developer options, turn ADB debugging off, then on again.\n2. Back in Glass: Settings › ADB Shell › Set up permissions again.\n3. When the TV asks, tick Always allow and press OK (not Back)."</string>
+    <string name="adb_open_developer_options">"Developer options"</string>
     <string name="notice_adb_vpn_denied">"Glass needs the VPN request accepted to use ADB"</string>
     <string name="notice_adb_busy">"ADB is busy · try again in a moment"</string>
     <string name="notice_adb_running">"Running · the first time, tick Always allow on the TV"</string>

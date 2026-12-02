@@ -10,6 +10,8 @@ import java.io.IOException;
 /** Tiny adb wire-protocol client over MiniTcp: CNXN + AUTH, then one-shot shell: commands. */
 public class AdbClient {
     static final String TAG = "GlassAdb";
+    /** The error when "Allow USB debugging?" got no answer in time. */
+    public static final String NO_ANSWER = "no answer to Allow USB debugging";
     static final int CNXN = 0x4e584e43, AUTH = 0x48545541, OPEN = 0x4e45504f,
             OKAY = 0x59414b4f, CLSE = 0x45534c43, WRTE = 0x45545257;
     static final int VERSION = 0x01000000, MAXDATA = 256 * 1024;
@@ -52,7 +54,14 @@ public class AdbClient {
         send(CNXN, VERSION, MAXDATA, "host::glass\0".getBytes("UTF-8"));
         boolean sentSig = false, sentPub = false;
         while (true) {
-            recv(sentPub ? authWaitMs : 5000);
+            try {
+                recv(sentPub ? authWaitMs : 5000);
+            } catch (IOException e) {
+                // No answer to "Allow USB debugging?". On Fire OS a prompt closed with Back never
+                // answers adbd, which then shows no other prompt until ADB debugging restarts.
+                if (sentPub && "read timeout".equals(e.getMessage())) throw new IOException(NO_ANSWER, e);
+                throw e;
+            }
             if (mCmd == CNXN) {
                 remoteMaxData = mA1;
                 Log.i(TAG, "adb: maxdata ours=" + MAXDATA + " remote=" + mA1);

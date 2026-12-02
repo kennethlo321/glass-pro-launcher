@@ -83,6 +83,10 @@ final class AdbShell {
      * location (the Wi-Fi name), photos (Change Icon), the Home button service and Now Playing.
      */
     void setUp() {
+        setUp(false);
+    }
+
+    private void setUp(boolean retried) {
         String pkg = activity.getPackageName();
         String service = pkg + "/" + HomeButtonService.class.getName();
         String listener = pkg + "/" + MediaListener.class.getName();
@@ -104,9 +108,54 @@ final class AdbShell {
         withVpn(() -> start(Collections.singletonList(script), activity.getString(R.string.notice_adb_setup_start),
                 (outputs, error) -> {
                     boolean ok = error == null && !outputs.isEmpty() && outputs.get(0).contains(SETUP_OK);
+                    if (com.glassprolauncher.adb.AdbClient.NO_ANSWER.equals(error)) {
+                        promptClosed(retried);
+                        return;
+                    }
                     host.notice(activity.getString(ok ? R.string.notice_adb_setup_done : R.string.notice_adb_setup_failed));
                     if (ok) host.reloadApps();
                 }));
+    }
+
+    /**
+     * "Allow USB debugging?" got no answer. On Fire OS that usually means it was closed with Back:
+     * adbd then waits on it for good and shows no new one until ADB debugging restarts. Glass
+     * restarts it itself when it already may (set up before, from here or a computer) and asks
+     * again once; otherwise it tells you how to do that in Developer options.
+     */
+    private void promptClosed(boolean retried) {
+        android.content.ContentResolver cr = activity.getContentResolver();
+        boolean canRestart = activity.checkSelfPermission(android.Manifest.permission.WRITE_SECURE_SETTINGS)
+                == android.content.pm.PackageManager.PERMISSION_GRANTED;
+        if (canRestart && !retried) {
+            host.notice(activity.getString(R.string.notice_adb_prompt_again));
+            new Thread(() -> {
+                try {
+                    android.provider.Settings.Global.putInt(cr, android.provider.Settings.Global.ADB_ENABLED, 0);
+                    Thread.sleep(1500);
+                    android.provider.Settings.Global.putInt(cr, android.provider.Settings.Global.ADB_ENABLED, 1);
+                    Thread.sleep(3000); // adbd back up and listening
+                } catch (Exception ignored) {
+                }
+                activity.runOnUiThread(() -> setUp(true));
+            }, "glass-adb-restart").start();
+            return;
+        }
+        if (activity.isFinishing() || activity.isDestroyed()) return;
+        new AlertDialog.Builder(activity, android.R.style.Theme_DeviceDefault_Dialog_Alert)
+                .setTitle(R.string.adb_prompt_closed_title)
+                .setMessage(R.string.adb_prompt_closed_message)
+                .setPositiveButton(R.string.adb_open_developer_options, (d, w) -> openDeveloperOptions())
+                .setNegativeButton(R.string.adb_close, null)
+                .show();
+    }
+
+    private void openDeveloperOptions() {
+        try {
+            activity.startActivity(new Intent(android.provider.Settings.ACTION_APPLICATION_DEVELOPMENT_SETTINGS));
+        } catch (Exception e) {
+            activity.startActivity(new Intent(android.provider.Settings.ACTION_SETTINGS));
+        }
     }
 
     /** Settings › ADB Shell › Run a command: type it, see what it printed. */

@@ -95,6 +95,10 @@
     <string name="notice_adb_setup_start">"Configuration de Glass · sur le téléviseur, cochez Toujours autoriser, puis OK"</string>
     <string name="notice_adb_setup_done">"✓  Glass est configuré : bouton Home, lecture en cours et autorisations"</string>
     <string name="notice_adb_setup_failed">"Configuration inachevée · Paramètres › ADB Shell pour réessayer"</string>
+    <string name="notice_adb_prompt_again">"La demande d'autorisation du téléviseur a été fermée · Glass la redemande"</string>
+    <string name="adb_prompt_closed_title">"La demande d'autorisation a été fermée"</string>
+    <string name="adb_prompt_closed_message">"Le téléviseur n'affiche « Autoriser le débogage USB ? » qu'une fois, jusqu'au redémarrage du débogage ADB.\n\n1. Dans Options pour les développeurs, désactivez puis réactivez le débogage ADB.\n2. De retour dans Glass : Paramètres › ADB Shell › Refaire les autorisations.\n3. Quand le téléviseur le demande, cochez Toujours autoriser et appuyez sur OK (pas Retour)."</string>
+    <string name="adb_open_developer_options">"Options pour les développeurs"</string>
     <string name="notice_adb_vpn_denied">"Glass a besoin que la demande de VPN soit acceptée pour utiliser ADB"</string>
     <string name="notice_adb_busy">"ADB est occupé · réessayez dans un instant"</string>
     <string name="notice_adb_running">"En cours · la première fois, cochez Toujours autoriser sur le téléviseur"</string>

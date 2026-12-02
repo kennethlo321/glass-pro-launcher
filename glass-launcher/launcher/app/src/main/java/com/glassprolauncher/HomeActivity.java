@@ -84,7 +84,7 @@ public class HomeActivity extends Activity {
     private View[] pills;
     private GlassHighlight highlight;
     private View header;
-    private TextClock clock;
+    private TextClock clock, date;
     private TextView dockTitle, mediaText, moveHint;
     private ImageView wifiIcon, bluetoothIcon;
     /** The network pill's icon now: ic_wifi, ic_ethernet or ic_wifi_off (0 before the first update). */
@@ -229,7 +229,7 @@ public class HomeActivity extends Activity {
         sessions = getSystemService(MediaSessionManager.class);
 
         clock.setTypeface(Fonts.outfit(this, 120));
-        TextClock date = findViewById(R.id.date);
+        date = findViewById(R.id.date);
         date.setTypeface(Fonts.outfit(this, 300));
         // Weekday and date in Glass's language and that language's order ("Tuesday, 2 December", "12月2日 星期二")
         String datePattern = android.text.format.DateFormat.getBestDateTimePattern(Locale.getDefault(), "EEEEdMMMM");
@@ -256,6 +256,7 @@ public class HomeActivity extends Activity {
 
         // The Wi-Fi pill changes width with the network name: keep the highlight on it
         header.addOnLayoutChangeListener((v, l, t, r, b, ol, ot, or, ob) -> alignClock());
+        clock.addOnLayoutChangeListener((v, l, t, r, b, ol, ot, or, ob) -> alignClock()); // new minute, new width
         pillRow.addOnLayoutChangeListener((v, l, t, r, b, ol, ot, or, ob) -> {
             alignClock();
             if (zone == TOP) moveHighlight();
@@ -1316,7 +1317,8 @@ public class HomeActivity extends Activity {
     /**
      * Moves the clock so the tops of its digits are level with the top of the pills on the right,
      * and its left edge is as far from the screen's edge as the last pill is from the right one
-     * (the date stays under it). Measured from the font, so it holds whatever the digits' size.
+     * The date sits centred under the time's digits. Measured from the font, so it holds whatever
+     * the digits' size.
      */
     private void alignClock() {
         Rect digits = new Rect();
@@ -1326,6 +1328,12 @@ public class HomeActivity extends Activity {
         float rightGap = ((View) pillRow.getParent()).getWidth() - pillRow.getRight();
         float digitsLeft = header.getLeft() + clock.getLeft() + clock.getPaddingLeft() + digits.left;
         header.setTranslationX(rightGap - digitsLeft);
+        // Centre the date under what the time shows now (its width changes with the digits)
+        CharSequence time = clock.getText();
+        Rect ink = new Rect();
+        clock.getPaint().getTextBounds(time.toString(), 0, time.length(), ink);
+        float timeMiddle = clock.getLeft() + clock.getPaddingLeft() + (ink.left + ink.right) / 2f;
+        date.setTranslationX(timeMiddle - (date.getLeft() + date.getWidth() / 2f));
     }
 
     private final ConnectivityManager.NetworkCallback networkCallback = new ConnectivityManager.NetworkCallback() {
