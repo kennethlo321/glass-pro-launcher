@@ -1,0 +1,51 @@
+# Building and installing a new version
+
+This fork has no updater: a new version is built here and installed on the TV over adb.
+
+## The signing key
+
+Every build is signed with `glass-launcher/launcher/keystore/glass.keystore` (it is this computer's original Android
+debug key, the one the Glass on the TV was first installed with). Android only installs a new version over the old one
+when both are signed with the same key, so:
+
+- **Keep a backup of `glass.keystore`** somewhere other than this folder (a USB stick, a password manager). It is kept
+  out of git on purpose.
+- If it's lost, the next install fails with `INSTALL_FAILED_UPDATE_INCOMPATIBLE` and Glass has to be uninstalled first,
+  which resets the dock, hidden apps and the permissions granted over adb.
+- Its passwords are Android's standard debug ones (`android` / `androiddebugkey` / `android`); what protects it is the
+  file itself.
+
+Without the file, `gradlew` stops with an error instead of signing with some other key.
+
+## Building
+
+```powershell
+cd glass-launcher\launcher
+.\gradlew.bat assembleDebug
+```
+
+- `gradlew.bat` and `gradle.properties` point at JDK 21 (`%USERPROFILE%\.jdks\jbr-21.0.11`): Android Studio's bundled
+  JDK 25 can't run Gradle 8.14.
+- `local.properties` points at the Android SDK (`%LOCALAPPDATA%\Android\Sdk`).
+- The APK lands in `app\build\outputs\apk\debug\app-debug.apk`.
+
+## Installing on the TV
+
+```powershell
+adb connect 192.168.1.50:5555
+adb -s 192.168.1.50:5555 install -r glass-launcher\launcher\app\build\outputs\apk\debug\app-debug.apk
+```
+
+`-r` replaces the installed Glass and keeps its settings and permissions, so nothing needs to be granted again.
+
+## A new version
+
+1. Bump the version in `glass-launcher/launcher/app/build.gradle`: `versionCode` up by 1, `versionName` following
+   [semantic versioning](https://semver.org) (`1.4.0` for new features, `1.3.1` for fixes).
+2. Add a `## <versionName> · <YYYY-MM-DD>` section at the top of [CHANGELOG.md](CHANGELOG.md).
+3. Build, install, and commit.
+
+## Notes
+
+- The release build type is marked debuggable on purpose: `configure.sh` writes Glass's private files with `run-as`,
+  which only works on debuggable apps. With ADB debugging off on the TV, nothing else can use that.
