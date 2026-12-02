@@ -87,6 +87,9 @@ final class AppLoader {
         if (cast != null) apps.put(CAST, cast);
         // hidden.txt already removed installed apps above; this covers Glass's own shortcut tiles
         apps.keySet().removeAll(userHidden);
+        // The user's own names and icons (tile menu › Rename / Change icon); sorting below uses the new names
+        Map<String, String> names = Custom.names(context);
+        apps.replaceAll((pkg, app) -> Custom.apply(context, app, names));
 
         Result result = new Result();
         List<String> dock = readList(context, "dock.txt");
@@ -136,6 +139,7 @@ final class AppLoader {
         Map<String, ActivityInfo> activities = new LinkedHashMap<>();
         collect(pm, Intent.CATEGORY_LEANBACK_LAUNCHER, activities);
         collect(pm, Intent.CATEGORY_LAUNCHER, activities);
+        Map<String, String> names = Custom.names(context);
         List<AppInfo> out = new ArrayList<>();
         for (String pkg : readList(context, "hidden.txt")) {
             AppInfo app = null;
@@ -146,7 +150,7 @@ final class AppLoader {
                 ActivityInfo ai = activities.get(pkg);
                 if (ai != null) app = toApp(pm, ai);
             }
-            if (app != null) out.add(app); // uninstalled apps are skipped but stay in the file
+            if (app != null) out.add(Custom.apply(context, app, names)); // uninstalled apps are skipped but stay in the file
         }
         Collator collator = Collator.getInstance();
         out.sort((a, b) -> collator.compare(a.label, b.label));

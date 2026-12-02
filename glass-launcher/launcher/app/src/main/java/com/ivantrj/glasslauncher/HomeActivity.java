@@ -128,6 +128,27 @@ public class HomeActivity extends Activity {
         @Override public void reloadApps() { loadApps(); }
     });
 
+    /** A tile's Rename… / Change icon › / Settings menu rows (Menu on a tile). */
+    private final CustomizeMenus customizeMenus = new CustomizeMenus(this, new CustomizeMenus.Host() {
+        @Override public void showTileMenu(List<MenuItem> items, Runnable back, int selectRow) {
+            openMenu(focusedTileView(), items);
+            menuBack = back;
+            if (selectRow >= 0) {
+                menuIdx = selectRow;
+                updateMenuSelection();
+            }
+        }
+        @Override public void reopenTileMenu() { menuKey(); }
+        @Override public void notice(CharSequence text) { HomeActivity.this.notice(text); }
+        @Override public void reloadApps() { loadApps(); }
+        @Override public void background(Runnable work, Runnable done) {
+            io.execute(() -> {
+                work.run();
+                main.post(done);
+            });
+        }
+    });
+
     private boolean stopped = true;
     private long wallpaperStamp = -1;
     private long loadedConfigStamp;
@@ -481,7 +502,7 @@ public class HomeActivity extends Activity {
         if (!HomeButtonService.visitFireHome(this)) notice("Fire TV Home isn't available on this device");
     }
 
-    /** Menu (☰): Now Playing pauses/resumes, Settings opens its menu, a tile gets Move / App info / Hide. */
+    /** Menu (☰): Now Playing pauses/resumes, Settings opens its menu, a tile gets Move / Rename / Change icon / Settings menu / App info / Hide. */
     private void menuKey() {
         if (zone == TOP) {
             if (topIdx == PILL_MEDIA) toggleMedia();
@@ -505,10 +526,19 @@ public class HomeActivity extends Activity {
         }
         items.add(MenuItem.divider());
         items.add(new MenuItem("Move", this::startMove));
+        customizeMenus.addItems(items, app);
         // Glass's own shortcut tiles aren't real apps, so they have no info page
         if (!AppLoader.isShortcut(app.packageName)) items.add(new MenuItem("App info", this::openAppInfo));
         items.add(new MenuItem("Hide", this::hideFocused));
         openMenu(focusedTileView(), items);
+    }
+
+    @Override
+    public void onRequestPermissionsResult(int requestCode, String[] permissions, int[] results) {
+        super.onRequestPermissionsResult(requestCode, permissions, results);
+        if (requestCode == CustomizeMenus.PERMISSION_REQUEST) {
+            customizeMenus.onPermissionResult(results.length > 0 && results[0] == PackageManager.PERMISSION_GRANTED);
+        }
     }
 
     /** That app's system info page (force stop, clear cache...). */
@@ -708,6 +738,13 @@ public class HomeActivity extends Activity {
                 row.setText(text);
             } else {
                 row.setText(item.label);
+            }
+            if (item.icon != null) { // a preview before the label, no wider than a 16:9 tile
+                int h = (int) dp(30);
+                int w = Math.min((int) dp(54), Math.max(1, h * item.icon.getIntrinsicWidth() / Math.max(1, item.icon.getIntrinsicHeight())));
+                item.icon.setBounds(0, 0, w, h);
+                row.setCompoundDrawables(item.icon, null, null, null);
+                row.setCompoundDrawablePadding((int) dp(12));
             }
             if (item.action != null && menuIdx < 0) menuIdx = i; // status lines and captions aren't selectable
             inputsMenu.addView(row);
@@ -1247,7 +1284,7 @@ public class HomeActivity extends Activity {
     /** Changes whenever dock.txt or hidden.txt is added, edited or removed. */
     private long configStamp() {
         long stamp = 0;
-        for (String name : new String[] {"dock.txt", "hidden.txt", "order.txt"}) {
+        for (String name : new String[] {"dock.txt", "hidden.txt", "order.txt", "names.txt"}) {
             File f = new File(getFilesDir(), name);
             if (f.isFile()) stamp = stamp * 31 + f.lastModified() + f.length();
         }

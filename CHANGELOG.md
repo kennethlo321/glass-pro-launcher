@@ -3,6 +3,23 @@
 What changed in each version. From 1.3.0 this is a personal fork: versions are built and installed here (see
 [RELEASING.md](RELEASING.md)); 1.2.2 and earlier are upstream Glass TV releases.
 
+## 1.5.0 · 2026-12-02
+
+### Added
+
+- **Your own name and icon for any tile.** A tile's Menu (☰) has **Rename…** and **Change icon ›**. Change icon lists
+  the pictures in the TV's Downloads folder (PNG, JPG, WebP), with a preview of each. A wide picture fills the tile
+  like a TV banner; a square one sits in the middle like an icon. Glass keeps its own shrunk copy, so the picture can be
+  deleted from Downloads afterwards. **Original name** and **Original icon** put the app's own back. The first time,
+  the TV asks to let Glass read photos and media.
+- **Any app in the Settings menu.** A tile's Menu has **Add to Settings menu** / **Remove from Settings menu**; added
+  apps sit under **FireTV Settings**. Stickman and LANDrop are there to start with and can be removed the same way.
+
+### Changed
+
+- The app is now called **Glass Launcher Pro**, with a new banner: a glass tile with **Glass** and a **PRO** badge.
+  Its package name is unchanged, so it installs over the old Glass and keeps everything.
+
 ## 1.4.0 · 2026-12-02
 
 ### Added

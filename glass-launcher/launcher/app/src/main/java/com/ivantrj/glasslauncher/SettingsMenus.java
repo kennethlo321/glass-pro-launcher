@@ -8,9 +8,10 @@ import android.provider.Settings;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Map;
 
 /**
- * The Settings pill's menus: the main list (Fire TV settings, app shortcuts, Screensaver ›,
+ * The Settings pill's menus: the main list (Fire TV settings, the user's app shortcuts, Screensaver ›,
  * Hidden Apps ›) and its two submenus. HomeActivity draws the menu and handles its keys; this
  * class only decides what's in it and what each row does.
  */
@@ -25,12 +26,6 @@ final class SettingsMenus {
         /** The grid / dock changed on disk (an app was unhidden): load them again. */
         void reloadApps();
     }
-
-    /** App shortcuts in the main menu, under FireTV Settings: label and package. */
-    private static final String[][] SHORTCUTS = {
-            {"Stickman", "com.clean.stickman"},
-            {"LANDrop", "app.landrop.landrop_flutter"},
-    };
 
     private static final int[] SCREENSAVER_MINUTES = {0, 2, 5, 10, 15, 30};
     /** Apps per page of the Hidden Apps menu (the menu itself can't scroll). */
@@ -55,9 +50,7 @@ final class SettingsMenus {
         int minutes = HomeButtonService.screensaverMinutes(activity);
         List<MenuItem> items = new ArrayList<>();
         items.add(new MenuItem("FireTV Settings", this::openFireSettings));
-        for (String[] shortcut : SHORTCUTS) {
-            items.add(new MenuItem(shortcut[0], () -> openPackage(shortcut[1], shortcut[0])));
-        }
+        addShortcuts(items);
         items.add(MenuItem.divider());
         int screensaverRow = items.size();
         items.add(new MenuItem("Screensaver  ›", minutes == 0 ? "Off" : "Koi pond after " + minutes + " min idle",
@@ -68,6 +61,30 @@ final class SettingsMenus {
                 this::openHiddenApps));
         int select = returnTo == null ? -1 : returnTo.equals("hidden") ? hiddenRow : screensaverRow;
         host.showSettingsMenu(items, null, select);
+    }
+
+    /**
+     * The apps added with a tile's Menu › Add to Settings menu (Custom.shortcuts), under their
+     * own or custom name. Uninstalled ones are left out but stay listed, so reinstalling brings them back.
+     */
+    private void addShortcuts(List<MenuItem> items) {
+        PackageManager pm = activity.getPackageManager();
+        Map<String, String> names = Custom.names(activity);
+        for (String pkg : Custom.shortcuts(activity)) {
+            Intent intent = pm.getLeanbackLaunchIntentForPackage(pkg);
+            if (intent == null) intent = pm.getLaunchIntentForPackage(pkg);
+            if (intent == null) continue;
+            String label = names.get(pkg);
+            if (label == null) {
+                try {
+                    label = String.valueOf(pm.getApplicationLabel(pm.getApplicationInfo(pkg, 0)));
+                } catch (PackageManager.NameNotFoundException e) {
+                    continue;
+                }
+            }
+            Intent launch = intent;
+            items.add(new MenuItem(label, () -> host.launch(launch)));
+        }
     }
 
     /**
@@ -82,18 +99,6 @@ final class SettingsMenus {
         } catch (ActivityNotFoundException | SecurityException e) {
             host.launch(new Intent(Settings.ACTION_SETTINGS));
         }
-    }
-
-    /** An app shortcut: opens the app (TV launcher entry first, then the regular one). */
-    private void openPackage(String pkg, String label) {
-        PackageManager pm = activity.getPackageManager();
-        Intent intent = pm.getLeanbackLaunchIntentForPackage(pkg);
-        if (intent == null) intent = pm.getLaunchIntentForPackage(pkg);
-        if (intent == null) {
-            host.notice(label + " isn't installed");
-            return;
-        }
-        host.launch(intent);
     }
 
     // ---------------------------------------------------------------- Screensaver ›

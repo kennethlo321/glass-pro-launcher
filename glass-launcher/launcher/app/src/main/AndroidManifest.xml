@@ -13,6 +13,8 @@
     <uses-permission android:name="android.permission.ACCESS_FINE_LOCATION" />
     <!-- Optional: lets Glass switch its Home button service back on if Android ever gives up on it
          (see HomeButtonService.ensureRunning); granted over adb by install.sh -->
+    <!-- Tile menu › Change icon: pictures in the Downloads folder (asked for the first time it's used) -->
+    <uses-permission android:name="android.permission.READ_EXTERNAL_STORAGE" />
     <uses-permission android:name="android.permission.WRITE_SECURE_SETTINGS"
         tools:ignore="ProtectedPermissions" />
 

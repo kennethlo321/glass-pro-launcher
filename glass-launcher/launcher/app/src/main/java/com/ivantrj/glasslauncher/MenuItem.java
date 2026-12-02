@@ -1,5 +1,7 @@
 package com.ivantrj.glasslauncher;
 
+import android.graphics.drawable.Drawable;
+
 /** One row of Glass's dropdown menu (see HomeActivity.openMenu). */
 final class MenuItem {
     final CharSequence label; // null = a divider line
@@ -7,6 +9,7 @@ final class MenuItem {
     final Runnable action; // null = a status line, caption or divider that focus skips
     boolean caption; // small muted heading (e.g. the app name above a tile's menu)
     boolean option; // one of a set of choices, the current one marked with a leading ✓
+    Drawable icon; // small picture before the label (the icon picker's previews), or null
 
     static MenuItem option(String label, boolean current, Runnable action) {
         MenuItem item = new MenuItem(current ? "✓  " + label : label, action);
