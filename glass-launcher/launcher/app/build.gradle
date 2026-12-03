@@ -42,7 +42,10 @@ android {
         release {
             signingConfig signingConfigs.glass
             debuggable true // configure.sh writes Glass's files with run-as, which needs a debuggable app
-            minifyEnabled false
+            // Shrinks unused code and resources (about 1 MB off the APK); rules in proguard-rules.pro
+            minifyEnabled true
+            shrinkResources true
+            proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'
         }
     }
 

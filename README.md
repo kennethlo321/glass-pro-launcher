@@ -99,7 +99,7 @@ No ads, no clutter, no computer needed.
   <tr>
     <td colspan="2" valign="top">
       <h3>🪶 Open source and tiny</h3>
-      About <b>2.7 MB</b>, plain Java, no trackers and no ads. Every line is here to read, build and change.
+      About <b>1.3 MB</b>, plain Java, no trackers and no ads. Every line is here to read, build and change.
     </td>
   </tr>
 </table>
