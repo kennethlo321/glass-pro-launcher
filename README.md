@@ -260,6 +260,8 @@ Glass Pro Launcher stands on other people's open-source work. Please go give the
 - **[CleanYourTV](https://github.com/Gathin23/cleanyourtv)** by Gathin23: the inspiration for the debloat list.
 - **Outfit** font, SIL Open Font License ([licence](glass-launcher/launcher/app/src/main/assets/fonts/OFL.txt)).
 - Icons based on Google's **Material Icons**, Apache License 2.0.
+- Built by Kenneth together with **[Claude Code](https://claude.com/claude-code)** by Anthropic, which wrote and
+  tested much of the code, the translations and this README on a real Fire TV.
 
 <div align="center">
 <br>
