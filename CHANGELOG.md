@@ -7,20 +7,20 @@ What changed in each version. From 1.3.0 this is a personal fork: versions are b
 
 ### Added
 
-- **Languages:** Settings › **Language ›** (above Screensaver) switches Glass to 繁體中文, 简体中文, Français, 日本語, 한국어,
+- **Languages:** Settings › **Language ›** (above Screensaver) switches Glass Pro Launcher to 繁體中文, 简体中文, Français, 日本語, 한국어,
   Deutsch, Español, Português (Brasil), Italiano or Русский, six to a page. English is the default, whatever the TV's own language is. Apps' names stay as each app gives them.
   The date under the clock follows it too (weekday and month names, and their order).
-- **ADB without a computer.** The first time Glass opens it sets itself up: accept the TV's VPN request, then tick
-  **Always allow** on "Allow USB debugging?", and Glass gives itself the Home button service, Now Playing and its
+- **ADB without a computer.** The first time Glass Pro Launcher opens it sets itself up: accept the TV's VPN request, then tick
+  **Always allow** on "Allow USB debugging?", and Glass Pro Launcher gives itself the Home button service, Now Playing and its
   permissions. **Settings › ADB Shell ›** does that again, or runs any command and shows what it printed. Fire OS
   refuses adb connections from the TV itself, so the commands go through a VPN that routes only one made-up address
   and closes when they end. The connection code comes from [Stickman](https://github.com/MohamedNofal/stickman) (MIT).
   ADB debugging has to stay on in Fire TV's Developer options.
-  The ADB Shell row shows a green dot once Glass has everything (however it got it) and a red one until then.
+  The ADB Shell row shows a green dot once Glass Pro Launcher has everything (however it got it) and a red one until then.
 - **Updates are back,** from this project's own GitHub releases ([kennethlo321/glass-pro-launcher](https://github.com/kennethlo321/glass-pro-launcher)).
-  Glass checks once a day; when a newer version is out, a blue dot sits on the Settings button and **Settings ›
-  Update to Glass Pro x.y.z** installs it after the TV asks you to confirm. **Settings › Updates ›** turns the daily
-  check off or checks now. Self-setup now also lets Glass install its own updates.
+  Glass Pro Launcher checks once a day; when a newer version is out, a blue dot sits on the Settings button and **Settings ›
+  Update to Glass Pro Launcher x.y.z** installs it after the TV asks you to confirm. **Settings › Updates ›** turns the daily
+  check off or checks now. Self-setup now also lets Glass Pro Launcher install its own updates.
 
 ### Changed
 
@@ -33,9 +33,9 @@ What changed in each version. From 1.3.0 this is a personal fork: versions are b
 - Settings: **FireTV Settings** is now **System Settings**.
 - The greeting above the clock is gone, and the clock now sits level with the pills on the right.
 - The **Fire TV Home** tile is now **System Home**: it opens the TV's own home screen on any Android TV (Amazon's
-  on a Fire TV; Google TV or the maker's launcher elsewhere). Home brings Glass back.
-- **Google TV and other Android TVs:** their stock launcher can't be switched off without adb either, so Glass now
-  treats it like Amazon's: Home opens Glass, and when the stock home screen comes up anyway Glass comes back on top.
+  on a Fire TV; Google TV or the maker's launcher elsewhere). Home brings Glass Pro Launcher back.
+- **Google TV and other Android TVs:** their stock launcher can't be switched off without adb either, so Glass Pro Launcher now
+  treats it like Amazon's: Home opens Glass Pro Launcher, and when the stock home screen comes up anyway Glass Pro Launcher comes back on top.
 - **Top bar:** Now Playing, then four round icon-only buttons: network (Wi-Fi, Ethernet or offline), **Bluetooth**
   (on / off; Select opens the TV's Bluetooth page), **Shortcuts** (🔗) and **Settings**. The apps added with a tile's
   Menu › More › **Add to Shortcuts** (was Add to Settings) now live under Shortcuts instead of in the Settings menu.
