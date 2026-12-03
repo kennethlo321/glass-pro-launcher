@@ -1,0 +1,126 @@
+<div align="center">
+
+<img src="docs/banner.png" alt="Glass Pro Launcher 图标" width="360">
+
+# Glass Pro Launcher
+
+### 在 Fire TV 上，享受 Apple TV 的感觉。
+
+简洁的 Apple TV 风格电视桌面，适用于 Fire TV 和 Android TV。
+没有广告，没有杂乱，不需要电脑。
+
+[English](README.md) · [繁體中文](README.zh-TW.md) · **简体中文**
+
+<br>
+
+<img src="docs/home.jpg" alt="Glass Pro Launcher 主界面" width="900">
+
+</div>
+
+## 特色
+
+<table>
+  <tr>
+    <td width="50%" valign="top">
+      <h3>✨ Apple TV 风格，干净</h3>
+      大玻璃图块、Dock 栏和时钟。没有推广内容，没有广告。往下滚动，所有应用整齐排列。
+    </td>
+    <td width="50%" valign="top"><img src="docs/all-apps.jpg" alt="所有应用"></td>
+  </tr>
+  <tr>
+    <td valign="top">
+      <h3>💻 不需要电脑和 adb</h3>
+      Glass Pro Launcher 会在电视上自己设置权限。勾选一次<b>始终允许</b>就完成：
+      <b>设置 › ADB Shell</b> 出现绿点，还可以直接在电视上运行 adb 命令。
+      <br><br>
+      <sub>设置期间会短暂开启 VPN（只用来连接电视本身的 adb，数据不会离开电视），完成后立即关闭。</sub>
+    </td>
+    <td valign="top"><img src="docs/settings.jpg" alt="设置菜单，ADB Shell 旁有绿点"></td>
+  </tr>
+  <tr>
+    <td valign="top">
+      <h3>🎵 正在播放</h3>
+      顶栏显示正在播放的歌曲和专辑封面。按 OK 打开该应用，按 Menu 播放或暂停。没有播放时自动隐藏。
+    </td>
+    <td valign="top"><img src="docs/now-playing.jpg" alt="正在播放"></td>
+  </tr>
+  <tr>
+    <td valign="top">
+      <h3>🙈 隐藏任何应用</h3>
+      预装了用不上的应用？在它上面按 Menu（或长按 OK），选<b>隐藏</b>。设置 › 已隐藏的应用可以找回。
+    </td>
+    <td valign="top"><img src="docs/app-menu.jpg" alt="应用菜单"></td>
+  </tr>
+  <tr>
+    <td valign="top">
+      <h3>↔️ 自定义排序</h3>
+      用<b>移动</b>把应用放到 Dock 栏或下方任何位置。
+    </td>
+    <td valign="top"><img src="docs/move.jpg" alt="移动应用"></td>
+  </tr>
+  <tr>
+    <td valign="top">
+      <h3>🎨 自定义名称和图标</h3>
+      <b>重命名</b>任何应用，并用"下载"文件夹里的图片作为图标。
+    </td>
+    <td valign="top"><img src="docs/customize.jpg" alt="重命名、更换图标"></td>
+  </tr>
+  <tr>
+    <td valign="top">
+      <h3>🔗 快捷方式</h3>
+      不想放在主界面、但偶尔要用的应用，可以添加到<b>快捷方式</b>再隐藏，从顶栏的 🔗 按钮打开。
+    </td>
+    <td valign="top"><img src="docs/shortcuts.jpg" alt="快捷方式菜单"></td>
+  </tr>
+  <tr>
+    <td valign="top">
+      <h3>🌏 11 种语言</h3>
+      包括简体中文和繁體中文，在设置 › 语言中选择，不受电视系统语言影响。
+    </td>
+    <td valign="top"><img src="docs/language.jpg" alt="语言菜单"></td>
+  </tr>
+  <tr>
+    <td valign="top">
+      <h3>🎏 锦鲤池屏保</h3>
+      跟随你所在地的真实天色：日出、日落、雾、雨和夜晚。在设置 › 屏幕保护中选择开始时间。
+    </td>
+    <td valign="top"><img src="docs/pond.jpg" alt="夜晚的锦鲤池"></td>
+  </tr>
+  <tr>
+    <td colspan="2" valign="top">
+      <h3>🪶 开源、轻巧</h3>
+      只有约 <b>1.3 MB</b>，没有追踪，没有广告，源代码全部公开。
+    </td>
+  </tr>
+</table>
+
+**另外：** 🏠 Home 键永远回到 Glass Pro Launcher · ⬆️ 从 GitHub 自动更新
+
+## 安装
+
+1. **在电视上：** 设置 › My Fire TV › About，连按名称 7 次。在 Developer Options 开启 **ADB debugging** 和
+   Downloader 的 **Install unknown apps**。
+2. **安装 APK：** 从 Appstore 下载 **Downloader**，输入以下网址：
+
+   ```
+   https://github.com/kennethlo321/glass-pro-launcher/releases/latest/download/GlassProLauncher.apk
+   ```
+
+3. **打开 Glass Pro Launcher**，接受 VPN 请求，勾选**始终允许**。完成，按 Home 键即可。
+
+之后的新版本可在电视上的**设置 › 更新**安装。自行编译或用电脑设置权限，请看[英文版说明](README.md#get-it)。
+
+## 鸣谢
+
+Glass Pro Launcher 基于以下开源项目，详情见[英文版](README.md#credits-and-licences)：
+[Glass TV](https://github.com/R4maa/glass-tv-launcher)（R4maa）、
+[Fire TV Glass](https://github.com/ivantrj/firetv-glass-launcher)（ivantrj）、
+[nagomi](https://github.com/msk1039/nagomi)（锦鲤池，仅限非商业用途）、
+[Stickman](https://github.com/MohamedNofal/stickman)（免电脑 adb）。
+
+由 Kenneth 与 Anthropic 的 **[Claude Code](https://claude.com/claude-code)** 一起制作。
+
+<div align="center">
+<br>
+<sub>与 Apple、Amazon、Google 无关。Apple TV、Fire TV、Google TV 和 Android TV 为其各自所有者的商标。</sub>
+</div>
