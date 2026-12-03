@@ -33,6 +33,10 @@
       Glass Pro Launcher 会在电视上自己设置权限。勾选一次<b>始终允许</b>就完成：
       <b>设置 › ADB Shell</b> 出现绿点，还可以直接在电视上运行 adb 命令。
       <br><br>
+      🟢 <b>绿点：</b>一切就绪（Home 键、正在播放、系统设置权限）。<br>
+      🔴 <b>红点：</b>缺少权限，例如重新安装后。打开 <b>ADB Shell › 重新设置权限</b>即可。<br>
+      <sub>每次打开设置时检查一次。</sub>
+      <br><br>
       <sub>设置期间会短暂开启 VPN（只用来连接电视本身的 adb，数据不会离开电视），完成后立即关闭。</sub>
     </td>
     <td valign="top"><img src="docs/settings.jpg" alt="设置菜单，ADB Shell 旁有绿点"></td>

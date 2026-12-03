@@ -41,6 +41,10 @@ No ads, no clutter, no computer needed.
       Glass Pro Launcher sets up its own permissions on the TV. Tick <b>Always allow</b> once and you're done:
       <b>Settings › ADB Shell</b> shows a green dot, and you can run adb commands right there.
       <br><br>
+      🟢 <b>Green:</b> all set (Home button, Now Playing, settings permission).<br>
+      🔴 <b>Red:</b> something's missing, e.g. after a reinstall. Open <b>ADB Shell › Set up permissions again</b>.<br>
+      <sub>The dot is checked each time you open Settings.</sub>
+      <br><br>
       <sub>To do it, Glass Pro Launcher turns on a VPN only while setup runs (just to reach the TV's own adb, no traffic leaves the
       TV) and switches it off straight after; it never stays on. If setup fails on your TV, give the permissions
       <a href="#get-it">from a computer</a> instead.</sub>
