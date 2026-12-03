@@ -122,7 +122,7 @@ Glass Pro Launcher는 다음 오픈 소스 프로젝트를 바탕으로 만들�
 [nagomi](https://github.com/msk1039/nagomi)(잉어 연못, 비상업적 용도만),
 [Stickman](https://github.com/MohamedNofal/stickman)(컴퓨터 없는 adb).
 
-Kenneth와 Anthropic의 **[Claude Code](https://claude.com/claude-code)**가 함께 만들었습니다.
+Kenneth와 Anthropic의 <b><a href="https://claude.com/claude-code">Claude Code</a></b>가 함께 만들었습니다.
 
 <div align="center">
 <br>
