@@ -1,5 +1,7 @@
 <div align="center">
 
+<img src="docs/banner.png" alt="Glass Pro Launcher icon" width="360">
+
 # Glass Pro Launcher
 
 ### The Apple TV feel, on your Fire TV.
