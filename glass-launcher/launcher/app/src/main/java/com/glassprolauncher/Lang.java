@@ -19,6 +19,11 @@ final class Lang {
             {"fr", "Français"},
             {"ja", "日本語"},
             {"ko", "한국어"},
+            {"de", "Deutsch"},
+            {"es", "Español"},
+            {"pt-BR", "Português (Brasil)"},
+            {"it", "Italiano"},
+            {"ru", "Русский"},
     };
 
     private static final String PREFS = "settings", KEY = "language", DEFAULT = "en";

@@ -40,6 +40,8 @@ final class SettingsMenus {
     private static final int[] SCREENSAVER_MINUTES = {0, 2, 5, 10, 15, 30};
     /** Apps per page of the Hidden Apps menu (the menu itself can't scroll). */
     private static final int HIDDEN_PAGE_SIZE = 5;
+    /** Six languages to a page: Language and its caption, the six and the page buttons fit on a 1080p screen. */
+    private static final int LANGUAGE_PAGE_SIZE = 6;
 
     private final Activity activity;
     private final Host host;
@@ -165,14 +167,29 @@ final class SettingsMenus {
 
     // ---------------------------------------------------------------- Language ›
 
-    /** Glass's languages, each in its own name (✓ on the current one). Picking one redraws the home screen in it. */
+    /**
+     * Glass Pro Launcher's languages, each in its own name (✓ on the current one), LANGUAGE_PAGE_SIZE to a page so
+     * the menu stays on screen. Opens on the page with the current one. Picking one redraws the home screen in it.
+     */
     private void openLanguage() {
         String current = Lang.get(activity);
+        int index = 0;
+        for (int i = 0; i < Lang.LANGUAGES.length; i++) if (Lang.LANGUAGES[i][0].equals(current)) index = i;
+        showLanguages(index / LANGUAGE_PAGE_SIZE, 0);
+    }
+
+    /** focusNav: +1 / -1 puts the selection on "Next page" / "Previous page", as in Hidden Apps. */
+    private void showLanguages(int requestedPage, int focusNav) {
+        String current = Lang.get(activity);
+        int pages = (Lang.LANGUAGES.length + LANGUAGE_PAGE_SIZE - 1) / LANGUAGE_PAGE_SIZE;
+        final int page = Math.max(0, Math.min(requestedPage, pages - 1));
         List<MenuItem> items = new ArrayList<>();
-        items.add(MenuItem.caption(activity.getString(R.string.language_caption)));
+        items.add(MenuItem.caption(activity.getString(R.string.language_caption) + (pages > 1 ? " · " + (page + 1) + "/" + pages : "")));
         items.add(MenuItem.divider());
-        int selected = -1;
-        for (String[] language : Lang.LANGUAGES) {
+        int selected = -1, prevRow = -1, nextRow = -1;
+        int from = page * LANGUAGE_PAGE_SIZE, to = Math.min(from + LANGUAGE_PAGE_SIZE, Lang.LANGUAGES.length);
+        for (int i = from; i < to; i++) {
+            String[] language = Lang.LANGUAGES[i];
             boolean on = language[0].equals(current);
             if (on) selected = items.size();
             items.add(MenuItem.option(language[1], on, () -> {
@@ -181,7 +198,19 @@ final class SettingsMenus {
                 activity.recreate(); // every view, menu and tile name again, in the new language
             }));
         }
-        host.showSettingsMenu(items, () -> open("language"), selected);
+        if (pages > 1) {
+            items.add(MenuItem.divider());
+            if (page > 0) {
+                prevRow = items.size();
+                items.add(new MenuItem(activity.getString(R.string.page_previous), () -> showLanguages(page - 1, -1)));
+            }
+            if (page < pages - 1) {
+                nextRow = items.size();
+                items.add(new MenuItem(activity.getString(R.string.page_next), () -> showLanguages(page + 1, 1)));
+            }
+        }
+        int nav = focusNav > 0 ? nextRow : focusNav < 0 ? prevRow : selected;
+        host.showSettingsMenu(items, () -> open("language"), nav);
     }
 
     // ---------------------------------------------------------------- Updates ›

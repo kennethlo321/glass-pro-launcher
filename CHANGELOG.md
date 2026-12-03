@@ -7,8 +7,8 @@ What changed in each version. From 1.3.0 this is a personal fork: versions are b
 
 ### Added
 
-- **Languages:** Settings › **Language ›** (above Screensaver) switches Glass to 繁體中文, 简体中文, Français, 日本語 or
-  한국어. English is the default, whatever the TV's own language is. Apps' names stay as each app gives them.
+- **Languages:** Settings › **Language ›** (above Screensaver) switches Glass to 繁體中文, 简体中文, Français, 日本語, 한국어,
+  Deutsch, Español, Português (Brasil), Italiano or Русский, six to a page. English is the default, whatever the TV's own language is. Apps' names stay as each app gives them.
   The date under the clock follows it too (weekday and month names, and their order).
 - **ADB without a computer.** The first time Glass opens it sets itself up: accept the TV's VPN request, then tick
   **Always allow** on "Allow USB debugging?", and Glass gives itself the Home button service, Now Playing and its

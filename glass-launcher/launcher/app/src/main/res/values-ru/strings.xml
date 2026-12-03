@@ -1,0 +1,135 @@
+<resources>
+    <!-- Русский -->
+    <string name="settings">"Настройки"</string>
+    <string name="music">"Музыка"</string>
+
+    <!-- Top bar -->
+    <string name="net_offline">"Нет сети"</string>
+    <string name="net_ethernet">"Ethernet"</string>
+    <string name="net_wifi">"Wi-Fi"</string>
+    <string name="net_connected">"Подключено"</string>
+    <string name="media_nothing">"Ничего не играет"</string>
+    <string name="media_paused">"Пауза"</string>
+    <string name="notice_cant_open_app">"Не удаётся открыть это приложение"</string>
+    <string name="notice_cant_open">"Здесь это открыть нельзя"</string>
+
+    <!-- Glass's own tiles -->
+    <string name="tile_original_home">"Системный экран"</string>
+    <string name="tile_koi_pond">"Пруд с карпами"</string>
+    <string name="original_home_info">"Открывает главный экран телевизора  ·  Домой возвращает сюда"</string>
+    <string name="notice_original_home_missing">"У этого телевизора нет другого главного экрана"</string>
+
+    <!-- A tile's menu -->
+    <string name="menu_app_info">"О приложении"</string>
+    <string name="menu_move">"Переместить"</string>
+    <string name="menu_hide">"Скрыть"</string>
+    <string name="menu_more">"Ещё  ›"</string>
+    <string name="menu_rename">"Переименовать"</string>
+    <string name="menu_change_icon">"Сменить значок  ›"</string>
+    <string name="menu_add_settings">"Добавить в Ярлыки"</string>
+    <string name="menu_remove_settings">"Убрать из Ярлыков"</string>
+    <string name="notice_hidden">"✓  %s скрыто · Настройки › Скрытые приложения вернут его"</string>
+    <string name="notice_added_settings">"✓  %s добавлено в Ярлыки"</string>
+    <string name="notice_removed_settings">"✓  %s убрано из Ярлыков"</string>
+
+    <!-- Move -->
+    <string name="move_hint">"Перемещение: %1$s   ·   %2$sСтрелки: двигать   ·   OK: поставить   ·   Назад: отмена"</string>
+    <string name="move_hint_down">"Вниз: в сетку   ·   "</string>
+    <string name="move_hint_up">"Вверх: в док   ·   "</string>
+    <string name="move_hint_app">"приложение"</string>
+    <string name="notice_move_cancelled">"✕  Перемещение отменено · порядок не изменён"</string>
+    <string name="notice_placed">"✓  %1$s на месте%2$s"</string>
+    <string name="notice_placed_no_app">"✓  На месте%s"</string>
+    <string name="placed_order_saved">" · порядок сохранён"</string>
+    <string name="placed_moved_to_grid">" · %s перемещено в сетку"</string>
+
+    <!-- Rename -->
+    <string name="rename_title">"Переименовать %s"</string>
+    <string name="rename_save">"Сохранить"</string>
+    <string name="rename_original">"Исходное имя"</string>
+    <string name="rename_cancel">"Отмена"</string>
+    <string name="notice_name_back">"✓  Исходное имя возвращено"</string>
+    <string name="notice_renamed">"✓  Новое имя: %s"</string>
+
+    <!-- Change Icon -->
+    <string name="icon_caption">"Значок для %s · из Загрузок"</string>
+    <string name="icon_original">"Исходный значок"</string>
+    <string name="icon_none">"В Загрузках нет картинок"</string>
+    <string name="icon_none_detail">"PNG, JPG или WebP; широкие заполняют плитку"</string>
+    <string name="notice_storage_needed">"Glass Pro Launcher нужен доступ к памяти, чтобы читать картинки в Загрузках"</string>
+    <string name="notice_icon_failed">"Не удалось использовать %s как значок"</string>
+    <string name="notice_new_icon">"✓  Новый значок для %s"</string>
+    <string name="notice_icon_back">"✓  Исходный значок возвращён для %s"</string>
+
+    <!-- Settings menu -->
+    <string name="menu_system_settings">"Системные настройки"</string>
+    <string name="shortcuts_empty">"Ярлыков пока нет"</string>
+    <string name="shortcuts_empty_detail">"На плитке: Меню › Ещё › Добавить в Ярлыки"</string>
+    <string name="bluetooth_on">"Bluetooth включён"</string>
+    <string name="bluetooth_off">"Bluetooth выключен"</string>
+    <string name="menu_screensaver">"Заставка  ›"</string>
+    <string name="menu_hidden_apps">"Скрытые приложения  ›"</string>
+    <string name="menu_language">"Язык  ›"</string>
+    <string name="screensaver_caption">"Заставка"</string>
+    <string name="screensaver_off">"Выкл."</string>
+    <string name="screensaver_idle">"Пруд с карпами через %d мин простоя"</string>
+    <string name="screensaver_after">"Через %d мин"</string>
+    <string name="screensaver_preview">"▶  Посмотреть сейчас"</string>
+    <string name="notice_screensaver_off">"✓  Заставка выключена"</string>
+    <string name="notice_screensaver_on">"✓  Пруд с карпами через %d мин простоя"</string>
+    <string name="hidden_none">"Ничего не скрыто"</string>
+    <string name="hidden_some">"Показывает скрытые вами приложения"</string>
+    <string name="hidden_caption">"Скрытые приложения · OK вернёт"</string>
+    <string name="hidden_empty">"Ничего не скрыто  ·  OK — назад"</string>
+    <string name="language_caption">"Язык"</string>
+    <string name="page_previous">"‹  Предыдущая страница"</string>
+    <string name="page_next">"Следующая страница  ›"</string>
+    <!-- ADB Shell -->
+    <string name="menu_adb">"ADB Shell  %1$s  ›"</string>
+    <string name="menu_adb_detail">"Команды на этом ТВ, без компьютера"</string>
+    <string name="adb_caption">"ADB Shell"</string>
+    <string name="adb_setup_again">"Настроить разрешения заново"</string>
+    <string name="adb_setup_again_detail">"Кнопка Домой, Сейчас играет, имя Wi-Fi, картинки"</string>
+    <string name="adb_run_command">"Выполнить команду"</string>
+    <string name="adb_command_title">"Выполнить команду"</string>
+    <string name="adb_command_hint">"напр. pm list packages"</string>
+    <string name="adb_run">"Выполнить"</string>
+    <string name="adb_run_another">"Ещё"</string>
+    <string name="adb_close">"Закрыть"</string>
+    <string name="adb_output_empty">"(нет вывода)"</string>
+    <string name="notice_adb_setup_start">"Настройка Glass Pro Launcher · на ТВ отметьте Всегда разрешать, затем OK"</string>
+    <string name="notice_adb_setup_done">"✓  Glass Pro Launcher настроен: кнопка Домой, Сейчас играет и разрешения"</string>
+    <string name="notice_adb_setup_failed">"Настройка не завершена · Настройки › ADB Shell, чтобы повторить"</string>
+    <string name="notice_adb_prompt_again">"Запрос Разрешить на ТВ закрыт · Glass Pro Launcher спрашивает снова"</string>
+    <string name="adb_prompt_closed_title">"Запрос Разрешить закрыт"</string>
+    <string name="adb_prompt_closed_message">"ТВ показывает \"Разрешить отладку по USB?\" только один раз, пока отладка ADB не перезапустится.\n\n1. В меню Для разработчиков выключите отладку ADB и включите снова.\n2. Вернитесь в Glass Pro Launcher: Настройки › ADB Shell › Настроить разрешения заново.\n3. Когда ТВ спросит, отметьте Всегда разрешать и нажмите OK (не Назад)."</string>
+    <string name="adb_open_developer_options">"Для разработчиков"</string>
+    <string name="notice_adb_vpn_denied">"Чтобы использовать ADB, Glass Pro Launcher нужно принять запрос VPN"</string>
+    <string name="notice_adb_busy">"ADB занят · попробуйте чуть позже"</string>
+    <string name="notice_adb_running">"Выполняется · в первый раз отметьте Всегда разрешать на ТВ"</string>
+    <string name="notice_adb_failed">"Не выполнено: %s"</string>
+    <!-- Updates (Settings › Updates) -->
+    <string name="menu_update_to">"Обновить до Glass Pro Launcher %s"</string>
+    <string name="menu_update_to_detail">"Установит его · ТВ попросит подтвердить"</string>
+    <string name="menu_updates">"Обновления  ›"</string>
+    <string name="updates_daily_detail">"Ищет новые версии каждый день"</string>
+    <string name="updates_off_detail">"Выкл. · ищет, только когда попросите"</string>
+    <string name="updates_caption">"Обновления · Glass Pro Launcher %s"</string>
+    <string name="updates_daily">"Проверять ежедневно"</string>
+    <string name="updates_off">"Выкл."</string>
+    <string name="updates_check_now">"Проверить сейчас"</string>
+    <string name="notice_updates_daily">"✓  Glass Pro Launcher ищет новые версии каждый день"</string>
+    <string name="notice_updates_off">"✓  Автопроверка выключена"</string>
+    <string name="notice_updated_to">"✓  Обновлено до Glass Pro Launcher %s"</string>
+    <string name="notice_update_checking">"Поиск обновлений…"</string>
+    <string name="notice_update_available">"Доступен Glass Pro Launcher %s · Настройки › Обновить"</string>
+    <string name="notice_update_check_failed">"Не удалось проверить обновления · ТВ в сети?"</string>
+    <string name="notice_update_latest">"✓  Glass Pro Launcher %s — последняя версия"</string>
+    <string name="notice_update_downloading">"Загрузка Glass Pro Launcher %s…"</string>
+    <string name="notice_update_downloading_percent">"Загрузка Glass Pro Launcher %1$s · %2$d%%"</string>
+    <string name="notice_update_download_failed">"Ошибка загрузки · откройте Настройки, чтобы повторить"</string>
+    <string name="update_failed_cancelled">"Обновление отменено"</string>
+    <string name="update_failed_key">"Это обновление подписано другим ключом, поэтому его нельзя установить поверх этого Glass Pro Launcher"</string>
+    <string name="update_failed_space">"Недостаточно места для обновления"</string>
+    <string name="update_failed">"Обновление не установлено"</string>
+</resources>

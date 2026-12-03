@@ -82,8 +82,9 @@ No ads, no clutter, no computer needed.
   </tr>
   <tr>
     <td valign="top">
-      <h3>🌏 Six languages</h3>
-      English, 繁體中文, 简体中文, Français, 日本語 and 한국어, picked in Settings › Language, whatever the TV is set to.
+      <h3>🌏 Eleven languages</h3>
+      English, 繁體中文, 简体中文, Français, 日本語, 한국어, Deutsch, Español, Português (Brasil), Italiano and Русский,
+      picked in Settings › Language, whatever the TV is set to.
     </td>
     <td valign="top"><img src="docs/language.jpg" alt="The Language menu"></td>
   </tr>

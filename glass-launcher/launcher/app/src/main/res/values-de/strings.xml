@@ -1,0 +1,135 @@
+<resources>
+    <!-- Deutsch -->
+    <string name="settings">"Einstellungen"</string>
+    <string name="music">"Musik"</string>
+
+    <!-- Top bar -->
+    <string name="net_offline">"Offline"</string>
+    <string name="net_ethernet">"Ethernet"</string>
+    <string name="net_wifi">"WLAN"</string>
+    <string name="net_connected">"Verbunden"</string>
+    <string name="media_nothing">"Es läuft nichts"</string>
+    <string name="media_paused">"Pausiert"</string>
+    <string name="notice_cant_open_app">"Diese App lässt sich nicht öffnen"</string>
+    <string name="notice_cant_open">"Das lässt sich hier nicht öffnen"</string>
+
+    <!-- Glass's own tiles -->
+    <string name="tile_original_home">"System-Startseite"</string>
+    <string name="tile_koi_pond">"Koi-Teich"</string>
+    <string name="original_home_info">"Öffnet die eigene Startseite des Fernsehers  ·  Home führt hierher zurück"</string>
+    <string name="notice_original_home_missing">"Dieser Fernseher hat keine andere Startseite"</string>
+
+    <!-- A tile's menu -->
+    <string name="menu_app_info">"App-Info"</string>
+    <string name="menu_move">"Verschieben"</string>
+    <string name="menu_hide">"Ausblenden"</string>
+    <string name="menu_more">"Mehr  ›"</string>
+    <string name="menu_rename">"Umbenennen"</string>
+    <string name="menu_change_icon">"Symbol ändern  ›"</string>
+    <string name="menu_add_settings">"Zu Verknüpfungen hinzufügen"</string>
+    <string name="menu_remove_settings">"Aus Verknüpfungen entfernen"</string>
+    <string name="notice_hidden">"✓  %s ausgeblendet · Einstellungen › Ausgeblendete Apps zeigt sie wieder"</string>
+    <string name="notice_added_settings">"✓  %s zu Verknüpfungen hinzugefügt"</string>
+    <string name="notice_removed_settings">"✓  %s aus Verknüpfungen entfernt"</string>
+
+    <!-- Move -->
+    <string name="move_hint">"%1$s verschieben   ·   %2$sPfeile: verschieben   ·   OK: ablegen   ·   Zurück: abbrechen"</string>
+    <string name="move_hint_down">"Unten: ins Raster   ·   "</string>
+    <string name="move_hint_up">"Oben: ins Dock   ·   "</string>
+    <string name="move_hint_app">"App"</string>
+    <string name="notice_move_cancelled">"✕  Verschieben abgebrochen · Reihenfolge unverändert"</string>
+    <string name="notice_placed">"✓  %1$s abgelegt%2$s"</string>
+    <string name="notice_placed_no_app">"✓  Abgelegt%s"</string>
+    <string name="placed_order_saved">" · Reihenfolge gespeichert"</string>
+    <string name="placed_moved_to_grid">" · %s ins Raster verschoben"</string>
+
+    <!-- Rename -->
+    <string name="rename_title">"%s umbenennen"</string>
+    <string name="rename_save">"Speichern"</string>
+    <string name="rename_original">"Originalname"</string>
+    <string name="rename_cancel">"Abbrechen"</string>
+    <string name="notice_name_back">"✓  Originalname wiederhergestellt"</string>
+    <string name="notice_renamed">"✓  Umbenannt in %s"</string>
+
+    <!-- Change Icon -->
+    <string name="icon_caption">"Symbol für %s · aus Downloads"</string>
+    <string name="icon_original">"Originalsymbol"</string>
+    <string name="icon_none">"Keine Bilder in Downloads"</string>
+    <string name="icon_none_detail">"PNG, JPG oder WebP; breite Bilder füllen die Kachel"</string>
+    <string name="notice_storage_needed">"Glass Pro Launcher braucht die Speicherberechtigung, um Bilder in Downloads zu lesen"</string>
+    <string name="notice_icon_failed">"%s konnte nicht als Symbol verwendet werden"</string>
+    <string name="notice_new_icon">"✓  Neues Symbol für %s"</string>
+    <string name="notice_icon_back">"✓  Originalsymbol für %s wiederhergestellt"</string>
+
+    <!-- Settings menu -->
+    <string name="menu_system_settings">"Systemeinstellungen"</string>
+    <string name="shortcuts_empty">"Noch keine Verknüpfungen"</string>
+    <string name="shortcuts_empty_detail">"Auf einer Kachel: Menü › Mehr › Zu Verknüpfungen hinzufügen"</string>
+    <string name="bluetooth_on">"Bluetooth an"</string>
+    <string name="bluetooth_off">"Bluetooth aus"</string>
+    <string name="menu_screensaver">"Bildschirmschoner  ›"</string>
+    <string name="menu_hidden_apps">"Ausgeblendete Apps  ›"</string>
+    <string name="menu_language">"Sprache  ›"</string>
+    <string name="screensaver_caption">"Bildschirmschoner"</string>
+    <string name="screensaver_off">"Aus"</string>
+    <string name="screensaver_idle">"Koi-Teich nach %d Min. Inaktivität"</string>
+    <string name="screensaver_after">"Nach %d Min."</string>
+    <string name="screensaver_preview">"▶  Jetzt ansehen"</string>
+    <string name="notice_screensaver_off">"✓  Bildschirmschoner aus"</string>
+    <string name="notice_screensaver_on">"✓  Koi-Teich nach %d Min. Inaktivität"</string>
+    <string name="hidden_none">"Keine ausgeblendet"</string>
+    <string name="hidden_some">"Zeigt die Apps, die du ausgeblendet hast"</string>
+    <string name="hidden_caption">"Ausgeblendete Apps · OK zeigt sie wieder"</string>
+    <string name="hidden_empty">"Nichts ausgeblendet  ·  OK für zurück"</string>
+    <string name="language_caption">"Sprache"</string>
+    <string name="page_previous">"‹  Vorherige Seite"</string>
+    <string name="page_next">"Nächste Seite  ›"</string>
+    <!-- ADB Shell -->
+    <string name="menu_adb">"ADB-Shell  %1$s  ›"</string>
+    <string name="menu_adb_detail">"Befehle auf diesem Fernseher, ohne Computer"</string>
+    <string name="adb_caption">"ADB-Shell"</string>
+    <string name="adb_setup_again">"Berechtigungen erneut einrichten"</string>
+    <string name="adb_setup_again_detail">"Home-Taste, Wiedergabe, WLAN-Name, Bilder"</string>
+    <string name="adb_run_command">"Befehl ausführen"</string>
+    <string name="adb_command_title">"Befehl ausführen"</string>
+    <string name="adb_command_hint">"z. B. pm list packages"</string>
+    <string name="adb_run">"Ausführen"</string>
+    <string name="adb_run_another">"Noch einer"</string>
+    <string name="adb_close">"Schließen"</string>
+    <string name="adb_output_empty">"(keine Ausgabe)"</string>
+    <string name="notice_adb_setup_start">"Glass Pro Launcher wird eingerichtet · am Fernseher Immer zulassen ankreuzen, dann OK"</string>
+    <string name="notice_adb_setup_done">"✓  Glass Pro Launcher ist eingerichtet: Home-Taste, Wiedergabe und Berechtigungen"</string>
+    <string name="notice_adb_setup_failed">"Einrichtung nicht abgeschlossen · Einstellungen › ADB-Shell zum erneuten Versuch"</string>
+    <string name="notice_adb_prompt_again">"Die Zulassen-Abfrage des Fernsehers wurde geschlossen · Glass Pro Launcher fragt erneut"</string>
+    <string name="adb_prompt_closed_title">"Die Zulassen-Abfrage wurde geschlossen"</string>
+    <string name="adb_prompt_closed_message">"Der Fernseher zeigt \"USB-Debugging zulassen?\" nur einmal, bis ADB-Debugging neu startet.\n\n1. In den Entwickleroptionen ADB-Debugging aus- und wieder einschalten.\n2. Zurück in Glass Pro Launcher: Einstellungen › ADB-Shell › Berechtigungen erneut einrichten.\n3. Wenn der Fernseher fragt, Immer zulassen ankreuzen und OK drücken (nicht Zurück)."</string>
+    <string name="adb_open_developer_options">"Entwickleroptionen"</string>
+    <string name="notice_adb_vpn_denied">"Glass Pro Launcher braucht die bestätigte VPN-Anfrage, um ADB zu nutzen"</string>
+    <string name="notice_adb_busy">"ADB ist beschäftigt · gleich noch einmal versuchen"</string>
+    <string name="notice_adb_running">"Läuft · beim ersten Mal am Fernseher Immer zulassen ankreuzen"</string>
+    <string name="notice_adb_failed">"Nicht ausgeführt: %s"</string>
+    <!-- Updates (Settings › Updates) -->
+    <string name="menu_update_to">"Auf Glass Pro Launcher %s aktualisieren"</string>
+    <string name="menu_update_to_detail">"Installiert es · der Fernseher fragt nach Bestätigung"</string>
+    <string name="menu_updates">"Updates  ›"</string>
+    <string name="updates_daily_detail">"Sucht täglich nach neuen Versionen"</string>
+    <string name="updates_off_detail">"Aus · sucht nur, wenn du fragst"</string>
+    <string name="updates_caption">"Updates · Glass Pro Launcher %s"</string>
+    <string name="updates_daily">"Täglich prüfen"</string>
+    <string name="updates_off">"Aus"</string>
+    <string name="updates_check_now">"Jetzt prüfen"</string>
+    <string name="notice_updates_daily">"✓  Glass Pro Launcher sucht täglich nach neuen Versionen"</string>
+    <string name="notice_updates_off">"✓  Automatische Prüfung ist aus"</string>
+    <string name="notice_updated_to">"✓  Auf Glass Pro Launcher %s aktualisiert"</string>
+    <string name="notice_update_checking">"Suche nach Updates…"</string>
+    <string name="notice_update_available">"Glass Pro Launcher %s ist verfügbar · Einstellungen › Update"</string>
+    <string name="notice_update_check_failed">"Update-Suche fehlgeschlagen · ist der Fernseher online?"</string>
+    <string name="notice_update_latest">"✓  Glass Pro Launcher %s ist die neueste Version"</string>
+    <string name="notice_update_downloading">"Glass Pro Launcher %s wird geladen…"</string>
+    <string name="notice_update_downloading_percent">"Glass Pro Launcher %1$s wird geladen · %2$d%%"</string>
+    <string name="notice_update_download_failed">"Download fehlgeschlagen · Einstellungen öffnen, um es erneut zu versuchen"</string>
+    <string name="update_failed_cancelled">"Update abgebrochen"</string>
+    <string name="update_failed_key">"Dieses Update ist mit einem anderen Schlüssel signiert und kann daher nicht über diesen Glass Pro Launcher installiert werden"</string>
+    <string name="update_failed_space">"Nicht genug Speicher für das Update"</string>
+    <string name="update_failed">"Das Update wurde nicht installiert"</string>
+</resources>
