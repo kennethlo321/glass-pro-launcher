@@ -3,6 +3,12 @@
 What changed in each version. From 1.3.0 this is a personal fork: versions are built and installed here (see
 [RELEASING.md](RELEASING.md)); 1.2.2 and earlier are upstream Glass TV releases.
 
+## 2.1.0 · 2026-12-03
+
+### Added
+
+- **Hold OK on an app** to open its menu, same as pressing Menu (☰). A short press still opens the app.
+
 ## 2.0.0 · 2026-12-02
 
 ### Added

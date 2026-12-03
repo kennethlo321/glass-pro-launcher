@@ -44,6 +44,7 @@ import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
 import android.view.ViewOutlineProvider;
+import android.view.ViewConfiguration;
 import android.view.ViewTreeObserver;
 import android.view.animation.DecelerateInterpolator;
 import android.widget.FrameLayout;
@@ -374,6 +375,9 @@ public class HomeActivity extends Activity {
     @Override
     protected void onPause() {
         super.onPause();
+        main.removeCallbacks(okLongPress); // OK's release may never reach us now
+        okHeld = false;
+        okLongPressed = false;
         if (moving) finishMove(); // leaving mid-move keeps the tile where it is
         SharedPreferences.Editor e = prefs.edit()
                 .putInt("zone", zone)
@@ -476,6 +480,17 @@ public class HomeActivity extends Activity {
     public boolean dispatchKeyEvent(KeyEvent event) {
         int key = event.getKeyCode();
         if (!handles(key)) return super.dispatchKeyEvent(event);
+        if (isOk(key) && (okHeld || okLongPressed)) {
+            // OK pressed on a tile: a short press opens the app on release, a long press opens its menu
+            if (event.getAction() == KeyEvent.ACTION_UP) {
+                main.removeCallbacks(okLongPress);
+                boolean shortPress = okHeld;
+                okHeld = false;
+                okLongPressed = false;
+                if (shortPress && !menuOpen && !moving) activate();
+            }
+            return true; // the held key's repeats must not pick a row in the menu it just opened
+        }
         if (event.getAction() != KeyEvent.ACTION_DOWN) return true;
         if (menuOpen) {
             menuKey(key);
@@ -492,9 +507,30 @@ public class HomeActivity extends Activity {
             case KeyEvent.KEYCODE_DPAD_DOWN: down(); break;
             case KeyEvent.KEYCODE_BACK: back(); break;
             case KeyEvent.KEYCODE_MENU: menuKey(); break;
-            default: if (event.getRepeatCount() == 0) activate(); break;
+            default:
+                if (event.getRepeatCount() != 0) break;
+                if (zone == TOP) { activate(); break; } // pills act at once
+                okHeld = true;
+                main.postDelayed(okLongPress, ViewConfiguration.getLongPressTimeout());
+                break;
         }
         return true;
+    }
+
+    /** OK is down on a tile and hasn't become a long press yet. */
+    private boolean okHeld;
+    /** OK was held long enough to open the tile's menu; swallow it until released. */
+    private boolean okLongPressed;
+    private final Runnable okLongPress = () -> {
+        if (!okHeld) return;
+        okHeld = false;
+        okLongPressed = true;
+        if (!menuOpen && !moving) menuKey();
+    };
+
+    private static boolean isOk(int key) {
+        return key == KeyEvent.KEYCODE_DPAD_CENTER || key == KeyEvent.KEYCODE_ENTER
+                || key == KeyEvent.KEYCODE_NUMPAD_ENTER || key == KeyEvent.KEYCODE_BUTTON_A;
     }
 
     private static boolean handles(int key) {

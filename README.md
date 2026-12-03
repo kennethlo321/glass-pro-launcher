@@ -56,7 +56,7 @@ No ads, no clutter, no computer needed.
   <tr>
     <td valign="top">
       <h3>🙈 Hide any app</h3>
-      Preloaded junk you never open? Press Menu on it and <b>Hide</b>. Settings › Hidden Apps brings it back.
+      Preloaded junk you never open? Press Menu on it (or hold OK) and <b>Hide</b>. Settings › Hidden Apps brings it back.
     </td>
     <td valign="top"><img src="docs/app-menu.jpg" alt="An app's menu: App Info, Move, Hide, More"></td>
   </tr>
