@@ -27,7 +27,9 @@ cd glass-launcher\launcher
 - Gradle needs JDK 17 to 21 (Android Studio's bundled JDK 25 can't run Gradle 8.14): set `JAVA_HOME`, or
   `org.gradle.java.home` in your own `%USERPROFILE%\.gradle\gradle.properties`.
 - `local.properties` points at the Android SDK (`%LOCALAPPDATA%\Android\Sdk`).
-- The APK lands in `app\build\outputs\apk\debug\app-debug.apk`.
+- The APK lands in `app\build\outputs\apk\debug\app-debug.apk` (about 2.9 MB).
+- For a GitHub release, build `.\gradlew.bat assembleRelease` instead: R8 drops unused code and resources, so
+  `app\build\outputs\apk\release\app-release.apk` is about 1.3 MB. Same key, so it installs over a debug build and back.
 
 ## Installing on the TV
 
