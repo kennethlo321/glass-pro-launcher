@@ -12,13 +12,11 @@ No ads, no clutter, no computer needed.
 [![Fire TV](https://img.shields.io/badge/Fire_TV-Stick-FF9900?style=flat-square)](#get-it)
 [![Android TV](https://img.shields.io/badge/Android_TV-7.1%2B-3DDC84?style=flat-square&logo=android&logoColor=white)](#get-it)
 [![No root](https://img.shields.io/badge/root-not_needed-blue?style=flat-square)](#undo)
-[![No computer](https://img.shields.io/badge/after_install-no_computer_needed-8A2BE2?style=flat-square)](#why-glass-pro)
+[![No computer](https://img.shields.io/badge/after_install-no_computer_needed-8A2BE2?style=flat-square)](#why-glass-pro-launcher)
 
 <br>
 
-<img src="docs/home.png" alt="Glass Pro Launcher home screen: clock, top bar and the app dock" width="900">
-
-<sub>Screenshot from an earlier version; the top bar now has round icon buttons.</sub>
+<img src="docs/home.jpg" alt="Glass Pro Launcher home screen: clock and date, Now Playing and round buttons in the top bar, the app dock" width="900">
 
 </div>
 
@@ -29,15 +27,73 @@ No ads, no clutter, no computer needed.
     <td width="50%" valign="top">
       <h3>✨ Apple TV-style, clean</h3>
       Big glassy tiles, a quiet dock and a clock. No sponsored rows, no ads, nothing to scroll past.
+      Scroll down for every app in a tidy grid.
     </td>
-    <td width="50%" valign="top">
+    <td width="50%" valign="top"><img src="docs/all-apps.jpg" alt="Every app in a grid under the dock"></td>
+  </tr>
+  <tr>
+    <td valign="top">
       <h3>💻 No computer, no adb</h3>
-      Glass Pro Launcher sets up its own permissions on the TV. Tick <b>Always allow</b> once and you're done.
+      Glass Pro Launcher sets up its own permissions on the TV. Tick <b>Always allow</b> once and you're done:
+      <b>Settings › ADB Shell</b> shows a green dot, and you can run adb commands right there.
       <br><br>
       <sub>To do it, Glass Pro Launcher turns on a VPN only while setup runs (just to reach the TV's own adb, no traffic leaves the
       TV) and switches it off straight after; it never stays on. If setup fails on your TV, give the permissions
       <a href="#get-it">from a computer</a> instead.</sub>
     </td>
+    <td valign="top"><img src="docs/settings.jpg" alt="Settings menu with a green dot next to ADB Shell"></td>
+  </tr>
+  <tr>
+    <td valign="top">
+      <h3>🎵 Now Playing</h3>
+      What's playing, with album art, in the top bar. Select opens the app, Menu plays or pauses.
+      Nothing playing? It steps aside.
+    </td>
+    <td valign="top"><img src="docs/now-playing.jpg" alt="Now Playing showing a song and its album art, beside the round buttons"></td>
+  </tr>
+  <tr>
+    <td valign="top">
+      <h3>🙈 Hide any app</h3>
+      Preloaded junk you never open? Press Menu on it and <b>Hide</b>. Settings › Hidden Apps brings it back.
+    </td>
+    <td valign="top"><img src="docs/app-menu.jpg" alt="An app's menu: App Info, Move, Hide, More"></td>
+  </tr>
+  <tr>
+    <td valign="top">
+      <h3>↔️ Your order</h3>
+      <b>Move</b> any app along the dock or into the grid with the arrows.
+    </td>
+    <td valign="top"><img src="docs/move.jpg" alt="Moving an app, with the arrows hint at the bottom"></td>
+  </tr>
+  <tr>
+    <td valign="top">
+      <h3>🎨 Your icons, your names</h3>
+      <b>Rename</b> any app and give it your own icon, straight from the Downloads folder.
+    </td>
+    <td valign="top"><img src="docs/customize.jpg" alt="More menu: Rename, Change Icon, Add to Shortcuts"></td>
+  </tr>
+  <tr>
+    <td valign="top">
+      <h3>🔗 Shortcuts</h3>
+      Apps you don't want on your home screen but still need now and then (a file sender, a cleaner, a VPN): add them
+      to <b>Shortcuts</b>, hide their tiles, and they wait behind the 🔗 button in the top bar.
+    </td>
+    <td valign="top"><img src="docs/shortcuts.jpg" alt="The Shortcuts menu under the link button"></td>
+  </tr>
+  <tr>
+    <td valign="top">
+      <h3>🌏 Six languages</h3>
+      English, 繁體中文, 简体中文, Français, 日本語 and 한국어, picked in Settings › Language, whatever the TV is set to.
+    </td>
+    <td valign="top"><img src="docs/language.jpg" alt="The Language menu"></td>
+  </tr>
+  <tr>
+    <td valign="top">
+      <h3>🎏 A koi pond screensaver</h3>
+      It follows the real sky where you are: sun, sunset, mist, rain and night. Pick when it starts in
+      Settings › Screensaver.
+    </td>
+    <td valign="top"><img src="docs/pond.jpg" alt="The koi pond screensaver at night"></td>
   </tr>
   <tr>
     <td colspan="2" valign="top">
@@ -45,39 +101,9 @@ No ads, no clutter, no computer needed.
       About <b>2.7 MB</b>, plain Java, no trackers and no ads. Every line is here to read, build and change.
     </td>
   </tr>
-  <tr>
-    <td valign="top">
-      <h3>🙈 Hide any app</h3>
-      Preloaded junk you never open? Hide it. One click brings it back.
-    </td>
-    <td valign="top">
-      <h3>🔗 Shortcuts</h3>
-      Apps you don't want on your home screen but still need now and then (a file sender, a cleaner, a VPN): add them
-      to <b>Shortcuts</b>, hide their tiles, and they wait behind the 🔗 button in the top bar.
-    </td>
-  </tr>
-  <tr>
-    <td colspan="2" valign="top">
-      <h3>🎨 Your icons, your names</h3>
-      Rename any app and give it your own icon, straight from the Downloads folder.
-    </td>
-  </tr>
 </table>
 
-**Also:** 🏠 Home always opens Glass Pro Launcher · ⬆️ updates itself from GitHub · 🎵 Now Playing with album art ·
-🌏 English, 繁體中文, 简体中文, Français, 日本語, 한국어 · 🛠️ run adb commands on the TV ·
-🎏 a koi pond screensaver that follows the real sky:
-
-<table>
-  <tr>
-    <td><img src="docs/pond-sunny.jpg" alt="Koi pond on a sunny day"></td>
-    <td><img src="docs/pond-sunset.jpg" alt="Koi pond at sunset"></td>
-  </tr>
-  <tr>
-    <td><img src="docs/pond-mist.jpg" alt="Koi pond in the mist"></td>
-    <td><img src="docs/pond-moonlight-rain.jpg" alt="Koi pond by moonlight in the rain"></td>
-  </tr>
-</table>
+**Also:** 🏠 Home always opens Glass Pro Launcher · ⬆️ updates itself from GitHub · 🛠️ run adb commands on the TV
 
 ## Get it
 
