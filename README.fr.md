@@ -1,0 +1,130 @@
+<div align="center">
+
+<img src="docs/banner.png" alt="Icône de Glass Pro Launcher" width="360">
+
+# Glass Pro Launcher
+
+### L'esprit Apple TV, sur votre Fire TV.
+
+Un écran d'accueil épuré, dans le style d'Apple TV, pour Fire TV et Android TV.
+Sans pubs, sans encombrement, sans ordinateur.
+
+[English](README.md) · [繁體中文](README.zh-TW.md) · [简体中文](README.zh-CN.md) · [日本語](README.ja.md) · [한국어](README.ko.md) · **Français**
+
+<br>
+
+<img src="docs/home.jpg" alt="L'écran d'accueil de Glass Pro Launcher" width="900">
+
+</div>
+
+## Points forts
+
+<table>
+  <tr>
+    <td width="50%" valign="top">
+      <h3>✨ Style Apple TV, épuré</h3>
+      De grandes tuiles en verre, un dock et une horloge. Pas de contenus sponsorisés, pas de pubs. Faites défiler vers le bas : toutes vos apps, bien rangées.
+    </td>
+    <td width="50%" valign="top"><img src="docs/all-apps.jpg" alt="Toutes les apps"></td>
+  </tr>
+  <tr>
+    <td valign="top">
+      <h3>💻 Ni ordinateur, ni adb</h3>
+      Glass Pro Launcher configure lui-même ses autorisations sur la TV. Cochez <b>Toujours autoriser</b> une fois, et c'est fini :
+      <b>Paramètres › ADB Shell</b> affiche un point vert, et vous pouvez lancer des commandes adb directement sur la TV.
+      <br><br>
+      🟢 <b>Vert :</b> tout est prêt (bouton Accueil, lecture en cours, autorisation des paramètres).<br>
+      🔴 <b>Rouge :</b> il manque quelque chose, par exemple après une réinstallation. Ouvrez <b>ADB Shell › Refaire les autorisations</b>.<br>
+      <sub>Le point est vérifié à chaque ouverture des Paramètres.</sub>
+      <br><br>
+      <sub>Pendant la configuration seulement, un VPN s'active (uniquement pour joindre l'adb de la TV elle-même, aucune donnée ne quitte la TV), puis se coupe aussitôt.</sub>
+    </td>
+    <td valign="top"><img src="docs/settings.jpg" alt="Le menu Paramètres avec un point vert à côté d'ADB Shell"></td>
+  </tr>
+  <tr>
+    <td valign="top">
+      <h3>🎵 Lecture en cours</h3>
+      Le morceau en cours et sa pochette, dans la barre du haut. OK ouvre l'app, Menu met en lecture ou en pause. Rien en lecture ? Il s'efface.
+    </td>
+    <td valign="top"><img src="docs/now-playing.jpg" alt="Lecture en cours"></td>
+  </tr>
+  <tr>
+    <td valign="top">
+      <h3>🙈 Masquer n'importe quelle app</h3>
+      Des apps préinstallées que vous n'ouvrez jamais ? Menu (ou appui long sur OK) puis <b>Masquer</b>. Paramètres › Apps masquées les fait revenir.
+    </td>
+    <td valign="top"><img src="docs/app-menu.jpg" alt="Le menu d'une app"></td>
+  </tr>
+  <tr>
+    <td valign="top">
+      <h3>↔️ Votre ordre</h3>
+      <b>Déplacer</b> une app dans le dock ou dans la grille, avec les flèches.
+    </td>
+    <td valign="top"><img src="docs/move.jpg" alt="Déplacer une app"></td>
+  </tr>
+  <tr>
+    <td valign="top">
+      <h3>🎨 Vos noms, vos icônes</h3>
+      <b>Renommez</b> n'importe quelle app et donnez-lui votre propre icône, depuis le dossier Téléchargements.
+    </td>
+    <td valign="top"><img src="docs/customize.jpg" alt="Renommer, changer l'icône"></td>
+  </tr>
+  <tr>
+    <td valign="top">
+      <h3>🔗 Raccourcis</h3>
+      Les apps dont vous avez besoin de temps en temps, sans les vouloir sur l'accueil : ajoutez-les aux <b>raccourcis</b>, masquez leur tuile, et retrouvez-les derrière le bouton 🔗 de la barre du haut.
+    </td>
+    <td valign="top"><img src="docs/shortcuts.jpg" alt="Le menu Raccourcis"></td>
+  </tr>
+  <tr>
+    <td valign="top">
+      <h3>🌏 Onze langues</h3>
+      Dont le français, à choisir dans Paramètres › Langue, quelle que soit la langue de la TV.
+    </td>
+    <td valign="top"><img src="docs/language.jpg" alt="Le menu Langue"></td>
+  </tr>
+  <tr>
+    <td valign="top">
+      <h3>🎏 Un étang aux koïs en économiseur d'écran</h3>
+      Il suit le vrai ciel de chez vous : soleil, coucher de soleil, brume, pluie et nuit. Choisissez quand il démarre dans Paramètres › Économiseur d'écran.
+    </td>
+    <td valign="top"><img src="docs/pond.jpg" alt="L'étang aux koïs, la nuit"></td>
+  </tr>
+  <tr>
+    <td colspan="2" valign="top">
+      <h3>🪶 Open source et léger</h3>
+      Environ <b>1,3 Mo</b>, sans pisteurs ni pubs. Tout le code est ici, à lire, compiler et modifier.
+    </td>
+  </tr>
+</table>
+
+**Et aussi :** 🏠 le bouton Accueil ramène toujours à Glass Pro Launcher · ⬆️ mises à jour depuis GitHub
+
+## Installation
+
+1. **Sur la TV :** Paramètres › Ma Fire TV › À propos, cliquez 7 fois sur le nom. Dans les Options pour les développeurs,
+   activez **Débogage ADB** et **Installer des applis inconnues** pour Downloader.
+2. **Installez l'APK :** prenez **Downloader** dans l'Appstore et ouvrez-y cette adresse :
+
+   ```
+   https://github.com/kennethlo321/glass-pro-launcher/releases/latest/download/GlassProLauncher.apk
+   ```
+
+3. **Ouvrez Glass Pro Launcher**, acceptez la demande de VPN et cochez **Toujours autoriser**. C'est fini : appuyez sur Accueil.
+
+Les versions suivantes s'installent depuis **Paramètres › Mises à jour** sur la TV. Pour compiler vous-même ou donner les autorisations depuis un ordinateur, voir la [version anglaise](README.md#get-it).
+
+## Crédits
+
+Glass Pro Launcher s'appuie sur ces projets open source (détails dans la [version anglaise](README.md#credits-and-licences)) :
+[Glass TV](https://github.com/R4maa/glass-tv-launcher) (R4maa),
+[Fire TV Glass](https://github.com/ivantrj/firetv-glass-launcher) (ivantrj),
+[nagomi](https://github.com/msk1039/nagomi) (l'étang, usage non commercial uniquement),
+[Stickman](https://github.com/MohamedNofal/stickman) (adb sans ordinateur).
+
+Créé par Kenneth avec **[Claude Code](https://claude.com/claude-code)** d'Anthropic.
+
+<div align="center">
+<br>
+<sub>Sans lien avec Apple, Amazon ou Google. Apple TV, Fire TV, Google TV et Android TV sont des marques de leurs propriétaires respectifs.</sub>
+</div>

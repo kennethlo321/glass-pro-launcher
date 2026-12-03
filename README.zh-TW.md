@@ -9,7 +9,7 @@
 簡潔的 Apple TV 風格電視桌面，適用於 Fire TV 和 Android TV。
 沒有廣告，沒有雜物，不需要電腦。
 
-[English](README.md) · **繁體中文** · [简体中文](README.zh-CN.md)
+[English](README.md) · **繁體中文** · [简体中文](README.zh-CN.md) · [日本語](README.ja.md) · [한국어](README.ko.md) · [Français](README.fr.md)
 
 <br>
 
