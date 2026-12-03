@@ -34,9 +34,6 @@ final class Custom {
     private static final String NAMES = "names.txt";
     private static final String ICONS = "icons";
     private static final String SHORTCUTS = "shortcuts.txt";
-    /** The Shortcuts pill's apps until the user changes them (they used to be built in). */
-    private static final List<String> DEFAULT_SHORTCUTS =
-            Arrays.asList("com.clean.stickman", "app.landrop.landrop_flutter");
 
     /** Pictures at least this much wider than tall fill the tile like a TV banner; others sit in the middle like an icon. */
     private static final float BANNER_RATIO = 1.4f;
@@ -171,7 +168,7 @@ final class Custom {
 
     static List<String> shortcuts(Context context) {
         File file = new File(context.getFilesDir(), SHORTCUTS);
-        return file.isFile() ? readLines(file) : new ArrayList<>(DEFAULT_SHORTCUTS);
+        return file.isFile() ? readLines(file) : new ArrayList<>(); // none until you add some
     }
 
     static boolean isShortcut(Context context, String pkg) {

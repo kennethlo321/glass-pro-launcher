@@ -108,16 +108,23 @@ No ads, no clutter, no computer needed.
 
 ## Get it
 
-No prebuilt download yet: build it once from source, then everything else happens on the TV.
+1. **On the TV:** Settings › My Fire TV › About, click the name 7 times. In Developer Options turn on
+   **ADB debugging** (Glass Pro Launcher uses it to set itself up) and **Install unknown apps** for Downloader.
+2. **Install the APK.** Get **Downloader** from the Appstore and open this address in it:
 
-1. **On the TV:** Settings › My Fire TV › About, click the name 7 times, then turn on **ADB debugging** in Developer
-   Options.
-2. **Build and install** from a computer (below).
+   ```
+   https://github.com/kennethlo321/glass-pro-launcher/releases/latest/download/GlassProLauncher.apk
+   ```
+
+   Or download it from [Releases](https://github.com/kennethlo321/glass-pro-launcher/releases/latest) on a computer and
+   `adb install` it.
 3. **Open Glass Pro Launcher**, accept the VPN request (it only lasts while setup runs) and tick **Always allow**. Done: press Home.
    If that fails, use the computer commands below.
 
+Later versions install from **Settings › Updates** on the TV.
+
 <details>
-<summary><b>Build and install, step by step</b></summary>
+<summary><b>Build it yourself instead</b></summary>
 
 <br>
 

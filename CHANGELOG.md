@@ -39,6 +39,9 @@ What changed in each version. From 1.3.0 this is a personal fork: versions are b
 - **Top bar:** Now Playing, then four round icon-only buttons: network (Wi-Fi, Ethernet or offline), **Bluetooth**
   (on / off; Select opens the TV's Bluetooth page), **Shortcuts** (🔗) and **Settings**. The apps added with a tile's
   Menu › More › **Add to Shortcuts** (was Add to Settings) now live under Shortcuts instead of in the Settings menu.
+  Shortcuts start empty: Stickman and LANDrop are no longer added by default (ones you already have stay).
+- **Now Playing** only shows while something plays or is paused (it used to offer "Open Spotify").
+- **Smaller:** the APK is about 1.3 MB.
 
 ### Removed
 
