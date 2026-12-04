@@ -114,6 +114,8 @@ public class HomeActivity extends Activity {
     private ValueAnimator glowAnimator;
 
     private boolean menuOpen;
+    /** The pill whose status peek is showing (PILL_WIFI / PILL_BLUETOOTH), or -1. */
+    private int peekPill = -1;
     private int menuIdx;
     /** Set by a submenu: Back / Left reopen its parent menu instead of closing. */
     private Runnable menuBack;
@@ -298,7 +300,11 @@ public class HomeActivity extends Activity {
         stopped = false;
         connectivity.registerDefaultNetworkCallback(networkCallback);
         updateWifi();
-        registerReceiver(bluetoothReceiver, new IntentFilter(BluetoothAdapter.ACTION_STATE_CHANGED));
+        IntentFilter bt = new IntentFilter(BluetoothAdapter.ACTION_STATE_CHANGED);
+        bt.addAction(BluetoothDevice.ACTION_ACL_CONNECTED); // the Bluetooth peek's dots follow devices coming and going
+        bt.addAction(BluetoothDevice.ACTION_ACL_DISCONNECTED);
+        registerReceiver(bluetoothReceiver, bt);
+        main.post(this::updatePeek);
         updateBluetooth();
         loadWallpaper();
         startMedia();
@@ -381,6 +387,7 @@ public class HomeActivity extends Activity {
         okHeld = false;
         okLongPressed = false;
         if (moving) finishMove(); // leaving mid-move keeps the tile where it is
+        hidePeek();
         SharedPreferences.Editor e = prefs.edit()
                 .putInt("zone", zone)
                 .putInt("dockIdx", dockIdx)
@@ -618,8 +625,8 @@ public class HomeActivity extends Activity {
     private void activate() {
         if (zone == TOP) {
             if (topIdx == PILL_MEDIA) openMediaApp();
-            else if (topIdx == PILL_WIFI) openNetworkMenu();
-            else if (topIdx == PILL_BLUETOOTH) openBluetoothMenu();
+            else if (topIdx == PILL_WIFI) launch(new Intent(Settings.ACTION_WIFI_SETTINGS));
+            else if (topIdx == PILL_BLUETOOTH) openBluetoothSettings();
             else if (topIdx == PILL_SHORTCUTS) settingsMenus.openShortcuts();
             else settingsMenus.open();
         } else {
@@ -652,8 +659,6 @@ public class HomeActivity extends Activity {
     private void tileMenu(boolean selectMore) {
         if (zone == TOP) {
             if (topIdx == PILL_MEDIA) toggleMedia();
-            else if (topIdx == PILL_WIFI) launch(new Intent(Settings.ACTION_WIFI_SETTINGS));
-            else if (topIdx == PILL_BLUETOOTH) openBluetoothSettings();
             else if (topIdx == PILL_SHORTCUTS) settingsMenus.openShortcuts();
             else if (topIdx == PILL_SETTINGS) settingsMenus.open();
             return;
@@ -718,6 +723,7 @@ public class HomeActivity extends Activity {
     // ---------------------------------------------------------------- focus visuals
 
     private void applyFocus(boolean animate) {
+        main.post(this::updatePeek); // after this pass has placed everything the peek hangs from
         for (int i = 0; i < dockRow.getChildCount(); i++) {
             Tiles.setFocused(dockRow.getChildAt(i), zone == DOCK && i == dockIdx, animate);
         }
@@ -864,6 +870,14 @@ public class HomeActivity extends Activity {
 
     /** A small glass dropdown under (or, near the bottom, over) the given view. */
     private void openMenu(View anchor, List<MenuItem> items) {
+        openMenu(anchor, items, false);
+    }
+
+    /**
+     * peek: shown while focus rests on a pill (Wi-Fi, Bluetooth) and gone when it leaves; it takes no
+     * keys, so the arrows and OK still act on the pill.
+     */
+    private void openMenu(View anchor, List<MenuItem> items, boolean peek) {
         menuEntries = items;
         menuBack = null;
         if (noticeShowing) { // a confirmation still on screen would sit on top of the menu
@@ -950,14 +964,41 @@ public class HomeActivity extends Activity {
             }
         }
         inputsMenu.setX(x);
-        inputsMenu.setY(y - dp(8));
-        inputsMenu.setAlpha(0f);
-        inputsMenu.setVisibility(View.VISIBLE);
-        inputsMenu.animate().alpha(1f).y(y).setDuration(180).setInterpolator(ease).start();
+        if (peek && peekPill == topIdx && inputsMenu.getVisibility() == View.VISIBLE) {
+            // The same peek with fresh numbers (signal, a device connecting): no fade, no flicker
+            inputsMenu.animate().cancel();
+            inputsMenu.setY(y);
+            inputsMenu.setAlpha(1f);
+        } else {
+            inputsMenu.setY(y - dp(8));
+            inputsMenu.setAlpha(0f);
+            inputsMenu.setVisibility(View.VISIBLE);
+            inputsMenu.animate().alpha(1f).y(y).setDuration(180).setInterpolator(ease).start();
+        }
+        peekPill = peek ? topIdx : -1;
+        if (peek) return;
         menuOpen = true;
         // One focus at a time: the item that opened the menu fades its highlight while the menu is up
         highlight.animate().alpha(0f).setDuration(150).start();
         updateHintBar();
+    }
+
+    /** Focus rests on the Wi-Fi or Bluetooth pill: its status peek shows; elsewhere it goes. */
+    private void updatePeek() {
+        int want = !menuOpen && !moving && !stopped && zone == TOP
+                && (topIdx == PILL_WIFI || topIdx == PILL_BLUETOOTH) ? topIdx : -1;
+        if (want == peekPill) return;
+        if (want == PILL_WIFI) showNetworkPeek();
+        else if (want == PILL_BLUETOOTH) showBluetoothPeek();
+        else hidePeek();
+    }
+
+    private void hidePeek() {
+        if (peekPill < 0) return;
+        peekPill = -1;
+        if (menuOpen) return;
+        inputsMenu.animate().alpha(0f).setDuration(120)
+                .withEndAction(() -> { if (peekPill < 0 && !menuOpen) inputsMenu.setVisibility(View.GONE); }).start();
     }
 
     private void closeMenu() {
@@ -1447,14 +1488,15 @@ public class HomeActivity extends Activity {
             wifiIconRes = icon;
             wifiIcon.setImageResource(icon);
         }
+        if (peekPill == PILL_WIFI) showNetworkPeek();
     }
 
     /**
-     * Network pill › OK: a status-only menu. Wi-Fi: its name with a green dot, under it the standard,
+     * Network pill, focus resting on it: a status-only peek. Wi-Fi: its name with a green dot, under it the standard,
      * band and signal. Ethernet: a green dot and the port's link speed when the TV reports it.
-     * Offline: a red dot. Nothing in it can be selected; Menu on the pill opens the Wi-Fi settings.
+     * Offline: a red dot. Nothing in it can be selected; OK on the pill still opens the Wi-Fi settings.
      */
-    private void openNetworkMenu() {
+    private void showNetworkPeek() {
         List<MenuItem> items = new ArrayList<>();
         Network network = connectivity.getActiveNetwork();
         NetworkCapabilities caps = network == null ? null : connectivity.getNetworkCapabilities(network);
@@ -1473,7 +1515,7 @@ public class HomeActivity extends Activity {
         } else {
             items.add(new MenuItem(SettingsMenus.withDot(this, getString(R.string.net_connected), true), null));
         }
-        openMenu(pills[PILL_WIFI], items);
+        openMenu(pills[PILL_WIFI], items, true);
     }
 
     /** "Wi-Fi 6  5 GHz  Signal 66%": whichever of the three the TV reports (null if none). */
@@ -1532,10 +1574,10 @@ public class HomeActivity extends Activity {
     }
 
     /**
-     * Bluetooth pill › OK: a status-only menu of the paired devices, a green dot by each one
-     * connected now and a red dot by the rest. Menu on the pill opens the Bluetooth settings.
+     * Bluetooth pill, focus resting on it: a status-only peek of the paired devices, a green dot by each one
+     * connected now and a red dot by the rest. OK on the pill still opens the Bluetooth settings.
      */
-    private void openBluetoothMenu() {
+    private void showBluetoothPeek() {
         List<MenuItem> items = new ArrayList<>();
         BluetoothAdapter adapter = BluetoothAdapter.getDefaultAdapter();
         try {
@@ -1557,7 +1599,7 @@ public class HomeActivity extends Activity {
         } catch (SecurityException e) { // Android 12+ without BLUETOOTH_CONNECT
             items.add(new MenuItem(getString(R.string.bluetooth_none), null));
         }
-        openMenu(pills[PILL_BLUETOOTH], items);
+        openMenu(pills[PILL_BLUETOOTH], items, true);
     }
 
     /** BluetoothDevice.isConnected() is hidden but callable on Android 11; false if it can't be asked. */
@@ -1571,7 +1613,9 @@ public class HomeActivity extends Activity {
     }
 
     private final BroadcastReceiver bluetoothReceiver = new BroadcastReceiver() {
-        @Override public void onReceive(Context context, Intent intent) { updateBluetooth(); }
+        @Override public void onReceive(Context context, Intent intent) { updateBluetooth();
+            if (peekPill == PILL_BLUETOOTH) main.postDelayed(HomeActivity.this::showBluetoothPeek, 500); // isConnected settles a moment later
+        }
     };
 
     /** The Bluetooth pill: one icon while Bluetooth is on, a crossed-out one while it is off (or the TV has none). */
