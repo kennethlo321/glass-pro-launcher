@@ -1551,22 +1551,22 @@ public class HomeActivity extends Activity {
         openMenu(pills[PILL_WIFI], items, true);
     }
 
-    /** "Wi-Fi 6 · 5 GHz · Signal 66%": whichever of the three the TV reports (null if none). */
+    /** "5 GHz | Wi-Fi 6 | Signal 66%": whichever of the three the TV reports (null if none). */
     private String wifiDetail(WifiInfo info) {
         if (info == null) return null;
         int freq = info.getFrequency();
         List<String> parts = new ArrayList<>();
+        String band = wifiBand(freq);
+        if (band != null) parts.add(band);
         if (android.os.Build.VERSION.SDK_INT >= 30) {
             String standard = wifiStandard(info.getWifiStandard(), freq);
             if (standard != null) parts.add(standard);
         }
-        String band = wifiBand(freq);
-        if (band != null) parts.add(band);
         int rssi = info.getRssi();
         if (rssi < 0 && rssi > -127) { // -127 = no reading
             parts.add(getString(R.string.net_signal, Math.max(0, Math.min(100, 2 * (rssi + 100)))));
         }
-        return parts.isEmpty() ? null : TextUtils.join(" · ", parts);
+        return parts.isEmpty() ? null : TextUtils.join(" | ", parts);
     }
 
     /** WifiInfo.getWifiStandard() (API 30) as its Wi-Fi Alliance name; Wi-Fi 6 on 6 GHz is Wi-Fi 6E. */
