@@ -984,17 +984,44 @@ public class HomeActivity extends Activity {
         updateHintBar();
     }
 
-    /** Focus rests on the Wi-Fi or Bluetooth pill: its status peek shows; elsewhere it goes. */
-    private void updatePeek() {
-        int want = !menuOpen && !moving && !stopped && zone == TOP
+    /** How long focus must rest on the Wi-Fi / Bluetooth pill before its peek is looked up and shown. */
+    private static final long PEEK_DWELL_MS = 500;
+    /** The pill waiting out PEEK_DWELL_MS, or -1. */
+    private int pendingPeek = -1;
+    private final Runnable showPendingPeek = () -> {
+        int pill = pendingPeek;
+        pendingPeek = -1;
+        if (pill != wantedPeek()) return; // focus moved on meanwhile
+        if (pill == PILL_WIFI) showNetworkPeek();
+        else if (pill == PILL_BLUETOOTH) showBluetoothPeek();
+    };
+
+    private int wantedPeek() {
+        return !menuOpen && !moving && !stopped && zone == TOP
                 && (topIdx == PILL_WIFI || topIdx == PILL_BLUETOOTH) ? topIdx : -1;
+    }
+
+    /**
+     * Focus rests on the Wi-Fi or Bluetooth pill for PEEK_DWELL_MS: its status peek shows; focus
+     * leaving takes it away at once. Passing over a pill looks nothing up.
+     */
+    private void updatePeek() {
+        int want = wantedPeek();
+        if (want != pendingPeek) {
+            main.removeCallbacks(showPendingPeek);
+            pendingPeek = -1;
+        }
         if (want == peekPill) return;
-        if (want == PILL_WIFI) showNetworkPeek();
-        else if (want == PILL_BLUETOOTH) showBluetoothPeek();
-        else hidePeek();
+        if (peekPill >= 0) hidePeek(); // the other pill's peek, or none wanted
+        if (want >= 0 && pendingPeek != want) {
+            pendingPeek = want;
+            main.postDelayed(showPendingPeek, PEEK_DWELL_MS);
+        }
     }
 
     private void hidePeek() {
+        main.removeCallbacks(showPendingPeek);
+        pendingPeek = -1;
         if (peekPill < 0) return;
         peekPill = -1;
         if (menuOpen) return;
