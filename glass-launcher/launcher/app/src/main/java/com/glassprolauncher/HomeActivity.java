@@ -377,6 +377,7 @@ public class HomeActivity extends Activity {
         stopped = true;
         connectivity.unregisterNetworkCallback(networkCallback);
         unregisterReceiver(bluetoothReceiver);
+        closeProfileProxies();
         stopMedia();
     }
 
@@ -1508,9 +1509,12 @@ public class HomeActivity extends Activity {
         } else if (caps.hasTransport(NetworkCapabilities.TRANSPORT_WIFI)) {
             WifiInfo info = wifiManager.getConnectionInfo();
             String ssid = info == null ? null : info.getSSID();
-            String name = ssid == null || ssid.equals(WifiManager.UNKNOWN_SSID) || ssid.isEmpty()
-                    ? getString(R.string.net_wifi)
-                    : ssid.startsWith("\"") && ssid.endsWith("\"") ? ssid.substring(1, ssid.length() - 1) : ssid;
+            if (ssid == null || ssid.equals(WifiManager.UNKNOWN_SSID) || ssid.isEmpty()) {
+                // Name hidden (no location permission, or the TV's location service is off): no peek
+                if (peekPill == PILL_WIFI) hidePeek();
+                return;
+            }
+            String name = ssid.startsWith("\"") && ssid.endsWith("\"") ? ssid.substring(1, ssid.length() - 1) : ssid;
             items.add(new MenuItem(SettingsMenus.withDot(this, name, true), wifiDetail(info), null));
         } else {
             items.add(new MenuItem(SettingsMenus.withDot(this, getString(R.string.net_connected), true), null));
@@ -1575,41 +1579,115 @@ public class HomeActivity extends Activity {
 
     /**
      * Bluetooth pill, focus resting on it: a status-only peek of the paired devices, a green dot by each one
-     * connected now and a red dot by the rest. OK on the pill still opens the Bluetooth settings.
+     * connected now and a red dot by the rest. Whether a device is connected comes from the hidden
+     * isConnected(), else from the public A2DP / Headset / Bluetooth LE lists; if neither can be asked
+     * (or Bluetooth can't be read at all) there is no peek rather than a guess. OK on the pill still
+     * opens the Bluetooth settings.
      */
     private void showBluetoothPeek() {
         List<MenuItem> items = new ArrayList<>();
         BluetoothAdapter adapter = BluetoothAdapter.getDefaultAdapter();
         try {
-            if (adapter == null || !adapter.isEnabled()) {
+            if (adapter == null) {
+                items = null; // no Bluetooth on this TV
+            } else if (!adapter.isEnabled()) {
                 items.add(new MenuItem(getString(R.string.bluetooth_off), null));
             } else {
                 List<BluetoothDevice> devices = new ArrayList<>(adapter.getBondedDevices());
+                java.util.Set<BluetoothDevice> fallback = null;
                 List<MenuItem> on = new ArrayList<>(), off = new ArrayList<>(); // connected ones first
                 for (BluetoothDevice device : devices) {
+                    Boolean connected = hiddenIsConnected(device);
+                    if (connected == null) {
+                        if (fallback == null) fallback = publicConnected(adapter);
+                        if (fallback == null) { items = null; break; } // can't tell: no peek
+                        connected = fallback.contains(device);
+                    }
                     String name = device.getName();
                     if (name == null || name.trim().isEmpty()) name = device.getAddress();
-                    boolean connected = isConnected(device);
                     (connected ? on : off).add(new MenuItem(SettingsMenus.withDot(this, name, connected), null));
                 }
-                items.addAll(on);
-                items.addAll(off);
-                if (items.isEmpty()) items.add(new MenuItem(getString(R.string.bluetooth_none), null));
+                if (items != null) {
+                    items.addAll(on);
+                    items.addAll(off);
+                    if (items.isEmpty()) items.add(new MenuItem(getString(R.string.bluetooth_none), null));
+                }
             }
-        } catch (SecurityException e) { // Android 12+ without BLUETOOTH_CONNECT
-            items.add(new MenuItem(getString(R.string.bluetooth_none), null));
+        } catch (SecurityException e) { // Android 12+ without BLUETOOTH_CONNECT (ADB Shell › Set up permissions gives it)
+            items = null;
+        }
+        if (items == null) {
+            if (peekPill == PILL_BLUETOOTH) hidePeek();
+            return;
         }
         openMenu(pills[PILL_BLUETOOTH], items, true);
     }
 
-    /** BluetoothDevice.isConnected() is hidden but callable on Android 11; false if it can't be asked. */
-    private static boolean isConnected(BluetoothDevice device) {
+    /** BluetoothDevice.isConnected(): hidden, but callable from Android 7 to 11 at least; null if it can't be asked. */
+    private static Boolean hiddenIsConnected(BluetoothDevice device) {
         try {
             Object result = BluetoothDevice.class.getMethod("isConnected").invoke(device);
-            return result instanceof Boolean && (Boolean) result;
+            return result instanceof Boolean ? (Boolean) result : null;
         } catch (Exception e) {
-            return false;
+            return null;
         }
+    }
+
+    /** A2DP (speakers, headphones) and Headset proxies for publicConnected; bound the first time they're needed. */
+    private android.bluetooth.BluetoothProfile a2dpProxy, headsetProxy;
+    private boolean profilesRequested;
+    private final android.bluetooth.BluetoothProfile.ServiceListener profileListener =
+            new android.bluetooth.BluetoothProfile.ServiceListener() {
+                @Override public void onServiceConnected(int profile, android.bluetooth.BluetoothProfile proxy) {
+                    if (profile == android.bluetooth.BluetoothProfile.A2DP) a2dpProxy = proxy; else headsetProxy = proxy;
+                    if (zone == TOP && topIdx == PILL_BLUETOOTH && !menuOpen) showBluetoothPeek(); // now it can tell
+                }
+                @Override public void onServiceDisconnected(int profile) {
+                    if (profile == android.bluetooth.BluetoothProfile.A2DP) a2dpProxy = null; else headsetProxy = null;
+                }
+            };
+
+    /**
+     * The devices connected as speakers / headphones (A2DP), headsets, or Bluetooth LE (remotes),
+     * through public APIs only; null until at least the A2DP or Headset list can be read.
+     */
+    private java.util.Set<BluetoothDevice> publicConnected(BluetoothAdapter adapter) {
+        if (!profilesRequested) {
+            profilesRequested = true;
+            try {
+                adapter.getProfileProxy(this, profileListener, android.bluetooth.BluetoothProfile.A2DP);
+                adapter.getProfileProxy(this, profileListener, android.bluetooth.BluetoothProfile.HEADSET);
+            } catch (Exception ignored) {
+            }
+        }
+        java.util.Set<BluetoothDevice> out = new java.util.HashSet<>();
+        boolean answered = false;
+        for (android.bluetooth.BluetoothProfile proxy : new android.bluetooth.BluetoothProfile[] {a2dpProxy, headsetProxy}) {
+            if (proxy == null) continue;
+            try {
+                out.addAll(proxy.getConnectedDevices());
+                answered = true;
+            } catch (Exception ignored) {
+            }
+        }
+        if (!answered) return null;
+        try {
+            android.bluetooth.BluetoothManager manager = getSystemService(android.bluetooth.BluetoothManager.class);
+            if (manager != null) out.addAll(manager.getConnectedDevices(android.bluetooth.BluetoothProfile.GATT));
+        } catch (Exception ignored) {
+        }
+        return out;
+    }
+
+    private void closeProfileProxies() {
+        BluetoothAdapter adapter = BluetoothAdapter.getDefaultAdapter();
+        try {
+            if (adapter != null && a2dpProxy != null) adapter.closeProfileProxy(android.bluetooth.BluetoothProfile.A2DP, a2dpProxy);
+            if (adapter != null && headsetProxy != null) adapter.closeProfileProxy(android.bluetooth.BluetoothProfile.HEADSET, headsetProxy);
+        } catch (Exception ignored) {
+        }
+        a2dpProxy = headsetProxy = null;
+        profilesRequested = false;
     }
 
     private final BroadcastReceiver bluetoothReceiver = new BroadcastReceiver() {
