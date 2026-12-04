@@ -50,6 +50,13 @@ Sans pubs, sans encombrement, sans ordinateur.
   </tr>
   <tr>
     <td valign="top">
+      <h3>📶 Réseau et Bluetooth d'un coup d'œil</h3>
+      Restez une demi-seconde sur le bouton Wi-Fi ou Bluetooth. Le Wi-Fi affiche son nom, sa bande, sa norme et le signal (par ex. <i>5 GHz | Wi-Fi 6 | Signal 80 %</i>) ; Ethernet et hors ligne aussi. Le Bluetooth liste vos appareils associés : 🟢 connecté, 🔴 non. Passez à autre chose et il disparaît ; OK ouvre toujours les réglages de la TV.
+    </td>
+    <td valign="top"><img src="docs/status.jpg" alt="L'état Ethernet et Bluetooth sous les boutons de la barre du haut"></td>
+  </tr>
+  <tr>
+    <td valign="top">
       <h3>🙈 Masquer n'importe quelle app</h3>
       Des apps préinstallées que vous n'ouvrez jamais ? Menu (ou appui long sur OK) puis <b>Masquer</b>. Paramètres › Apps masquées les fait revenir.
     </td>

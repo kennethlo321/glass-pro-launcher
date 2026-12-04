@@ -61,6 +61,13 @@ No ads, no clutter, no computer needed.
   </tr>
   <tr>
     <td valign="top">
+      <h3>📶 Network and Bluetooth at a glance</h3>
+      Rest on the Wi-Fi or Bluetooth button for half a second. Wi-Fi shows its name, band, Wi-Fi standard and signal (e.g. <i>5 GHz | Wi-Fi 6 | Signal 80%</i>); Ethernet and Offline show too. Bluetooth lists your paired devices: 🟢 connected, 🔴 not. Move on and it's gone; OK still opens the TV's settings.
+    </td>
+    <td valign="top"><img src="docs/status.jpg" alt="Ethernet and Bluetooth status under the top-bar buttons"></td>
+  </tr>
+  <tr>
+    <td valign="top">
       <h3>🙈 Hide any app</h3>
       Preloaded junk you never open? Press Menu on it (or hold OK) and <b>Hide</b>. Settings › Hidden Apps brings it back.
     </td>

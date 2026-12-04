@@ -3,6 +3,17 @@
 What changed in each version. From 1.3.0 this is a personal fork: versions are built and installed here (see
 [RELEASING.md](RELEASING.md)); 1.2.2 and earlier are upstream Glass TV releases.
 
+## 2.2.0 · 2026-12-04
+
+### Added
+
+- **Network and Bluetooth at a glance.** Rest on the Wi-Fi or Bluetooth button for half a second (passing over it
+  looks nothing up). Wi-Fi: its name, then band, Wi-Fi standard and signal (`5 GHz | Wi-Fi 6 | Signal 80%`), each
+  only if the TV reports it. Ethernet: the link speed where the TV lets it be read. Offline: a red dot. Bluetooth: your
+  paired devices, a green dot when connected and a red one when not, lined up on the right. When something can't be
+  read (the Wi-Fi name without location access, a device's connection) nothing is shown rather than a guess.
+  OK on the buttons still opens the TV's Wi-Fi and Bluetooth settings.
+
 ## 2.1.0 · 2026-12-03
 
 ### Added

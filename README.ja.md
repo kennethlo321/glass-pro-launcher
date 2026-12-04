@@ -50,6 +50,13 @@ Fire TV と Android TV のための、Apple TV 風のシンプルなホーム画
   </tr>
   <tr>
     <td valign="top">
+      <h3>📶 ネットワークと Bluetooth の状態</h3>
+      Wi-Fi または Bluetooth ボタンに 0.5 秒フォーカスを置くと表示されます。Wi-Fi はネットワーク名・周波数帯・Wi-Fi 規格・電波（例：<i>5 GHz | Wi-Fi 6 | 電波 80%</i>）、有線 LAN やオフラインも表示します。Bluetooth はペアリング済みのデバイスを一覧表示：🟢 接続中、🔴 未接続。フォーカスを外すと消え、OK はこれまでどおりテレビの設定を開きます。
+    </td>
+    <td valign="top"><img src="docs/status.jpg" alt="上部バーのボタンの下に表示される有線 LAN と Bluetooth の状態"></td>
+  </tr>
+  <tr>
+    <td valign="top">
       <h3>🙈 どのアプリも非表示に</h3>
       使わないプリインストールアプリは、Menu（または OK 長押し）で <b>非表示</b> に。「設定 › 非表示のアプリ」から戻せます。
     </td>
