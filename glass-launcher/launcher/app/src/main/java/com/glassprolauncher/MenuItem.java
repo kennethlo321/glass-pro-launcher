@@ -10,6 +10,7 @@ final class MenuItem {
     boolean caption; // small muted heading (e.g. the app name above a tile's menu)
     boolean option; // one of a set of choices, the current one marked with a leading ✓
     Drawable icon; // small picture before the label (the icon picker's previews), or null
+    Drawable endIcon; // at the row's right edge, so a column of them lines up (the Bluetooth peek's dots), or null
 
     static MenuItem option(String label, boolean current, Runnable action) {
         MenuItem item = new MenuItem(current ? "✓  " + label : label, action);

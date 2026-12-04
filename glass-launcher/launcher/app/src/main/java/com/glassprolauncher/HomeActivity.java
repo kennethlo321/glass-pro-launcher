@@ -929,6 +929,11 @@ public class HomeActivity extends Activity {
             } else {
                 row.setText(item.label);
             }
+            if (item.endIcon != null) {
+                item.endIcon.setBounds(0, 0, item.endIcon.getIntrinsicWidth(), item.endIcon.getIntrinsicHeight());
+                row.setCompoundDrawables(null, null, item.endIcon, null);
+                row.setCompoundDrawablePadding((int) dp(16));
+            }
             if (item.icon != null) { // a preview before the label, no wider than a 16:9 tile
                 int h = (int) dp(30);
                 int w = Math.min((int) dp(54), Math.max(1, h * item.icon.getIntrinsicWidth() / Math.max(1, item.icon.getIntrinsicHeight())));
@@ -1634,7 +1639,9 @@ public class HomeActivity extends Activity {
                     }
                     String name = device.getName();
                     if (name == null || name.trim().isEmpty()) name = device.getAddress();
-                    (connected ? on : off).add(new MenuItem(SettingsMenus.withDot(this, name, connected), null));
+                    MenuItem row = new MenuItem(name, null);
+                    row.endIcon = SettingsMenus.dot(this, connected); // at the right edge: every row's dot lines up
+                    (connected ? on : off).add(row);
                 }
                 if (items != null) {
                     items.addAll(on);

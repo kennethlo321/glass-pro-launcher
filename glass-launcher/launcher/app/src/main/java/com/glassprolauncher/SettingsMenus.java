@@ -105,14 +105,19 @@ final class SettingsMenus {
         return inline(label, '●', dot);
     }
 
-    /** label with a green (ok) or red dot after it, drawn the same way as ADB Shell's. */
-    static CharSequence withDot(Context context, String label, boolean ok) {
+    /** A green (ok) or red status dot, the same as ADB Shell's. */
+    static android.graphics.drawable.Drawable dot(Context context, boolean ok) {
         int size = Math.round(12 * context.getResources().getDisplayMetrics().density);
         android.graphics.drawable.GradientDrawable dot = new android.graphics.drawable.GradientDrawable();
         dot.setShape(android.graphics.drawable.GradientDrawable.OVAL);
         dot.setColor(ok ? 0xFF34C759 : 0xFFFF453A);
         dot.setSize(size, size);
-        return inline(label + "  ●", '●', dot);
+        return dot;
+    }
+
+    /** label with its status dot after it (one row on its own; see MenuItem.endIcon for a column). */
+    static CharSequence withDot(Context context, String label, boolean ok) {
+        return inline(label + "  ●", '●', dot(context, ok));
     }
 
     /** Swaps the marker character in label for a picture Glass draws (no emoji font involved). */
