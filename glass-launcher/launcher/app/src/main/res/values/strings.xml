@@ -13,6 +13,7 @@
     <string name="net_ethernet">"Ethernet"</string>
     <string name="net_wifi">"Wi-Fi"</string>
     <string name="net_connected">"Connected"</string>
+    <string name="net_signal">"Signal %1$d%%"</string>
     <string name="media_nothing">"Nothing playing"</string>
     <string name="media_paused">"Paused"</string>
     <string name="notice_cant_open_app">"Can't open that app"</string>
@@ -72,6 +73,7 @@
     <string name="shortcuts_empty_detail">"On a tile: Menu › More › Add to Shortcuts"</string>
     <string name="bluetooth_on">"Bluetooth on"</string>
     <string name="bluetooth_off">"Bluetooth off"</string>
+    <string name="bluetooth_none">"No paired devices"</string>
     <string name="menu_screensaver">"Screensaver  ›"</string>
     <string name="menu_hidden_apps">"Hidden Apps  ›"</string>
     <string name="menu_language">"Language  ›"</string>

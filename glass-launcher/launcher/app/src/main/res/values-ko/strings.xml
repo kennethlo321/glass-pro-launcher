@@ -7,6 +7,7 @@
     <string name="net_ethernet">"유선 LAN"</string>
     <string name="net_wifi">"Wi-Fi"</string>
     <string name="net_connected">"연결됨"</string>
+    <string name="net_signal">"신호 %1$d%%"</string>
     <string name="media_nothing">"재생 중인 항목 없음"</string>
     <string name="media_paused">"일시정지됨"</string>
     <string name="notice_cant_open_app">"해당 앱을 열 수 없습니다"</string>
@@ -60,6 +61,7 @@
     <string name="shortcuts_empty_detail">"타일에서 메뉴 › 더보기 › 바로가기에 추가"</string>
     <string name="bluetooth_on">"블루투스 켜짐"</string>
     <string name="bluetooth_off">"블루투스 꺼짐"</string>
+    <string name="bluetooth_none">"페어링된 기기가 없습니다"</string>
     <string name="menu_screensaver">"화면 보호기  ›"</string>
     <string name="menu_hidden_apps">"숨긴 앱  ›"</string>
     <string name="menu_language">"언어  ›"</string>

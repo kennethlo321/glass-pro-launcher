@@ -2,6 +2,7 @@ package com.glassprolauncher;
 
 import android.app.Activity;
 import android.content.ActivityNotFoundException;
+import android.content.Context;
 import android.content.Intent;
 import android.content.pm.PackageManager;
 import android.provider.Settings;
@@ -104,9 +105,19 @@ final class SettingsMenus {
         return inline(label, '●', dot);
     }
 
+    /** label with a green (ok) or red dot after it, drawn the same way as ADB Shell's. */
+    static CharSequence withDot(Context context, String label, boolean ok) {
+        int size = Math.round(12 * context.getResources().getDisplayMetrics().density);
+        android.graphics.drawable.GradientDrawable dot = new android.graphics.drawable.GradientDrawable();
+        dot.setShape(android.graphics.drawable.GradientDrawable.OVAL);
+        dot.setColor(ok ? 0xFF34C759 : 0xFFFF453A);
+        dot.setSize(size, size);
+        return inline(label + "  ●", '●', dot);
+    }
+
     /** Swaps the marker character in label for a picture Glass draws (no emoji font involved). */
     private static CharSequence inline(String label, char marker, android.graphics.drawable.Drawable picture) {
-        int at = label.indexOf(marker);
+        int at = label.lastIndexOf(marker);
         if (at < 0 || picture == null) return label;
         picture.setBounds(0, 0, picture.getIntrinsicWidth(), picture.getIntrinsicHeight());
         int align = android.os.Build.VERSION.SDK_INT >= 29

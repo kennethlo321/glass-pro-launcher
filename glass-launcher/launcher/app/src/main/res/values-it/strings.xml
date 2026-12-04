@@ -8,6 +8,7 @@
     <string name="net_ethernet">"Ethernet"</string>
     <string name="net_wifi">"Wi-Fi"</string>
     <string name="net_connected">"Connesso"</string>
+    <string name="net_signal">"Segnale %1$d%%"</string>
     <string name="media_nothing">"Niente in riproduzione"</string>
     <string name="media_paused">"In pausa"</string>
     <string name="notice_cant_open_app">"Impossibile aprire quell\'app"</string>
@@ -67,6 +68,7 @@
     <string name="shortcuts_empty_detail">"Su un riquadro: Menu › Altro › Aggiungi alle Scorciatoie"</string>
     <string name="bluetooth_on">"Bluetooth attivo"</string>
     <string name="bluetooth_off">"Bluetooth disattivato"</string>
+    <string name="bluetooth_none">"Nessun dispositivo associato"</string>
     <string name="menu_screensaver">"Salvaschermo  ›"</string>
     <string name="menu_hidden_apps">"App nascoste  ›"</string>
     <string name="menu_language">"Lingua  ›"</string>

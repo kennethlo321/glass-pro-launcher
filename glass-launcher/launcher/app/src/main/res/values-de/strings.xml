@@ -8,6 +8,7 @@
     <string name="net_ethernet">"Ethernet"</string>
     <string name="net_wifi">"WLAN"</string>
     <string name="net_connected">"Verbunden"</string>
+    <string name="net_signal">"Signal %1$d %%"</string>
     <string name="media_nothing">"Es läuft nichts"</string>
     <string name="media_paused">"Pausiert"</string>
     <string name="notice_cant_open_app">"Diese App lässt sich nicht öffnen"</string>
@@ -67,6 +68,7 @@
     <string name="shortcuts_empty_detail">"Auf einer Kachel: Menü › Mehr › Zu Verknüpfungen hinzufügen"</string>
     <string name="bluetooth_on">"Bluetooth an"</string>
     <string name="bluetooth_off">"Bluetooth aus"</string>
+    <string name="bluetooth_none">"Keine gekoppelten Geräte"</string>
     <string name="menu_screensaver">"Bildschirmschoner  ›"</string>
     <string name="menu_hidden_apps">"Ausgeblendete Apps  ›"</string>
     <string name="menu_language">"Sprache  ›"</string>

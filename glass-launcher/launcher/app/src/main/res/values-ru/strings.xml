@@ -8,6 +8,7 @@
     <string name="net_ethernet">"Ethernet"</string>
     <string name="net_wifi">"Wi-Fi"</string>
     <string name="net_connected">"Подключено"</string>
+    <string name="net_signal">"Сигнал %1$d %%"</string>
     <string name="media_nothing">"Ничего не играет"</string>
     <string name="media_paused">"Пауза"</string>
     <string name="notice_cant_open_app">"Не удаётся открыть это приложение"</string>
@@ -67,6 +68,7 @@
     <string name="shortcuts_empty_detail">"На плитке: Меню › Ещё › Добавить в Ярлыки"</string>
     <string name="bluetooth_on">"Bluetooth включён"</string>
     <string name="bluetooth_off">"Bluetooth выключен"</string>
+    <string name="bluetooth_none">"Нет сопряжённых устройств"</string>
     <string name="menu_screensaver">"Заставка  ›"</string>
     <string name="menu_hidden_apps">"Скрытые приложения  ›"</string>
     <string name="menu_language">"Язык  ›"</string>

@@ -3,6 +3,7 @@ package com.glassprolauncher;
 import android.animation.ValueAnimator;
 import android.app.Activity;
 import android.bluetooth.BluetoothAdapter;
+import android.bluetooth.BluetoothDevice;
 import android.content.ActivityNotFoundException;
 import android.content.BroadcastReceiver;
 import android.content.ComponentName;
@@ -23,6 +24,7 @@ import android.media.session.MediaController;
 import android.media.session.MediaSessionManager;
 import android.media.session.PlaybackState;
 import android.net.ConnectivityManager;
+import android.net.LinkProperties;
 import android.net.Network;
 import android.net.NetworkCapabilities;
 import android.net.Uri;
@@ -616,8 +618,8 @@ public class HomeActivity extends Activity {
     private void activate() {
         if (zone == TOP) {
             if (topIdx == PILL_MEDIA) openMediaApp();
-            else if (topIdx == PILL_WIFI) launch(new Intent(Settings.ACTION_WIFI_SETTINGS));
-            else if (topIdx == PILL_BLUETOOTH) openBluetoothSettings();
+            else if (topIdx == PILL_WIFI) openNetworkMenu();
+            else if (topIdx == PILL_BLUETOOTH) openBluetoothMenu();
             else if (topIdx == PILL_SHORTCUTS) settingsMenus.openShortcuts();
             else settingsMenus.open();
         } else {
@@ -650,6 +652,8 @@ public class HomeActivity extends Activity {
     private void tileMenu(boolean selectMore) {
         if (zone == TOP) {
             if (topIdx == PILL_MEDIA) toggleMedia();
+            else if (topIdx == PILL_WIFI) launch(new Intent(Settings.ACTION_WIFI_SETTINGS));
+            else if (topIdx == PILL_BLUETOOTH) openBluetoothSettings();
             else if (topIdx == PILL_SHORTCUTS) settingsMenus.openShortcuts();
             else if (topIdx == PILL_SETTINGS) settingsMenus.open();
             return;
@@ -980,6 +984,7 @@ public class HomeActivity extends Activity {
             case KeyEvent.KEYCODE_NUMPAD_ENTER:
             case KeyEvent.KEYCODE_BUTTON_A:
                 closeMenu();
+                if (menuIdx < 0) break; // a status-only menu (Wi-Fi, Bluetooth): nothing to run
                 menuEntries.get(menuIdx).action.run();
                 break;
             case KeyEvent.KEYCODE_BACK:
@@ -1441,6 +1446,127 @@ public class HomeActivity extends Activity {
         if (icon != wifiIconRes) {
             wifiIconRes = icon;
             wifiIcon.setImageResource(icon);
+        }
+    }
+
+    /**
+     * Network pill › OK: a status-only menu. Wi-Fi: its name with a green dot, under it the standard,
+     * band and signal. Ethernet: a green dot and the port's link speed when the TV reports it.
+     * Offline: a red dot. Nothing in it can be selected; Menu on the pill opens the Wi-Fi settings.
+     */
+    private void openNetworkMenu() {
+        List<MenuItem> items = new ArrayList<>();
+        Network network = connectivity.getActiveNetwork();
+        NetworkCapabilities caps = network == null ? null : connectivity.getNetworkCapabilities(network);
+        if (caps == null) {
+            items.add(new MenuItem(SettingsMenus.withDot(this, getString(R.string.net_offline), false), null));
+        } else if (caps.hasTransport(NetworkCapabilities.TRANSPORT_ETHERNET)) {
+            items.add(new MenuItem(SettingsMenus.withDot(this, getString(R.string.net_ethernet), true),
+                    ethernetSpeed(network), null));
+        } else if (caps.hasTransport(NetworkCapabilities.TRANSPORT_WIFI)) {
+            WifiInfo info = wifiManager.getConnectionInfo();
+            String ssid = info == null ? null : info.getSSID();
+            String name = ssid == null || ssid.equals(WifiManager.UNKNOWN_SSID) || ssid.isEmpty()
+                    ? getString(R.string.net_wifi)
+                    : ssid.startsWith("\"") && ssid.endsWith("\"") ? ssid.substring(1, ssid.length() - 1) : ssid;
+            items.add(new MenuItem(SettingsMenus.withDot(this, name, true), wifiDetail(info), null));
+        } else {
+            items.add(new MenuItem(SettingsMenus.withDot(this, getString(R.string.net_connected), true), null));
+        }
+        openMenu(pills[PILL_WIFI], items);
+    }
+
+    /** "Wi-Fi 6  5 GHz  Signal 66%": whichever of the three the TV reports (null if none). */
+    private String wifiDetail(WifiInfo info) {
+        if (info == null) return null;
+        int freq = info.getFrequency();
+        List<String> parts = new ArrayList<>();
+        if (android.os.Build.VERSION.SDK_INT >= 30) {
+            String standard = wifiStandard(info.getWifiStandard(), freq);
+            if (standard != null) parts.add(standard);
+        }
+        String band = wifiBand(freq);
+        if (band != null) parts.add(band);
+        int rssi = info.getRssi();
+        if (rssi < 0 && rssi > -127) { // -127 = no reading
+            parts.add(getString(R.string.net_signal, Math.max(0, Math.min(100, 2 * (rssi + 100)))));
+        }
+        return parts.isEmpty() ? null : TextUtils.join("  ", parts);
+    }
+
+    /** WifiInfo.getWifiStandard() (API 30) as its Wi-Fi Alliance name; Wi-Fi 6 on 6 GHz is Wi-Fi 6E. */
+    private static String wifiStandard(int standard, int freq) {
+        switch (standard) {
+            case 1: // WIFI_STANDARD_LEGACY: 802.11a on 5 GHz, b/g on 2.4 GHz
+                return freq >= 4900 && freq < 5925 ? "802.11a" : "802.11b/g";
+            case 4: return "Wi-Fi 4"; // 802.11n
+            case 5: return "Wi-Fi 5"; // 802.11ac
+            case 6: return freq >= 5925 && freq <= 7125 ? "Wi-Fi 6E" : "Wi-Fi 6"; // 802.11ax
+            case 7: return "WiGig"; // 802.11ad, 60 GHz
+            case 8: return "Wi-Fi 7"; // 802.11be (API 33)
+            default: return null; // unknown
+        }
+    }
+
+    private static String wifiBand(int freq) {
+        if (freq >= 2400 && freq < 2500) return "2.4 GHz";
+        if (freq >= 4900 && freq < 5925) return "5 GHz";
+        if (freq >= 5925 && freq <= 7125) return "6 GHz";
+        if (freq >= 57000 && freq <= 71000) return "60 GHz";
+        if (freq >= 750 && freq < 1000) return "900 MHz"; // 802.11ah (Wi-Fi HaLow)
+        return null;
+    }
+
+    /** The Ethernet port's negotiated speed from /sys/class/net/<port>/speed ("1 Gbps"), or null if unreadable. */
+    private String ethernetSpeed(Network network) {
+        LinkProperties link = connectivity.getLinkProperties(network);
+        String port = link == null || link.getInterfaceName() == null ? "eth0" : link.getInterfaceName();
+        try (java.io.BufferedReader in = new java.io.BufferedReader(new java.io.FileReader("/sys/class/net/" + port + "/speed"))) {
+            int mbps = Integer.parseInt(in.readLine().trim());
+            if (mbps <= 0) return null;
+            if (mbps < 1000) return mbps + " Mbps";
+            return (mbps % 1000 == 0 ? String.valueOf(mbps / 1000) : String.format(Locale.US, "%.1f", mbps / 1000f)) + " Gbps";
+        } catch (Exception e) {
+            return null;
+        }
+    }
+
+    /**
+     * Bluetooth pill › OK: a status-only menu of the paired devices, a green dot by each one
+     * connected now and a red dot by the rest. Menu on the pill opens the Bluetooth settings.
+     */
+    private void openBluetoothMenu() {
+        List<MenuItem> items = new ArrayList<>();
+        BluetoothAdapter adapter = BluetoothAdapter.getDefaultAdapter();
+        try {
+            if (adapter == null || !adapter.isEnabled()) {
+                items.add(new MenuItem(getString(R.string.bluetooth_off), null));
+            } else {
+                List<BluetoothDevice> devices = new ArrayList<>(adapter.getBondedDevices());
+                List<MenuItem> on = new ArrayList<>(), off = new ArrayList<>(); // connected ones first
+                for (BluetoothDevice device : devices) {
+                    String name = device.getName();
+                    if (name == null || name.trim().isEmpty()) name = device.getAddress();
+                    boolean connected = isConnected(device);
+                    (connected ? on : off).add(new MenuItem(SettingsMenus.withDot(this, name, connected), null));
+                }
+                items.addAll(on);
+                items.addAll(off);
+                if (items.isEmpty()) items.add(new MenuItem(getString(R.string.bluetooth_none), null));
+            }
+        } catch (SecurityException e) { // Android 12+ without BLUETOOTH_CONNECT
+            items.add(new MenuItem(getString(R.string.bluetooth_none), null));
+        }
+        openMenu(pills[PILL_BLUETOOTH], items);
+    }
+
+    /** BluetoothDevice.isConnected() is hidden but callable on Android 11; false if it can't be asked. */
+    private static boolean isConnected(BluetoothDevice device) {
+        try {
+            Object result = BluetoothDevice.class.getMethod("isConnected").invoke(device);
+            return result instanceof Boolean && (Boolean) result;
+        } catch (Exception e) {
+            return false;
         }
     }
 
