@@ -886,6 +886,8 @@ public class HomeActivity extends Activity {
             endNotice.run();
         }
         inputsMenu.removeAllViews();
+        // Menus keep the layout's 220dp minimum; a status peek is only as wide as its text
+        inputsMenu.setMinimumWidth(peek ? 0 : (int) dp(220));
         inputsMenu.getLayoutParams().width = ViewGroup.LayoutParams.WRAP_CONTENT;
         LayoutInflater inflater = LayoutInflater.from(this);
         menuIdx = -1;
