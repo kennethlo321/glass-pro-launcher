@@ -121,6 +121,11 @@ Sans pubs, sans encombrement, sans ordinateur.
 
 Les versions suivantes s'installent depuis **Paramètres › Mises à jour** sur la TV. Pour compiler vous-même ou donner les autorisations depuis un ordinateur, voir la [version anglaise](README.md#get-it).
 
+## À essayer aussi : BV Pro
+
+[BV Pro](https://github.com/kennethlo321/bv-pro) est un client bilibili pour Android TV du même auteur, avec la même interface en verre, une lecture plus
+stable et une vérification quotidienne des mises à jour.
+
 ## Crédits
 
 Glass Pro Launcher s'appuie sur ces projets open source (détails dans la [version anglaise](README.md#credits-and-licences)) :

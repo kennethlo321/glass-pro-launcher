@@ -121,6 +121,10 @@
 
 之后的新版本可在电视上的**设置 › 更新**安装。自行编译或用电脑设置权限，请看[英文版说明](README.md#get-it)。
 
+## 推荐：BV Pro
+
+[BV Pro](https://github.com/kennethlo321/bv-pro) 是同一作者的 Android TV 哔哩哔哩客户端，采用同样的玻璃风格界面，播放更稳定，并会每天自动检查更新。
+
 ## 鸣谢
 
 Glass Pro Launcher 基于以下开源项目，详情见[英文版](README.md#credits-and-licences)：

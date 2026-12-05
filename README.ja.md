@@ -121,6 +121,10 @@ Fire TV と Android TV のための、Apple TV 風のシンプルなホーム画
 
 新しいバージョンはテレビの **設定 › アップデート** からインストールできます。自分でビルドする方法やパソコンから権限を設定する方法は [英語版](README.md#get-it) をご覧ください。
 
+## おすすめ：BV Pro
+
+[BV Pro](https://github.com/kennethlo321/bv-pro) は同じ作者による Android TV 向けの bilibili クライアントです。同じガラス風デザインで再生がより安定し、毎日自動で更新を確認します。
+
 ## クレジット
 
 Glass Pro Launcher は次のオープンソースプロジェクトをもとにしています。詳しくは [英語版](README.md#credits-and-licences) をご覧ください。

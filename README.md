@@ -248,6 +248,11 @@ Git Bash and needs Python. Packages are disabled, not removed.
 
 </details>
 
+## Also try: BV Pro
+
+[BV Pro](https://github.com/kennethlo321/bv-pro) is a bilibili client for Android TV by the same author, in the same glass style, with steadier
+playback and a daily update check.
+
 ## Credits and licences
 
 Glass Pro Launcher stands on other people's open-source work. Please go give them a star.
