@@ -250,6 +250,8 @@ Git Bash and needs Python. Packages are disabled, not removed.
 
 ## Also try: BV Pro
 
+<a href="https://github.com/kennethlo321/bv-pro"><img src="https://raw.githubusercontent.com/kennethlo321/bv-pro/master/icon.png" alt="BV Pro" width="120"></a>
+
 [BV Pro](https://github.com/kennethlo321/bv-pro) is a bilibili client for Android TV by the same author, in the same glass style, with steadier
 playback and a daily update check.
 

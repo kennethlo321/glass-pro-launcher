@@ -123,6 +123,8 @@ Fire TV と Android TV のための、Apple TV 風のシンプルなホーム画
 
 ## おすすめ：BV Pro
 
+<a href="https://github.com/kennethlo321/bv-pro"><img src="https://raw.githubusercontent.com/kennethlo321/bv-pro/master/icon.png" alt="BV Pro" width="120"></a>
+
 [BV Pro](https://github.com/kennethlo321/bv-pro) は同じ作者による Android TV 向けの bilibili クライアントです。同じガラス風デザインで再生がより安定し、毎日自動で更新を確認します。
 
 ## クレジット

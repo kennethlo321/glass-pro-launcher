@@ -123,6 +123,8 @@
 
 ## 推薦：BV Pro
 
+<a href="https://github.com/kennethlo321/bv-pro"><img src="https://raw.githubusercontent.com/kennethlo321/bv-pro/master/icon.png" alt="BV Pro" width="120"></a>
+
 [BV Pro](https://github.com/kennethlo321/bv-pro) 是同一作者的 Android TV 嗶哩嗶哩用戶端，採用同樣的玻璃風格介面，播放更穩定，並會每天自動檢查更新。
 
 ## 鳴謝

@@ -123,6 +123,8 @@ Les versions suivantes s'installent depuis **Paramètres › Mises à jour** sur
 
 ## À essayer aussi : BV Pro
 
+<a href="https://github.com/kennethlo321/bv-pro"><img src="https://raw.githubusercontent.com/kennethlo321/bv-pro/master/icon.png" alt="BV Pro" width="120"></a>
+
 [BV Pro](https://github.com/kennethlo321/bv-pro) est un client bilibili pour Android TV du même auteur, avec la même interface en verre, une lecture plus
 stable et une vérification quotidienne des mises à jour.
 
