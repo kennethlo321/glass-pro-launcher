@@ -2,7 +2,7 @@
 
 Vendored from [msk1039/nagomi](https://github.com/msk1039/nagomi) at commit `01e93a4` (2026-09-29), PolyForm
 Noncommercial 1.0.0 (see `LICENSE`; non-commercial use only). Used as Glass's Fire TV
-screensaver. Built with `..\build.ps1` into `glass-launcher/launcher/app/src/main/assets/nagomi/`.
+screensaver. Built with `..\build.ps1` into `GP-Launcher/launcher/app/src/main/assets/nagomi/`.
 
 All changes are behind the `?tv=1` URL flag; the web app behaves as before.
 

@@ -4,7 +4,7 @@
 # Native tools write warnings to stderr, which Windows PowerShell would turn into errors; exit codes are checked instead
 $ErrorActionPreference = 'Continue'
 $nagomi = Join-Path $PSScriptRoot 'nagomi'
-$out = Join-Path $PSScriptRoot '..\glass-launcher\launcher\app\src\main\assets\nagomi'
+$out = Join-Path $PSScriptRoot '..\GP-Launcher\launcher\app\src\main\assets\nagomi'
 
 Push-Location $nagomi
 try {

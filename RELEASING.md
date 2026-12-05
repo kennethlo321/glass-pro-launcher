@@ -4,7 +4,7 @@ This fork has no updater: a new version is built here and installed on the TV ov
 
 ## The signing key
 
-Every build is signed with `glass-launcher/launcher/keystore/glass.keystore` (it is this computer's original Android
+Every build is signed with `GP-Launcher/launcher/keystore/glass.keystore` (it is this computer's original Android
 debug key, the one the Glass on the TV was first installed with). Android only installs a new version over the old one
 when both are signed with the same key, so:
 
@@ -20,7 +20,7 @@ Without the file, `gradlew` stops with an error instead of signing with some oth
 ## Building
 
 ```powershell
-cd glass-launcher\launcher
+cd GP-Launcher\launcher
 .\gradlew.bat assembleDebug
 ```
 
@@ -35,14 +35,14 @@ cd glass-launcher\launcher
 
 ```powershell
 adb connect 192.168.1.50:5555
-adb -s 192.168.1.50:5555 install -r glass-launcher\launcher\app\build\outputs\apk\debug\app-debug.apk
+adb -s 192.168.1.50:5555 install -r GP-Launcher\launcher\app\build\outputs\apk\debug\app-debug.apk
 ```
 
 `-r` replaces the installed Glass and keeps its settings and permissions, so nothing needs to be granted again.
 
 ## A new version
 
-1. Bump the version in `glass-launcher/launcher/app/build.gradle`: `versionCode` up by 1, `versionName` following
+1. Bump the version in `GP-Launcher/launcher/app/build.gradle`: `versionCode` up by 1, `versionName` following
    [semantic versioning](https://semver.org) (`1.4.0` for new features, `1.3.1` for fixes).
 2. Add a `## <versionName> · <YYYY-MM-DD>` section at the top of [CHANGELOG.md](CHANGELOG.md).
 3. Build, install, and commit.

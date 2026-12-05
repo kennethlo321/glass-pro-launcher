@@ -148,7 +148,7 @@ Replace `192.168.1.50` with your TV's IP (Settings › My Fire TV › About › 
 
 ```powershell
 git clone https://github.com/kennethlo321/glass-pro-launcher.git
-cd glass-pro-launcher\glass-launcher\launcher
+cd glass-pro-launcher\GP-Launcher\launcher
 "sdk.dir=$($env:LOCALAPPDATA -replace '\\','/')/Android/Sdk" | Set-Content local.properties -Encoding ascii
 mkdir keystore
 keytool -genkeypair -keystore keystore\glass.keystore -alias androiddebugkey -storepass android -keypass android -keyalg RSA -validity 10000 -dname "CN=Glass"
@@ -215,8 +215,8 @@ adb -s 192.168.1.50:5555 shell settings put secure contextual_screen_off_timeout
 
 Glass Pro Launcher doesn't remove anything. On a Fire TV the easy way is [Stickman](https://github.com/MohamedNofal/stickman),
 right on the TV. This repo also keeps a computer script from Fire TV Glass:
-[`glass-launcher/debloat.sh`](glass-launcher/debloat.sh) disables the 39 packages in
-[`debloat/disable-list.txt`](glass-launcher/debloat/disable-list.txt) (read it first). It runs from macOS, Linux or
+[`GP-Launcher/debloat.sh`](GP-Launcher/debloat.sh) disables the 39 packages in
+[`debloat/disable-list.txt`](GP-Launcher/debloat/disable-list.txt) (read it first). It runs from macOS, Linux or
 Git Bash and needs Python. Packages are disabled, not removed.
 
 </details>
@@ -226,7 +226,7 @@ Git Bash and needs Python. Packages are disabled, not removed.
 - **Just for now:** the **System Home** tile opens the stock home.
 - **Turn Glass Pro Launcher off:** Settings › Accessibility › Glass Pro Launcher Home button › Off.
 - **Undo a debloat:** [`firestick-restore.ps1`](firestick-restore.ps1) (Windows) or
-  [`glass-launcher/restore.sh`](glass-launcher/restore.sh).
+  [`GP-Launcher/restore.sh`](GP-Launcher/restore.sh).
 
 <details>
 <summary><b>Good to know</b></summary>
@@ -242,9 +242,8 @@ Git Bash and needs Python. Packages are disabled, not removed.
 
 | Path | What it is |
 |---|---|
-| [`glass-launcher/`](glass-launcher) | The launcher (Java, Gradle) and the debloat, install and restore scripts |
+| [`GP-Launcher/`](GP-Launcher) | The launcher (Java, Gradle) and the debloat, install and restore scripts |
 | [`screensaver/nagomi/`](screensaver/nagomi) | The koi pond, adapted for TV ([changes](screensaver/nagomi/GLASS-CHANGES.md)) |
-| [`demo-player/`](demo-player) | A fake music player for testing Now Playing in an emulator |
 | [`CHANGELOG.md`](CHANGELOG.md) · [`RELEASING.md`](RELEASING.md) | What changed, and how a version is built |
 
 </details>
@@ -258,8 +257,8 @@ Glass Pro Launcher stands on other people's open-source work. Please go give the
   integration. If you like the pond and the Now Playing pill, you can
   [support R4maa on Ko-fi](https://ko-fi.com/rama2019).
 - **[Fire TV Glass](https://github.com/ivantrj/firetv-glass-launcher)** by [ivantrj](https://github.com/ivantrj),
-  MIT, Copyright (c) 2026 ivantrj ([licence](glass-launcher/LICENSE)): the original Glass launcher, its design, the
-  debloat list and the install and restore scripts. Everything in `glass-launcher/` started as a fork of it.
+  MIT, Copyright (c) 2026 ivantrj ([licence](GP-Launcher/LICENSE)): the original Glass launcher, its design, the
+  debloat list and the install and restore scripts. Everything in `GP-Launcher/` started as a fork of it.
 - **[nagomi](https://github.com/msk1039/nagomi)** by [Mayank Kadam (msk1039)](https://github.com/msk1039),
   **PolyForm Noncommercial 1.0.0** ([licence](screensaver/nagomi/LICENSE)): the koi pond. The changes made for the TV
   are listed in [GLASS-CHANGES.md](screensaver/nagomi/GLASS-CHANGES.md). The pond, and any build that includes it,
@@ -267,11 +266,11 @@ Glass Pro Launcher stands on other people's open-source work. Please go give the
 
   Required Notice: Copyright 2026 Mayank Kadam (https://github.com/msk1039)
 - **[Stickman](https://github.com/MohamedNofal/stickman)** by [MohamedNofal](https://github.com/MohamedNofal), MIT
-  ([licence](glass-launcher/launcher/app/src/main/java/com/glassprolauncher/adb/LICENSE-stickman.txt)): the on-device
+  ([licence](GP-Launcher/launcher/app/src/main/java/com/glassprolauncher/adb/LICENSE-stickman.txt)): the on-device
   adb client, the user-space TCP stack and the VPN technique behind ADB without a computer. Also the recommended
   way to debloat a Fire TV.
 - **[CleanYourTV](https://github.com/Gathin23/cleanyourtv)** by Gathin23: the inspiration for the debloat list.
-- **Outfit** font, SIL Open Font License ([licence](glass-launcher/launcher/app/src/main/assets/fonts/OFL.txt)).
+- **Outfit** font, SIL Open Font License ([licence](GP-Launcher/launcher/app/src/main/assets/fonts/OFL.txt)).
 - Icons based on Google's **Material Icons**, Apache License 2.0.
 - Built by Kenneth together with **[Claude Code](https://claude.com/claude-code)** by Anthropic, which wrote and
   tested much of the code, the translations and this README on a real Fire TV.
