@@ -40,6 +40,8 @@ final class AdbShell {
     private final Host host;
     /** What to do once the TV's VPN request is accepted. */
     private Runnable afterVpn;
+    /** What to do if it's turned down instead (a phone waiting for its command's output). */
+    private Runnable afterVpnDenied;
 
     AdbShell(Activity activity, Host host) {
         this.activity = activity;
@@ -203,6 +205,23 @@ final class AdbShell {
                         : outputs.get(0))));
     }
 
+    /**
+     * A command typed on the phone page (WebApi /api/adb/run): the output goes back to the phone,
+     * not to a dialog on the TV. done always hears once, also when the command couldn't start.
+     */
+    void runForPhone(String command, java.util.function.Consumer<String> done) {
+        String cmd = command.trim();
+        if (cmd.isEmpty()) return;
+        withVpn(() -> {
+            boolean started = start(Collections.singletonList(cmd), activity.getString(R.string.notice_adb_running),
+                    (outputs, error) -> done.accept(error != null
+                            ? activity.getString(R.string.notice_adb_failed, error)
+                            : outputs.isEmpty() || outputs.get(0).isEmpty() ? activity.getString(R.string.adb_output_empty)
+                            : outputs.get(0)));
+            if (!started) done.accept(activity.getString(R.string.notice_adb_busy));
+        }, () -> done.accept(activity.getString(R.string.notice_adb_vpn_denied)));
+    }
+
     private void showOutput(String cmd, String output) {
         if (activity.isFinishing() || activity.isDestroyed()) return;
         if (output.length() > OUTPUT_MAX_CHARS) output = output.substring(0, OUTPUT_MAX_CHARS) + "\n…";
@@ -223,36 +242,51 @@ final class AdbShell {
                 .show();
     }
 
-    private void start(List<String> commands, String startNotice, AdbVpnService.Callback callback) {
+    /** False (and says so on the TV) when another command is still running. */
+    private boolean start(List<String> commands, String startNotice, AdbVpnService.Callback callback) {
         if (!AdbVpnService.run(activity, commands, callback)) {
             host.notice(activity.getString(R.string.notice_adb_busy));
-            return;
+            return false;
         }
         host.notice(startNotice);
+        return true;
     }
 
     /** Runs r once the TV's VPN request is accepted (asks for it the first time). */
     private void withVpn(Runnable r) {
+        withVpn(r, null);
+    }
+
+    /** denied: also run when the VPN request is turned down (or can't be shown); may be null. */
+    private void withVpn(Runnable r, Runnable denied) {
         Intent consent = VpnService.prepare(activity);
         if (consent == null) {
             r.run();
             return;
         }
         afterVpn = r;
+        afterVpnDenied = denied;
         try {
             activity.startActivityForResult(consent, VPN_REQUEST);
         } catch (Exception e) {
             afterVpn = null;
+            afterVpnDenied = null;
             host.notice(activity.getString(R.string.notice_adb_vpn_denied));
+            if (denied != null) denied.run();
         }
     }
 
     /** From HomeActivity.onActivityResult. */
     void onVpnResult(boolean accepted) {
-        Runnable r = afterVpn;
+        Runnable r = afterVpn, denied = afterVpnDenied;
         afterVpn = null;
+        afterVpnDenied = null;
         if (r == null) return;
-        if (accepted) r.run();
-        else host.notice(activity.getString(R.string.notice_adb_vpn_denied));
+        if (accepted) {
+            r.run();
+            return;
+        }
+        host.notice(activity.getString(R.string.notice_adb_vpn_denied));
+        if (denied != null) denied.run();
     }
 }

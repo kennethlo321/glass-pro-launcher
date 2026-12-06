@@ -121,3 +121,15 @@ label.field { display: block; margin: 10px 0 4px; color: var(--muted); font-size
 .switch input:checked { background: var(--ok); }
 .switch input:checked::after { left: 23px; }
 @media (min-width: 560px) { .apps { grid-template-columns: 1fr 1fr; } }
+.good { color: #6fdc8c; font-size: 13px; }
+.card.highlight { background: rgba(52, 199, 89, 0.12); margin: 0 0 12px; }
+.cmd-row { display: flex; gap: 8px; }
+.cmd-row input { flex: 1; min-width: 0; }
+input.mono, .console { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+input.mono { font-size: 15px; }
+.console { margin: 10px 0 0; padding: 12px; border-radius: 12px; background: rgba(0, 0, 0, 0.35); border: 1px solid var(--line);
+  font-size: 12px; line-height: 1.45; white-space: pre-wrap; word-break: break-word; max-height: 340px; overflow: auto; }
+.about { display: flex; gap: 14px; align-items: flex-start; }
+.about-icon { width: 52px; height: 52px; border-radius: 14px; flex: none; }
+.about-text { min-width: 0; }
+a.btn { text-decoration: none; }

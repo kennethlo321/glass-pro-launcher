@@ -3,6 +3,25 @@
 What changed in each version. From 1.3.0 this is a personal fork: versions are built and installed here (see
 [RELEASING.md](RELEASING.md)); 1.2.2 and earlier are upstream Glass TV releases.
 
+## Unreleased
+
+### Added
+
+- **More on the phone page's More tab**, set out from the everyday to the rarely needed:
+  - **Language**, with a line saying it's for the home screen and this page.
+  - **Screensaver**: when it starts, and **Preview on TV**.
+  - **Updates**: the installed version, *Check daily* or *Only when I ask*, **Check now** (the answer shows on the phone
+    and the TV), and, when a newer version is waiting, **Install on TV**. The TV still asks you to confirm it.
+  - **Backup**, as before.
+  - **ADB Shell**: whether the permissions are set up, **Set up permissions** (again), and a command box: type a command
+    on the phone and its output appears under it. The first time, the TV asks to allow the VPN and USB debugging.
+  - **About**: the version and **Open on GitHub**.
+  All in 11 languages. The TV's own Settings menu still has all of them.
+
+### Changed
+
+- The language and screensaver, which shared one "Home screen" card, now have a card each.
+
 ## 3.1.0 · 2026-12-06
 
 ### Added

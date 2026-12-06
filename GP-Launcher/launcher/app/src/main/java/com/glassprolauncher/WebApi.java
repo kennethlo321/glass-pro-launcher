@@ -130,6 +130,12 @@ final class WebApi implements HttpServer.Handler {
             case "/api/settings": return post ? settings(json(r)) : notAllowed();
             case "/api/prefs": return post ? prefs(json(r)) : notAllowed();
             case "/api/tier/accept": return post ? acceptTier() : notAllowed();
+            case "/api/screensaver/preview": return post ? onTv("screensaver") : notAllowed();
+            case "/api/updates/check": return post ? onTv("updateCheck") : notAllowed();
+            case "/api/updates/install": return post ? installUpdate() : notAllowed();
+            case "/api/adb/setup": return post ? onTv("adbSetup") : notAllowed();
+            case "/api/adb/run": return post ? adbRun(json(r)) : notAllowed();
+            case "/api/adb/result": return get ? adbResult(r.query.get("id")) : notAllowed();
             case "/api/import": return post ? importBackup(r) : notAllowed();
             default: return error(404, "unknown");
         }
@@ -213,6 +219,18 @@ final class WebApi implements HttpServer.Handler {
         JSONArray minutes = new JSONArray();
         for (int m : SCREENSAVER_CHOICES) minutes.put(m);
         prefs.put("screensaverChoices", minutes);
+        SharedPreferences home = prefs("home");
+        JSONObject updates = new JSONObject();
+        updates.put("daily", home.getBoolean("updateChecks", true));
+        String newer = home.getString("updateVersion", null);
+        boolean isNewer = newer != null && Updater.compare(newer, Updater.currentVersion(context)) > 0;
+        updates.put("available", isNewer ? newer : JSONObject.NULL);
+        updates.put("notes", isNewer ? home.getString("updateNotes", "") : "");
+        updates.put("checkedAt", home.getLong("updateCheckedAt", 0));
+        updates.put("triedAt", home.getLong("updateTriedAt", 0));
+        prefs.put("updates", updates);
+        prefs.put("adbSetUp", AdbShell.isSetUp(context));
+        prefs.put("github", "https://github.com/" + Updater.REPO);
         o.put("prefs", prefs);
         Map<String, String> names = Custom.names(context);
         Set<String> hidden = new HashSet<>(AppLoader.readList(context, "hidden.txt"));
@@ -493,8 +511,62 @@ final class WebApi implements HttpServer.Handler {
             if (!allowed) return error(422, "language");
             apply.putExtra("language", tag);
         }
+        if (body.has("updates")) {
+            String u = body.optString("updates", "");
+            if (!u.equals("daily") && !u.equals("off")) return error(422, "updates");
+            apply.putExtra("updates", u.equals("daily"));
+        }
         context.sendBroadcast(apply);
         return ok(new JSONObject());
+    }
+
+    // ---------------------------------------------------------------- More tab: things done on the TV
+
+    /** Where the home screen leaves the output of a command typed on the phone (see HomeActivity.fromPhone). */
+    static final String ADB_RESULT = "adb_result.json";
+    private static final int ADB_COMMAND_MAX = 2000, ADB_OUTPUT_MAX = 20000;
+
+    /** The home screen does it (it holds the screensaver, the updater and ADB, and their prompts on the TV). */
+    private Response onTv(String what) {
+        return onTv(new Intent(WebService.ACTION_DO).putExtra("do", what));
+    }
+
+    private Response onTv(Intent intent) {
+        context.sendBroadcast(intent.setPackage(context.getPackageName()));
+        return ok(new JSONObject());
+    }
+
+    private Response installUpdate() {
+        String newer = prefs("home").getString("updateVersion", null);
+        if (newer == null || Updater.compare(newer, Updater.currentVersion(context)) <= 0) return error(409, "none");
+        return onTv("updateInstall");
+    }
+
+    private Response adbRun(JSONObject body) throws JSONException {
+        String cmd = body.optString("cmd", "").trim();
+        if (cmd.isEmpty() || cmd.length() > ADB_COMMAND_MAX) return error(422, "cmd");
+        String id = Long.toHexString(new java.security.SecureRandom().nextLong());
+        Store.delete(new File(files, ADB_RESULT)); // the last command's output is gone; this one's comes later
+        onTv(new Intent(WebService.ACTION_DO).putExtra("do", "adbRun").putExtra("id", id).putExtra("cmd", cmd));
+        return ok(new JSONObject().put("id", id));
+    }
+
+    /** done: false until the TV has run it (the first time it waits for Allow on the TV). */
+    private Response adbResult(String id) throws JSONException {
+        JSONObject o = new JSONObject().put("done", false);
+        if (id == null) return ok(o);
+        byte[] bytes = Store.read(new File(files, ADB_RESULT), 1 << 20);
+        if (bytes == null) return ok(o); // not there yet
+        try {
+            JSONObject saved = new JSONObject(new String(bytes, java.nio.charset.StandardCharsets.UTF_8));
+            if (id.equals(saved.optString("id"))) {
+                String output = saved.optString("output", "");
+                if (output.length() > ADB_OUTPUT_MAX) output = output.substring(0, ADB_OUTPUT_MAX) + "\n…";
+                o.put("done", true).put("output", output);
+            }
+        } catch (JSONException ignored) { // the old command's file, or half written: asked again in a moment
+        }
+        return ok(o);
     }
 
     private Response acceptTier() {

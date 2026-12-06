@@ -8,7 +8,7 @@ import java.io.IOException;
 
 /**
  * Applies, in the main process, the phone page's changes that live in the main process's own
- * preferences (language, screensaver idle time) or files it alone writes (the measured tier).
+ * preferences (language, screensaver idle time, daily update checks) or files it alone writes (the measured tier).
  * Not exported: only Glass's own :web process can send it anything. Values are checked again here.
  */
 public class ApplyReceiver extends BroadcastReceiver {
@@ -25,6 +25,10 @@ public class ApplyReceiver extends BroadcastReceiver {
             int minutes = intent.getIntExtra("screensaver", -1);
             for (int c : SCREENSAVER_CHOICES) {
                 if (c == minutes) HomeButtonService.setScreensaverMinutes(context, minutes);
+            }
+            if (intent.hasExtra("updates")) {
+                Updater.setEnabled(context, intent.getBooleanExtra("updates", true));
+                what = "updates"; // the home screen shows or hides its update dot, and checks if switched on
             }
             String tag = intent.getStringExtra("language");
             if (tag != null && !tag.equals(Lang.get(context))) {

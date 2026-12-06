@@ -557,3 +557,27 @@ Glass Pro Launcher 係主畫面；佢開唔到，用家連設定都入唔到。�
   - Android 14 Google TV 模擬器（1080p，2 GB RAM），用手機 API 上載一段 10 秒影片、毛玻璃、中階：Dock 玻璃隨影片變光暗（連續 10 格截圖，亮度 33–63 之間變化）；改做入門級後 10 格完全一樣（只用第一格）。高階同中階都冇崩潰，App CPU 約 25–30%（包括影片解碼）。QR 面板展開時玻璃正常。
   - 測完已刪除臨時 AVD。
   - 未測：Kenneth 部 Fire TV（Android 11，行 CPU 版）——測試時部電視連唔到 adb（可能瞓咗），未裝新版。
+
+### 「更多」分頁：螢幕保護程式、更新、ADB Shell、GitHub（2026-12-06 夜晚，Kenneth 要求）
+- **要求**：將 ADB Shell、螢幕保護程式、更新放入手機網頁「更多」，加 GitHub 連結，再按美觀同合適程度排序。
+- **排序**（由日常用到好少用）：語言 → 螢幕保護程式 → 更新 → 備份 → ADB Shell → 關於（版本 + GitHub）。原本語言同螢幕保護程式擠喺「主畫面」一張卡，而家分開，各自有一句說明。
+- **點做**：
+  - 手機 → `WebApi`（`:web` 進程）→ 廣播 `WebService.ACTION_DO`（簽名權限，只有 Glass Pro Launcher 自己可以發）→ `HomeActivity.fromPhone` 喺主進程做。因為螢幕保護程式、更新器同 ADB 嘅提示都要喺電視主畫面出。
+  - 新 API：`/api/screensaver/preview`、`/api/updates/check`、`/api/updates/install`（冇新版回 409）、`/api/adb/setup`、`/api/adb/run`（指令最長 2000 字，回傳 id）、`/api/adb/result?id=`（輸出最多 20000 字）。
+  - 每日檢查開關經 `/api/prefs` 嘅 `updates: daily|off` → `ApplyReceiver` → `Updater.setEnabled`，主畫面再更新設定掣上面嘅藍點。
+  - ADB 輸出由主進程寫入 `adb_result.json`（原子寫入），手機每秒問一次，最多等 130 秒（第一次要等電視嘅「允許 USB 偵錯」）。`AdbShell.runForPhone` 喺 VPN 被拒或者 ADB 忙緊時都會回覆手機，唔會一直等。
+  - `/api/state` 嘅 `prefs` 新增 `updates`（daily、available、notes、checkedAt、triedAt）、`adbSetUp`、`github`。
+  - 電視設定選單入面嘅三樣嘢照舊保留。
+- **安全**：ADB 指令同其他 API 一樣，要有 QR 碼入面嘅密鑰同埋當時嗰部手機嘅 session 先用到。即係掃到 QR 碼、喺同一個網絡嘅人可以喺電視上行 shell 指令，同喺電視選單用 ADB Shell 一樣，所以要小心邊個睇到個 QR 碼。
+- **測試**：
+  - 單元測試 31 個全部通過，Lint 0 error。
+  - Android 14 Google TV 模擬器 + 內置瀏覽器（手機尺寸）：
+    - 英文同繁體中文版面都睇過。
+    - 行 `getprop ro.build.version.sdk`，第一次電視出 VPN 同「允許 USB 偵錯」，允許後手機顯示 `34`。
+    - 「設定權限」之後狀態變成已設定。
+    - 「立即檢查」：電視問咗 GitHub（已係最新 3.1.0）。
+    - 切換「只在我要求時」後 state 變 false。
+    - 「在電視上預覽」：電視開咗 ScreensaverActivity。
+    - 冇崩潰。
+  - 測完已刪除臨時 AVD。Kenneth 部 Fire TV 當時用緊 SmartTube，冇郁佢。
+  - 未測：手機上嘅「在電視上安裝」（要 GitHub 有比裝咗嘅更新嘅版本先會出現）。

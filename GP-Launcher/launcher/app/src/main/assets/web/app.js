@@ -581,18 +581,78 @@
     } catch (err) { toast(errorText(err), true); }
   }
 
+  /** Asks the TV to do something (it shows its own prompts there). */
+  async function onTv(path, json = {}) {
+    return api(path, { method: 'POST', json });
+  }
+
+  const sleep = ms => new Promise(r => setTimeout(r, ms));
+
+  /**
+   * The More tab, from the everyday to the rarely needed: language and screensaver, then keeping
+   * Glass Pro Launcher up to date and backed up, then ADB Shell for the curious, and last where it
+   * comes from (GitHub).
+   */
   function renderMore(main) {
     const p = S.prefs;
-    const lang = el('select', { onchange: e => setPref({ language: e.target.value }, true) },
+    main.append(languageCard(p), screensaverCard(p), updatesCard(p), backupCard(), adbCard(p), aboutCard(p));
+  }
+
+  function languageCard(p) {
+    const lang = el('select', { 'aria-label': t('pref_language'), onchange: e => setPref({ language: e.target.value }, true) },
       p.languages.map(([tag, name]) => el('option', { value: tag, selected: tag === p.language, text: name })));
-    const saver = el('select', { onchange: e => setPref({ screensaver: Number(e.target.value) }) },
+    return el('section', { class: 'card' }, el('h2', { text: t('pref_language') }), el('p', { class: 'desc', text: t('lang_desc') }), lang);
+  }
+
+  function screensaverCard(p) {
+    const saver = el('select', { 'aria-label': t('pref_screensaver'), onchange: e => setPref({ screensaver: Number(e.target.value) }) },
       p.screensaverChoices.map(m => el('option', { value: String(m), selected: m === p.screensaver,
         text: m === 0 ? t('screensaver_off') : t('screensaver_after', { n: m }) })));
-    main.append(el('section', { class: 'card' },
-      el('h2', { text: t('prefs_title') }),
-      el('label', { class: 'field', text: t('pref_language') }), lang,
-      el('label', { class: 'field', text: t('pref_screensaver') }), saver));
+    return el('section', { class: 'card' },
+      el('h2', { text: t('pref_screensaver') }), el('p', { class: 'desc', text: t('screensaver_desc') }),
+      saver,
+      el('div', { class: 'row', style: 'margin-top:10px' },
+        el('button', { class: 'btn', text: '▶ ' + t('screensaver_preview'), onclick: async () => {
+          try { await onTv('/api/screensaver/preview'); toast(t('sent_tv')); } catch (err) { toast(errorText(err), true); }
+        } })));
+  }
 
+  function updatesCard(p) {
+    const u = p.updates;
+    const checkBtn = el('button', { class: 'btn', text: t('updates_check'), onclick: async () => {
+      const before = { checked: u.checkedAt, tried: u.triedAt };
+      checkBtn.disabled = true;
+      checkBtn.textContent = t('updates_checking');
+      try {
+        await onTv('/api/updates/check');
+        // The TV asks GitHub in the background: wait for its answer (it shows it on the TV too)
+        for (let i = 0; i < 8; i++) {
+          await sleep(1500);
+          await load();
+          const now = S.prefs.updates;
+          if (now.checkedAt !== before.checked) { toast(now.available ? t('updates_available', { v: now.available }) : t('updates_latest')); return; }
+          if (now.triedAt !== before.tried && i >= 2) { toast(t('updates_failed'), true); return; }
+        }
+        toast(t('updates_failed'), true);
+      } catch (err) { toast(errorText(err), true); render(); }
+    } });
+    return el('section', { class: 'card' },
+      el('h2', { text: t('updates_title') }), el('p', { class: 'desc', text: t('updates_desc', { v: S.version }) }),
+      u.available ? el('div', { class: 'card highlight' },
+        el('b', { text: t('updates_available', { v: u.available }) }),
+        u.notes ? el('p', { class: 'note', style: 'margin:4px 0 10px', text: u.notes }) : null,
+        el('button', { class: 'btn primary', text: t('updates_install'), onclick: async () => {
+          if (!confirm(t('updates_install_confirm'))) return;
+          try { await onTv('/api/updates/install'); toast(t('updates_installing')); }
+          catch (err) { toast(err.code === 'none' ? t('updates_latest') : errorText(err), true); }
+        } })) : null,
+      el('div', { class: 'choices' },
+        choice(u.daily, t('updates_daily'), null, () => setPref({ updates: 'daily' })),
+        choice(!u.daily, t('updates_manual'), null, () => setPref({ updates: 'off' }))),
+      el('div', { class: 'row', style: 'margin-top:12px' }, checkBtn));
+  }
+
+  function backupCard() {
     const pick = el('input', { type: 'file', accept: '.zip,application/zip', class: 'hide-input',
       onchange: async e => {
         const f = e.target.files[0]; e.target.value = '';
@@ -602,7 +662,7 @@
         try { await upload('/api/import', f, 'application/zip'); toast(t('backup_import_done')); setTimeout(load, 700); }
         catch (err) { toast(err.code === 'backup' ? t('backup_import_err') : errorText(err), true); }
       } });
-    main.append(el('section', { class: 'card' },
+    return el('section', { class: 'card' },
       el('h2', { text: t('backup_title') }), el('p', { class: 'desc', text: t('backup_desc') }),
       el('div', { class: 'row' },
         el('button', { class: 'btn', text: t('backup_export'), onclick: async () => {
@@ -613,8 +673,57 @@
             setTimeout(() => URL.revokeObjectURL(a.href), 30000);
           } catch (err) { toast(errorText(err), true); }
         } }),
-        el('button', { class: 'btn', text: t('backup_import'), onclick: () => pick.click() }), pick)));
-    main.append(el('p', { class: 'note', style: 'text-align:center', text: t('about', { v: S.version }) }));
+        el('button', { class: 'btn', text: t('backup_import'), onclick: () => pick.click() }), pick));
+  }
+
+  /** The last command and what it printed: kept when the page redraws. */
+  const adb = { cmd: '', output: null, running: false };
+
+  function adbCard(p) {
+    const out = el('pre', { class: 'console', hidden: adb.output == null && !adb.running }, adb.running ? t('adb_running') : adb.output || '');
+    const input = el('input', { type: 'text', class: 'mono', value: adb.cmd, placeholder: t('adb_placeholder'),
+      autocapitalize: 'off', autocorrect: 'off', spellcheck: 'false', 'aria-label': t('adb_command'),
+      oninput: e => { adb.cmd = e.target.value; },
+      onkeydown: e => { if (e.key === 'Enter') { e.preventDefault(); run(); } } });
+    const runBtn = el('button', { class: 'btn primary', text: t('adb_run'), disabled: adb.running, onclick: () => run() });
+    async function run() {
+      const cmd = input.value.trim();
+      if (!cmd || adb.running) return;
+      adb.cmd = cmd; adb.running = true; adb.output = null;
+      runBtn.disabled = true; out.hidden = false; out.textContent = t('adb_running');
+      try {
+        const { id } = await onTv('/api/adb/run', { cmd });
+        // The first time the TV waits for "Allow USB debugging?", so give it a while
+        for (let i = 0; i < 130; i++) {
+          await sleep(1000);
+          const r = await api('/api/adb/result?id=' + encodeURIComponent(id));
+          if (r.done) { adb.output = r.output; break; }
+        }
+        if (adb.output == null) adb.output = t('adb_timeout');
+      } catch (err) { adb.output = errorText(err); }
+      adb.running = false;
+      runBtn.disabled = false; out.textContent = adb.output;
+      if (!out.isConnected && tab === 'more') render(); // the page was redrawn meanwhile
+    }
+    return el('section', { class: 'card' },
+      el('h2', { text: t('adb_title') }), el('p', { class: 'desc', text: t('adb_desc') }),
+      el('p', { class: p.adbSetUp ? 'good' : 'warn', style: 'margin:0 0 10px', text: p.adbSetUp ? '✓ ' + t('adb_ready') : t('adb_not_ready') }),
+      el('div', { class: 'row' },
+        el('button', { class: 'btn', text: t(p.adbSetUp ? 'adb_setup' : 'adb_setup_first'), onclick: async () => {
+          try { await onTv('/api/adb/setup'); toast(t('adb_setup_sent')); setTimeout(load, 15000); } catch (err) { toast(errorText(err), true); }
+        } })),
+      el('h3', { text: t('adb_command') }),
+      el('div', { class: 'cmd-row' }, input, runBtn),
+      out);
+  }
+
+  function aboutCard(p) {
+    return el('section', { class: 'card about' },
+      el('img', { src: 'icon.png', alt: '', class: 'about-icon' }),
+      el('div', { class: 'about-text' },
+        el('h2', { text: t('about', { v: S.version }) }),
+        el('p', { class: 'desc', text: t('about_desc') }),
+        el('a', { class: 'btn', href: p.github, target: '_blank', rel: 'noopener noreferrer', text: t('about_github') + ' ↗' })));
   }
 
   // ---------------------------------------------------------------- start

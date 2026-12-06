@@ -35,6 +35,8 @@ public class WebService extends Service {
     static final String ACTION_STATE = "com.glassprolauncher.web.STATE";
     /** To the home screen and the main process: something changed (extra "what"). */
     static final String ACTION_CHANGED = "com.glassprolauncher.CHANGED";
+    /** To the home screen: the phone page asks it to do something on the TV (extra "do"; see HomeActivity.fromPhone). */
+    static final String ACTION_DO = "com.glassprolauncher.DO";
     /** Signature-level: the home screen takes ACTION_STATE / ACTION_CHANGED only from Glass Pro Launcher itself. */
     static final String PERMISSION = "com.glassprolauncher.permission.INTERNAL";
 

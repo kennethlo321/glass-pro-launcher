@@ -136,7 +136,7 @@ No ads, no clutter, no computer needed.
       <h3>📱 Advanced Settings from your phone</h3>
       Press OK on the <b>QR</b> button in the top bar and scan it. A page opens on your phone (same home network, nothing
       leaves your home): rename apps, crop your own icons, pick a picture or a short video as the background, turn on
-      frosted or clear glass and the dock glow, make the dock smaller or let it fade away when idle, back up everything to a file and restore it on another TV. The TV changes as you
+      frosted or clear glass and the dock glow, make the dock smaller or let it fade away when idle, back up everything to a file and restore it on another TV. The <b>More</b> tab also has the screensaver (with a preview on the TV), updates, an ADB Shell where you type commands on your phone and read what they print, and a link to this page on GitHub. The TV changes as you
       tap. Glass Pro Launcher measures how smoothly your TV draws and keeps the heavy effects for TVs that can take them;
       if a change ever makes it crash, it starts once in safe mode with the plain look.
     </td>

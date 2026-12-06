@@ -274,6 +274,7 @@ public class HomeActivity extends Activity {
         for (View pill : pills) look.addFrostPanel(pill, 20, 0x26FFFFFF, 0x1FFFFFFF, 1, 0x33000000);
         IntentFilter web = new IntentFilter(WebService.ACTION_STATE);
         web.addAction(WebService.ACTION_CHANGED);
+        web.addAction(WebService.ACTION_DO);
         registerReceiver(webReceiver, web, WebService.PERMISSION, null); // only Glass Pro Launcher itself may send these
         startFrameMetrics();
         if (safeModeReverted) main.postDelayed(() -> notice(getString(R.string.notice_safe_mode)), 1200);
@@ -2135,7 +2136,16 @@ public class HomeActivity extends Activity {
                 else if ("guessing".equals(qrReason)) notice(getString(R.string.notice_web_guessing));
                 return;
             }
+            if (WebService.ACTION_DO.equals(intent.getAction())) {
+                fromPhone(intent);
+                return;
+            }
             String what = intent.getStringExtra("what");
+            if ("updates".equals(what)) { // daily checks switched on or off from the phone
+                showUpdateDot();
+                if (Updater.enabled(HomeActivity.this)) checkForUpdate(false);
+                return;
+            }
             if ("language".equals(what) || "all".equals(what)) {
                 SafeMode.ready(getFilesDir()); // a restart we asked for is not a crash
                 recreate();
@@ -2148,6 +2158,46 @@ public class HomeActivity extends Activity {
             }
         }
     };
+
+    /**
+     * What the phone page's More tab asks the TV to do (WebApi sends it; only Glass Pro Launcher
+     * itself can): the same things as Settings › Screensaver, Updates and ADB Shell.
+     */
+    private void fromPhone(Intent intent) {
+        String what = intent.getStringExtra("do");
+        if (what == null) return;
+        switch (what) {
+            case "screensaver":
+                ScreensaverActivity.start(this);
+                break;
+            case "updateCheck":
+                checkForUpdate(true);
+                break;
+            case "updateInstall": {
+                Updater.Release update = Updater.available(this);
+                if (update != null) installUpdate(update);
+                else checkForUpdate(true);
+                break;
+            }
+            case "adbSetup":
+                adbShell.setUp();
+                break;
+            case "adbRun": {
+                String id = intent.getStringExtra("id"), cmd = intent.getStringExtra("cmd");
+                if (id == null || cmd == null) break;
+                java.io.File out = new java.io.File(getFilesDir(), WebApi.ADB_RESULT);
+                adbShell.runForPhone(cmd, output -> io.execute(() -> {
+                    try {
+                        Store.writeText(out, new org.json.JSONObject().put("id", id).put("output", output).toString());
+                    } catch (Exception ignored) {
+                    }
+                }));
+                break;
+            }
+            default:
+                break;
+        }
+    }
 
     // ---------------------------------------------------------------- device tier (measured)
 
