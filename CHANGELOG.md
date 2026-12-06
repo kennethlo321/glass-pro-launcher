@@ -29,7 +29,8 @@ What changed in each version. From 1.3.0 this is a personal fork: versions are b
   name, clock, menus and focus frame get a soft shadow so they stay readable on a bright picture; menus and notices turn
   see-through too. It needs no blur, so it is light enough for any TV.
 - **Show more of your background.** Two dock options on the phone page, both off unless you turn them on:
-  - **Compact dock**: three-quarter size and a little lower, still clear of the TV's edge.
+  - **Dock size**: a slider from 60% to 100% (steps of 5). A smaller dock also sits a little lower, never closer to the
+    TV's edge than the 75% dock; the focus frame and menus follow it.
     Down in the app grid it grows back to full size, so it lines up with the grid tiles.
   - **Fade away when idle**: after 10 seconds without a button press the dock, its app name, the glow and the
     top-bar buttons fade out; only the clock and date stay. It fades from the top bar too, and waits for an open menu

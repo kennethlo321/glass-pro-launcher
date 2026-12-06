@@ -98,31 +98,44 @@ public class CoreTest {
 
     @Test public void advancedDockAndClearGlass() throws Exception {
         Advanced a = Advanced.fromProperties(new Properties());
-        assertEquals(Advanced.DOCK_NORMAL, a.dock);
+        assertEquals(100, a.dockSize);
         assertEquals(Advanced.HIDE_OFF, a.dockHide);
-        assertFalse(a.compactDock());
         assertFalse(a.hideWhenIdle());
         assertFalse(a.clearOn());
         Properties p = new Properties();
         p.setProperty("glass", "clear");
-        p.setProperty("dock", "compact");
+        p.setProperty("dockSize", "65");
         p.setProperty("dockHide", "idle");
         a = Advanced.fromProperties(p);
         assertTrue(a.clearOn());
         assertFalse(a.frostOn(true)); // clear is its own style, not frost
-        assertTrue(a.compactDock());
+        assertEquals(65, a.dockSize);
         assertTrue(a.hideWhenIdle());
         File dir = java.nio.file.Files.createTempDirectory("adv").toFile();
         a.save(dir);
         Advanced b = Advanced.load(dir);
         assertEquals(Advanced.GLASS_CLEAR, b.glass);
-        assertEquals(Advanced.DOCK_COMPACT, b.dock);
+        assertEquals(65, b.dockSize);
         assertEquals(Advanced.HIDE_IDLE, b.dockHide);
-        p.setProperty("dock", "huge");
         p.setProperty("dockHide", "always");
+        for (String bad : new String[] {"huge", "55", "105", "72", "-75", ""}) {
+            p.setProperty("dockSize", bad);
+            assertEquals(bad, 100, Advanced.fromProperties(p).dockSize); // unknown values fall back
+        }
         a = Advanced.fromProperties(p);
-        assertEquals(Advanced.DOCK_NORMAL, a.dock); // unknown values fall back
         assertEquals(Advanced.HIDE_OFF, a.dockHide);
+    }
+
+    @Test public void advancedOldCompactDockBecomes75() {
+        Properties p = new Properties();
+        p.setProperty("dock", "compact");
+        assertEquals(Advanced.DOCK_OLD_COMPACT, Advanced.fromProperties(p).dockSize);
+        p.setProperty("dock", "normal");
+        assertEquals(100, Advanced.fromProperties(p).dockSize);
+        p.setProperty("dockSize", "80"); // the new key wins
+        p.setProperty("dock", "compact");
+        assertEquals(80, Advanced.fromProperties(p).dockSize);
+        assertFalse(Advanced.fromProperties(p).toProperties().containsKey("dock"));
     }
 
     @Test public void advancedRoundTripAndRules() throws Exception {

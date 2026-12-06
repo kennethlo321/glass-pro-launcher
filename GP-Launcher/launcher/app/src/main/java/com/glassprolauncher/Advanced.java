@@ -17,7 +17,8 @@ final class Advanced {
     static final int VERSION = 1;
 
     static final String GLASS_BASIC = "basic", GLASS_FROST = "frost", GLASS_CLEAR = "clear";
-    static final String DOCK_NORMAL = "normal", DOCK_COMPACT = "compact";
+    /** Dock size in percent: 60 to 100 in steps of 5. The old "compact" choice was 75. */
+    static final int DOCK_MIN = 60, DOCK_MAX = 100, DOCK_STEP = 5, DOCK_OLD_COMPACT = 75;
     static final String HIDE_OFF = "off", HIDE_IDLE = "idle";
     static final String GLOW_AUTO = "auto", GLOW_ON = "on", GLOW_OFF = "off";
     static final String QUALITY_NATIVE = "native", QUALITY_SAVER = "saver";
@@ -29,8 +30,8 @@ final class Advanced {
     String quality = QUALITY_NATIVE;
     /** auto, or a tier the user picked (DeviceTier.ENTRY / MID / HIGH). */
     String tier = TIER_AUTO;
-    /** Dock size: normal, or compact (smaller and lower, so more of the background shows). */
-    String dock = DOCK_NORMAL;
+    /** Dock size in percent (100 = full size); smaller shows more of the background. */
+    int dockSize = DOCK_MAX;
     /** idle: the dock fades away after a while without a key press (the clock stays); any key brings it back. */
     String dockHide = HIDE_OFF;
     /** When the phone page last changed something (safe mode looks at this). */
@@ -43,7 +44,7 @@ final class Advanced {
     static Advanced fromProperties(Properties p) {
         Advanced a = new Advanced();
         a.glass = pick(p.getProperty("glass"), a.glass, GLASS_BASIC, GLASS_FROST, GLASS_CLEAR);
-        a.dock = pick(p.getProperty("dock"), a.dock, DOCK_NORMAL, DOCK_COMPACT);
+        a.dockSize = dockSize(p);
         a.dockHide = pick(p.getProperty("dockHide"), a.dockHide, HIDE_OFF, HIDE_IDLE);
         a.glow = pick(p.getProperty("glow"), a.glow, GLOW_AUTO, GLOW_ON, GLOW_OFF);
         a.quality = pick(p.getProperty("quality"), a.quality, QUALITY_NATIVE, QUALITY_SAVER);
@@ -63,7 +64,7 @@ final class Advanced {
         p.setProperty("glow", glow);
         p.setProperty("quality", quality);
         p.setProperty("tier", tier);
-        p.setProperty("dock", dock);
+        p.setProperty("dockSize", String.valueOf(dockSize));
         p.setProperty("dockHide", dockHide);
         p.setProperty("changedAt", String.valueOf(changedAt));
         return p;
@@ -90,8 +91,25 @@ final class Advanced {
         return GLASS_CLEAR.equals(glass);
     }
 
-    boolean compactDock() {
-        return DOCK_COMPACT.equals(dock);
+    /** Whether a percent is one the phone page offers (60, 65 ... 100). */
+    static boolean validDockSize(int percent) {
+        return percent >= DOCK_MIN && percent <= DOCK_MAX && percent % DOCK_STEP == 0;
+    }
+
+    /** dockSize, or the older dock=compact/normal (from 2.2.0 test builds); anything else is full size. */
+    private static int dockSize(Properties p) {
+        String v = p.getProperty("dockSize");
+        if (v == null) return "compact".equals(trim(p.getProperty("dock"))) ? DOCK_OLD_COMPACT : DOCK_MAX;
+        try {
+            int percent = Integer.parseInt(v.trim());
+            return validDockSize(percent) ? percent : DOCK_MAX;
+        } catch (NumberFormatException e) {
+            return DOCK_MAX;
+        }
+    }
+
+    private static String trim(String s) {
+        return s == null ? null : s.trim();
     }
 
     boolean hideWhenIdle() {

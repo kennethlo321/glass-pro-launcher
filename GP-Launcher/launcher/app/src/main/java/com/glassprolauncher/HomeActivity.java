@@ -1186,12 +1186,16 @@ public class HomeActivity extends Activity {
 
     // ---------------------------------------------------------------- dock size, idle fade, clear glass (Advanced Settings)
 
-    /** Compact dock: drawn at this size, and this much lower (still clear of the TV's overscan edge). */
-    private static final float COMPACT_SCALE = 0.75f, COMPACT_DROP_DP = 14f;
+    /**
+     * A smaller dock is also drawn lower, by up to MAX_DROP_DP (reached at 75%). Smaller than that it
+     * drops no further, so its bottom edge stays where the 75% dock was tested: clear of the TV's overscan edge.
+     */
+    private static final float MAX_DROP_DP = 14f, FULL_DROP_AT = 0.75f;
     /** How long without a key press before the dock fades away (when the phone page turned that on). */
     private static final long DOCK_IDLE_MS = 10_000L;
 
-    private boolean compactDock;
+    /** The dock's size on the home view, 0.6 to 1 (the phone page's Dock size). */
+    private float homeDockScale = 1f;
     /** Where the dock is heading (the focus frame aims for this) and what is drawn right now. */
     private float dockScale = 1f, dockDrop = 0f, shownScale = 1f, shownDrop = 0f;
     private ValueAnimator dockAnimator;
@@ -1214,8 +1218,9 @@ public class HomeActivity extends Activity {
     /** Reads the dock size, idle fade and glass style, and applies them. */
     private void applyDockStyle() {
         Advanced adv = Advanced.load(getFilesDir());
-        if (compactDock != adv.compactDock()) {
-            compactDock = adv.compactDock();
+        float wanted = adv.dockSize / 100f;
+        if (homeDockScale != wanted) {
+            homeDockScale = wanted;
             updateDockSize(false);
             moveHighlight();
         }
@@ -1253,8 +1258,9 @@ public class HomeActivity extends Activity {
      * full-size grid tiles looked out of place, and its lowered edge crowded the first row.
      */
     private void updateDockSize(boolean animate) {
-        boolean small = compactDock && zone != GRID && !moving;
-        float scale = small ? COMPACT_SCALE : 1f, drop = small ? dp(COMPACT_DROP_DP) : 0f;
+        boolean small = homeDockScale < 1f && zone != GRID && !moving;
+        float scale = small ? homeDockScale : 1f;
+        float drop = small ? dp(MAX_DROP_DP) * Math.min(1f, (1f - scale) / (1f - FULL_DROP_AT)) : 0f;
         if (scale == dockScale && drop == dockDrop && dockAnimator == null) {
             if (shownScale != scale || shownDrop != drop) { // not drawn yet (first layout)
                 shownScale = scale;

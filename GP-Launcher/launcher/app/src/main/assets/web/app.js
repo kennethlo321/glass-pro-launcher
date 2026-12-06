@@ -501,6 +501,21 @@
     catch (err) { toast(errorText(err), true); }
   }
 
+  /**
+   * Dock size, 60% to 100% in steps of 5. The number follows the finger; the TV is only told
+   * once the finger lets go, so dragging doesn't send (and redraw the TV for) every step.
+   */
+  function dockSizeSlider(size) {
+    const label = n => n + '%' + (n === 100 ? ' · ' + t('dock_size_full') : '');
+    const value = el('b', { class: 'value', text: label(size) });
+    const range = el('input', { type: 'range', min: '60', max: '100', step: '5', value: String(size),
+      'aria-label': t('dock_size'),
+      oninput: e => { value.textContent = label(+e.target.value); },
+      onchange: e => { const n = +e.target.value; if (n !== size) setSetting({ dockSize: n }); } });
+    return el('div', { class: 'slider' }, el('div', { class: 'slider-row' }, range, value),
+      el('p', { class: 'desc', text: t('dock_size_desc') }));
+  }
+
   function renderDisplay(main) {
     const s = S.settings, d = S.device;
     const custom = S.background !== 'default';
@@ -516,9 +531,7 @@
     main.append(el('section', { class: 'card' },
       el('h2', { text: t('dock_title') }), el('p', { class: 'desc', text: t('dock_desc') }),
       el('h3', { text: t('dock_size') }),
-      el('div', { class: 'choices' },
-        choice(s.dock !== 'compact', t('dock_normal'), null, () => setSetting({ dock: 'normal' })),
-        choice(s.dock === 'compact', t('dock_compact'), t('dock_compact_desc'), () => setSetting({ dock: 'compact' }))),
+      dockSizeSlider(s.dockSize || 100),
       el('h3', { text: t('dock_hide') }),
       el('div', { class: 'choices' },
         choice(s.dockHide !== 'idle', t('dock_hide_off'), null, () => setSetting({ dockHide: 'off' })),
