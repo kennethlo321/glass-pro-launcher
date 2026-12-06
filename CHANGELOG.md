@@ -3,7 +3,7 @@
 What changed in each version. From 1.3.0 this is a personal fork: versions are built and installed here (see
 [RELEASING.md](RELEASING.md)); 1.2.2 and earlier are upstream Glass TV releases.
 
-## Unreleased
+## 3.2.0 · 2026-12-06
 
 ### Added
 
