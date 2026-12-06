@@ -32,7 +32,8 @@ What changed in each version. From 1.3.0 this is a personal fork: versions are b
   - **Compact dock**: three-quarter size and a little lower, still clear of the TV's edge.
     Down in the app grid it grows back to full size, so it lines up with the grid tiles.
   - **Fade away when idle**: after 10 seconds without a button press the dock, its app name and the glow fade out. The
-    clock and top bar stay. The next press only brings the dock back, so nothing opens or moves by surprise.
+    clock and top bar stay. It fades from the top bar too, and waits for an open menu to close. The next press only
+    brings the dock back, so nothing opens or moves by surprise.
 - **Safe mode.** Two crashes within a minute (or three within two minutes) set the background aside and return to the
   plain look, with a notice, so a bad setting can't lock you out of your TV.
 
@@ -51,6 +52,11 @@ What changed in each version. From 1.3.0 this is a personal fork: versions are b
 - On a full disk, renaming or hiding an app from the phone says the TV is out of storage instead of claiming it
   saved; a new icon is written whole or not at all, so the old one is never damaged.
 - The crop window for backgrounds no longer shows the word "null" under its hint.
+- The phone page no longer calls a 4K TV "1080p": it shows the screen (4K) and the size Android draws apps at
+  (1080p on Fire TV), and explains why there is no higher effect resolution to pick.
+- Picking a photo or video on the phone could drop the connection: on a busy TV the low-memory killer stopped the
+  page's server. It now runs as a foreground service while open, and a 4K video's first frame is decoded straight
+  at the size kept instead of full size.
 
 ## 2.2.0 · 2026-12-04
 

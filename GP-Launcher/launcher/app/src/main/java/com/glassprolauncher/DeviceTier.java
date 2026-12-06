@@ -40,6 +40,8 @@ final class DeviceTier {
         boolean lowRam;
         /** The screen Glass draws on (the system UI size), in pixels. */
         int uiWidth, uiHeight;
+        /** The panel the TV is sending its picture to right now (4K on a 4K TV even when the UI is drawn at 1080p). */
+        int panelHeight;
         /** The tallest output mode the TV offers (2160 on a 4K TV even when the UI runs at 1080p). */
         int maxModeHeight;
         boolean hevc4k;
@@ -68,6 +70,8 @@ final class DeviceTier {
             display.getRealSize(size);
             s.uiWidth = Math.max(size.x, size.y);
             s.uiHeight = Math.min(size.x, size.y);
+            Display.Mode now = display.getMode();
+            s.panelHeight = now == null ? s.uiHeight : Math.min(now.getPhysicalWidth(), now.getPhysicalHeight());
             for (Display.Mode mode : display.getSupportedModes()) {
                 s.maxModeHeight = Math.max(s.maxModeHeight, Math.min(mode.getPhysicalWidth(), mode.getPhysicalHeight()));
             }

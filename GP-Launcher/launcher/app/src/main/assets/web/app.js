@@ -152,12 +152,19 @@
     return s >= 2160 ? '4K' : s >= 1440 ? '1440p' : s >= 1080 ? '1080p' : s + 'p';
   }
 
+  // A 4K TV whose system draws apps at 1080p (Fire TV does): name both, so "1080p" doesn't read as a wrong guess
+  function screenName(d) {
+    const ui = resName(d.uiWidth, d.uiHeight);
+    if (!(d.panelHeight > d.uiHeight)) return ui;
+    return t('res_scaled', { panel: resName(d.panelHeight, d.panelHeight), ui });
+  }
+
   function render() {
     if (fatal) return;
     $('#subtitle').textContent = t('subtitle');
     document.title = 'Glass Pro Launcher · ' + t('subtitle');
     const d = S.device;
-    $('#device').textContent = t('device_line', { tier: tierName(d.tier), res: resName(d.uiWidth, d.uiHeight), sdk: d.sdk });
+    $('#device').textContent = t('device_line', { tier: tierName(d.tier), res: screenName(d), sdk: d.sdk });
     const tabs = [['apps', 'tab_apps'], ['background', 'tab_background'], ['display', 'tab_display'], ['more', 'tab_more']];
     $('#tabs').replaceChildren(...tabs.map(([id, label]) => el('button', {
       role: 'tab', 'aria-selected': String(tab === id), text: t(label),
@@ -530,7 +537,9 @@
       el('div', { class: 'choices' },
         choice(s.quality === 'native' || !s.qualityChoice, t('quality_native', { res }), null, () => setSetting({ quality: 'native' }), !s.qualityChoice),
         choice(s.quality === 'saver' && s.qualityChoice, t('quality_saver'), null, () => setSetting({ quality: 'saver' }), !s.qualityChoice)),
-      el('p', { class: 'note', text: s.qualityChoice ? t('quality_warn') : t('quality_unavailable', { res }) })));
+      el('p', { class: 'note', text: s.qualityChoice ? t('quality_warn')
+        : d.panelHeight > d.uiHeight ? t('quality_upscaled', { panel: resName(d.panelHeight, d.panelHeight), ui: res })
+        : t('quality_unavailable', { res }) })));
 
     const tiers = ['entry', 'mid', 'high'];
     const auto = d.measuredTier || d.specTier;

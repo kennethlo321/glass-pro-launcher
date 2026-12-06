@@ -1198,9 +1198,16 @@ public class HomeActivity extends Activity {
     private boolean hideDockWhenIdle;
     /** The dock has faded away; the next key brings it back. */
     private boolean dockAway;
-    private final Runnable dockIdle = () -> {
-        if (hideDockWhenIdle && !stopped && !dockAway && zone == DOCK && !menuOpen && !moving && !dockApps.isEmpty()) {
-            hideDock();
+    private final Runnable dockIdle = new Runnable() {
+        @Override public void run() {
+            if (!hideDockWhenIdle || stopped || dockAway || dockApps.isEmpty()) return;
+            if (menuOpen || moving) {
+                // A menu or the QR panel is up (often while the phone page is in use): try again later
+                main.postDelayed(this, DOCK_IDLE_MS);
+                return;
+            }
+            // From the dock or the top bar; not from the app grid, where the page is scrolled up to browse
+            if (zone != GRID) hideDock();
         }
     };
 
@@ -1312,6 +1319,7 @@ public class HomeActivity extends Activity {
     /** The dock, its name, glow and focus frame fade out; the clock and top bar stay. */
     private void hideDock() {
         dockAway = true;
+        hidePeek(); // a Wi-Fi / Bluetooth status peek goes with the focus frame
         for (View v : new View[] {band, dockRow, dockTitle, highlight, glow}) {
             v.animate().cancel();
             v.animate().alpha(0f).setDuration(700).setInterpolator(ease).start();

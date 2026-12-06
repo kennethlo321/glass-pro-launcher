@@ -175,6 +175,7 @@ final class WebApi implements HttpServer.Handler {
         device.put("ramMb", specs.ramMb);
         device.put("uiWidth", specs.uiWidth);
         device.put("uiHeight", specs.uiHeight);
+        device.put("panelHeight", Math.max(specs.uiHeight, specs.panelHeight));
         device.put("hevc4k", specs.hevc4k);
         device.put("chip", specs.chip);
         device.put("liveFrost", Background.liveFrost(tier));

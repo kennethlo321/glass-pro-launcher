@@ -1,8 +1,12 @@
 package com.glassprolauncher;
 
+import android.app.Notification;
+import android.app.NotificationChannel;
+import android.app.NotificationManager;
 import android.app.Service;
 import android.content.Context;
 import android.content.Intent;
+import android.os.Build;
 import android.os.Handler;
 import android.os.IBinder;
 import android.os.Looper;
@@ -112,6 +116,7 @@ public class WebService extends Service {
                 main.removeCallbacks(idleCheck);
                 main.postDelayed(idleCheck, 30_000);
             }
+            goForeground();
             report(null);
         } catch (Exception e) {
             server = null;
@@ -119,6 +124,31 @@ public class WebService extends Service {
             stopSelf();
         }
         return START_NOT_STICKY;
+    }
+
+    private static final String CHANNEL = "web";
+    private static final int NOTIFICATION_ID = 2; // 1 is the ADB helper's
+
+    /**
+     * A foreground service while the page is open: Fire OS's low-memory killer takes background
+     * services first, and checking a 4K video or blurring a picture used to get :web killed
+     * mid-upload, cutting the phone off. The notification is the quietest kind (TVs don't show it).
+     */
+    private void goForeground() {
+        try {
+            Notification.Builder nb;
+            if (Build.VERSION.SDK_INT >= 26) {
+                NotificationManager nm = getSystemService(NotificationManager.class);
+                nm.createNotificationChannel(new NotificationChannel(CHANNEL, getString(R.string.qr_caption), NotificationManager.IMPORTANCE_MIN));
+                nb = new Notification.Builder(this, CHANNEL);
+            } else {
+                nb = new Notification.Builder(this).setPriority(Notification.PRIORITY_MIN);
+            }
+            startForeground(NOTIFICATION_ID, nb.setContentTitle(getString(R.string.app_name))
+                    .setContentText(getString(R.string.qr_caption))
+                    .setSmallIcon(android.R.drawable.ic_menu_manage).build());
+        } catch (RuntimeException ignored) { // the page still works, just less protected
+        }
     }
 
     private final Runnable idleCheck = new Runnable() {
@@ -142,6 +172,7 @@ public class WebService extends Service {
         main.removeCallbacks(idleCheck);
         if (server != null) server.stop();
         server = null;
+        stopForeground(true);
         report(reason);
         stopSelf();
     }

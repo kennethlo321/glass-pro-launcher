@@ -199,7 +199,20 @@ final class VideoCheck {
         MediaMetadataRetriever r = new MediaMetadataRetriever();
         try {
             r.setDataSource(video.getPath());
-            Bitmap frame = r.getFrameAtTime(0, MediaMetadataRetriever.OPTION_CLOSEST_SYNC);
+            Bitmap frame = null;
+            if (android.os.Build.VERSION.SDK_INT >= 27) {
+                // Decoded straight at the size we keep: a 4K frame at full size is 33 MB, which on a
+                // busy TV was enough for the low-memory killer to take the phone page's process
+                int vw = parse(r.extractMetadata(MediaMetadataRetriever.METADATA_KEY_VIDEO_WIDTH));
+                int vh = parse(r.extractMetadata(MediaMetadataRetriever.METADATA_KEY_VIDEO_HEIGHT));
+                String rot = r.extractMetadata(MediaMetadataRetriever.METADATA_KEY_VIDEO_ROTATION);
+                if ("90".equals(rot) || "270".equals(rot)) { int t = vw; vw = vh; vh = t; }
+                if (vw > maxWidth && vh > 0) {
+                    frame = r.getScaledFrameAtTime(0, MediaMetadataRetriever.OPTION_CLOSEST_SYNC,
+                            maxWidth, Math.max(1, Math.round(vh * (float) maxWidth / vw)));
+                }
+            }
+            if (frame == null) frame = r.getFrameAtTime(0, MediaMetadataRetriever.OPTION_CLOSEST_SYNC);
             if (frame == null) return false;
             if (frame.getWidth() > maxWidth) {
                 Bitmap scaled = Bitmap.createScaledBitmap(frame, maxWidth,
@@ -221,6 +234,14 @@ final class VideoCheck {
                 r.release();
             } catch (Exception ignored) {
             }
+        }
+    }
+
+    private static int parse(String s) {
+        try {
+            return s == null ? 0 : Integer.parseInt(s.trim());
+        } catch (NumberFormatException e) {
+            return 0;
         }
     }
 
