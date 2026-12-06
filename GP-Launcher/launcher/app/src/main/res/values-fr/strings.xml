@@ -1,6 +1,5 @@
 <resources>
     <!-- Français -->
-    <string name="settings">"Paramètres"</string>
     <string name="music">"Musique"</string>
 
     <string name="net_offline">"Hors ligne"</string>

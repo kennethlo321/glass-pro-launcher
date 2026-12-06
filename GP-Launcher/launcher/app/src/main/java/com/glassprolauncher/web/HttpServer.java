@@ -23,7 +23,7 @@ import java.util.Map;
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
 import java.util.concurrent.RejectedExecutionException;
-import java.util.concurrent.SynchronousQueue;
+import java.util.concurrent.ArrayBlockingQueue;
 import java.util.concurrent.ThreadPoolExecutor;
 import java.util.concurrent.TimeUnit;
 
@@ -48,6 +48,8 @@ public final class HttpServer {
     /** How long a client may take between bytes before the connection is dropped (slow-sender guard). */
     public static final int READ_TIMEOUT_MS = 20_000;
     public static final int MAX_CONNECTIONS = 6;
+    /** Connections that may wait for a worker before new ones are turned away. */
+    public static final int MAX_QUEUED = 32;
     public static final int MAX_REQUESTS_PER_MINUTE = 900;
 
     private final Handler handler;
@@ -78,7 +80,12 @@ public final class HttpServer {
             }
         }
         if (socket == null) throw last != null ? last : new IOException("no port");
-        pool = new ThreadPoolExecutor(1, MAX_CONNECTIONS, 30, TimeUnit.SECONDS, new SynchronousQueue<>());
+        // A page opening asks for many thumbnails at once: a short queue lets them wait their turn
+        // instead of failing; past that the server answers "busy" rather than piling up sockets
+        ThreadPoolExecutor p = new ThreadPoolExecutor(MAX_CONNECTIONS, MAX_CONNECTIONS, 30, TimeUnit.SECONDS,
+                new ArrayBlockingQueue<>(MAX_QUEUED));
+        p.allowCoreThreadTimeOut(true); // no idle threads kept while nobody is using the page
+        pool = p;
         running = true;
         acceptThread = new Thread(this::acceptLoop, "glass-web-accept");
         acceptThread.setDaemon(true);

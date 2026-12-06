@@ -1771,6 +1771,7 @@ public class HomeActivity extends Activity {
         if (!answered) return null;
         try {
             android.bluetooth.BluetoothManager manager = getSystemService(android.bluetooth.BluetoothManager.class);
+            //noinspection MissingPermission (a SecurityException is caught below)
             if (manager != null) out.addAll(manager.getConnectedDevices(android.bluetooth.BluetoothProfile.GATT));
         } catch (Exception ignored) {
         }

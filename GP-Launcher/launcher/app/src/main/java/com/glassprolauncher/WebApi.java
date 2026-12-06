@@ -519,6 +519,7 @@ final class WebApi implements HttpServer.Handler {
                 return error(422, "backup");
             }
             Backup.apply(staged, files);
+            checkRestoredBackground();
             makeBlur();
             Advanced a = Advanced.load(files);
             a.changedAt = System.currentTimeMillis();
@@ -534,6 +535,33 @@ final class WebApi implements HttpServer.Handler {
         }
         changed("all");
         return ok(new JSONObject());
+    }
+
+    /**
+     * A backup may come from another TV (a 4K video on a TV that can't play it) or be damaged: the
+     * restored background gets the same checks an upload gets, and what fails goes back to the default.
+     */
+    private void checkRestoredBackground() {
+        File video = Background.video(files);
+        if (video != null) {
+            File frame = new File(files, Background.VIDEO_FRAME);
+            if (VideoCheck.check(video, limits()).verdict != VideoCheck.Verdict.OK) {
+                Store.delete(video);
+                Store.delete(frame);
+            } else if (!frame.isFile() || !pictureOk(frame)) {
+                Store.delete(frame);
+                if (!VideoCheck.saveFirstFrame(video, frame, Math.min(1920, Math.max(640, specs.uiWidth)))) {
+                    Store.delete(video);
+                    Store.delete(frame);
+                }
+            }
+        } else {
+            Store.delete(new File(files, Background.VIDEO_FRAME)); // a frame without its video is nothing
+        }
+        for (String name : new String[] {Background.PICTURE, Background.PICTURE_PNG}) {
+            File f = new File(files, name);
+            if (f.isFile() && !pictureOk(f)) Store.delete(f);
+        }
     }
 
     // ---------------------------------------------------------------- helpers

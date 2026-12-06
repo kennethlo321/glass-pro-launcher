@@ -9,6 +9,7 @@ import android.app.NotificationManager;
 import android.content.Context;
 import android.content.Intent;
 import android.net.VpnService;
+import android.os.Build;
 import android.os.Handler;
 import android.os.Looper;
 import android.os.ParcelFileDescriptor;
@@ -77,9 +78,15 @@ public class AdbVpnService extends VpnService {
 
     @Override
     public int onStartCommand(Intent intent, int flags, int startId) {
-        NotificationManager nm = getSystemService(NotificationManager.class);
-        nm.createNotificationChannel(new NotificationChannel(CHANNEL, "ADB", NotificationManager.IMPORTANCE_MIN));
-        startForeground(1, new Notification.Builder(this, CHANNEL)
+        Notification.Builder nb;
+        if (Build.VERSION.SDK_INT >= 26) { // channels only exist from Android 8; Android 7.1 TVs use the plain builder
+            NotificationManager nm = getSystemService(NotificationManager.class);
+            nm.createNotificationChannel(new NotificationChannel(CHANNEL, "ADB", NotificationManager.IMPORTANCE_MIN));
+            nb = new Notification.Builder(this, CHANNEL);
+        } else {
+            nb = new Notification.Builder(this).setPriority(Notification.PRIORITY_MIN);
+        }
+        startForeground(1, nb
                 .setContentTitle("Glass Pro Launcher").setContentText("ADB")
                 .setSmallIcon(android.R.drawable.ic_menu_manage).build());
         List<String> commands;
@@ -174,7 +181,7 @@ public class AdbVpnService extends VpnService {
             // every app is "in" this VPN for a few seconds: keep it harmless for them
             b.allowFamily(android.system.OsConstants.AF_INET6);
             b.allowBypass();
-            b.setMetered(false);
+            if (Build.VERSION.SDK_INT >= 29) b.setMetered(false);
         }
         return b.establish();
     }

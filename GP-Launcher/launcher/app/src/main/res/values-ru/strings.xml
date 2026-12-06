@@ -1,6 +1,5 @@
 <resources>
     <!-- Русский -->
-    <string name="settings">"Настройки"</string>
     <string name="music">"Музыка"</string>
 
     <!-- Top bar -->

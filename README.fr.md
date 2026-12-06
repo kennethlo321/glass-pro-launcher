@@ -99,8 +99,19 @@ Sans pubs, sans encombrement, sans ordinateur.
   </tr>
   <tr>
     <td colspan="2" valign="top">
+      <h3>📱 Réglages avancés depuis votre téléphone</h3>
+      Appuyez sur OK sur le bouton <b>QR</b> de la barre du haut et scannez-le. Une page s'ouvre sur votre téléphone
+      (même Wi-Fi, rien ne sort de chez vous) : renommer les apps, recadrer vos icônes, choisir une photo ou une courte
+      vidéo en fond, activer le verre dépoli et la lueur du dock, tout sauvegarder dans un fichier et le restaurer sur un
+      autre téléviseur. Le téléviseur change à chaque appui. Glass Pro Launcher mesure la fluidité de l'affichage et réserve
+      les effets lourds aux téléviseurs qui les supportent ; si un réglage le fait planter, il redémarre une fois en mode
+      sans échec avec l'apparence de base.
+    </td>
+  </tr>
+  <tr>
+    <td colspan="2" valign="top">
       <h3>🪶 Open source et léger</h3>
-      Environ <b>1,3 Mo</b>, sans pisteurs ni pubs. Tout le code est ici, à lire, compiler et modifier.
+      Environ <b>1,6 Mo</b>, sans pisteurs ni pubs. Tout le code est ici, à lire, compiler et modifier.
     </td>
   </tr>
 </table>

@@ -1,6 +1,5 @@
 <resources>
     <!-- 繁體中文 (香港用字) -->
-    <string name="settings">"設定"</string>
     <string name="music">"音樂"</string>
 
     <string name="net_offline">"離線"</string>

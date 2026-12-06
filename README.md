@@ -113,8 +113,18 @@ No ads, no clutter, no computer needed.
   </tr>
   <tr>
     <td colspan="2" valign="top">
+      <h3>📱 Advanced Settings from your phone</h3>
+      Press OK on the <b>QR</b> button in the top bar and scan it. A page opens on your phone (same Wi-Fi, nothing
+      leaves your home): rename apps, crop your own icons, pick a picture or a short video as the background, turn on
+      frosted glass and the dock glow, back up everything to a file and restore it on another TV. The TV changes as you
+      tap. Glass Pro Launcher measures how smoothly your TV draws and keeps the heavy effects for TVs that can take them;
+      if a change ever makes it crash, it starts once in safe mode with the plain look.
+    </td>
+  </tr>
+  <tr>
+    <td colspan="2" valign="top">
       <h3>🪶 Open source and tiny</h3>
-      About <b>1.3 MB</b>, plain Java, no trackers and no ads. Every line is here to read, build and change.
+      About <b>1.6 MB</b>, plain Java, no trackers and no ads. Every line is here to read, build and change.
     </td>
   </tr>
 </table>

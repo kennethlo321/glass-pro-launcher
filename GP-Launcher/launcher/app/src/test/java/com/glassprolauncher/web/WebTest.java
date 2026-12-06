@@ -145,6 +145,28 @@ public class WebTest {
         assertFalse(s.isRunning());
     }
 
+    /** A page opening fires many requests at once (thumbnails): they wait their turn, none is refused. */
+    @Test public void burstOfRequestsAllAnswered() throws Exception {
+        HttpServer s = echoServer();
+        try {
+            int port = s.port();
+            int n = 24;
+            java.util.concurrent.ExecutorService clients = java.util.concurrent.Executors.newFixedThreadPool(n);
+            java.util.List<java.util.concurrent.Future<String>> answers = new java.util.ArrayList<>();
+            for (int i = 0; i < n; i++) {
+                int id = i;
+                answers.add(clients.submit(() -> raw(port, "GET /thumb" + id + " HTTP/1.1\r\n\r\n")));
+            }
+            for (java.util.concurrent.Future<String> a : answers) {
+                String got = a.get(20, java.util.concurrent.TimeUnit.SECONDS);
+                assertTrue(got, got.startsWith("HTTP/1.1 200"));
+            }
+            clients.shutdownNow();
+        } finally {
+            s.stop();
+        }
+    }
+
     private static byte[] readAll(InputStream in) throws IOException {
         ByteArrayOutputStream out = new ByteArrayOutputStream();
         byte[] buf = new byte[4096];

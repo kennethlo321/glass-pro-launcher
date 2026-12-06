@@ -143,11 +143,24 @@ final class Custom {
         return out;
     }
 
+    /**
+     * A saved icon, never larger than a tile needs. Icons Glass Pro Launcher saved itself are already
+     * that size; one restored from a backup might not be, and decoding a huge one whole could run
+     * the home screen out of memory at every start.
+     */
+    private static Bitmap readIcon(File iconFile) {
+        BitmapFactory.Options bounds = new BitmapFactory.Options();
+        bounds.inJustDecodeBounds = true;
+        BitmapFactory.decodeFile(iconFile.getPath(), bounds);
+        if (bounds.outWidth <= 0 || bounds.outHeight <= 0) return null;
+        return decodeScaled(iconFile, bounds, Math.max(BANNER_MAX_PX, ICON_MAX_PX));
+    }
+
     /** The app with the user's name and icon in place of its own. Runs off the main thread. */
     static AppInfo apply(Context context, AppInfo app, Map<String, String> names) {
         String name = names.get(app.packageName);
         File iconFile = iconFile(context, app.packageName);
-        Bitmap bmp = iconFile.isFile() ? BitmapFactory.decodeFile(iconFile.getPath()) : null;
+        Bitmap bmp = iconFile.isFile() ? readIcon(iconFile) : null;
         if (name == null && bmp == null) return app;
         Drawable banner = app.banner, icon = app.icon;
         int glow = app.glowColor;

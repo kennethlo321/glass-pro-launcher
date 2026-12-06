@@ -42,7 +42,7 @@ final class FrostDrawable extends Drawable {
     private Bitmap shaderFor;
     private final Paint edge = new Paint(Paint.ANTI_ALIAS_FLAG);
     private final Path clip = new Path();
-    private final RectF box = new RectF();
+    private final RectF box = new RectF(), srcF = new RectF(), dstF = new RectF();
     private final Rect src = new Rect();
     private final int[] ownerPos = new int[2], screenPos = new int[2];
 
@@ -83,7 +83,9 @@ final class FrostDrawable extends Drawable {
                     shaderFor = blur;
                     bitmapPaint.setShader(shader);
                 }
-                matrix.setRectToRect(new RectF(src), new RectF(b), Matrix.ScaleToFit.FILL);
+                srcF.set(src); // reused: this runs every frame while a panel slides or live frost plays
+                dstF.set(b);
+                matrix.setRectToRect(srcF, dstF, Matrix.ScaleToFit.FILL);
                 shader.setLocalMatrix(matrix);
                 canvas.drawPath(clip, bitmapPaint);
                 canvas.drawPath(clip, dim); // the background's own dim

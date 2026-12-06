@@ -1,6 +1,5 @@
 <resources>
     <!-- 한국어 -->
-    <string name="settings">"설정"</string>
     <string name="music">"음악"</string>
 
     <string name="net_offline">"오프라인"</string>

@@ -179,14 +179,18 @@
 
   /** Thumbnails need the key header, so they are fetched and shown as blob URLs. */
   const thumbCache = new Map();
-  function setThumb(img, app) {
+  function setThumb(img, app, tries = 2) {
     const url = thumbUrl(app);
     if (thumbCache.has(url)) { img.src = thumbCache.get(url); return; }
     api(url).then(blob => {
       const u = URL.createObjectURL(blob);
       thumbCache.set(url, u);
       img.src = u;
-    }).catch(() => {});
+    }).catch(e => {
+      // A busy TV (503) or a dropped connection gets a short second chance
+      const busy = e instanceof ApiError && (e.status === 503 || e.status === 0);
+      if (busy && tries > 0 && img.isConnected) setTimeout(() => setThumb(img, app, tries - 1), 800);
+    });
   }
 
   function renderApps(main) {

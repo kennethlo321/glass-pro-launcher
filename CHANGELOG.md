@@ -3,6 +3,40 @@
 What changed in each version. From 1.3.0 this is a personal fork: versions are built and installed here (see
 [RELEASING.md](RELEASING.md)); 1.2.2 and earlier are upstream Glass TV releases.
 
+## Unreleased (built and tested, not released; version stays 2.2.0)
+
+### Added
+
+- **Advanced Settings from your phone.** A **QR** button in the top bar (after Settings). OK shows a QR code and the
+  address; scan it on a phone on the same Wi-Fi. The page (in all 11 languages) can rename apps, hide them, give them
+  your own icon cropped on the phone, set a picture or short video as the background, switch between the plain and
+  frosted glass, turn the dock glow on or off, pick the effect resolution on 1440p and 4K screens, pick the language
+  and screensaver, and export or import a backup zip. Changes show on the TV straight away.
+  - The page is served by a small web server in its own process (`:web`), so trouble there never takes the home
+    screen down. It only answers private home-network addresses, needs a fresh 128-bit key from the QR code, lets one
+    phone in at a time, shuts after 10 wrong keys and stops after 10 minutes of quiet. **Disconnect** on the TV sends
+    the phone away and retires its key.
+  - Videos are checked before they are used: format, size, length, HDR and whether the TV can decode them smoothly
+    (the first 5 seconds are test-played on the TV's own decoder).
+- **Device tiers.** Glass Pro Launcher sorts the TV into Entry, Mid or High from its memory, Android version and 4K
+  decoding, then keeps measuring how many frames the home screen draws late. If it keeps struggling the tier drops one
+  step and a notice says so; if it runs smoothly for a long time the phone page suggests going up. A tier you pick
+  yourself is never changed.
+- **Frosted glass.** Panels can show a blurred copy of the background behind them; on High-tier TVs the frost follows a
+  video background as it plays.
+- **Safe mode.** Two crashes within a minute (or three within two minutes) set the background aside and return to the
+  plain look, with a notice, so a bad setting can't lock you out of your TV.
+
+### Fixed
+
+- Settings files are written whole or not at all (written to a temporary file, synced, then swapped in).
+- Half-finished uploads and leftover backup files are cleaned up when the server next starts.
+- A huge icon inside an imported backup is scaled down when read instead of crashing the home screen.
+- An imported background video or picture is checked like a new upload; a bad one is dropped.
+- Opening the app list no longer fails some thumbnails with "busy" when many load at once.
+- Malformed requests from the page get a clear "bad request" instead of being half-applied.
+- ADB Shell and first-run setup no longer crash on Android 7.1 TVs (the oldest Fire TVs).
+
 ## 2.2.0 · 2026-12-04
 
 ### Added
