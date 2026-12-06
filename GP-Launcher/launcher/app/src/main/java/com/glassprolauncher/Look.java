@@ -10,6 +10,7 @@ import android.graphics.SurfaceTexture;
 import android.graphics.drawable.Drawable;
 import android.graphics.drawable.GradientDrawable;
 import android.media.MediaPlayer;
+import android.os.Build;
 import android.os.Handler;
 import android.os.Looper;
 import android.view.Surface;
@@ -56,6 +57,10 @@ final class Look {
     private MediaPlayer player;
     private Bitmap liveGrab, liveA, liveB;
     private boolean liveBusy;
+    /** The CPU blur may run live (high tier); otherwise only the GPU one may. */
+    private boolean liveCpuOk;
+    /** Android 12+: the GPU blurs the frames (null on older TVs, or if it couldn't start). */
+    private GpuBlur gpu;
 
     Look(Activity activity, View root, ImageView wallpaper, FrameLayout videoHolder, View videoDim, View glow) {
         this.activity = activity;
@@ -98,7 +103,8 @@ final class Look {
         glow.setVisibility(adv.glowOn(custom) ? View.VISIBLE : View.INVISIBLE);
         boolean wantFrost = adv.frostOn(custom);
         boolean wantClear = adv.clearOn();
-        boolean wantLive = wantFrost && video != null && Background.liveFrost(tier);
+        boolean wantLive = wantFrost && video != null && Background.liveFrost(tier, Build.VERSION.SDK_INT);
+        liveCpuOk = Background.cpuLiveFrost(tier);
 
         String key = (video != null ? video.getPath() + video.lastModified() + video.length() : "")
                 + "|" + (picture != null ? picture.getPath() + picture.lastModified() + picture.length() : "")
@@ -182,7 +188,7 @@ final class Look {
 
     /** Panels moved (the page slid, a menu opened): their frosted part must follow. */
     void invalidateFrost() {
-        if (!frostOn || frostSource.blur == null) return;
+        if (!frostOn || frostSource.blur == null && frostSource.gpu == null) return;
         for (View v : frostViews) v.invalidate();
     }
 
@@ -285,13 +291,19 @@ final class Look {
         videoHolder.setVisibility(View.GONE);
     }
 
-    // ---------------------------------------------------------------- live frost (high-end TVs, video background)
+    // ---------------------------------------------------------------- live frost (video background)
 
-    private static final long LIVE_FRAME_MS = 66; // about 15 blurs a second is plenty for a soft background
+    /** CPU: about 15 blurs a second is plenty for a soft background. GPU: the blur is nearly free, so 30. */
+    private static final long LIVE_FRAME_MS = 66, GPU_FRAME_MS = 33;
 
     private final Runnable liveTick = new Runnable() {
         @Override public void run() {
             if (!liveFrost || videoView == null || player == null) return;
+            if (gpu != null && Build.VERSION.SDK_INT >= 31) {
+                main.postDelayed(this, GPU_FRAME_MS);
+                gpuFrame();
+                return;
+            }
             main.postDelayed(this, LIVE_FRAME_MS);
             if (liveBusy || liveGrab == null) return;
             try {
@@ -317,15 +329,44 @@ final class Look {
         }
     };
 
+    /**
+     * Copies the frame into the buffer the GPU isn't showing, then shows it. The copy is small
+     * (BLUR_WIDTH wide); two buffers so the GPU never reads one while it's being written.
+     */
+    private void gpuFrame() {
+        if (Build.VERSION.SDK_INT < 31 || liveA == null) return;
+        Bitmap target = gpuShowing == liveA ? liveB : liveA;
+        try {
+            videoView.getBitmap(target);
+            gpu.show(target);
+        } catch (RuntimeException e) {
+            return;
+        }
+        gpuShowing = target;
+        frostSource.gpu = gpu;
+        invalidateFrost();
+    }
+
+    private Bitmap gpuShowing;
+
     private void startLive() {
         stopLive();
         int w = Background.BLUR_WIDTH;
         int h = Math.max(1, Math.round(w * (float) Math.max(1, root.getHeight()) / Math.max(1, root.getWidth())));
+        if (Build.VERSION.SDK_INT >= 31 && Background.gpuBlur(Build.VERSION.SDK_INT)) {
+            try {
+                gpu = new GpuBlur(Background.gpuBlurRadius());
+            } catch (RuntimeException | LinkageError e) {
+                gpu = null; // falls back to the CPU blur where the tier allows it
+            }
+        }
+        if (gpu == null && !liveCpuOk) return; // stays on the still's blur
         try {
-            liveGrab = Bitmap.createBitmap(w, h, Bitmap.Config.ARGB_8888);
+            if (gpu == null) liveGrab = Bitmap.createBitmap(w, h, Bitmap.Config.ARGB_8888);
             liveA = Bitmap.createBitmap(w, h, Bitmap.Config.ARGB_8888);
             liveB = Bitmap.createBitmap(w, h, Bitmap.Config.ARGB_8888);
         } catch (OutOfMemoryError e) {
+            gpu = null;
             return; // stays on the still's blur
         }
         main.post(liveTick);
@@ -333,10 +374,15 @@ final class Look {
 
     private void stopLive() {
         main.removeCallbacks(liveTick);
+        boolean wasGpu = frostSource.gpu != null;
+        frostSource.gpu = null;
+        gpu = null;
+        gpuShowing = null;
         // the bitmaps are dropped, not recycled: a frame may still be drawing with one
         liveGrab = null;
         liveA = null;
         liveB = null;
         liveBusy = false;
+        if (wasGpu) invalidateFrost(); // back to the still's blur
     }
 }

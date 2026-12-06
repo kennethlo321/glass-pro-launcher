@@ -178,7 +178,7 @@ final class WebApi implements HttpServer.Handler {
         device.put("panelHeight", Math.max(specs.uiHeight, specs.panelHeight));
         device.put("hevc4k", specs.hevc4k);
         device.put("chip", specs.chip);
-        device.put("liveFrost", Background.liveFrost(tier));
+        device.put("liveFrost", Background.liveFrost(tier, android.os.Build.VERSION.SDK_INT));
         o.put("device", device);
         Limits l = limits();
         JSONObject limits = new JSONObject();

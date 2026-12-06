@@ -327,8 +327,14 @@ public class CoreTest {
         assertEquals(0xFF, px[w - 1] & 0xFF);
         for (int c : px) assertEquals(0xFF, c >>> 24); // stays opaque
         Background.blur(new int[1], 1, 1, 6, 3); // tiny images are fine
-        assertTrue(Background.liveFrost(DeviceTier.HIGH));
-        assertFalse(Background.liveFrost(DeviceTier.MID));
+        assertTrue(Background.liveFrost(DeviceTier.HIGH, 30)); // CPU blur before Android 12
+        assertTrue(Background.liveFrost(DeviceTier.HIGH, 31));
+        assertFalse(Background.liveFrost(DeviceTier.MID, 30));
+        assertTrue(Background.liveFrost(DeviceTier.MID, 31)); // GPU blur only
+        assertFalse(Background.liveFrost(DeviceTier.ENTRY, 34));
+        assertTrue(Background.cpuLiveFrost(DeviceTier.HIGH));
+        assertFalse(Background.cpuLiveFrost(DeviceTier.MID));
+        assertEquals(10.36f, Background.gpuBlurRadius(), 0.05f); // same softness as the CPU blur
     }
 
     // ---------------------------------------------------------------- atomic files

@@ -159,9 +159,33 @@ final class Background {
         return i < 0 ? 0 : i >= len ? len - 1 : i;
     }
 
-    /** Frosted glass that follows a moving (video) background: only on high-tier TVs. */
-    static boolean liveFrost(String tier) {
+    /**
+     * Frosted glass that follows a moving (video) background. High-tier TVs always (blurred on the
+     * GPU from Android 12, on the CPU before that); mid-tier TVs only with the GPU blur, which costs
+     * them almost no CPU. Entry-tier TVs keep the first frame's blur.
+     */
+    static boolean liveFrost(String tier, int sdk) {
+        return DeviceTier.HIGH.equals(tier) || DeviceTier.MID.equals(tier) && gpuBlur(sdk);
+    }
+
+    /** Android 12 (API 31) added RenderEffect, which lets the GPU blur the frame. */
+    static boolean gpuBlur(int sdk) {
+        return sdk >= 31;
+    }
+
+    /** Whether the CPU blur may stand in when the GPU one can't start: high tier only, as before Android 12. */
+    static boolean cpuLiveFrost(String tier) {
         return DeviceTier.HIGH.equals(tier);
+    }
+
+    /**
+     * The GPU blur's radius, matched to the CPU blur: BLUR_PASSES box blurs of BLUR_RADIUS are close to a
+     * Gaussian with this sigma, and Android turns a radius r into sigma = 0.57735 r + 0.5.
+     */
+    static float gpuBlurRadius() {
+        int width = 2 * BLUR_RADIUS + 1;
+        double sigma = Math.sqrt(BLUR_PASSES * (width * width - 1) / 12.0);
+        return (float) ((sigma - 0.5) / 0.57735);
     }
 
     private Background() {}

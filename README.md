@@ -126,7 +126,7 @@ No ads, no clutter, no computer needed.
     <td valign="top">
       <h3>🪟 Clear glass, a smaller dock</h3>
       Three glass styles: <b>Basic</b>, <b>Frosted</b> (panels blur what's behind them) and <b>Clear</b> (barely-there
-      panels; text and the focus frame get a soft shadow so they stay readable). Set the dock anywhere from 60% to 100%
+      panels; text and the focus frame get a soft shadow so they stay readable). Over a video, frosted glass follows it live on high-end TVs, and on mid-range ones with Android 12 or later (the GPU does the blur). Set the dock anywhere from 60% to 100%
       to show more of your picture; in the app grid it grows back to full size.
     </td>
     <td valign="top"><img src="docs/clear-glass.jpg" alt="Clear glass and a smaller dock over a video background"></td>

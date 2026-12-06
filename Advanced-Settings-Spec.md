@@ -544,3 +544,16 @@ Glass Pro Launcher 係主畫面；佢開唔到，用家連設定都入唔到。�
   - 未測：喺手機上真正拉個拉桿（頁面 JS 載入冇錯誤）。
   - 測試時注意：閒置收起開咗嘅話，隔 10 秒以上嘅第一下掣只會叫醒，用 adb 測要一口氣送完。
 - **效果解析度卡唔再顯示揀唔到嘅「1080p 省電」（Kenneth 要求）**：系統介面低過 1440p（例如 Fire TV 4K 但介面 1080p）時，省電同原生完全一樣，所以只隱藏省電嗰個選項；張卡、原生選項同說明文字照舊。介面 1440p 或以上先會出現省電。
+
+### Android 12 即時毛玻璃（GPU）同保留 CPU 版本（2026-12-06 夜晚，Kenneth 要求「要 但都保留cpu個種」）
+- **補返第 8 節原本嘅設計**：Android 12（API 31）以上用系統 `RenderEffect` 即時模糊，中階同高階機都有。
+  - 做法：每約 33 ms 將影片畫面（`TextureView.getBitmap`）抄落一張 256 px 闊嘅細圖（兩張輪流用，GPU 讀緊嗰張唔會被改寫），畫入一個 `RenderNode`，個 node 設咗 `RenderEffect.createBlurEffect`，由 GPU 模糊。每塊玻璃（`FrostDrawable`）用 clipPath 畫自己嗰部分。CPU 只做抄圖，唔做模糊。
+  - 模糊程度同 CPU 版一樣：3 次半徑 6 嘅方框模糊大約等於 sigma 6.48 嘅高斯模糊，換算返 Android 嘅半徑大約 10.36（`Background.gpuBlurRadius()`）。
+  - 新檔案 `GpuBlur.java`（只喺 API 31+ 建立）。
+- **保留 CPU 版本**：Android 11 或以下嘅高階機（例如 Fire TV、Shield）照舊每約 66 ms 用 CPU 模糊。GPU 版開唔到（例外）時，高階機會退返用 CPU 版；中階機就用返第一格嘅模糊。
+- **規則**：`Background.liveFrost(tier, sdk)` = 高階，或者中階兼 API 31+；入門級一律用第一格。`/api/state` 嘅 `device.liveFrost` 跟住更新，手機網頁嘅說明改為「需要高階電視，或 Android 12 以上的中階電視」（11 種語言）。
+- **測試**：
+  - 單元測試 31 個全部通過（`liveFrost` 各等級同 SDK、`cpuLiveFrost`、GPU 半徑），Lint 0 error（`@RequiresApi` 放喺 `GpuBlur` 嘅建構子同方法，避免 NewApi 誤報）。
+  - Android 14 Google TV 模擬器（1080p，2 GB RAM），用手機 API 上載一段 10 秒影片、毛玻璃、中階：Dock 玻璃隨影片變光暗（連續 10 格截圖，亮度 33–63 之間變化）；改做入門級後 10 格完全一樣（只用第一格）。高階同中階都冇崩潰，App CPU 約 25–30%（包括影片解碼）。QR 面板展開時玻璃正常。
+  - 測完已刪除臨時 AVD。
+  - 未測：Kenneth 部 Fire TV（Android 11，行 CPU 版）——測試時部電視連唔到 adb（可能瞓咗），未裝新版。

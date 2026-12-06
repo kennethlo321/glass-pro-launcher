@@ -13,6 +13,7 @@ import android.graphics.PixelFormat;
 import android.graphics.Rect;
 import android.graphics.RectF;
 import android.graphics.drawable.Drawable;
+import android.os.Build;
 import android.view.View;
 
 /**
@@ -26,6 +27,8 @@ final class FrostDrawable extends Drawable {
     /** Shared by every panel; swapped when the background (or, for live frost, the video frame) changes. */
     static final class Source {
         Bitmap blur;
+        /** Live frost on Android 12+: the GPU-blurred video frame, drawn instead of blur when set. */
+        GpuBlur gpu;
         View screen;
     }
 
@@ -66,29 +69,43 @@ final class FrostDrawable extends Drawable {
         clip.reset();
         clip.addRoundRect(box, radius, radius, Path.Direction.CW);
         Bitmap blur = source.blur;
+        GpuBlur gpu = Build.VERSION.SDK_INT >= 31 ? source.gpu : null;
         View screen = source.screen;
-        if (blur != null && !blur.isRecycled() && screen != null && screen.getWidth() > 0) {
+        boolean haveBlur = gpu != null && gpu.width() > 0 || blur != null && !blur.isRecycled();
+        if (haveBlur && screen != null && screen.getWidth() > 0) {
+            int bw = gpu != null && gpu.width() > 0 ? gpu.width() : blur.getWidth();
+            int bh = gpu != null && gpu.width() > 0 ? gpu.height() : blur.getHeight();
             owner.getLocationInWindow(ownerPos);
             screen.getLocationInWindow(screenPos);
-            float sx = (float) blur.getWidth() / screen.getWidth(), sy = (float) blur.getHeight() / screen.getHeight();
+            float sx = (float) bw / screen.getWidth(), sy = (float) bh / screen.getHeight();
             // The panel may be scaled (menus grow in): map its drawn box back to screen pixels
             float scaleX = owner.getScaleX() == 0 ? 1 : owner.getScaleX(), scaleY = owner.getScaleY() == 0 ? 1 : owner.getScaleY();
             float left = ownerPos[0] - screenPos[0], top = ownerPos[1] - screenPos[1];
             float w = b.width() * scaleX, h = b.height() * scaleY;
-            src.set(clampX(left * sx, blur), clampY(top * sy, blur), clampX((left + w) * sx, blur), clampY((top + h) * sy, blur));
+            src.set(clamp(left * sx, bw), clamp(top * sy, bh), clamp((left + w) * sx, bw), clamp((top + h) * sy, bh));
             if (src.width() > 0 && src.height() > 0) {
-                // A shader rather than a clip: the rounded corners stay anti-aliased
-                if (shaderFor != blur) {
-                    shader = new BitmapShader(blur, Shader.TileMode.CLAMP, Shader.TileMode.CLAMP);
-                    shaderFor = blur;
-                    bitmapPaint.setShader(shader);
-                }
                 srcF.set(src); // reused: this runs every frame while a panel slides or live frost plays
                 dstF.set(b);
                 matrix.setRectToRect(srcF, dstF, Matrix.ScaleToFit.FILL);
-                shader.setLocalMatrix(matrix);
-                canvas.drawPath(clip, bitmapPaint);
-                canvas.drawPath(clip, dim); // the background's own dim
+                boolean drawn = false;
+                if (gpu != null && Build.VERSION.SDK_INT >= 31) {
+                    int save = canvas.save();
+                    canvas.clipPath(clip);
+                    drawn = gpu.draw(canvas, matrix);
+                    canvas.restoreToCount(save);
+                }
+                if (!drawn && blur != null && !blur.isRecycled()) {
+                    // A shader rather than a clip: the rounded corners stay anti-aliased
+                    if (shaderFor != blur) {
+                        shader = new BitmapShader(blur, Shader.TileMode.CLAMP, Shader.TileMode.CLAMP);
+                        shaderFor = blur;
+                        bitmapPaint.setShader(shader);
+                    }
+                    shader.setLocalMatrix(matrix);
+                    canvas.drawPath(clip, bitmapPaint);
+                    drawn = true;
+                }
+                if (drawn) canvas.drawPath(clip, dim); // the background's own dim
             }
         }
         fill.setColor(tint);
@@ -96,12 +113,8 @@ final class FrostDrawable extends Drawable {
         if (strokeWidth > 0) canvas.drawPath(clip, edge);
     }
 
-    private static int clampX(float v, Bitmap b) {
-        return Math.max(0, Math.min(b.getWidth(), Math.round(v)));
-    }
-
-    private static int clampY(float v, Bitmap b) {
-        return Math.max(0, Math.min(b.getHeight(), Math.round(v)));
+    private static int clamp(float v, int max) {
+        return Math.max(0, Math.min(max, Math.round(v)));
     }
 
     @Override public void setAlpha(int alpha) { }

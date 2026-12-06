@@ -112,7 +112,7 @@ Sans pubs, sans encombrement, sans ordinateur.
     <td valign="top">
       <h3>🪟 Verre transparent, dock plus petit</h3>
       Trois styles de verre : <b>Simple</b>, <b>Dépoli</b> (les panneaux floutent ce qui est derrière) et <b>Transparent</b>
-      (des panneaux à peine visibles ; le texte et le cadre de sélection ont une ombre douce pour rester lisibles). Réglez
+      (des panneaux à peine visibles ; le texte et le cadre de sélection ont une ombre douce pour rester lisibles). Sur une vidéo, le verre dépoli la suit en direct sur les TV haut de gamme, et sur les milieu de gamme sous Android 12 ou plus récent (le GPU fait le flou). Réglez
       le dock de 60 % à 100 % pour montrer davantage votre fond ; dans la grille d'apps, il reprend sa taille normale.
     </td>
     <td valign="top"><img src="docs/clear-glass.jpg" alt="Verre transparent et dock réduit sur un fond vidéo"></td>

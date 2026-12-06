@@ -3,6 +3,16 @@
 What changed in each version. From 1.3.0 this is a personal fork: versions are built and installed here (see
 [RELEASING.md](RELEASING.md)); 1.2.2 and earlier are upstream Glass TV releases.
 
+## Unreleased
+
+### Added
+
+- **Live frosted glass on Android 12 and later.** Over a video background the frosted panels now follow the video on
+  mid-range TVs too, not only high-end ones: from Android 12 the GPU blurs the frame (`RenderEffect`), so it costs
+  almost no CPU and runs at about 30 frames a second. High-end TVs on Android 11 or earlier keep the CPU blur (about 15
+  a second), and if the GPU blur can't start, high-end TVs fall back to it. Entry-level TVs keep the blurred first
+  frame. The phone page's note says which TVs get it, in all 11 languages.
+
 ## 3.0.0 · 2026-12-06
 
 ### Added
