@@ -320,7 +320,7 @@ final class WebApi implements HttpServer.Handler {
         String name = body.optString("name", "").trim();
         if (name.length() > Limits.MAX_NAME_LENGTH) return error(422, "name");
         synchronized (writeLock) {
-            Custom.setName(context, app.packageName, name);
+            if (!Custom.setName(context, app.packageName, name)) return error(500, "save");
         }
         changed("apps");
         return ok(new JSONObject());
@@ -330,8 +330,9 @@ final class WebApi implements HttpServer.Handler {
         AppInfo app = app(body.optString("pkg", null));
         if (app == null) return error(404, "app");
         synchronized (writeLock) {
-            if (body.optBoolean("hidden", false)) AppLoader.hide(context, app.packageName);
-            else AppLoader.unhide(context, app.packageName);
+            boolean saved = body.optBoolean("hidden", false) ? AppLoader.hide(context, app.packageName)
+                    : AppLoader.unhide(context, app.packageName);
+            if (!saved) return error(500, "save");
         }
         changed("apps");
         return ok(new JSONObject());
@@ -341,12 +342,17 @@ final class WebApi implements HttpServer.Handler {
         AppInfo app = app(r.query.get("pkg"));
         if (app == null) return error(404, "app");
         if (!isPicture(r.header("content-type"))) return error(415, "type");
+        if (!Limits.roomFor(r.contentLength * 2, freeSpace())) return error(507, "space"); // the upload, then the PNG
         File tmp = new File(context.getCacheDir(), "icon-upload");
         try {
             receive(r, tmp);
             if (!pictureOk(tmp)) return error(422, "picture");
             synchronized (writeLock) {
-                Custom.setIcon(context, app.packageName, tmp);
+                try {
+                    Custom.setIcon(context, app.packageName, tmp);
+                } catch (IOException e) {
+                    return error(500, "save"); // the old icon is untouched
+                }
             }
         } finally {
             Store.delete(tmp);

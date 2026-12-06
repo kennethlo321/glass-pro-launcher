@@ -36,6 +36,12 @@ What changed in each version. From 1.3.0 this is a personal fork: versions are b
 - Opening the app list no longer fails some thumbnails with "busy" when many load at once.
 - Malformed requests from the page get a clear "bad request" instead of being half-applied.
 - ADB Shell and first-run setup no longer crash on Android 7.1 TVs (the oldest Fire TVs).
+- A fresh install on a TV without the Fire TV apps the dock names (Google TV, other Android TVs) no longer shows an
+  empty dock: the first apps from the grid move up. A dock you arranged yourself is never changed.
+- Changing the TV's display size or density now lays the home screen out again instead of leaving it half-sized.
+- On a full disk, renaming or hiding an app from the phone says the TV is out of storage instead of claiming it
+  saved; a new icon is written whole or not at all, so the old one is never damaged.
+- The crop window for backgrounds no longer shows the word "null" under its hint.
 
 ## 2.2.0 · 2026-12-04
 

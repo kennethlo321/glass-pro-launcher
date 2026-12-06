@@ -202,6 +202,7 @@ public class HomeActivity extends Activity {
         HomeButtonService.ensureRunning(this);
         setContentView(R.layout.activity_home);
         density = getResources().getDisplayMetrics().density;
+        layoutConfig = new android.content.res.Configuration(getResources().getConfiguration());
         prefs = getSharedPreferences("focus", MODE_PRIVATE);
         wifiManager = getApplicationContext().getSystemService(WifiManager.class);
         connectivity = getSystemService(ConnectivityManager.class);
@@ -1903,6 +1904,26 @@ public class HomeActivity extends Activity {
     }
 
     /** News from the phone page's server (its state) and from the phone page itself (something changed). */
+    /** The configuration the screen was laid out for (see onConfigurationChanged). */
+    private android.content.res.Configuration layoutConfig;
+
+    /**
+     * The manifest keeps this activity alive through config changes (a launcher should not restart for a
+     * keyboard or a locale blip), but a new density or screen size (display size setting, a switch to a
+     * 4K UI) needs every view measured again: rebuild the screen only then.
+     */
+    @Override
+    public void onConfigurationChanged(android.content.res.Configuration c) {
+        super.onConfigurationChanged(c);
+        android.content.res.Configuration was = layoutConfig;
+        layoutConfig = new android.content.res.Configuration(c);
+        if (was != null && (c.densityDpi != was.densityDpi || c.screenWidthDp != was.screenWidthDp
+                || c.screenHeightDp != was.screenHeightDp)) {
+            SafeMode.ready(getFilesDir()); // a restart we asked for is not a crash
+            recreate();
+        }
+    }
+
     private final BroadcastReceiver webReceiver = new BroadcastReceiver() {
         @Override public void onReceive(Context context, Intent intent) {
             if (WebService.ACTION_STATE.equals(intent.getAction())) {

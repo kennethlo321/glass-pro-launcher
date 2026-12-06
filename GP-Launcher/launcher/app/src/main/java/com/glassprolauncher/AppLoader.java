@@ -78,7 +78,8 @@ final class AppLoader {
         Result result = new Result();
         List<String> dock = readList(context, "dock.txt");
         // An empty dock.txt is a dock the user emptied on screen; only a missing file means defaults
-        if (dock.isEmpty() && !new File(context.getFilesDir(), "dock.txt").isFile()) {
+        boolean defaults = dock.isEmpty() && !new File(context.getFilesDir(), "dock.txt").isFile();
+        if (defaults) {
             dock = Arrays.asList(context.getResources().getStringArray(R.array.dock_packages));
         }
         int hiddenInDock = 0;
@@ -100,21 +101,29 @@ final class AppLoader {
         // by hiding are refilled, so a dock the user left short on purpose stays short.
         int fill = Math.min(hiddenInDock, 4 - result.dock.size());
         while (fill-- > 0 && !result.grid.isEmpty()) result.dock.add(result.grid.remove(0));
+        // The default dock names Fire TV apps; on a TV with none of them (Google TV, other Android TV)
+        // a fresh install would show an empty dock, so the first real apps from the grid move up instead
+        if (defaults && result.dock.isEmpty()) {
+            for (int i = 0; i < result.grid.size() && result.dock.size() < 4; ) {
+                if (result.grid.get(i).packageName.startsWith("glass.")) i++; // Koi Pond, System Home stay put
+                else result.dock.add(result.grid.remove(i));
+            }
+        }
         return result;
     }
 
     /** Hides a tile from the dock and grid (it stays installed); undo with unhide(). */
-    static void hide(Context context, String pkg) {
+    static boolean hide(Context context, String pkg) {
         List<String> hidden = new ArrayList<>(readList(context, "hidden.txt"));
         if (!hidden.contains(pkg)) hidden.add(pkg);
-        writePackages(context, "hidden.txt", hidden);
+        return writePackages(context, "hidden.txt", hidden);
     }
 
     /** Brings a hidden tile back. It returns to the grid in its alphabetical (or saved) place. */
-    static void unhide(Context context, String pkg) {
+    static boolean unhide(Context context, String pkg) {
         List<String> hidden = new ArrayList<>(readList(context, "hidden.txt"));
         hidden.remove(pkg);
-        writePackages(context, "hidden.txt", hidden);
+        return writePackages(context, "hidden.txt", hidden);
     }
 
     /** The apps the user hid via hide()/hidden.txt, for a "Hidden apps" list. Runs off the main thread. */
@@ -140,12 +149,15 @@ final class AppLoader {
         return out;
     }
 
-    private static void writePackages(Context context, String fileName, List<String> pkgs) {
+    /** False when the file could not be written (a full disk): it keeps its old contents. */
+    private static boolean writePackages(Context context, String fileName, List<String> pkgs) {
         StringBuilder sb = new StringBuilder();
         for (String pkg : pkgs) sb.append(pkg).append('\n');
         try {
             Store.writeText(new File(context.getFilesDir(), fileName), sb.toString());
-        } catch (Exception ignored) {
+            return true;
+        } catch (Exception e) {
+            return false;
         }
     }
 

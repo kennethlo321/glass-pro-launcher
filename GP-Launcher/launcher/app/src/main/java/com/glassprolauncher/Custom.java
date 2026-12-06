@@ -53,13 +53,14 @@ final class Custom {
     }
 
     /** null or blank puts the app's own name back. */
-    static void setName(Context context, String pkg, String name) {
+    /** False when the names file could not be written (a full disk): nothing changed. */
+    static boolean setName(Context context, String pkg, String name) {
         Map<String, String> names = names(context);
         name = name == null ? "" : name.replace('\t', ' ').replace('\n', ' ').trim();
         if (name.isEmpty()) names.remove(pkg); else names.put(pkg, name);
         StringBuilder sb = new StringBuilder();
         for (Map.Entry<String, String> e : names.entrySet()) sb.append(e.getKey()).append('\t').append(e.getValue()).append('\n');
-        write(new File(context.getFilesDir(), NAMES), sb.toString());
+        return write(new File(context.getFilesDir(), NAMES), sb.toString());
     }
 
     // ---------------------------------------------------------------- icons
@@ -91,12 +92,24 @@ final class Custom {
         //noinspection ResultOfMethodCallIgnored
         out.getParentFile().mkdirs();
         File tmp = new File(out.getPath() + ".tmp");
+        boolean written = false;
         try (FileOutputStream os = new FileOutputStream(tmp)) {
-            bmp.compress(Bitmap.CompressFormat.PNG, 100, os);
+            // compress() reports a full disk by returning false: only a whole file may replace the old icon
+            if (bmp.compress(Bitmap.CompressFormat.PNG, 100, os)) {
+                os.getFD().sync();
+                written = true;
+            }
         } finally {
             bmp.recycle();
+            //noinspection ResultOfMethodCallIgnored
+            if (!written) tmp.delete();
         }
-        if (!tmp.renameTo(out)) throw new IOException("can't save");
+        if (!written) throw new IOException("can't save");
+        if (!tmp.renameTo(out)) {
+            //noinspection ResultOfMethodCallIgnored
+            tmp.delete();
+            throw new IOException("can't save");
+        }
     }
 
     /** A small preview for the picker's rows, or null. Runs off the main thread. */
@@ -214,10 +227,12 @@ final class Custom {
         return lines;
     }
 
-    private static void write(File file, String text) {
+    private static boolean write(File file, String text) {
         try {
             Store.writeText(file, text); // whole or not at all: the other process may be reading it
-        } catch (IOException ignored) {
+            return true;
+        } catch (IOException e) {
+            return false;
         }
     }
 

@@ -106,7 +106,7 @@
   function errorText(e) {
     if (!(e instanceof ApiError)) return t('err_generic');
     if (e.status === 0) return t('err_offline');
-    if (e.status === 507) return t('err_space');
+    if (e.status === 507 || e.code === 'save') return t('err_space'); // a failed save is almost always a full disk
     if (e.status === 413) return t('file_too_big_any');
     return t('err_generic');
   }
@@ -355,7 +355,7 @@
     const close = () => { modal.hidden = true; modal.replaceChildren(); window.removeEventListener('resize', onResize); };
     const onResize = () => { frame(); };
     modal.replaceChildren(
-      el('h2', { text: t('crop_title') }), el('p', { text: t('crop_hint') }), shapes,
+      el('h2', { text: t('crop_title') }), el('p', { text: t('crop_hint') }), shapes || '',
       el('div', { class: 'cropwrap' }, canvas),
       el('div', { class: 'zoom' }, el('span', { text: t('crop_zoom') }), zoom),
       progress,
