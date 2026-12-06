@@ -810,6 +810,7 @@ public class HomeActivity extends Activity {
             else grid.scrollBy(0, dy);
         }
 
+        updateDockSize(animate); // compact on the home view, full size over the grid
         updateDockTitle(animate);
         moveHighlight();
         updateHintBar();
@@ -1189,7 +1190,10 @@ public class HomeActivity extends Activity {
     /** How long without a key press before the dock fades away (when the phone page turned that on). */
     private static final long DOCK_IDLE_MS = 10_000L;
 
-    private float dockScale = 1f, dockDrop = 0f;
+    private boolean compactDock;
+    /** Where the dock is heading (the focus frame aims for this) and what is drawn right now. */
+    private float dockScale = 1f, dockDrop = 0f, shownScale = 1f, shownDrop = 0f;
+    private ValueAnimator dockAnimator;
     private boolean hideDockWhenIdle;
     /** The dock has faded away; the next key brings it back. */
     private boolean dockAway;
@@ -1202,12 +1206,9 @@ public class HomeActivity extends Activity {
     /** Reads the dock size, idle fade and glass style, and applies them. */
     private void applyDockStyle() {
         Advanced adv = Advanced.load(getFilesDir());
-        float scale = adv.compactDock() ? COMPACT_SCALE : 1f;
-        float drop = adv.compactDock() ? dp(COMPACT_DROP_DP) : 0f;
-        if (scale != dockScale || drop != dockDrop) {
-            dockScale = scale;
-            dockDrop = drop;
-            layoutDock();
+        if (compactDock != adv.compactDock()) {
+            compactDock = adv.compactDock();
+            updateDockSize(false);
             moveHighlight();
         }
         hideDockWhenIdle = adv.hideWhenIdle();
@@ -1230,26 +1231,75 @@ public class HomeActivity extends Activity {
     }
 
     private float dockY(float y) {
-        float bottom = band.getBottom();
-        return bottom + (y - bottom) * dockScale + dockDrop;
+        return dockY(y, dockScale, dockDrop);
     }
 
-    /** Scales the dock (glass band, tiles, app name, glow) about the middle of its bottom edge. */
+    private float dockY(float y, float scale, float drop) {
+        float bottom = band.getBottom();
+        return bottom + (y - bottom) * scale + drop;
+    }
+
+    /**
+     * The compact dock is only small on the home view. Down into the grid (or carrying a tile)
+     * the page slides up under the dock, so it grows back to full size there: a small dock over
+     * full-size grid tiles looked out of place, and its lowered edge crowded the first row.
+     */
+    private void updateDockSize(boolean animate) {
+        boolean small = compactDock && zone != GRID && !moving;
+        float scale = small ? COMPACT_SCALE : 1f, drop = small ? dp(COMPACT_DROP_DP) : 0f;
+        if (scale == dockScale && drop == dockDrop && dockAnimator == null) {
+            if (shownScale != scale || shownDrop != drop) { // not drawn yet (first layout)
+                shownScale = scale;
+                shownDrop = drop;
+                layoutDock();
+            }
+            return;
+        }
+        dockScale = scale;
+        dockDrop = drop;
+        if (dockAnimator != null) dockAnimator.cancel();
+        dockAnimator = null;
+        if (!animate) {
+            shownScale = scale;
+            shownDrop = drop;
+            layoutDock();
+            return;
+        }
+        float fromScale = shownScale, fromDrop = shownDrop;
+        ValueAnimator a = ValueAnimator.ofFloat(0f, 1f);
+        a.setDuration(320);
+        a.setInterpolator(ease);
+        a.addUpdateListener(v -> {
+            float f = (float) v.getAnimatedValue();
+            shownScale = fromScale + (scale - fromScale) * f;
+            shownDrop = fromDrop + (drop - fromDrop) * f;
+            layoutDock();
+        });
+        a.addListener(new android.animation.AnimatorListenerAdapter() {
+            @Override public void onAnimationEnd(android.animation.Animator anim) {
+                if (dockAnimator == anim) dockAnimator = null;
+            }
+        });
+        dockAnimator = a;
+        a.start();
+    }
+
+    /** Draws the dock (glass band, tiles, app name, glow) at its current size, scaled about the middle of its bottom edge. */
     private void layoutDock() {
         if (page.getWidth() == 0) return;
         float cx = page.getWidth() / 2f, bottom = band.getBottom();
         for (View v : new View[] {band, dockRow, dockTitle}) {
             v.setPivotX(cx - v.getLeft());
             v.setPivotY(bottom - v.getTop());
-            v.setScaleX(dockScale);
-            v.setScaleY(dockScale);
-            v.setTranslationY(dockDrop);
+            v.setScaleX(shownScale);
+            v.setScaleY(shownScale);
+            v.setTranslationY(shownDrop);
         }
         // The glow is a circle squashed into an ellipse about its own centre: move that centre with the dock
         float centre = glow.getTop() + glow.getHeight() / 2f;
-        glow.setScaleX(dockScale);
-        glow.setScaleY(GLOW_SQUASH * dockScale);
-        glow.setTranslationY(dockY(centre) - centre);
+        glow.setScaleX(shownScale);
+        glow.setScaleY(GLOW_SQUASH * shownScale);
+        glow.setTranslationY(dockY(centre, shownScale, shownDrop) - centre);
         look.invalidateFrost();
     }
 
