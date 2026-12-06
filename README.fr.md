@@ -99,6 +99,26 @@ Sans pubs, sans encombrement, sans ordinateur.
   </tr>
   <tr>
     <td colspan="2" valign="top">
+      <h3>🎬 Votre photo ou vidéo derrière vos apps</h3>
+      Choisissez une photo ou une courte vidéo sur votre téléphone et elle devient le fond de l'écran d'accueil. Les vidéos
+      sont d'abord testées sur le téléviseur : seules celles qu'il lit sans à-coups sont utilisées. Activez <b>Disparaît
+      sans activité</b> : après 10 secondes sans appui, le dock et les boutons du haut s'effacent et seule l'horloge reste ;
+      l'appui suivant les fait simplement revenir.
+      <br><br>
+      <img src="docs/live-background.gif" alt="Une vidéo de chat en fond : le dock et les boutons s'effacent, l'horloge reste, puis ils reviennent" width="640">
+    </td>
+  </tr>
+  <tr>
+    <td valign="top">
+      <h3>🪟 Verre transparent, dock plus petit</h3>
+      Trois styles de verre : <b>Simple</b>, <b>Dépoli</b> (les panneaux floutent ce qui est derrière) et <b>Transparent</b>
+      (des panneaux à peine visibles ; le texte et le cadre de sélection ont une ombre douce pour rester lisibles). Réglez
+      le dock de 60 % à 100 % pour montrer davantage votre fond ; dans la grille d'apps, il reprend sa taille normale.
+    </td>
+    <td valign="top"><img src="docs/clear-glass.jpg" alt="Verre transparent et dock réduit sur un fond vidéo"></td>
+  </tr>
+  <tr>
+    <td valign="top">
       <h3>📱 Réglages avancés depuis votre téléphone</h3>
       Appuyez sur OK sur le bouton <b>QR</b> de la barre du haut et scannez-le. Une page s'ouvre sur votre téléphone
       (même réseau, rien ne sort de chez vous) : renommer les apps, recadrer vos icônes, choisir une photo ou une courte
@@ -107,11 +127,12 @@ Sans pubs, sans encombrement, sans ordinateur.
       les effets lourds aux téléviseurs qui les supportent ; si un réglage le fait planter, il redémarre une fois en mode
       sans échec avec l'apparence de base.
     </td>
+    <td valign="top"><img src="docs/phone-settings.jpg" alt="L'onglet Affichage de la page sur le téléphone : style de verre, curseur de taille du dock, disparition sans activité" width="400"></td>
   </tr>
   <tr>
     <td colspan="2" valign="top">
       <h3>🪶 Open source et léger</h3>
-      Environ <b>1,6 Mo</b>, sans pisteurs ni pubs. Tout le code est ici, à lire, compiler et modifier.
+      Environ <b>1,5 Mo</b>, sans pisteurs ni pubs. Tout le code est ici, à lire, compiler et modifier.
     </td>
   </tr>
 </table>

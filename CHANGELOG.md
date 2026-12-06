@@ -3,7 +3,7 @@
 What changed in each version. From 1.3.0 this is a personal fork: versions are built and installed here (see
 [RELEASING.md](RELEASING.md)); 1.2.2 and earlier are upstream Glass TV releases.
 
-## Unreleased (built and tested, not released; version stays 2.2.0)
+## 3.0.0 · 2026-12-06
 
 ### Added
 
@@ -37,6 +37,11 @@ What changed in each version. From 1.3.0 this is a personal fork: versions are b
     to close. The next press only brings everything back, so nothing opens or moves by surprise.
 - **Safe mode.** Two crashes within a minute (or three within two minutes) set the background aside and return to the
   plain look, with a notice, so a bad setting can't lock you out of your TV.
+
+### Changed
+
+- Settings subtitles say what each item does and spell out the screensaver minutes.
+- The app icon and banner show a bigger glass tile (80% of the banner's height).
 
 ### Fixed
 

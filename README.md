@@ -113,6 +113,26 @@ No ads, no clutter, no computer needed.
   </tr>
   <tr>
     <td colspan="2" valign="top">
+      <h3>🎬 Your own picture or video behind your apps</h3>
+      Pick a photo or a short video on your phone and it becomes the home screen's background. Videos are test-played
+      on your TV first, so only ones it can play smoothly are used. Turn on <b>Fade away when idle</b>: after 10 seconds
+      without a button press the dock and the top-bar buttons fade out and only the clock stays; the next press just
+      brings them back.
+      <br><br>
+      <img src="docs/live-background.gif" alt="A video of a cat as the background: the dock and buttons fade away, leaving the clock, then come back" width="640">
+    </td>
+  </tr>
+  <tr>
+    <td valign="top">
+      <h3>🪟 Clear glass, a smaller dock</h3>
+      Three glass styles: <b>Basic</b>, <b>Frosted</b> (panels blur what's behind them) and <b>Clear</b> (barely-there
+      panels; text and the focus frame get a soft shadow so they stay readable). Set the dock anywhere from 60% to 100%
+      to show more of your picture; in the app grid it grows back to full size.
+    </td>
+    <td valign="top"><img src="docs/clear-glass.jpg" alt="Clear glass and a smaller dock over a video background"></td>
+  </tr>
+  <tr>
+    <td valign="top">
       <h3>📱 Advanced Settings from your phone</h3>
       Press OK on the <b>QR</b> button in the top bar and scan it. A page opens on your phone (same home network, nothing
       leaves your home): rename apps, crop your own icons, pick a picture or a short video as the background, turn on
@@ -120,11 +140,12 @@ No ads, no clutter, no computer needed.
       tap. Glass Pro Launcher measures how smoothly your TV draws and keeps the heavy effects for TVs that can take them;
       if a change ever makes it crash, it starts once in safe mode with the plain look.
     </td>
+    <td valign="top"><img src="docs/phone-settings.jpg" alt="The phone page's Display tab: glass style, dock size slider, fade when idle" width="400"></td>
   </tr>
   <tr>
     <td colspan="2" valign="top">
       <h3>🪶 Open source and tiny</h3>
-      About <b>1.6 MB</b>, plain Java, no trackers and no ads. Every line is here to read, build and change.
+      About <b>1.5 MB</b>, plain Java, no trackers and no ads. Every line is here to read, build and change.
     </td>
   </tr>
 </table>
