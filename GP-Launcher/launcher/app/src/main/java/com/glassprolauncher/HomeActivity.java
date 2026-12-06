@@ -171,6 +171,7 @@ public class HomeActivity extends Activity {
     });
 
     private boolean stopped = true;
+    private static final float GLOW_SQUASH = 0.42f;
     /** Background picture / video, frosted glass and dock glow (Advanced Settings). */
     private Look look;
     private boolean safeModeReverted;
@@ -260,7 +261,7 @@ public class HomeActivity extends Activity {
         glowDrawable.setGradientCenter(0.5f, 0.5f);
         setGlowColors(glowColor);
         glow.setBackground(glowDrawable);
-        glow.setScaleY(0.42f); // squash the circle into a wide ellipse behind the dock
+        glow.setScaleY(GLOW_SQUASH); // squash the circle into a wide ellipse behind the dock
 
         pageSpring = new SpringValue(240f, 0.92f, v -> {
             page.setTranslationY(-v);
@@ -268,9 +269,9 @@ public class HomeActivity extends Activity {
         });
 
         look = new Look(this, root, wallpaper, findViewById(R.id.videoHolder), findViewById(R.id.videoDim), glow);
-        look.addFrostPanel(band, 30, 0x73141417, 0x1FFFFFFF, 1);
-        look.addFrostPanel(inputsMenu, 20, 0x991C1C21, 0x33FFFFFF, 1);
-        for (View pill : pills) look.addFrostPanel(pill, 20, 0x26FFFFFF, 0x1FFFFFFF, 1);
+        look.addFrostPanel(band, 30, 0x73141417, 0x1FFFFFFF, 1, 0x1F000000);
+        look.addFrostPanel(inputsMenu, 20, 0x991C1C21, 0x33FFFFFF, 1, 0); // menus stay solid to read
+        for (View pill : pills) look.addFrostPanel(pill, 20, 0x26FFFFFF, 0x1FFFFFFF, 1, 0x33000000);
         IntentFilter web = new IntentFilter(WebService.ACTION_STATE);
         web.addAction(WebService.ACTION_CHANGED);
         registerReceiver(webReceiver, web, WebService.PERMISSION, null); // only Glass Pro Launcher itself may send these
@@ -292,6 +293,10 @@ public class HomeActivity extends Activity {
             if (zone == TOP) moveHighlight();
             updateHintBar(); // the caption under the Now Playing pill follows the pill's new left edge
         });
+        // The compact dock scales about a point worked out from the layout: redo it when that moves
+        View.OnLayoutChangeListener relayoutDock = (v, l, t, r, b, ol, ot, or, ob) -> layoutDock();
+        page.addOnLayoutChangeListener(relayoutDock);
+        dockTitle.addOnLayoutChangeListener(relayoutDock); // its margin follows the app name's first letter
 
         zone = prefs.getInt("zone", DOCK) == GRID ? GRID : DOCK;
         dockIdx = prefs.getInt("dockIdx", 0);
@@ -326,6 +331,9 @@ public class HomeActivity extends Activity {
         updateBluetooth();
         look.onStart();
         look.apply(false);
+        applyDockStyle();
+        if (dockAway) showDock(false); // back from an app: the dock is there to pick the next one
+        restartDockIdle();
         startMedia();
         main.removeCallbacks(markReady);
         main.postDelayed(markReady, READY_AFTER_MS);
@@ -403,6 +411,7 @@ public class HomeActivity extends Activity {
         closeProfileProxies();
         stopMedia();
         look.onStop();
+        main.removeCallbacks(dockIdle);
     }
 
     @Override
@@ -441,10 +450,13 @@ public class HomeActivity extends Activity {
         if (intent.getBooleanExtra("reload", false)) { // sent by configure.sh
             loadApps();
             look.apply(true);
+            applyDockStyle();
             return;
         }
         boolean wasVisible = !stopped;
         closeMenu();
+        if (dockAway) showDock(true);
+        restartDockIdle();
         if (wasVisible && !dockApps.isEmpty()) {
             zone = DOCK;
             applyFocus(true);
@@ -516,6 +528,14 @@ public class HomeActivity extends Activity {
     @Override
     public boolean dispatchKeyEvent(KeyEvent event) {
         int key = event.getKeyCode();
+        if (event.getAction() == KeyEvent.ACTION_DOWN) {
+            restartDockIdle();
+            if (dockAway) {
+                showDock(true);
+                // The first press only brings the dock back: nothing opens or moves by surprise
+                if (handles(key)) return true;
+            }
+        }
         if (!handles(key)) return super.dispatchKeyEvent(event);
         if (isOk(key) && (okHeld || okLongPressed)) {
             // OK pressed on a tile: a short press opens the app on release, a long press opens its menu
@@ -822,16 +842,23 @@ public class HomeActivity extends Activity {
             t = grid.getTop() + grid.getPaddingTop() + row * rowHeight() - gridScrollTarget + dp(10);
         }
         float s = Tiles.FOCUS_SCALE, pad = dp(6);
-        w = tileW * s + 2 * pad;
-        h = tileH * s + 2 * pad;
-        highlight.moveTo(l + tileW / 2f - w / 2f, t + tileH / 2f - h / 2f, w, h, dp(14) * s + pad);
+        // The compact dock is drawn scaled: the frame follows the tile to where it shows
+        float k = zone == DOCK ? dockScale : 1f;
+        float cx = l + tileW / 2f, cy = t + tileH / 2f;
+        if (zone == DOCK) {
+            cx = dockX(cx);
+            cy = dockY(cy);
+        }
+        w = (tileW * s + 2 * pad) * k;
+        h = (tileH * s + 2 * pad) * k;
+        highlight.moveTo(cx - w / 2f, cy - h / 2f, w, h, (dp(14) * s + pad) * k);
     }
 
     private void updateDockTitle(boolean animate) {
         // Full in the dock, dimmed under the top bar, gone once the page slides up
         // Hidden while moving: the page is scrolled up then and the title would be cut off at the top
-        float alpha = moving ? 0f : zone == DOCK ? 1f : zone == TOP ? 0.4f : 0f;
-        glow.animate().alpha(zone == DOCK ? 1f : 0.5f).setDuration(animate ? 300 : 0).start();
+        float alpha = moving || dockAway ? 0f : zone == DOCK ? 1f : zone == TOP ? 0.4f : 0f;
+        glow.animate().alpha(dockAway ? 0f : zone == DOCK ? 1f : 0.5f).setDuration(animate ? 300 : 0).start();
         if (dockApps.isEmpty()) {
             dockTitle.setText("");
             return;
@@ -1016,7 +1043,8 @@ public class HomeActivity extends Activity {
         x = Math.max(dp(24), Math.min(x, root.getWidth() - inputsMenu.getMeasuredWidth() - dp(24)));
         int menuW = inputsMenu.getMeasuredWidth(), menuH = inputsMenu.getMeasuredHeight();
         float anchorX = a[0] - r[0], anchorY = a[1] - r[1];
-        float anchorW = anchor.getWidth() * anchor.getScaleX(), anchorH = anchor.getHeight() * anchor.getScaleY();
+        float inDock = anchor.getParent() == dockRow ? dockScale : 1f; // the compact dock is drawn smaller
+        float anchorW = anchor.getWidth() * anchor.getScaleX() * inDock, anchorH = anchor.getHeight() * anchor.getScaleY() * inDock;
         float y = anchorY + anchorH + dp(12);
         if (panel) {
             // The QR panel stays under its pill, nudged up as far as it needs to fit on screen
@@ -1152,6 +1180,101 @@ public class HomeActivity extends Activity {
         if (zone == DOCK && dockIdx < dockRow.getChildCount()) cell = dockRow.getChildAt(dockIdx);
         else if (zone == GRID && grid.getLayoutManager() != null) cell = grid.getLayoutManager().findViewByPosition(gridIdx);
         return cell != null ? cell : pills[topIdx]; // the whole cell, so the menu clears the app's name
+    }
+
+    // ---------------------------------------------------------------- dock size, idle fade, clear glass (Advanced Settings)
+
+    /** Compact dock: drawn at this size, and this much lower (still clear of the TV's overscan edge). */
+    private static final float COMPACT_SCALE = 0.75f, COMPACT_DROP_DP = 14f;
+    /** How long without a key press before the dock fades away (when the phone page turned that on). */
+    private static final long DOCK_IDLE_MS = 10_000L;
+
+    private float dockScale = 1f, dockDrop = 0f;
+    private boolean hideDockWhenIdle;
+    /** The dock has faded away; the next key brings it back. */
+    private boolean dockAway;
+    private final Runnable dockIdle = () -> {
+        if (hideDockWhenIdle && !stopped && !dockAway && zone == DOCK && !menuOpen && !moving && !dockApps.isEmpty()) {
+            hideDock();
+        }
+    };
+
+    /** Reads the dock size, idle fade and glass style, and applies them. */
+    private void applyDockStyle() {
+        Advanced adv = Advanced.load(getFilesDir());
+        float scale = adv.compactDock() ? COMPACT_SCALE : 1f;
+        float drop = adv.compactDock() ? dp(COMPACT_DROP_DP) : 0f;
+        if (scale != dockScale || drop != dockDrop) {
+            dockScale = scale;
+            dockDrop = drop;
+            layoutDock();
+            moveHighlight();
+        }
+        hideDockWhenIdle = adv.hideWhenIdle();
+        if (!hideDockWhenIdle && dockAway) showDock(true);
+        restartDockIdle();
+
+        // Clear glass: the panels hardly dim the background, so text and the focus frame get a shadow
+        boolean clear = look.clear();
+        highlight.setShaded(clear);
+        for (TextView text : new TextView[] {dockTitle, clock, date}) {
+            if (clear) text.setShadowLayer(dp(10), 0, dp(1), 0xA6000000);
+            else text.setShadowLayer(0, 0, 0, 0);
+        }
+    }
+
+    /** Where a point of the dock (in page coordinates) shows once the dock is scaled and lowered. */
+    private float dockX(float x) {
+        float cx = page.getWidth() / 2f;
+        return cx + (x - cx) * dockScale;
+    }
+
+    private float dockY(float y) {
+        float bottom = band.getBottom();
+        return bottom + (y - bottom) * dockScale + dockDrop;
+    }
+
+    /** Scales the dock (glass band, tiles, app name, glow) about the middle of its bottom edge. */
+    private void layoutDock() {
+        if (page.getWidth() == 0) return;
+        float cx = page.getWidth() / 2f, bottom = band.getBottom();
+        for (View v : new View[] {band, dockRow, dockTitle}) {
+            v.setPivotX(cx - v.getLeft());
+            v.setPivotY(bottom - v.getTop());
+            v.setScaleX(dockScale);
+            v.setScaleY(dockScale);
+            v.setTranslationY(dockDrop);
+        }
+        // The glow is a circle squashed into an ellipse about its own centre: move that centre with the dock
+        float centre = glow.getTop() + glow.getHeight() / 2f;
+        glow.setScaleX(dockScale);
+        glow.setScaleY(GLOW_SQUASH * dockScale);
+        glow.setTranslationY(dockY(centre) - centre);
+        look.invalidateFrost();
+    }
+
+    private void restartDockIdle() {
+        main.removeCallbacks(dockIdle);
+        if (hideDockWhenIdle && !stopped) main.postDelayed(dockIdle, DOCK_IDLE_MS);
+    }
+
+    /** The dock, its name, glow and focus frame fade out; the clock and top bar stay. */
+    private void hideDock() {
+        dockAway = true;
+        for (View v : new View[] {band, dockRow, dockTitle, highlight, glow}) {
+            v.animate().cancel();
+            v.animate().alpha(0f).setDuration(700).setInterpolator(ease).start();
+        }
+    }
+
+    private void showDock(boolean animate) {
+        dockAway = false;
+        for (View v : new View[] {band, dockRow, highlight}) {
+            v.animate().cancel();
+            if (animate) v.animate().alpha(1f).setDuration(250).setInterpolator(ease).start();
+            else v.setAlpha(1f);
+        }
+        updateDockTitle(animate); // the name and the glow come back at their usual strength
     }
 
     // ---------------------------------------------------------------- move mode
@@ -1944,7 +2067,10 @@ public class HomeActivity extends Activity {
                 return;
             }
             if ("apps".equals(what)) loadApps();
-            else look.apply(false); // background, settings
+            else {
+                look.apply(false); // background, settings
+                applyDockStyle();
+            }
         }
     };
 

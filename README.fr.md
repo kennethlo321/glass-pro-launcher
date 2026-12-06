@@ -102,7 +102,7 @@ Sans pubs, sans encombrement, sans ordinateur.
       <h3>📱 Réglages avancés depuis votre téléphone</h3>
       Appuyez sur OK sur le bouton <b>QR</b> de la barre du haut et scannez-le. Une page s'ouvre sur votre téléphone
       (même réseau, rien ne sort de chez vous) : renommer les apps, recadrer vos icônes, choisir une photo ou une courte
-      vidéo en fond, activer le verre dépoli et la lueur du dock, tout sauvegarder dans un fichier et le restaurer sur un
+      vidéo en fond, choisir le verre dépoli ou transparent et la lueur du dock, réduire le dock ou le faire disparaître sans activité, tout sauvegarder dans un fichier et le restaurer sur un
       autre téléviseur. Le téléviseur change à chaque appui. Glass Pro Launcher mesure la fluidité de l'affichage et réserve
       les effets lourds aux téléviseurs qui les supportent ; si un réglage le fait planter, il redémarre une fois en mode
       sans échec avec l'apparence de base.

@@ -25,6 +25,13 @@ What changed in each version. From 1.3.0 this is a personal fork: versions are b
   yourself is never changed.
 - **Frosted glass.** Panels can show a blurred copy of the background behind them; on High-tier TVs the frost follows a
   video background as it plays.
+- **Clear glass.** A third glass style: barely-there panels with a thin edge, so the background shows through. The app
+  name, clock and focus frame get a soft shadow so they stay readable on a bright picture. It needs no blur, so it is
+  light enough for any TV.
+- **Show more of your background.** Two dock options on the phone page, both off unless you turn them on:
+  - **Compact dock**: three-quarter size and a little lower, still clear of the TV's edge.
+  - **Fade away when idle**: after 10 seconds without a button press the dock, its app name and the glow fade out. The
+    clock and top bar stay. The next press only brings the dock back, so nothing opens or moves by surprise.
 - **Safe mode.** Two crashes within a minute (or three within two minutes) set the background aside and return to the
   plain look, with a notice, so a bad setting can't lock you out of your TV.
 

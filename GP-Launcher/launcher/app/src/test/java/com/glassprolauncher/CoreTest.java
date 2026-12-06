@@ -96,6 +96,35 @@ public class CoreTest {
         assertEquals(0, Advanced.fromProperties(p).changedAt);
     }
 
+    @Test public void advancedDockAndClearGlass() throws Exception {
+        Advanced a = Advanced.fromProperties(new Properties());
+        assertEquals(Advanced.DOCK_NORMAL, a.dock);
+        assertEquals(Advanced.HIDE_OFF, a.dockHide);
+        assertFalse(a.compactDock());
+        assertFalse(a.hideWhenIdle());
+        assertFalse(a.clearOn());
+        Properties p = new Properties();
+        p.setProperty("glass", "clear");
+        p.setProperty("dock", "compact");
+        p.setProperty("dockHide", "idle");
+        a = Advanced.fromProperties(p);
+        assertTrue(a.clearOn());
+        assertFalse(a.frostOn(true)); // clear is its own style, not frost
+        assertTrue(a.compactDock());
+        assertTrue(a.hideWhenIdle());
+        File dir = java.nio.file.Files.createTempDirectory("adv").toFile();
+        a.save(dir);
+        Advanced b = Advanced.load(dir);
+        assertEquals(Advanced.GLASS_CLEAR, b.glass);
+        assertEquals(Advanced.DOCK_COMPACT, b.dock);
+        assertEquals(Advanced.HIDE_IDLE, b.dockHide);
+        p.setProperty("dock", "huge");
+        p.setProperty("dockHide", "always");
+        a = Advanced.fromProperties(p);
+        assertEquals(Advanced.DOCK_NORMAL, a.dock); // unknown values fall back
+        assertEquals(Advanced.HIDE_OFF, a.dockHide);
+    }
+
     @Test public void advancedRoundTripAndRules() throws Exception {
         File dir = tmp.newFolder();
         Advanced a = new Advanced();

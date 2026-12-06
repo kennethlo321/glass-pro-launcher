@@ -20,6 +20,10 @@ public class GlassHighlight extends View {
     private final SpringValue x, y, w, h, radius;
     private final Paint fill = new Paint(Paint.ANTI_ALIAS_FLAG);
     private final Paint rim = new Paint(Paint.ANTI_ALIAS_FLAG);
+    /** Clear glass: a dark ring just outside the rim, so the frame shows on a bright background too. */
+    private final Paint shade = new Paint(Paint.ANTI_ALIAS_FLAG);
+    private final RectF shadeRect = new RectF();
+    private boolean shaded;
     private final Matrix shaderMatrix = new Matrix();
     private final LinearGradient sheen;
     private final RectF rect = new RectF();
@@ -42,6 +46,9 @@ public class GlassHighlight extends View {
         // A bright 3dp rim: the hairline it replaced vanished at sofa distance on dark tiles
         rim.setStrokeWidth(getResources().getDisplayMetrics().density * 3f);
         rim.setColor(RIM);
+        shade.setStyle(Paint.Style.STROKE);
+        shade.setStrokeWidth(getResources().getDisplayMetrics().density * 3f);
+        shade.setColor(0x73000000);
         setWillNotDraw(false);
     }
 
@@ -50,6 +57,13 @@ public class GlassHighlight extends View {
     /** Move mode: an accent rim marks the tile being carried. */
     public void setCarrying(boolean carrying) {
         rim.setColor(carrying ? RIM_CARRYING : RIM);
+        invalidate();
+    }
+
+    /** Clear glass on or off: the dark ring outside the rim. */
+    public void setShaded(boolean on) {
+        if (shaded == on) return;
+        shaded = on;
         invalidate();
     }
 
@@ -71,6 +85,11 @@ public class GlassHighlight extends View {
         shaderMatrix.postTranslate(0, rect.top);
         sheen.setLocalMatrix(shaderMatrix);
         float r = radius.value();
+        if (shaded) {
+            float o = shade.getStrokeWidth(); // the rim (3dp, centred on the edge) reaches 1.5dp out; this ring sits just past it
+            shadeRect.set(rect.left - o, rect.top - o, rect.right + o, rect.bottom + o);
+            canvas.drawRoundRect(shadeRect, r + o, r + o, shade);
+        }
         canvas.drawRoundRect(rect, r, r, fill);
         canvas.drawRoundRect(rect, r, r, rim);
     }

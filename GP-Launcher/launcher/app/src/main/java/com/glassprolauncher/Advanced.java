@@ -16,7 +16,9 @@ final class Advanced {
     /** Bump when a value changes meaning; load() converts older files. */
     static final int VERSION = 1;
 
-    static final String GLASS_BASIC = "basic", GLASS_FROST = "frost";
+    static final String GLASS_BASIC = "basic", GLASS_FROST = "frost", GLASS_CLEAR = "clear";
+    static final String DOCK_NORMAL = "normal", DOCK_COMPACT = "compact";
+    static final String HIDE_OFF = "off", HIDE_IDLE = "idle";
     static final String GLOW_AUTO = "auto", GLOW_ON = "on", GLOW_OFF = "off";
     static final String QUALITY_NATIVE = "native", QUALITY_SAVER = "saver";
     static final String TIER_AUTO = "auto";
@@ -27,6 +29,10 @@ final class Advanced {
     String quality = QUALITY_NATIVE;
     /** auto, or a tier the user picked (DeviceTier.ENTRY / MID / HIGH). */
     String tier = TIER_AUTO;
+    /** Dock size: normal, or compact (smaller and lower, so more of the background shows). */
+    String dock = DOCK_NORMAL;
+    /** idle: the dock fades away after a while without a key press (the clock stays); any key brings it back. */
+    String dockHide = HIDE_OFF;
     /** When the phone page last changed something (safe mode looks at this). */
     long changedAt;
 
@@ -36,7 +42,9 @@ final class Advanced {
 
     static Advanced fromProperties(Properties p) {
         Advanced a = new Advanced();
-        a.glass = pick(p.getProperty("glass"), a.glass, GLASS_BASIC, GLASS_FROST);
+        a.glass = pick(p.getProperty("glass"), a.glass, GLASS_BASIC, GLASS_FROST, GLASS_CLEAR);
+        a.dock = pick(p.getProperty("dock"), a.dock, DOCK_NORMAL, DOCK_COMPACT);
+        a.dockHide = pick(p.getProperty("dockHide"), a.dockHide, HIDE_OFF, HIDE_IDLE);
         a.glow = pick(p.getProperty("glow"), a.glow, GLOW_AUTO, GLOW_ON, GLOW_OFF);
         a.quality = pick(p.getProperty("quality"), a.quality, QUALITY_NATIVE, QUALITY_SAVER);
         a.tier = pick(p.getProperty("tier"), a.tier, TIER_AUTO, DeviceTier.ENTRY, DeviceTier.MID, DeviceTier.HIGH);
@@ -55,6 +63,8 @@ final class Advanced {
         p.setProperty("glow", glow);
         p.setProperty("quality", quality);
         p.setProperty("tier", tier);
+        p.setProperty("dock", dock);
+        p.setProperty("dockHide", dockHide);
         p.setProperty("changedAt", String.valueOf(changedAt));
         return p;
     }
@@ -73,6 +83,19 @@ final class Advanced {
     /** Frosted glass needs a background of the user's own to blur. */
     boolean frostOn(boolean customBackground) {
         return customBackground && GLASS_FROST.equals(glass);
+    }
+
+    /** Clear glass: barely-there panels, with shadows so text and the focus frame stay readable. Works on any background. */
+    boolean clearOn() {
+        return GLASS_CLEAR.equals(glass);
+    }
+
+    boolean compactDock() {
+        return DOCK_COMPACT.equals(dock);
+    }
+
+    boolean hideWhenIdle() {
+        return HIDE_IDLE.equals(dockHide);
     }
 
     private static String pick(String value, String fallback, String... allowed) {

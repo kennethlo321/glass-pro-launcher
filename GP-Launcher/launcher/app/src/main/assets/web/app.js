@@ -501,9 +501,21 @@
       el('h2', { text: t('glass_title') }),
       el('div', { class: 'choices' },
         choice(s.glass === 'basic', t('glass_basic'), t('glass_basic_desc'), () => setSetting({ glass: 'basic' })),
-        choice(s.glass === 'frost', t('glass_frost'), t('glass_frost_desc'), () => setSetting({ glass: 'frost' }))),
+        choice(s.glass === 'frost', t('glass_frost'), t('glass_frost_desc'), () => setSetting({ glass: 'frost' })),
+        choice(s.glass === 'clear', t('glass_clear'), t('glass_clear_desc'), () => setSetting({ glass: 'clear' }))),
       !custom ? el('p', { class: 'note', text: t('glass_frost_need_bg') }) : null,
       custom && S.background === 'video' && s.glass === 'frost' && !d.liveFrost ? el('p', { class: 'note', text: t('glass_frost_still') }) : null));
+
+    main.append(el('section', { class: 'card' },
+      el('h2', { text: t('dock_title') }), el('p', { class: 'desc', text: t('dock_desc') }),
+      el('h3', { text: t('dock_size') }),
+      el('div', { class: 'choices' },
+        choice(s.dock !== 'compact', t('dock_normal'), null, () => setSetting({ dock: 'normal' })),
+        choice(s.dock === 'compact', t('dock_compact'), t('dock_compact_desc'), () => setSetting({ dock: 'compact' }))),
+      el('h3', { text: t('dock_hide') }),
+      el('div', { class: 'choices' },
+        choice(s.dockHide !== 'idle', t('dock_hide_off'), null, () => setSetting({ dockHide: 'off' })),
+        choice(s.dockHide === 'idle', t('dock_hide_idle'), t('dock_hide_idle_desc'), () => setSetting({ dockHide: 'idle' })))));
 
     main.append(el('section', { class: 'card' },
       el('h2', { text: t('glow_title') }), el('p', { class: 'desc', text: t('glow_desc') }),

@@ -196,6 +196,8 @@ final class WebApi implements HttpServer.Handler {
         settings.put("glow", adv.glow);
         settings.put("quality", adv.quality);
         settings.put("tier", adv.tier);
+        settings.put("dock", adv.dock);
+        settings.put("dockHide", adv.dockHide);
         settings.put("qualityChoice", specs.uiHeight >= 1440);
         o.put("settings", settings);
         File still = Background.still(files);
@@ -456,7 +458,7 @@ final class WebApi implements HttpServer.Handler {
         synchronized (writeLock) {
             Advanced a = Advanced.load(files);
             Properties p = a.toProperties();
-            for (String key : new String[] {"glass", "glow", "quality", "tier"}) {
+            for (String key : new String[] {"glass", "glow", "quality", "tier", "dock", "dockHide"}) {
                 if (body.has(key)) p.setProperty(key, body.optString(key, ""));
             }
             Advanced updated = Advanced.fromProperties(p); // unknown values fall back to defaults

@@ -8,6 +8,7 @@ import android.graphics.Matrix;
 import android.graphics.PorterDuff;
 import android.graphics.SurfaceTexture;
 import android.graphics.drawable.Drawable;
+import android.graphics.drawable.GradientDrawable;
 import android.media.MediaPlayer;
 import android.os.Handler;
 import android.os.Looper;
@@ -46,7 +47,7 @@ final class Look {
     /** The panels that turn frosted, with the background they had before. */
     private final List<View> frostViews = new ArrayList<>();
     private final List<Drawable> plainBackgrounds = new ArrayList<>();
-    private final List<float[]> frostStyles = new ArrayList<>(); // radius dp, tint, stroke, stroke width dp
+    private final List<float[]> frostStyles = new ArrayList<>(); // radius dp, tint, stroke, stroke width dp, clear tint
 
     private String loadedKey = "";
     private boolean started;
@@ -67,11 +68,22 @@ final class Look {
         frostSource.screen = root;
     }
 
-    /** A panel that turns frosted when frosted glass is on (its normal background comes back otherwise). */
-    void addFrostPanel(View v, float radiusDp, int tint, int stroke, float strokeDp) {
+    /**
+     * A panel that turns frosted when frosted glass is on, and almost see-through with clear glass
+     * (clearTint; 0 keeps its normal background, as menus do so their text stays readable).
+     */
+    void addFrostPanel(View v, float radiusDp, int tint, int stroke, float strokeDp, int clearTint) {
         frostViews.add(v);
         plainBackgrounds.add(v.getBackground());
-        frostStyles.add(new float[] {radiusDp, tint, stroke, strokeDp});
+        frostStyles.add(new float[] {radiusDp, tint, stroke, strokeDp, clearTint});
+    }
+
+    private static final int CLEAR_STROKE = 0x40FFFFFF;
+    private boolean clearOn;
+
+    /** Clear glass is showing (the home screen adds shadows to text and the focus frame). */
+    boolean clear() {
+        return clearOn;
     }
 
     /** Re-reads the settings and files; only what changed is reloaded. force: reload the background even if it looks the same. */
@@ -85,17 +97,19 @@ final class Look {
 
         glow.setVisibility(adv.glowOn(custom) ? View.VISIBLE : View.INVISIBLE);
         boolean wantFrost = adv.frostOn(custom);
+        boolean wantClear = adv.clearOn();
         boolean wantLive = wantFrost && video != null && Background.liveFrost(tier);
 
         String key = (video != null ? video.getPath() + video.lastModified() + video.length() : "")
                 + "|" + (picture != null ? picture.getPath() + picture.lastModified() + picture.length() : "")
-                + "|" + adv.quality + "|" + wantFrost + "|" + wantLive;
+                + "|" + adv.quality + "|" + wantFrost + "|" + wantLive + "|" + wantClear;
         if (!force && key.equals(loadedKey)) return;
         loadedKey = key;
 
         stopVideo();
         stopLive();
         frostOn = wantFrost;
+        clearOn = wantClear;
         liveFrost = wantLive;
         int screenW = Math.max(1, root.getWidth() > 0 ? root.getWidth() : activity.getResources().getDisplayMetrics().widthPixels);
         int screenH = Math.max(1, root.getHeight() > 0 ? root.getHeight() : activity.getResources().getDisplayMetrics().heightPixels);
@@ -151,9 +165,15 @@ final class Look {
     private void applyFrost(boolean on) {
         for (int i = 0; i < frostViews.size(); i++) {
             View v = frostViews.get(i);
+            float[] s = frostStyles.get(i);
             if (on) {
-                float[] s = frostStyles.get(i);
                 v.setBackground(new FrostDrawable(v, frostSource, s[0] * density, (int) s[1], (int) s[2], s[3] * density));
+            } else if (clearOn && (int) s[4] != 0) {
+                GradientDrawable g = new GradientDrawable();
+                g.setCornerRadius(s[0] * density);
+                g.setColor((int) s[4]);
+                g.setStroke(Math.max(1, Math.round(s[3] * density)), CLEAR_STROKE);
+                v.setBackground(g);
             } else {
                 v.setBackground(plainBackgrounds.get(i));
             }
