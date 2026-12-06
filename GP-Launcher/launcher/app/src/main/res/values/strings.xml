@@ -146,7 +146,7 @@
     <string name="qr_offline">"Connect the TV to Wi-Fi or Ethernet first"</string>
     <string name="qr_failed">"Couldn't start. Try again"</string>
     <string name="qr_phone_connected">"✓  Phone connected"</string>
-    <string name="qr_same_wifi">"Phone and TV must be on the same Wi-Fi"</string>
+    <string name="qr_same_wifi">"Phone and TV must be on the same network"</string>
     <string name="qr_disconnect">"Disconnect phone"</string>
     <string name="qr_done">"Done"</string>
     <string name="notice_safe_mode">"✓  Background reset after repeated crashes"</string>

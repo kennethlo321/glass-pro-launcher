@@ -144,7 +144,7 @@ final class WebApi implements HttpServer.Handler {
             case "/app.js": name = "app.js"; type = "text/javascript; charset=utf-8"; break;
             case "/style.css": name = "style.css"; type = "text/css; charset=utf-8"; break;
             case "/i18n.json": name = "i18n.json"; type = "application/json; charset=utf-8"; break;
-            case "/icon.svg": name = "icon.svg"; type = "image/svg+xml"; break;
+            case "/icon.png": name = "icon.png"; type = "image/png"; break;
             default: return Response.text(404, "not found");
         }
         try (InputStream in = context.getAssets().open("web/" + name)) {

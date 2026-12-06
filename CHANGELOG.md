@@ -8,10 +8,11 @@ What changed in each version. From 1.3.0 this is a personal fork: versions are b
 ### Added
 
 - **Advanced Settings from your phone.** A **QR** button in the top bar (after Settings). OK shows a QR code and the
-  address; scan it on a phone on the same Wi-Fi. The page (in all 11 languages) can rename apps, hide them, give them
+  address; scan it on a phone on the same network (Wi-Fi or wired). The page (in all 11 languages) can rename apps, hide them, give them
   your own icon cropped on the phone, set a picture or short video as the background, switch between the plain and
   frosted glass, turn the dock glow on or off, pick the effect resolution on 1440p and 4K screens, pick the language
-  and screensaver, and export or import a backup zip. Changes show on the TV straight away.
+  and screensaver, and export or import a backup zip. Changes show on the TV straight away. The page carries the
+  Glass Pro Launcher icon, so it is easy to spot on the phone.
   - The page is served by a small web server in its own process (`:web`), so trouble there never takes the home
     screen down. It only answers private home-network addresses, needs a fresh 128-bit key from the QR code, lets one
     phone in at a time, shuts after 10 wrong keys and stops after 10 minutes of quiet. **Disconnect** on the TV sends

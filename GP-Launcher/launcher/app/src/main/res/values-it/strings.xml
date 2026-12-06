@@ -141,7 +141,7 @@
     <string name="qr_offline">"Collega prima la TV al Wi-Fi o all'Ethernet"</string>
     <string name="qr_failed">"Impossibile avviare. Riprova"</string>
     <string name="qr_phone_connected">"✓  Telefono connesso"</string>
-    <string name="qr_same_wifi">"Telefono e TV devono essere sulla stessa Wi-Fi"</string>
+    <string name="qr_same_wifi">"Telefono e TV devono essere sulla stessa rete"</string>
     <string name="qr_disconnect">"Disconnetti telefono"</string>
     <string name="qr_done">"Fine"</string>
     <string name="notice_safe_mode">"✓  Sfondo ripristinato dopo arresti ripetuti"</string>

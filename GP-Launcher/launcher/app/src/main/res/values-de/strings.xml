@@ -141,7 +141,7 @@
     <string name="qr_offline">"Verbinde den Fernseher zuerst mit WLAN oder Ethernet"</string>
     <string name="qr_failed">"Start fehlgeschlagen. Erneut versuchen"</string>
     <string name="qr_phone_connected">"✓  Handy verbunden"</string>
-    <string name="qr_same_wifi">"Handy und Fernseher müssen im selben WLAN sein"</string>
+    <string name="qr_same_wifi">"Handy und Fernseher müssen im selben Netzwerk sein"</string>
     <string name="qr_disconnect">"Handy trennen"</string>
     <string name="qr_done">"Fertig"</string>
     <string name="notice_safe_mode">"✓  Hintergrund nach wiederholten Abstürzen zurückgesetzt"</string>

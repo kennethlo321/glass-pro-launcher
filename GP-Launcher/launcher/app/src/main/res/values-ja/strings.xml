@@ -133,7 +133,7 @@
     <string name="qr_offline">"先にテレビを Wi-Fi か有線 LAN に接続してください"</string>
     <string name="qr_failed">"起動できませんでした。もう一度お試しください"</string>
     <string name="qr_phone_connected">"✓  スマホが接続されました"</string>
-    <string name="qr_same_wifi">"スマホとテレビを同じ Wi-Fi に接続してください"</string>
+    <string name="qr_same_wifi">"スマホとテレビを同じネットワークに接続してください"</string>
     <string name="qr_disconnect">"スマホを切断"</string>
     <string name="qr_done">"完了"</string>
     <string name="notice_safe_mode">"✓  クラッシュが続いたため背景を元に戻しました"</string>

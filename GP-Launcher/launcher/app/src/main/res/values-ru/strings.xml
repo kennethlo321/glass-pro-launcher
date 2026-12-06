@@ -141,7 +141,7 @@
     <string name="qr_offline">"Сначала подключите телевизор к Wi-Fi или Ethernet"</string>
     <string name="qr_failed">"Не удалось запустить. Повторите попытку"</string>
     <string name="qr_phone_connected">"✓  Телефон подключён"</string>
-    <string name="qr_same_wifi">"Телефон и телевизор должны быть в одной сети Wi-Fi"</string>
+    <string name="qr_same_wifi">"Телефон и телевизор должны быть в одной сети"</string>
     <string name="qr_disconnect">"Отключить телефон"</string>
     <string name="qr_done">"Готово"</string>
     <string name="notice_safe_mode">"✓  Фон восстановлен после повторных сбоев"</string>

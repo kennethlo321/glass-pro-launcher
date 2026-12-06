@@ -133,7 +133,7 @@
     <string name="qr_offline">"请先将电视连接 Wi-Fi 或以太网"</string>
     <string name="qr_failed">"无法启动，请重试"</string>
     <string name="qr_phone_connected">"✓  手机已连接"</string>
-    <string name="qr_same_wifi">"手机与电视须连接同一个 Wi-Fi"</string>
+    <string name="qr_same_wifi">"手机与电视须连接同一个网络"</string>
     <string name="qr_disconnect">"断开手机"</string>
     <string name="qr_done">"完成"</string>
     <string name="notice_safe_mode">"✓  因多次崩溃，背景已还原"</string>

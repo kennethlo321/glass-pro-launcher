@@ -133,7 +133,7 @@
     <string name="qr_offline">"Connectez d'abord le téléviseur au Wi-Fi ou à l'Ethernet"</string>
     <string name="qr_failed">"Démarrage impossible. Réessayez"</string>
     <string name="qr_phone_connected">"✓  Téléphone connecté"</string>
-    <string name="qr_same_wifi">"Le téléphone et le téléviseur doivent être sur le même Wi-Fi"</string>
+    <string name="qr_same_wifi">"Le téléphone et le téléviseur doivent être sur le même réseau"</string>
     <string name="qr_disconnect">"Déconnecter le téléphone"</string>
     <string name="qr_done">"Terminé"</string>
     <string name="notice_safe_mode">"✓  Arrière-plan rétabli après des plantages répétés"</string>

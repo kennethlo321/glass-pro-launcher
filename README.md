@@ -114,7 +114,7 @@ No ads, no clutter, no computer needed.
   <tr>
     <td colspan="2" valign="top">
       <h3>📱 Advanced Settings from your phone</h3>
-      Press OK on the <b>QR</b> button in the top bar and scan it. A page opens on your phone (same Wi-Fi, nothing
+      Press OK on the <b>QR</b> button in the top bar and scan it. A page opens on your phone (same home network, nothing
       leaves your home): rename apps, crop your own icons, pick a picture or a short video as the background, turn on
       frosted glass and the dock glow, back up everything to a file and restore it on another TV. The TV changes as you
       tap. Glass Pro Launcher measures how smoothly your TV draws and keeps the heavy effects for TVs that can take them;
