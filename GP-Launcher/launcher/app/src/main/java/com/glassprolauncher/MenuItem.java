@@ -11,6 +11,13 @@ final class MenuItem {
     boolean option; // one of a set of choices, the current one marked with a leading ✓
     Drawable icon; // small picture before the label (the icon picker's previews), or null
     Drawable endIcon; // at the row's right edge, so a column of them lines up (the Bluetooth peek's dots), or null
+    android.graphics.Bitmap picture; // a whole row that is a picture (the QR code); label is its description
+
+    static MenuItem picture(CharSequence description, android.graphics.Bitmap picture) {
+        MenuItem item = new MenuItem(description, null);
+        item.picture = picture;
+        return item;
+    }
 
     static MenuItem option(String label, boolean current, Runnable action) {
         MenuItem item = new MenuItem(current ? "✓  " + label : label, action);

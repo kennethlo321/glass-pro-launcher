@@ -143,8 +143,8 @@ final class AppLoader {
     private static void writePackages(Context context, String fileName, List<String> pkgs) {
         StringBuilder sb = new StringBuilder();
         for (String pkg : pkgs) sb.append(pkg).append('\n');
-        try (FileWriter w = new FileWriter(new File(context.getFilesDir(), fileName))) {
-            w.write(sb.toString());
+        try {
+            Store.writeText(new File(context.getFilesDir(), fileName), sb.toString());
         } catch (Exception ignored) {
         }
     }
@@ -158,8 +158,8 @@ final class AppLoader {
     static void writeList(Context context, String fileName, List<AppInfo> apps) {
         StringBuilder sb = new StringBuilder();
         for (AppInfo app : apps) sb.append(app.packageName).append('\n');
-        try (FileWriter w = new FileWriter(new File(context.getFilesDir(), fileName))) {
-            w.write(sb.toString());
+        try {
+            Store.writeText(new File(context.getFilesDir(), fileName), sb.toString());
         } catch (Exception ignored) {
         }
     }

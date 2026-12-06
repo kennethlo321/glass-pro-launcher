@@ -126,4 +126,18 @@
     <string name="update_failed_key">"このアップデートは別のキーで署名されているため、この Glass Pro Launcher に上書きできません"</string>
     <string name="update_failed_space">"アップデートの空き容量が足りません"</string>
     <string name="update_failed">"アップデートをインストールできませんでした"</string>
+
+    <!-- Advanced Settings: the QR pill's panel -->
+    <string name="qr_caption">"スマホで詳細設定"</string>
+    <string name="qr_scan">"スマホのカメラでスキャン"</string>
+    <string name="qr_starting">"起動中…"</string>
+    <string name="qr_offline">"先にテレビを Wi-Fi か有線 LAN に接続してください"</string>
+    <string name="qr_failed">"起動できませんでした。もう一度お試しください"</string>
+    <string name="qr_phone_connected">"✓  スマホが接続されました"</string>
+    <string name="qr_same_wifi">"スマホとテレビを同じ Wi-Fi に接続してください"</string>
+    <string name="qr_disconnect">"スマホを切断"</string>
+    <string name="qr_done">"完了"</string>
+    <string name="notice_safe_mode">"✓  クラッシュが続いたため背景を元に戻しました"</string>
+    <string name="notice_tier_lowered">"動作を保つためエフェクトを下げました"</string>
+    <string name="notice_web_guessing">"キーの誤りが多すぎるためスマホページを閉じました"</string>
 </resources>

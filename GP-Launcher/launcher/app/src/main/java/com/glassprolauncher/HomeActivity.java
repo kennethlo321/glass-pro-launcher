@@ -78,7 +78,7 @@ public class HomeActivity extends Activity {
 
     private static final int TOP = 0, DOCK = 1, GRID = 2;
     private static final int COLUMNS = 4;
-    private static final int PILL_MEDIA = 0, PILL_WIFI = 1, PILL_BLUETOOTH = 2, PILL_SHORTCUTS = 3, PILL_SETTINGS = 4;
+    private static final int PILL_MEDIA = 0, PILL_WIFI = 1, PILL_BLUETOOTH = 2, PILL_SHORTCUTS = 3, PILL_SETTINGS = 4, PILL_QR = 5;
     /** Opened by the Now Playing pill when nothing is playing. */
     private static final int NEUTRAL_GLOW = 0xFF8E8E9E;
 
@@ -171,7 +171,9 @@ public class HomeActivity extends Activity {
     });
 
     private boolean stopped = true;
-    private long wallpaperStamp = -1;
+    /** Background picture / video, frosted glass and dock glow (Advanced Settings). */
+    private Look look;
+    private boolean safeModeReverted;
     private long loadedConfigStamp;
     private float density;
     private SharedPreferences prefs;
@@ -195,6 +197,8 @@ public class HomeActivity extends Activity {
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
+        // Before anything reads the background: a crash loop after a phone-page change puts the defaults back
+        safeModeReverted = SafeMode.onStart(getFilesDir(), System.currentTimeMillis());
         HomeButtonService.ensureRunning(this);
         setContentView(R.layout.activity_home);
         density = getResources().getDisplayMetrics().density;
@@ -218,7 +222,7 @@ public class HomeActivity extends Activity {
         wallpaper = findViewById(R.id.wallpaper);
         pillRow = findViewById(R.id.pills);
         pills = new View[] {findViewById(R.id.pillMedia), findViewById(R.id.pillWifi), findViewById(R.id.pillBluetooth),
-                findViewById(R.id.pillShortcuts), findViewById(R.id.pillSettings)};
+                findViewById(R.id.pillShortcuts), findViewById(R.id.pillSettings), findViewById(R.id.pillQr)};
         mediaText = findViewById(R.id.mediaText);
         // While something plays or is paused the text is fixed at the cap width, so the pill's left
         // edge (and the caption under it) stays put when Select pauses or plays. With nothing
@@ -257,7 +261,20 @@ public class HomeActivity extends Activity {
         glow.setBackground(glowDrawable);
         glow.setScaleY(0.42f); // squash the circle into a wide ellipse behind the dock
 
-        pageSpring = new SpringValue(240f, 0.92f, v -> page.setTranslationY(-v));
+        pageSpring = new SpringValue(240f, 0.92f, v -> {
+            page.setTranslationY(-v);
+            look.invalidateFrost(); // frosted panels show what's behind their new place
+        });
+
+        look = new Look(this, root, wallpaper, findViewById(R.id.videoHolder), findViewById(R.id.videoDim), glow);
+        look.addFrostPanel(band, 30, 0x73141417, 0x1FFFFFFF, 1);
+        look.addFrostPanel(inputsMenu, 20, 0x991C1C21, 0x33FFFFFF, 1);
+        for (View pill : pills) look.addFrostPanel(pill, 20, 0x26FFFFFF, 0x1FFFFFFF, 1);
+        IntentFilter web = new IntentFilter(WebService.ACTION_STATE);
+        web.addAction(WebService.ACTION_CHANGED);
+        registerReceiver(webReceiver, web, WebService.PERMISSION, null); // only Glass Pro Launcher itself may send these
+        startFrameMetrics();
+        if (safeModeReverted) main.postDelayed(() -> notice(getString(R.string.notice_safe_mode)), 1200);
 
         adapter = new GridAdapter(grid);
         grid.setLayoutManager(new GridLayoutManager(this, COLUMNS));
@@ -306,8 +323,12 @@ public class HomeActivity extends Activity {
         registerReceiver(bluetoothReceiver, bt);
         main.post(this::updatePeek);
         updateBluetooth();
-        loadWallpaper();
+        look.onStart();
+        look.apply(false);
         startMedia();
+        main.removeCallbacks(markReady);
+        main.postDelayed(markReady, READY_AFTER_MS);
+        showTierNotice();
         if (configStamp() != loadedConfigStamp) loadApps(); // dock.txt / hidden.txt edited
         showUpdateDot();
         if (Updater.due(this)) checkForUpdate(false);
@@ -343,6 +364,7 @@ public class HomeActivity extends Activity {
 
     private void installUpdate(Updater.Release update) {
         notice(getString(R.string.notice_update_downloading, update.version));
+        WebService.stop(this); // no phone mid-upload while the app is replaced
         Context app = getApplicationContext();
         io.execute(() -> {
             try {
@@ -379,6 +401,7 @@ public class HomeActivity extends Activity {
         unregisterReceiver(bluetoothReceiver);
         closeProfileProxies();
         stopMedia();
+        look.onStop();
     }
 
     @Override
@@ -401,7 +424,11 @@ public class HomeActivity extends Activity {
     protected void onDestroy() {
         super.onDestroy();
         unregisterReceiver(packageReceiver);
+        unregisterReceiver(webReceiver);
         main.removeCallbacks(reloadApps); // a reload after shutdownNow would be rejected by io
+        main.removeCallbacks(markReady);
+        stopFrameMetrics();
+        look.onDestroy();
         io.shutdownNow();
     }
 
@@ -412,8 +439,7 @@ public class HomeActivity extends Activity {
         if (handleUpdateFailed(intent)) return;
         if (intent.getBooleanExtra("reload", false)) { // sent by configure.sh
             loadApps();
-            wallpaperStamp = -1;
-            loadWallpaper();
+            look.apply(true);
             return;
         }
         boolean wasVisible = !stopped;
@@ -629,6 +655,7 @@ public class HomeActivity extends Activity {
             else if (topIdx == PILL_WIFI) launch(new Intent(Settings.ACTION_WIFI_SETTINGS));
             else if (topIdx == PILL_BLUETOOTH) openBluetoothSettings();
             else if (topIdx == PILL_SHORTCUTS) settingsMenus.openShortcuts();
+            else if (topIdx == PILL_QR) openQrPanel();
             else settingsMenus.open();
         } else {
             AppInfo app = focusedApp();
@@ -662,6 +689,7 @@ public class HomeActivity extends Activity {
             if (topIdx == PILL_MEDIA) toggleMedia();
             else if (topIdx == PILL_SHORTCUTS) settingsMenus.openShortcuts();
             else if (topIdx == PILL_SETTINGS) settingsMenus.open();
+            else if (topIdx == PILL_QR) openQrPanel();
             return;
         }
         AppInfo app = focusedApp();
@@ -881,6 +909,9 @@ public class HomeActivity extends Activity {
     private void openMenu(View anchor, List<MenuItem> items, boolean peek) {
         menuEntries = items;
         menuBack = null;
+        boolean refresh = menuRefresh && menuOpen && inputsMenu.getVisibility() == View.VISIBLE;
+        menuRefresh = false;
+        qrOpen = false; // openQrPanel sets it again for its own menu
         if (noticeShowing) { // a confirmation still on screen would sit on top of the menu
             main.removeCallbacks(endNotice);
             endNotice.run();
@@ -891,6 +922,8 @@ public class HomeActivity extends Activity {
         inputsMenu.getLayoutParams().width = ViewGroup.LayoutParams.WRAP_CONTENT;
         LayoutInflater inflater = LayoutInflater.from(this);
         menuIdx = -1;
+        boolean panel = false;
+        for (MenuItem item : items) panel |= item.picture != null;
         for (int i = 0; i < items.size(); i++) {
             MenuItem item = items.get(i);
             if (item.label == null) { // divider
@@ -899,6 +932,21 @@ public class HomeActivity extends Activity {
                 LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, (int) dp(1));
                 lp.setMargins((int) dp(12), (int) dp(6), (int) dp(12), (int) dp(6));
                 inputsMenu.addView(line, lp);
+                continue;
+            }
+            if (item.picture != null) { // the QR code: square, sharp (no filtering), padded by its own white quiet zone
+                ImageView pic = new ImageView(this);
+                android.graphics.drawable.BitmapDrawable d = new android.graphics.drawable.BitmapDrawable(getResources(), item.picture);
+                d.setFilterBitmap(false);
+                pic.setImageDrawable(d);
+                pic.setScaleType(ImageView.ScaleType.FIT_CENTER);
+                pic.setContentDescription(item.label);
+                int px = item.picture.getWidth(); // whole screen pixels per module: every square the same size
+                int side = Math.max(px, (int) dp(QR_DP) / px * px);
+                LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(side, side);
+                lp.gravity = Gravity.CENTER_HORIZONTAL;
+                lp.setMargins((int) dp(12), (int) dp(6), (int) dp(12), (int) dp(6));
+                inputsMenu.addView(pic, lp);
                 continue;
             }
             TextView row = (TextView) inflater.inflate(R.layout.item_input, inputsMenu, false);
@@ -941,12 +989,20 @@ public class HomeActivity extends Activity {
                 row.setCompoundDrawables(item.icon, null, null, null);
                 row.setCompoundDrawablePadding((int) dp(12));
             }
+            if (panel) { // a fixed-width panel (the QR code's): long lines wrap instead of being cut off
+                row.setSingleLine(false);
+                row.setMaxLines(4);
+                row.getLayoutParams().height = ViewGroup.LayoutParams.WRAP_CONTENT;
+                row.setMinHeight((int) dp(item.caption ? 30 : 42));
+                row.setPadding(row.getPaddingLeft(), (int) dp(item.caption ? 4 : 8), row.getPaddingRight(), (int) dp(item.caption ? 4 : 8));
+            }
             if (item.action != null && menuIdx < 0) menuIdx = i; // status lines and captions aren't selectable
             inputsMenu.addView(row);
         }
         updateMenuSelection();
 
-        inputsMenu.measure(View.MeasureSpec.UNSPECIFIED, View.MeasureSpec.UNSPECIFIED);
+        inputsMenu.measure(panel ? View.MeasureSpec.makeMeasureSpec((int) dp(QR_PANEL_DP), View.MeasureSpec.EXACTLY)
+                : View.MeasureSpec.UNSPECIFIED, View.MeasureSpec.UNSPECIFIED);
         // Lock the width to the content: a divider (a plain View) would otherwise stretch the menu
         // across the whole screen in the real layout pass
         inputsMenu.getLayoutParams().width = inputsMenu.getMeasuredWidth();
@@ -961,7 +1017,10 @@ public class HomeActivity extends Activity {
         float anchorX = a[0] - r[0], anchorY = a[1] - r[1];
         float anchorW = anchor.getWidth() * anchor.getScaleX(), anchorH = anchor.getHeight() * anchor.getScaleY();
         float y = anchorY + anchorH + dp(12);
-        if (y + menuH > root.getHeight() - dp(16)) {
+        if (panel) {
+            // The QR panel stays under its pill, nudged up as far as it needs to fit on screen
+            y = Math.max(dp(16), Math.min(y, root.getHeight() - menuH - dp(16)));
+        } else if (y + menuH > root.getHeight() - dp(16)) {
             y = anchorY - menuH - dp(12);
             if (y < dp(16)) {
                 // Fits neither under nor over the tile (a long tile menu on a middle row): beside it,
@@ -972,7 +1031,7 @@ public class HomeActivity extends Activity {
             }
         }
         inputsMenu.setX(x);
-        if (peek && peekPill == topIdx && inputsMenu.getVisibility() == View.VISIBLE) {
+        if (refresh || (peek && peekPill == topIdx && inputsMenu.getVisibility() == View.VISIBLE)) {
             // The same peek with fresh numbers (signal, a device connecting): no fade, no flicker
             inputsMenu.animate().cancel();
             inputsMenu.setY(y);
@@ -981,8 +1040,10 @@ public class HomeActivity extends Activity {
             inputsMenu.setY(y - dp(8));
             inputsMenu.setAlpha(0f);
             inputsMenu.setVisibility(View.VISIBLE);
-            inputsMenu.animate().alpha(1f).y(y).setDuration(180).setInterpolator(ease).start();
+            inputsMenu.animate().alpha(1f).y(y).setDuration(180).setInterpolator(ease)
+                    .setUpdateListener(anim -> look.invalidateFrost()).start(); // a frosted menu shows what's behind it as it slides
         }
+        look.invalidateFrost();
         peekPill = peek ? topIdx : -1;
         if (peek) return;
         menuOpen = true;
@@ -1039,6 +1100,7 @@ public class HomeActivity extends Activity {
     private void closeMenu() {
         if (!menuOpen) return;
         menuOpen = false;
+        qrOpen = false;
         highlight.animate().alpha(1f).setDuration(150).start();
         updateHintBar();
         inputsMenu.animate().alpha(0f).setDuration(120)
@@ -1760,37 +1822,186 @@ public class HomeActivity extends Activity {
         settingsMenus.openSystemSettings();
     }
 
-    /** Optional wallpaper: wallpaper.jpg or wallpaper.png in the app's files dir (see configure.sh). */
-    private void loadWallpaper() {
-        File file = null;
-        for (String name : new String[] {"wallpaper.jpg", "wallpaper.png"}) {
-            File f = new File(getFilesDir(), name);
-            if (f.isFile()) { file = f; break; }
+    // ---------------------------------------------------------------- Advanced Settings (QR pill, phone page)
+
+    private static final int QR_DP = 200, QR_PANEL_DP = 300;
+    /** The QR panel is the open menu: phone-page news (started, phone connected) redraws it. */
+    private boolean qrOpen;
+    /** The next openMenu replaces the open menu's rows in place (no fade): a refresh, not a new menu. */
+    private boolean menuRefresh;
+    private boolean qrRunning, qrPhone, qrStarting;
+    private String qrUrl, qrAddress, qrReason;
+    private Bitmap qrBitmap;
+    private String qrBitmapFor;
+
+    /** QR pill › OK: starts the phone page's server and shows the code to scan. */
+    private void openQrPanel() {
+        if (!qrRunning) {
+            qrStarting = true;
+            qrReason = null;
         }
-        long stamp = file == null ? 0 : file.lastModified() + file.length();
-        if (stamp == wallpaperStamp) return;
-        wallpaperStamp = stamp;
-        if (file == null) {
-            wallpaper.setImageDrawable(null);
-            wallpaper.setVisibility(View.GONE);
-            return;
+        WebService.start(this);
+        showQrPanel(false);
+    }
+
+    private void showQrPanel(boolean refresh) {
+        List<MenuItem> items = new ArrayList<>();
+        items.add(MenuItem.caption(getString(R.string.qr_caption)));
+        if (qrRunning && qrUrl != null) {
+            if (!qrUrl.equals(qrBitmapFor)) {
+                qrBitmap = qrBitmap(qrUrl);
+                qrBitmapFor = qrUrl;
+            }
+            if (qrBitmap != null) items.add(MenuItem.picture(getString(R.string.qr_caption), qrBitmap));
+            items.add(new MenuItem(getString(R.string.qr_scan), qrAddress, null));
+            items.add(new MenuItem(getString(qrPhone ? R.string.qr_phone_connected : R.string.qr_same_wifi), null));
+        } else if (qrStarting) {
+            items.add(new MenuItem(getString(R.string.qr_starting), null));
+        } else if ("offline".equals(qrReason)) {
+            items.add(new MenuItem(getString(R.string.qr_offline), null));
+        } else if ("guessing".equals(qrReason)) {
+            items.add(new MenuItem(getString(R.string.notice_web_guessing), null));
+        } else {
+            items.add(new MenuItem(getString(R.string.qr_failed), null));
         }
-        String path = file.getAbsolutePath();
-        int screenW = getResources().getDisplayMetrics().widthPixels;
+        items.add(MenuItem.divider());
+        if (qrRunning && qrPhone) items.add(new MenuItem(getString(R.string.qr_disconnect), () -> WebService.releasePhone(this)));
+        items.add(new MenuItem(getString(R.string.qr_done), () -> { }));
+        menuRefresh = refresh;
+        int keep = refresh ? menuIdx : -1;
+        String keepLabel = keep >= 0 && keep < menuEntries.size() ? String.valueOf(menuEntries.get(keep).label) : null;
+        openMenu(pills[PILL_QR], items);
+        qrOpen = true;
+        if (keepLabel != null) { // the same choice stays selected when the panel redraws
+            for (int i = 0; i < items.size(); i++) {
+                if (items.get(i).action != null && keepLabel.equals(String.valueOf(items.get(i).label))) {
+                    menuIdx = i;
+                    updateMenuSelection();
+                    break;
+                }
+            }
+        }
+    }
+
+    /** The code, one pixel per module plus the 4-module white quiet zone; drawn scaled up without smoothing. */
+    private static Bitmap qrBitmap(String text) {
+        try {
+            QrCode qr = QrCode.encode(text, QrCode.ECC_M);
+            int quiet = 4, n = qr.size, side = n + quiet * 2;
+            int[] px = new int[side * side];
+            java.util.Arrays.fill(px, Color.WHITE);
+            for (int y = 0; y < n; y++) {
+                for (int x = 0; x < n; x++) {
+                    if (qr.get(x, y)) px[(y + quiet) * side + x + quiet] = Color.BLACK;
+                }
+            }
+            return Bitmap.createBitmap(px, side, side, Bitmap.Config.ARGB_8888);
+        } catch (RuntimeException e) {
+            return null;
+        }
+    }
+
+    /** News from the phone page's server (its state) and from the phone page itself (something changed). */
+    private final BroadcastReceiver webReceiver = new BroadcastReceiver() {
+        @Override public void onReceive(Context context, Intent intent) {
+            if (WebService.ACTION_STATE.equals(intent.getAction())) {
+                qrStarting = false;
+                qrRunning = intent.getBooleanExtra("running", false);
+                qrPhone = intent.getBooleanExtra("phone", false);
+                qrReason = intent.getStringExtra("reason");
+                qrUrl = intent.getStringExtra("url");
+                qrAddress = intent.getStringExtra("address");
+                if (qrOpen && menuOpen) showQrPanel(true);
+                else if ("guessing".equals(qrReason)) notice(getString(R.string.notice_web_guessing));
+                return;
+            }
+            String what = intent.getStringExtra("what");
+            if ("language".equals(what) || "all".equals(what)) {
+                SafeMode.ready(getFilesDir()); // a restart we asked for is not a crash
+                recreate();
+                return;
+            }
+            if ("apps".equals(what)) loadApps();
+            else look.apply(false); // background, settings
+        }
+    };
+
+    // ---------------------------------------------------------------- device tier (measured)
+
+    private static final long READY_AFTER_MS = 5000;
+    /** Up and drawing for READY_AFTER_MS: this start did not crash (see SafeMode). */
+    private final Runnable markReady = () -> {
+        File files = getFilesDir();
+        io.execute(() -> SafeMode.ready(files));
+    };
+
+    private android.os.HandlerThread frameThread;
+    private android.view.Window.OnFrameMetricsAvailableListener frameListener;
+    private int framesSeen, framesLate;
+
+    /**
+     * Counts frames drawn late (over 1.5 refresh intervals). Every WINDOW_FRAMES drawn frames the share
+     * that were late goes to DeviceTier, which lowers the tier after steady trouble and suggests a
+     * higher one after a long smooth run. Only drawn frames count: an idle home screen measures nothing.
+     */
+    private void startFrameMetrics() {
+        float hz = getWindowManager().getDefaultDisplay().getRefreshRate();
+        long interval = (long) (1_000_000_000L / (hz > 1 ? hz : 60f));
+        long late = interval * 3 / 2;
+        frameThread = new android.os.HandlerThread("frames", android.os.Process.THREAD_PRIORITY_BACKGROUND);
+        frameThread.start();
+        File files = getFilesDir();
+        Context app = getApplicationContext();
+        frameListener = (window, metrics, dropped) -> {
+            if (android.os.Build.VERSION.SDK_INT >= 26 && metrics.getMetric(android.view.FrameMetrics.FIRST_DRAW_FRAME) == 1) return;
+            framesSeen++;
+            if (metrics.getMetric(android.view.FrameMetrics.TOTAL_DURATION) > late) framesLate++;
+            if (framesSeen < DeviceTier.WINDOW_FRAMES) return;
+            float ratio = framesLate / (float) framesSeen;
+            framesSeen = 0;
+            framesLate = 0;
+            try {
+                DeviceTier.Measured m = DeviceTier.Measured.load(files);
+                String before = m.tier;
+                if (DeviceTier.recordWindow(m, DeviceTier.read(app), Advanced.load(files), ratio)) m.save(files);
+                if (m.tier != null && !m.tier.equals(before)) main.post(() -> {
+                    look.apply(false); // a lower tier may turn live frost off
+                    showTierNotice();
+                });
+            } catch (Exception ignored) {
+            }
+        };
+        try {
+            getWindow().addOnFrameMetricsAvailableListener(frameListener, new Handler(frameThread.getLooper()));
+        } catch (RuntimeException e) {
+            frameListener = null;
+        }
+    }
+
+    private void stopFrameMetrics() {
+        if (frameListener != null) {
+            try {
+                getWindow().removeOnFrameMetricsAvailableListener(frameListener);
+            } catch (RuntimeException ignored) {
+            }
+            frameListener = null;
+        }
+        if (frameThread != null) frameThread.quitSafely();
+        frameThread = null;
+    }
+
+    /** The tier was lowered by itself: said once, the next time the home screen shows. */
+    private void showTierNotice() {
+        File files = getFilesDir();
         io.execute(() -> {
-            BitmapFactory.Options o = new BitmapFactory.Options();
-            o.inJustDecodeBounds = true;
-            BitmapFactory.decodeFile(path, o);
-            o.inSampleSize = 1;
-            while (o.outWidth / (o.inSampleSize * 2) >= screenW) o.inSampleSize *= 2;
-            o.inJustDecodeBounds = false;
-            o.inPreferredConfig = Bitmap.Config.RGB_565; // half the memory, fine for a dimmed photo
-            Bitmap bmp = BitmapFactory.decodeFile(path, o);
-            main.post(() -> {
-                wallpaper.setImageBitmap(bmp);
-                wallpaper.setColorFilter(Color.argb(115, 0, 0, 0), PorterDuff.Mode.SRC_ATOP);
-                wallpaper.setVisibility(bmp == null ? View.GONE : View.VISIBLE);
-            });
+            DeviceTier.Measured m = DeviceTier.Measured.load(files);
+            if (!m.droppedNotice) return;
+            m.droppedNotice = false;
+            try {
+                m.save(files);
+            } catch (Exception ignored) {
+            }
+            main.postDelayed(() -> notice(getString(R.string.notice_tier_lowered)), 900);
         });
     }
 
@@ -1799,9 +2010,9 @@ public class HomeActivity extends Activity {
     /** Changes whenever dock.txt or hidden.txt is added, edited or removed. */
     private long configStamp() {
         long stamp = 0;
-        for (String name : new String[] {"dock.txt", "hidden.txt", "order.txt", "names.txt"}) {
+        for (String name : new String[] {"dock.txt", "hidden.txt", "order.txt", "names.txt", "icons", Advanced.FILE}) {
             File f = new File(getFilesDir(), name);
-            if (f.isFile()) stamp = stamp * 31 + f.lastModified() + f.length();
+            if (f.exists()) stamp = stamp * 31 + f.lastModified() + f.length(); // a folder's time changes as icons come and go
         }
         return stamp;
     }

@@ -1,0 +1,84 @@
+package com.glassprolauncher;
+
+import java.io.File;
+import java.io.IOException;
+import java.util.Properties;
+
+/**
+ * The phone page's settings (Advanced Settings), kept in advanced.properties in Glass's files dir
+ * so both processes (home screen and the :web server) read the same thing. Every value is checked
+ * on load: anything missing, unknown or out of range falls back to its default, so a damaged or
+ * hand-edited file can never stop the home screen from starting.
+ */
+final class Advanced {
+
+    static final String FILE = "advanced.properties";
+    /** Bump when a value changes meaning; load() converts older files. */
+    static final int VERSION = 1;
+
+    static final String GLASS_BASIC = "basic", GLASS_FROST = "frost";
+    static final String GLOW_AUTO = "auto", GLOW_ON = "on", GLOW_OFF = "off";
+    static final String QUALITY_NATIVE = "native", QUALITY_SAVER = "saver";
+    static final String TIER_AUTO = "auto";
+
+    String glass = GLASS_BASIC;
+    /** Dock glow: auto = on with the default background, off with a picture or video of your own. */
+    String glow = GLOW_AUTO;
+    String quality = QUALITY_NATIVE;
+    /** auto, or a tier the user picked (DeviceTier.ENTRY / MID / HIGH). */
+    String tier = TIER_AUTO;
+    /** When the phone page last changed something (safe mode looks at this). */
+    long changedAt;
+
+    static Advanced load(File filesDir) {
+        return fromProperties(Store.readProperties(new File(filesDir, FILE)));
+    }
+
+    static Advanced fromProperties(Properties p) {
+        Advanced a = new Advanced();
+        a.glass = pick(p.getProperty("glass"), a.glass, GLASS_BASIC, GLASS_FROST);
+        a.glow = pick(p.getProperty("glow"), a.glow, GLOW_AUTO, GLOW_ON, GLOW_OFF);
+        a.quality = pick(p.getProperty("quality"), a.quality, QUALITY_NATIVE, QUALITY_SAVER);
+        a.tier = pick(p.getProperty("tier"), a.tier, TIER_AUTO, DeviceTier.ENTRY, DeviceTier.MID, DeviceTier.HIGH);
+        try {
+            a.changedAt = Math.max(0, Long.parseLong(p.getProperty("changedAt", "0").trim()));
+        } catch (NumberFormatException e) {
+            a.changedAt = 0;
+        }
+        return a;
+    }
+
+    Properties toProperties() {
+        Properties p = new Properties();
+        p.setProperty("version", String.valueOf(VERSION));
+        p.setProperty("glass", glass);
+        p.setProperty("glow", glow);
+        p.setProperty("quality", quality);
+        p.setProperty("tier", tier);
+        p.setProperty("changedAt", String.valueOf(changedAt));
+        return p;
+    }
+
+    void save(File filesDir) throws IOException {
+        Store.writeProperties(new File(filesDir, FILE), toProperties());
+    }
+
+    /** Whether the dock glow shows, given whether a background of the user's own is in use. */
+    boolean glowOn(boolean customBackground) {
+        if (GLOW_ON.equals(glow)) return true;
+        if (GLOW_OFF.equals(glow)) return false;
+        return !customBackground;
+    }
+
+    /** Frosted glass needs a background of the user's own to blur. */
+    boolean frostOn(boolean customBackground) {
+        return customBackground && GLASS_FROST.equals(glass);
+    }
+
+    private static String pick(String value, String fallback, String... allowed) {
+        if (value == null) return fallback;
+        value = value.trim();
+        for (String a : allowed) if (a.equals(value)) return a;
+        return fallback;
+    }
+}

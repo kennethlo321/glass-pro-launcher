@@ -126,4 +126,18 @@
     <string name="update_failed_key">"此更新使用不同的金鑰簽署，無法覆蓋安裝目前的 Glass Pro Launcher"</string>
     <string name="update_failed_space">"空間不足，無法更新"</string>
     <string name="update_failed">"更新未能安裝"</string>
+
+    <!-- Advanced Settings: the QR pill's panel -->
+    <string name="qr_caption">"在手機上使用進階設定"</string>
+    <string name="qr_scan">"用手機相機掃描"</string>
+    <string name="qr_starting">"正在啟動…"</string>
+    <string name="qr_offline">"請先將電視連接 Wi-Fi 或乙太網路"</string>
+    <string name="qr_failed">"無法啟動，請再試一次"</string>
+    <string name="qr_phone_connected">"✓  手機已連線"</string>
+    <string name="qr_same_wifi">"手機與電視須連接同一個 Wi-Fi"</string>
+    <string name="qr_disconnect">"中斷手機連線"</string>
+    <string name="qr_done">"完成"</string>
+    <string name="notice_safe_mode">"✓  因多次當機，背景已還原"</string>
+    <string name="notice_tier_lowered">"已降低特效，保持流暢"</string>
+    <string name="notice_web_guessing">"密鑰錯誤次數過多，手機頁面已關閉"</string>
 </resources>

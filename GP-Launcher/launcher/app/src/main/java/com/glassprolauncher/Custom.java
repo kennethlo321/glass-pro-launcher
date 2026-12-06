@@ -202,8 +202,8 @@ final class Custom {
     }
 
     private static void write(File file, String text) {
-        try (Writer w = new OutputStreamWriter(new FileOutputStream(file), StandardCharsets.UTF_8)) {
-            w.write(text);
+        try {
+            Store.writeText(file, text); // whole or not at all: the other process may be reading it
         } catch (IOException ignored) {
         }
     }

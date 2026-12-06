@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#101014">
+<title>Glass Pro Launcher</title>
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css">
+<script src="app.js" defer></script>
+</head>
+<body>
+<div class="backdrop" aria-hidden="true"></div>
+<header class="top">
+  <img class="logo" src="icon.svg" alt="">
+  <div class="titles">
+    <h1>Glass Pro Launcher</h1>
+    <p id="subtitle">Advanced Settings</p>
+  </div>
+</header>
+<p id="device" class="device"></p>
+<nav class="tabs" id="tabs" role="tablist"></nav>
+<main id="main">
+  <p class="status" id="status">Connecting to your TV…</p>
+</main>
+<div id="toast" class="toast" role="status" aria-live="polite"></div>
+<div id="modal" class="modal" hidden></div>
+</body>
+</html>

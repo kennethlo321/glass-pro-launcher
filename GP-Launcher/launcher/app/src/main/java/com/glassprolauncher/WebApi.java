@@ -1,0 +1,634 @@
+package com.glassprolauncher;
+
+import android.content.Context;
+import android.content.Intent;
+import android.content.SharedPreferences;
+import android.graphics.Bitmap;
+import android.graphics.BitmapFactory;
+import android.graphics.Canvas;
+import android.graphics.drawable.Drawable;
+import android.os.StatFs;
+
+import com.glassprolauncher.web.Backup;
+import com.glassprolauncher.web.Gate;
+import com.glassprolauncher.web.HttpServer;
+import com.glassprolauncher.web.HttpServer.Request;
+import com.glassprolauncher.web.HttpServer.Response;
+import com.glassprolauncher.web.Limits;
+
+import org.json.JSONArray;
+import org.json.JSONException;
+import org.json.JSONObject;
+
+import java.io.ByteArrayOutputStream;
+import java.io.File;
+import java.io.FileOutputStream;
+import java.io.IOException;
+import java.io.InputStream;
+import java.io.OutputStream;
+import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.HashSet;
+import java.util.List;
+import java.util.Locale;
+import java.util.Map;
+import java.util.Properties;
+import java.util.Set;
+import java.util.regex.Pattern;
+
+/**
+ * The phone page's requests (see Advanced-Settings-Spec). Static files come from assets/web; every
+ * /api/ call needs the QR code's key and the page's session id (Gate). Only names on fixed lists
+ * are accepted, and every upload is size-checked before a byte is stored and checked again (as a
+ * picture or video) before it replaces anything. Glass names every file itself.
+ */
+final class WebApi implements HttpServer.Handler {
+
+    interface Listener {
+        /** A request with the right key arrived (keeps the server from stopping as idle). */
+        void onActivity();
+        /** Too many wrong keys: the server should stop. */
+        void onLockedOut();
+    }
+
+    private static final Pattern PACKAGE = Pattern.compile("[A-Za-z0-9_][A-Za-z0-9._-]{0,199}");
+    private static final Pattern HOST = Pattern.compile("(localhost|\\d{1,3}(\\.\\d{1,3}){3}|\\[[0-9a-fA-F:.]+\\])(:\\d{1,5})?");
+    private static final int[] SCREENSAVER_CHOICES = {0, 2, 5, 10, 15, 30};
+    private static final long JSON_MAX = 16 * 1024;
+
+    private final Context context;
+    private final Gate gate;
+    private final Listener listener;
+    private final File files;
+    private final DeviceTier.Specs specs;
+    /** One change at a time: two requests must never write the same files together. */
+    private final Object writeLock = new Object();
+    private List<AppInfo> appsCache;
+    private long appsCacheTime;
+    private final Map<String, byte[]> thumbs = new HashMap<>();
+
+    WebApi(Context context, Gate gate, Listener listener) {
+        this.context = Lang.wrap(context.getApplicationContext());
+        this.gate = gate;
+        this.listener = listener;
+        this.files = context.getFilesDir();
+        this.specs = DeviceTier.read(context);
+    }
+
+    // ---------------------------------------------------------------- limits per request
+
+    @Override
+    public long maxBody(String method, String path) {
+        if (!"POST".equals(method)) return 0;
+        Limits limits = limits();
+        switch (path) {
+            case "/api/icon": return Limits.ICON_MAX;
+            case "/api/wallpaper": return limits.pictureMax;
+            case "/api/video": return limits.videoMax;
+            case "/api/import": return Limits.IMPORT_MAX;
+            default: return JSON_MAX;
+        }
+    }
+
+    // ---------------------------------------------------------------- routing
+
+    @Override
+    public Response handle(Request r) throws Exception {
+        String host = r.header("host");
+        if (host == null || !HOST.matcher(host).matches()) return Response.text(400, "bad host");
+        if (!r.path.startsWith("/api/")) return staticFile(r);
+        Gate.Result g = gate.check(r.header("x-glass-key"), r.header("x-glass-session"), System.currentTimeMillis());
+        if (g == Gate.Result.LOCKED_OUT) {
+            listener.onLockedOut();
+            return error(403, "locked");
+        }
+        if (g == Gate.Result.BAD_KEY) return error(401, "key");
+        if (g == Gate.Result.BUSY) return error(423, "busy");
+        listener.onActivity();
+        try {
+            return route(r);
+        } catch (BadJson e) {
+            return error(400, "json");
+        }
+    }
+
+    private Response route(Request r) throws Exception {
+        boolean get = "GET".equals(r.method), post = "POST".equals(r.method);
+        switch (r.path) {
+            case "/api/state": return get ? state() : notAllowed();
+            case "/api/thumb": return get ? thumb(r.query.get("pkg")) : notAllowed();
+            case "/api/background/still": return get ? still() : notAllowed();
+            case "/api/export": return get ? export() : notAllowed();
+            case "/api/ping": return post ? ok(new JSONObject()) : notAllowed();
+            case "/api/name": return post ? name(json(r)) : notAllowed();
+            case "/api/hidden": return post ? hidden(json(r)) : notAllowed();
+            case "/api/icon": return post ? icon(r) : notAllowed();
+            case "/api/icon/reset": return post ? iconReset(json(r)) : notAllowed();
+            case "/api/wallpaper": return post ? wallpaper(r) : notAllowed();
+            case "/api/video": return post ? video(r) : notAllowed();
+            case "/api/background/reset": return post ? backgroundReset() : notAllowed();
+            case "/api/settings": return post ? settings(json(r)) : notAllowed();
+            case "/api/prefs": return post ? prefs(json(r)) : notAllowed();
+            case "/api/tier/accept": return post ? acceptTier() : notAllowed();
+            case "/api/import": return post ? importBackup(r) : notAllowed();
+            default: return error(404, "unknown");
+        }
+    }
+
+    private Response staticFile(Request r) throws IOException {
+        if (!"GET".equals(r.method) && !"HEAD".equals(r.method)) return notAllowed();
+        String name;
+        String type;
+        switch (r.path) {
+            case "/": case "/index.html": name = "index.html"; type = "text/html; charset=utf-8"; break;
+            case "/app.js": name = "app.js"; type = "text/javascript; charset=utf-8"; break;
+            case "/style.css": name = "style.css"; type = "text/css; charset=utf-8"; break;
+            case "/i18n.json": name = "i18n.json"; type = "application/json; charset=utf-8"; break;
+            case "/icon.svg": name = "icon.svg"; type = "image/svg+xml"; break;
+            default: return Response.text(404, "not found");
+        }
+        try (InputStream in = context.getAssets().open("web/" + name)) {
+            Response res = Response.bytes(200, type, Store.readAll(in, 2 * Limits.MB));
+            if (name.equals("index.html")) {
+                res.header("Content-Security-Policy", "default-src 'self'; img-src 'self' blob: data:; media-src 'self' blob:; "
+                        + "style-src 'self' 'unsafe-inline'; script-src 'self'; connect-src 'self'; frame-ancestors 'none'");
+            }
+            return res;
+        }
+    }
+
+    // ---------------------------------------------------------------- state
+
+    private Response state() throws JSONException {
+        JSONObject o = new JSONObject();
+        o.put("lang", language());
+        o.put("version", Updater.currentVersion(context));
+        Advanced adv = Advanced.load(files);
+        DeviceTier.Measured measured = DeviceTier.Measured.load(files);
+        String tier = DeviceTier.effective(adv, specs, measured);
+        JSONObject device = new JSONObject();
+        device.put("tier", tier);
+        device.put("specTier", DeviceTier.classify(specs));
+        device.put("measuredTier", measured.tier == null ? JSONObject.NULL : measured.tier);
+        device.put("suggestion", measured.suggestion == null ? JSONObject.NULL : measured.suggestion);
+        device.put("sdk", specs.sdk);
+        device.put("ramMb", specs.ramMb);
+        device.put("uiWidth", specs.uiWidth);
+        device.put("uiHeight", specs.uiHeight);
+        device.put("hevc4k", specs.hevc4k);
+        device.put("chip", specs.chip);
+        device.put("liveFrost", Background.liveFrost(tier));
+        o.put("device", device);
+        Limits l = limits();
+        JSONObject limits = new JSONObject();
+        limits.put("pictureMax", l.pictureMax);
+        limits.put("videoMax", l.videoMax);
+        limits.put("videoSeconds", l.videoSeconds);
+        limits.put("videoLong", l.videoLong);
+        limits.put("videoShort", l.videoShort);
+        limits.put("hevc", l.hevc);
+        limits.put("iconMax", Limits.ICON_MAX);
+        limits.put("importMax", Limits.IMPORT_MAX);
+        limits.put("nameMax", Limits.MAX_NAME_LENGTH);
+        o.put("limits", limits);
+        JSONObject settings = new JSONObject();
+        settings.put("glass", adv.glass);
+        settings.put("glow", adv.glow);
+        settings.put("quality", adv.quality);
+        settings.put("tier", adv.tier);
+        settings.put("qualityChoice", specs.uiHeight >= 1440);
+        o.put("settings", settings);
+        File still = Background.still(files);
+        o.put("background", Background.video(files) != null ? "video" : Background.picture(files) != null ? "image" : "default");
+        o.put("backgroundStamp", still == null ? 0 : still.lastModified());
+        JSONObject prefs = new JSONObject();
+        prefs.put("screensaver", prefs("home").getInt("screensaverMinutes", 10));
+        prefs.put("language", language());
+        JSONArray languages = new JSONArray();
+        for (String[] lang : Lang.LANGUAGES) languages.put(new JSONArray().put(lang[0]).put(lang[1]));
+        prefs.put("languages", languages);
+        JSONArray minutes = new JSONArray();
+        for (int m : SCREENSAVER_CHOICES) minutes.put(m);
+        prefs.put("screensaverChoices", minutes);
+        o.put("prefs", prefs);
+        Map<String, String> names = Custom.names(context);
+        Set<String> hidden = new HashSet<>(AppLoader.readList(context, "hidden.txt"));
+        JSONArray apps = new JSONArray();
+        for (AppInfo app : apps()) {
+            JSONObject a = new JSONObject();
+            a.put("pkg", app.packageName);
+            a.put("label", app.label);
+            a.put("renamed", names.containsKey(app.packageName));
+            a.put("customIcon", Custom.hasIcon(context, app.packageName));
+            a.put("hidden", hidden.contains(app.packageName));
+            a.put("stamp", stamp(app.packageName));
+            apps.put(a);
+        }
+        o.put("apps", apps);
+        return ok(o);
+    }
+
+    private Limits limits() {
+        String tier = DeviceTier.effective(Advanced.load(files), specs, DeviceTier.Measured.load(files));
+        return Limits.forTier(tier, specs.hevc4k);
+    }
+
+    /** The home screen's tiles plus the hidden ones, names and icons as the user set them. Cached briefly. */
+    private synchronized List<AppInfo> apps() {
+        long now = System.currentTimeMillis();
+        if (appsCache != null && now - appsCacheTime < 15_000) return appsCache;
+        AppLoader.Result result = AppLoader.load(context);
+        List<AppInfo> list = new ArrayList<>(result.dock);
+        list.addAll(result.grid);
+        list.addAll(AppLoader.loadHidden(context));
+        appsCache = list;
+        appsCacheTime = now;
+        thumbs.clear();
+        return list;
+    }
+
+    private synchronized void forgetApps() {
+        appsCache = null;
+        thumbs.clear();
+    }
+
+    private AppInfo app(String pkg) {
+        if (pkg == null || !PACKAGE.matcher(pkg).matches()) return null;
+        for (AppInfo a : apps()) if (a.packageName.equals(pkg)) return a;
+        return null;
+    }
+
+    private long stamp(String pkg) {
+        File icon = new File(new File(files, "icons"), pkg + ".png");
+        return icon.isFile() ? icon.lastModified() : 0;
+    }
+
+    // ---------------------------------------------------------------- pictures for the page
+
+    /** A tile as the home screen draws it, 320x180 JPEG. */
+    private Response thumb(String pkg) {
+        AppInfo app = app(pkg);
+        if (app == null) return error(404, "app");
+        byte[] cached;
+        synchronized (this) {
+            cached = thumbs.get(pkg);
+        }
+        if (cached == null) {
+            int w = 320, h = 180;
+            Bitmap bmp = Bitmap.createBitmap(w, h, Bitmap.Config.ARGB_8888);
+            Canvas c = new Canvas(bmp);
+            c.drawColor(0xFF2A2A30);
+            Drawable d = app.banner != null ? app.banner : app.icon;
+            if (d != null) {
+                Drawable copy = d.getConstantState() != null ? d.getConstantState().newDrawable().mutate() : d;
+                if (app.banner != null) {
+                    copy.setBounds(0, 0, w, h);
+                } else {
+                    int s = 114;
+                    copy.setBounds((w - s) / 2, (h - s) / 2, (w + s) / 2, (h + s) / 2);
+                }
+                copy.draw(c);
+            }
+            ByteArrayOutputStream out = new ByteArrayOutputStream();
+            bmp.compress(Bitmap.CompressFormat.JPEG, 85, out);
+            bmp.recycle();
+            cached = out.toByteArray();
+            synchronized (this) {
+                thumbs.put(pkg, cached);
+            }
+        }
+        return Response.bytes(200, "image/jpeg", cached).header("Cache-Control", "private, max-age=600");
+    }
+
+    /** The background still (picture or the video's first frame), 640 wide. */
+    private Response still() {
+        File still = Background.still(files);
+        if (still == null) return error(404, "none");
+        Bitmap bmp = Background.decode(still, 640, 360, false);
+        if (bmp == null) return error(404, "none");
+        ByteArrayOutputStream out = new ByteArrayOutputStream();
+        bmp.compress(Bitmap.CompressFormat.JPEG, 85, out);
+        bmp.recycle();
+        return Response.bytes(200, "image/jpeg", out.toByteArray());
+    }
+
+    // ---------------------------------------------------------------- apps
+
+    private Response name(JSONObject body) {
+        AppInfo app = app(body.optString("pkg", null));
+        if (app == null) return error(404, "app");
+        String name = body.optString("name", "").trim();
+        if (name.length() > Limits.MAX_NAME_LENGTH) return error(422, "name");
+        synchronized (writeLock) {
+            Custom.setName(context, app.packageName, name);
+        }
+        changed("apps");
+        return ok(new JSONObject());
+    }
+
+    private Response hidden(JSONObject body) {
+        AppInfo app = app(body.optString("pkg", null));
+        if (app == null) return error(404, "app");
+        synchronized (writeLock) {
+            if (body.optBoolean("hidden", false)) AppLoader.hide(context, app.packageName);
+            else AppLoader.unhide(context, app.packageName);
+        }
+        changed("apps");
+        return ok(new JSONObject());
+    }
+
+    private Response icon(Request r) throws IOException {
+        AppInfo app = app(r.query.get("pkg"));
+        if (app == null) return error(404, "app");
+        if (!isPicture(r.header("content-type"))) return error(415, "type");
+        File tmp = new File(context.getCacheDir(), "icon-upload");
+        try {
+            receive(r, tmp);
+            if (!pictureOk(tmp)) return error(422, "picture");
+            synchronized (writeLock) {
+                Custom.setIcon(context, app.packageName, tmp);
+            }
+        } finally {
+            Store.delete(tmp);
+        }
+        changed("apps");
+        return ok(new JSONObject());
+    }
+
+    private Response iconReset(JSONObject body) {
+        AppInfo app = app(body.optString("pkg", null));
+        if (app == null) return error(404, "app");
+        synchronized (writeLock) {
+            Custom.clearIcon(context, app.packageName);
+        }
+        changed("apps");
+        return ok(new JSONObject());
+    }
+
+    // ---------------------------------------------------------------- background
+
+    private Response wallpaper(Request r) throws IOException {
+        String type = r.header("content-type");
+        if (!isPicture(type)) return error(415, "type");
+        if (!Limits.roomFor(r.contentLength, freeSpace())) return error(507, "space");
+        File upload = new File(files, "wallpaper.upload");
+        try {
+            receive(r, upload);
+            if (!pictureOk(upload)) return error(422, "picture");
+            synchronized (writeLock) {
+                boolean png = type.toLowerCase(Locale.ROOT).contains("png");
+                Background.clear(files);
+                if (!upload.renameTo(new File(files, png ? Background.PICTURE_PNG : Background.PICTURE))) throw new IOException("save");
+                makeBlur();
+                touchAdvanced();
+            }
+        } finally {
+            Store.delete(upload);
+        }
+        changed("background");
+        return ok(new JSONObject());
+    }
+
+    private Response video(Request r) throws IOException, JSONException {
+        String type = r.header("content-type");
+        if (type == null || !type.toLowerCase(Locale.ROOT).startsWith("video/")) return error(415, "type");
+        if (!Limits.roomFor(r.contentLength, freeSpace())) return error(507, "space");
+        File upload = new File(files, "background.upload");
+        try {
+            receive(r, upload);
+            VideoCheck.Result check = VideoCheck.check(upload, limits());
+            JSONObject o = new JSONObject();
+            o.put("verdict", check.verdict.name().toLowerCase(Locale.ROOT));
+            o.put("width", check.width);
+            o.put("height", check.height);
+            o.put("seconds", check.durationUs / 1e6);
+            o.put("frameRate", check.frameRate);
+            o.put("decodeFps", Math.round(check.decodeFps * 10) / 10.0);
+            if (check.verdict != VideoCheck.Verdict.OK) return Response.json(422, o.toString());
+            synchronized (writeLock) {
+                File frame = new File(files, "background_frame.upload");
+                if (!VideoCheck.saveFirstFrame(upload, frame, Math.min(1920, Math.max(640, specs.uiWidth)))) {
+                    Store.delete(frame);
+                    o.put("verdict", "not_video");
+                    return Response.json(422, o.toString());
+                }
+                Background.clear(files);
+                if (!frame.renameTo(new File(files, Background.VIDEO_FRAME)) || !upload.renameTo(new File(files, Background.VIDEO))) {
+                    Background.clear(files);
+                    throw new IOException("save");
+                }
+                makeBlur();
+                touchAdvanced();
+            }
+            changed("background");
+            return ok(o);
+        } finally {
+            Store.delete(upload);
+        }
+    }
+
+    private Response backgroundReset() {
+        synchronized (writeLock) {
+            Background.clear(files);
+            touchAdvanced();
+        }
+        changed("background");
+        return ok(new JSONObject());
+    }
+
+    private void makeBlur() {
+        try {
+            Background.makeBlur(files, specs.uiWidth, specs.uiHeight);
+        } catch (IOException e) {
+            Store.delete(new File(files, Background.BLUR)); // frosted glass then falls back to plain glass
+        }
+    }
+
+    // ---------------------------------------------------------------- settings
+
+    private Response settings(JSONObject body) {
+        synchronized (writeLock) {
+            Advanced a = Advanced.load(files);
+            Properties p = a.toProperties();
+            for (String key : new String[] {"glass", "glow", "quality", "tier"}) {
+                if (body.has(key)) p.setProperty(key, body.optString(key, ""));
+            }
+            Advanced updated = Advanced.fromProperties(p); // unknown values fall back to defaults
+            if (body.has("tier") && !body.optString("tier", "").equals(updated.tier)) return error(422, "tier");
+            updated.changedAt = System.currentTimeMillis();
+            try {
+                updated.save(files);
+            } catch (IOException e) {
+                return error(500, "save");
+            }
+        }
+        changed("settings");
+        return ok(new JSONObject());
+    }
+
+    /** Language and screensaver live in the main process's preferences: it applies them (ApplyReceiver). */
+    private Response prefs(JSONObject body) {
+        Intent apply = new Intent(ApplyReceiver.ACTION_PREFS).setClass(context, ApplyReceiver.class);
+        if (body.has("screensaver")) {
+            int m = body.optInt("screensaver", -1);
+            boolean allowed = false;
+            for (int c : SCREENSAVER_CHOICES) allowed |= c == m;
+            if (!allowed) return error(422, "screensaver");
+            apply.putExtra("screensaver", m);
+        }
+        if (body.has("language")) {
+            String tag = body.optString("language", "");
+            boolean allowed = false;
+            for (String[] l : Lang.LANGUAGES) allowed |= l[0].equals(tag);
+            if (!allowed) return error(422, "language");
+            apply.putExtra("language", tag);
+        }
+        context.sendBroadcast(apply);
+        return ok(new JSONObject());
+    }
+
+    private Response acceptTier() {
+        context.sendBroadcast(new Intent(ApplyReceiver.ACTION_ACCEPT_TIER).setClass(context, ApplyReceiver.class));
+        return ok(new JSONObject());
+    }
+
+    // ---------------------------------------------------------------- backup
+
+    private Response export() throws IOException {
+        File out = new File(context.getCacheDir(), "glass-backup.zip");
+        Properties prefs = new Properties();
+        prefs.setProperty("language", language());
+        prefs.setProperty("screensaver", String.valueOf(prefs("home").getInt("screensaverMinutes", 10)));
+        synchronized (writeLock) {
+            try (OutputStream os = new FileOutputStream(out)) {
+                Backup.export(files, prefs, Updater.currentVersion(context), os);
+            }
+        }
+        return Response.file("application/zip", out)
+                .header("Content-Disposition", "attachment; filename=\"glass-pro-launcher-backup.zip\"");
+    }
+
+    private Response importBackup(Request r) throws IOException {
+        if (!Limits.roomFor(r.contentLength * 2, freeSpace())) return error(507, "space");
+        File staging = new File(files, "import-staging");
+        synchronized (writeLock) {
+            Backup.Staged staged;
+            try {
+                staged = Backup.stage(r.body, staging);
+            } catch (IOException e) {
+                return error(422, "backup");
+            }
+            Backup.apply(staged, files);
+            makeBlur();
+            Advanced a = Advanced.load(files);
+            a.changedAt = System.currentTimeMillis();
+            a.save(files);
+            Intent apply = new Intent(ApplyReceiver.ACTION_PREFS).setClass(context, ApplyReceiver.class);
+            try {
+                apply.putExtra("screensaver", Integer.parseInt(staged.prefs.getProperty("screensaver", "-1").trim()));
+            } catch (NumberFormatException ignored) {
+            }
+            String lang = staged.prefs.getProperty("language");
+            if (lang != null) apply.putExtra("language", lang.trim());
+            context.sendBroadcast(apply); // ApplyReceiver checks both values again
+        }
+        changed("all");
+        return ok(new JSONObject());
+    }
+
+    // ---------------------------------------------------------------- helpers
+
+    private void changed(String what) {
+        forgetApps();
+        context.sendBroadcast(new Intent(WebService.ACTION_CHANGED).setPackage(context.getPackageName()).putExtra("what", what));
+    }
+
+    private void touchAdvanced() {
+        Advanced a = Advanced.load(files);
+        a.changedAt = System.currentTimeMillis();
+        try {
+            a.save(files);
+        } catch (IOException ignored) {
+        }
+    }
+
+    /** Glass Pro Launcher's language as the main process last saved it. */
+    private String language() {
+        String tag = prefs("settings").getString("language", "en");
+        for (String[] l : Lang.LANGUAGES) if (l[0].equals(tag)) return tag;
+        return "en";
+    }
+
+    @SuppressWarnings("deprecation")
+    private SharedPreferences prefs(String name) {
+        // MODE_MULTI_PROCESS re-reads the file: the main process writes these
+        return context.getSharedPreferences(name, Context.MODE_MULTI_PROCESS);
+    }
+
+    private long freeSpace() {
+        try {
+            return new StatFs(files.getPath()).getAvailableBytes();
+        } catch (IllegalArgumentException e) {
+            return 0;
+        }
+    }
+
+    private static boolean isPicture(String type) {
+        if (type == null) return false;
+        String t = type.toLowerCase(Locale.ROOT);
+        return t.startsWith("image/jpeg") || t.startsWith("image/png") || t.startsWith("image/webp");
+    }
+
+    /** Readable as a picture, and not so large that decoding it could run the TV out of memory. */
+    private static boolean pictureOk(File f) {
+        BitmapFactory.Options o = new BitmapFactory.Options();
+        o.inJustDecodeBounds = true;
+        BitmapFactory.decodeFile(f.getPath(), o);
+        return o.outWidth > 0 && o.outHeight > 0 && o.outWidth <= Limits.MAX_PICTURE_SIDE && o.outHeight <= Limits.MAX_PICTURE_SIDE;
+    }
+
+    /** Streams the request body into a file (the size was already checked against maxBody). */
+    private static void receive(Request r, File to) throws IOException {
+        Store.write(to, out -> {
+            byte[] buf = new byte[64 * 1024];
+            int n;
+            long total = 0;
+            while ((n = r.body.read(buf)) > 0) {
+                total += n;
+                out.write(buf, 0, n);
+            }
+            if (total != r.contentLength) throw new IOException("cut short");
+        });
+    }
+
+    /** A body that isn't JSON: answered 400, never read as "nothing set". */
+    private static final class BadJson extends IOException {
+        BadJson() {
+            super("bad json");
+        }
+    }
+
+    private static JSONObject json(Request r) throws IOException {
+        try {
+            return new JSONObject(r.bodyText((int) JSON_MAX));
+        } catch (JSONException e) {
+            throw new BadJson();
+        }
+    }
+
+    private static Response ok(JSONObject o) {
+        try {
+            o.put("ok", true);
+        } catch (JSONException ignored) {
+        }
+        return Response.json(200, o.toString());
+    }
+
+    private static Response error(int status, String code) {
+        return Response.json(status, "{\"ok\":false,\"error\":\"" + code + "\"}");
+    }
+
+    private static Response notAllowed() {
+        return error(405, "method");
+    }
+}

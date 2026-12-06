@@ -134,4 +134,18 @@
     <string name="update_failed_key">"Questo aggiornamento è firmato con un\'altra chiave, quindi non può essere installato sopra questo Glass Pro Launcher"</string>
     <string name="update_failed_space">"Spazio insufficiente per l\'aggiornamento"</string>
     <string name="update_failed">"L\'aggiornamento non è stato installato"</string>
+
+    <!-- Advanced Settings: the QR pill's panel -->
+    <string name="qr_caption">"Impostazioni avanzate sul telefono"</string>
+    <string name="qr_scan">"Scansiona con la fotocamera del telefono"</string>
+    <string name="qr_starting">"Avvio…"</string>
+    <string name="qr_offline">"Collega prima la TV al Wi-Fi o all'Ethernet"</string>
+    <string name="qr_failed">"Impossibile avviare. Riprova"</string>
+    <string name="qr_phone_connected">"✓  Telefono connesso"</string>
+    <string name="qr_same_wifi">"Telefono e TV devono essere sulla stessa Wi-Fi"</string>
+    <string name="qr_disconnect">"Disconnetti telefono"</string>
+    <string name="qr_done">"Fine"</string>
+    <string name="notice_safe_mode">"✓  Sfondo ripristinato dopo arresti ripetuti"</string>
+    <string name="notice_tier_lowered">"Effetti ridotti per restare fluido"</string>
+    <string name="notice_web_guessing">"Pagina del telefono chiusa dopo troppe chiavi errate"</string>
 </resources>

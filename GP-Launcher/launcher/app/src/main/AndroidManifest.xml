@@ -25,6 +25,11 @@
     <uses-permission android:name="android.permission.WRITE_SECURE_SETTINGS"
         tools:ignore="ProtectedPermissions" />
 
+    <!-- Advanced Settings: the phone page's server (its own process) tells the home screen what changed;
+         signature-level, so no other app can send those broadcasts -->
+    <permission android:name="com.glassprolauncher.permission.INTERNAL" android:protectionLevel="signature" />
+    <uses-permission android:name="com.glassprolauncher.permission.INTERNAL" />
+
     <queries>
         <!-- The TV's own home screen, for the Original Home tile -->
         <intent>
@@ -51,6 +56,7 @@
     </queries>
 
     <application
+        android:name=".GlassApp"
         android:label="@string/app_name"
         android:icon="@drawable/banner"
         android:banner="@drawable/banner"
@@ -155,5 +161,15 @@
                 android:name="android.accessibilityservice"
                 android:resource="@xml/home_button_service" />
         </service>
+
+        <!-- Advanced Settings: the small web server for the phone page (QR pill). Its own process, so
+             uploads and picture work never slow the home screen, and a fault there can't take it down -->
+        <service
+            android:name=".WebService"
+            android:process=":web"
+            android:exported="false" />
+
+        <!-- Applies phone-page settings that live in the home screen's process (language, screensaver) -->
+        <receiver android:name=".ApplyReceiver" android:exported="false" />
     </application>
 </manifest>

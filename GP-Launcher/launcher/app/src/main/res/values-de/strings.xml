@@ -134,4 +134,18 @@
     <string name="update_failed_key">"Dieses Update ist mit einem anderen Schlüssel signiert und kann daher nicht über diesen Glass Pro Launcher installiert werden"</string>
     <string name="update_failed_space">"Nicht genug Speicher für das Update"</string>
     <string name="update_failed">"Das Update wurde nicht installiert"</string>
+
+    <!-- Advanced Settings: the QR pill's panel -->
+    <string name="qr_caption">"Erweiterte Einstellungen am Handy"</string>
+    <string name="qr_scan">"Mit der Handykamera scannen"</string>
+    <string name="qr_starting">"Wird gestartet…"</string>
+    <string name="qr_offline">"Verbinde den Fernseher zuerst mit WLAN oder Ethernet"</string>
+    <string name="qr_failed">"Start fehlgeschlagen. Erneut versuchen"</string>
+    <string name="qr_phone_connected">"✓  Handy verbunden"</string>
+    <string name="qr_same_wifi">"Handy und Fernseher müssen im selben WLAN sein"</string>
+    <string name="qr_disconnect">"Handy trennen"</string>
+    <string name="qr_done">"Fertig"</string>
+    <string name="notice_safe_mode">"✓  Hintergrund nach wiederholten Abstürzen zurückgesetzt"</string>
+    <string name="notice_tier_lowered">"Effekte reduziert, damit alles flüssig bleibt"</string>
+    <string name="notice_web_guessing">"Handyseite nach zu vielen falschen Schlüsseln geschlossen"</string>
 </resources>

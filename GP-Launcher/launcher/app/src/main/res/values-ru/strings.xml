@@ -134,4 +134,18 @@
     <string name="update_failed_key">"Это обновление подписано другим ключом, поэтому его нельзя установить поверх этого Glass Pro Launcher"</string>
     <string name="update_failed_space">"Недостаточно места для обновления"</string>
     <string name="update_failed">"Обновление не установлено"</string>
+
+    <!-- Advanced Settings: the QR pill's panel -->
+    <string name="qr_caption">"Расширенные настройки на телефоне"</string>
+    <string name="qr_scan">"Отсканируйте камерой телефона"</string>
+    <string name="qr_starting">"Запуск…"</string>
+    <string name="qr_offline">"Сначала подключите телевизор к Wi-Fi или Ethernet"</string>
+    <string name="qr_failed">"Не удалось запустить. Повторите попытку"</string>
+    <string name="qr_phone_connected">"✓  Телефон подключён"</string>
+    <string name="qr_same_wifi">"Телефон и телевизор должны быть в одной сети Wi-Fi"</string>
+    <string name="qr_disconnect">"Отключить телефон"</string>
+    <string name="qr_done">"Готово"</string>
+    <string name="notice_safe_mode">"✓  Фон восстановлен после повторных сбоев"</string>
+    <string name="notice_tier_lowered">"Эффекты снижены для плавной работы"</string>
+    <string name="notice_web_guessing">"Страница телефона закрыта после множества неверных ключей"</string>
 </resources>
