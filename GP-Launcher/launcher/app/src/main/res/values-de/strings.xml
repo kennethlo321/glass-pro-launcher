@@ -88,10 +88,10 @@
     <string name="page_next">"Nächste Seite  ›"</string>
     <!-- ADB Shell -->
     <string name="menu_adb">"ADB-Shell  %1$s  ›"</string>
-    <string name="menu_adb_detail">"Befehle auf diesem Fernseher, ohne Computer"</string>
+    <string name="menu_adb_detail">"Führt Befehle ohne Computer aus"</string>
     <string name="adb_caption">"ADB-Shell"</string>
     <string name="adb_setup_again">"Berechtigungen erneut einrichten"</string>
-    <string name="adb_setup_again_detail">"Home-Taste, Wiedergabe, WLAN-Name, Bilder"</string>
+    <string name="adb_setup_again_detail">"Erteilt alle Berechtigungen, die Glass Pro Launcher braucht"</string>
     <string name="adb_run_command">"Befehl ausführen"</string>
     <string name="adb_command_title">"Befehl ausführen"</string>
     <string name="adb_command_hint">"z. B. pm list packages"</string>

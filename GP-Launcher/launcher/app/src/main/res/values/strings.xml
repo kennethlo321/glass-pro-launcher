@@ -79,13 +79,13 @@
     <string name="menu_language">"Language  ›"</string>
     <string name="screensaver_caption">"Screensaver"</string>
     <string name="screensaver_off">"Off"</string>
-    <string name="screensaver_idle">"Koi pond after %d min idle"</string>
-    <string name="screensaver_after">"After %d min"</string>
+    <string name="screensaver_idle">"Koi pond after %d minutes idle"</string>
+    <string name="screensaver_after">"After %d minutes"</string>
     <string name="screensaver_preview">"▶  Preview now"</string>
     <string name="notice_screensaver_off">"✓  Screensaver off"</string>
-    <string name="notice_screensaver_on">"✓  Koi pond after %d min idle"</string>
+    <string name="notice_screensaver_on">"✓  Koi pond after %d minutes idle"</string>
     <string name="hidden_none">"None hidden"</string>
-    <string name="hidden_some">"Show the apps you've hidden"</string>
+    <string name="hidden_some">"Shows the apps you've hidden"</string>
     <string name="hidden_caption">"Hidden Apps · OK shows it again"</string>
     <string name="hidden_empty">"Nothing hidden  ·  OK to go back"</string>
     <string name="language_caption">"Language"</string>
@@ -93,10 +93,10 @@
     <string name="page_next">"Next page  ›"</string>
     <!-- ADB Shell -->
     <string name="menu_adb">"ADB Shell  %1$s  ›"</string>
-    <string name="menu_adb_detail">"Commands on this TV, no computer"</string>
+    <string name="menu_adb_detail">"Runs commands without a computer"</string>
     <string name="adb_caption">"ADB Shell"</string>
     <string name="adb_setup_again">"Set up permissions again"</string>
-    <string name="adb_setup_again_detail">"Home button, Now Playing, Wi-Fi name, pictures"</string>
+    <string name="adb_setup_again_detail">"Grants all the permissions Glass Pro Launcher needs"</string>
     <string name="adb_run_command">"Run a command"</string>
     <string name="adb_command_title">"Run a command"</string>
     <string name="adb_command_hint">"e.g. pm list packages"</string>

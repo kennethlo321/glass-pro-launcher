@@ -67,11 +67,11 @@
     <string name="menu_language">"Langue  ›"</string>
     <string name="screensaver_caption">"Économiseur d'écran"</string>
     <string name="screensaver_off">"Désactivé"</string>
-    <string name="screensaver_idle">"Étang aux koïs après %d min d'inactivité"</string>
-    <string name="screensaver_after">"Après %d min"</string>
+    <string name="screensaver_idle">"Étang aux koïs après %d minutes d'inactivité"</string>
+    <string name="screensaver_after">"Après %d minutes"</string>
     <string name="screensaver_preview">"▶  Aperçu"</string>
     <string name="notice_screensaver_off">"✓  Économiseur d'écran désactivé"</string>
-    <string name="notice_screensaver_on">"✓  Étang aux koïs après %d min d'inactivité"</string>
+    <string name="notice_screensaver_on">"✓  Étang aux koïs après %d minutes d'inactivité"</string>
     <string name="hidden_none">"Aucune app masquée"</string>
     <string name="hidden_some">"Afficher les apps que vous avez masquées"</string>
     <string name="hidden_caption">"Apps masquées · OK pour la réafficher"</string>
@@ -80,10 +80,10 @@
     <string name="page_previous">"‹  Page précédente"</string>
     <string name="page_next">"Page suivante  ›"</string>
     <string name="menu_adb">"ADB Shell  %1$s  ›"</string>
-    <string name="menu_adb_detail">"Des commandes sur ce téléviseur, sans ordinateur"</string>
+    <string name="menu_adb_detail">"Exécute des commandes sans ordinateur"</string>
     <string name="adb_caption">"ADB Shell"</string>
     <string name="adb_setup_again">"Refaire les autorisations"</string>
-    <string name="adb_setup_again_detail">"Bouton Home, lecture en cours, nom du Wi-Fi, images"</string>
+    <string name="adb_setup_again_detail">"Accorde toutes les autorisations nécessaires à Glass Pro Launcher"</string>
     <string name="adb_run_command">"Lancer une commande"</string>
     <string name="adb_command_title">"Lancer une commande"</string>
     <string name="adb_command_hint">"p. ex. pm list packages"</string>

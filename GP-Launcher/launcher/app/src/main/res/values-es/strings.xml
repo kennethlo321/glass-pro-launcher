@@ -74,11 +74,11 @@
     <string name="menu_language">"Idioma  ›"</string>
     <string name="screensaver_caption">"Salvapantallas"</string>
     <string name="screensaver_off">"Desactivado"</string>
-    <string name="screensaver_idle">"Estanque koi tras %d min de inactividad"</string>
-    <string name="screensaver_after">"Tras %d min"</string>
+    <string name="screensaver_idle">"Estanque koi tras %d minutos de inactividad"</string>
+    <string name="screensaver_after">"Tras %d minutos"</string>
     <string name="screensaver_preview">"▶  Ver ahora"</string>
     <string name="notice_screensaver_off">"✓  Salvapantallas desactivado"</string>
-    <string name="notice_screensaver_on">"✓  Estanque koi tras %d min de inactividad"</string>
+    <string name="notice_screensaver_on">"✓  Estanque koi tras %d minutos de inactividad"</string>
     <string name="hidden_none">"Ninguna oculta"</string>
     <string name="hidden_some">"Muestra las apps que has ocultado"</string>
     <string name="hidden_caption">"Apps ocultas · OK la vuelve a mostrar"</string>
@@ -88,10 +88,10 @@
     <string name="page_next">"Página siguiente  ›"</string>
     <!-- ADB Shell -->
     <string name="menu_adb">"ADB Shell  %1$s  ›"</string>
-    <string name="menu_adb_detail">"Comandos en esta TV, sin ordenador"</string>
+    <string name="menu_adb_detail">"Ejecuta comandos sin ordenador"</string>
     <string name="adb_caption">"ADB Shell"</string>
     <string name="adb_setup_again">"Configurar permisos de nuevo"</string>
-    <string name="adb_setup_again_detail">"Botón Inicio, Reproduciendo, nombre del Wi-Fi, imágenes"</string>
+    <string name="adb_setup_again_detail">"Concede todos los permisos que necesita Glass Pro Launcher"</string>
     <string name="adb_run_command">"Ejecutar un comando"</string>
     <string name="adb_command_title">"Ejecutar un comando"</string>
     <string name="adb_command_hint">"p. ej. pm list packages"</string>

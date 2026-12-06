@@ -74,11 +74,11 @@
     <string name="menu_language">"Lingua  ›"</string>
     <string name="screensaver_caption">"Salvaschermo"</string>
     <string name="screensaver_off">"Disattivato"</string>
-    <string name="screensaver_idle">"Stagno delle carpe dopo %d min di inattività"</string>
-    <string name="screensaver_after">"Dopo %d min"</string>
+    <string name="screensaver_idle">"Stagno delle carpe dopo %d minuti di inattività"</string>
+    <string name="screensaver_after">"Dopo %d minuti"</string>
     <string name="screensaver_preview">"▶  Guarda ora"</string>
     <string name="notice_screensaver_off">"✓  Salvaschermo disattivato"</string>
-    <string name="notice_screensaver_on">"✓  Stagno delle carpe dopo %d min di inattività"</string>
+    <string name="notice_screensaver_on">"✓  Stagno delle carpe dopo %d minuti di inattività"</string>
     <string name="hidden_none">"Nessuna nascosta"</string>
     <string name="hidden_some">"Mostra le app che hai nascosto"</string>
     <string name="hidden_caption">"App nascoste · OK la mostra di nuovo"</string>
@@ -88,10 +88,10 @@
     <string name="page_next">"Pagina successiva  ›"</string>
     <!-- ADB Shell -->
     <string name="menu_adb">"ADB Shell  %1$s  ›"</string>
-    <string name="menu_adb_detail">"Comandi su questa TV, senza computer"</string>
+    <string name="menu_adb_detail">"Esegue comandi senza computer"</string>
     <string name="adb_caption">"ADB Shell"</string>
     <string name="adb_setup_again">"Configura di nuovo i permessi"</string>
-    <string name="adb_setup_again_detail">"Tasto Home, In riproduzione, nome Wi-Fi, immagini"</string>
+    <string name="adb_setup_again_detail">"Concede tutti i permessi necessari a Glass Pro Launcher"</string>
     <string name="adb_run_command">"Esegui un comando"</string>
     <string name="adb_command_title">"Esegui un comando"</string>
     <string name="adb_command_hint">"es. pm list packages"</string>

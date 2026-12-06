@@ -80,10 +80,10 @@
     <string name="page_previous">"‹  前のページ"</string>
     <string name="page_next">"次のページ  ›"</string>
     <string name="menu_adb">"ADB Shell  %1$s  ›"</string>
-    <string name="menu_adb_detail">"パソコンなしでこのテレビでコマンドを実行"</string>
+    <string name="menu_adb_detail">"パソコンなしでコマンドを実行"</string>
     <string name="adb_caption">"ADB Shell"</string>
     <string name="adb_setup_again">"権限をもう一度設定"</string>
-    <string name="adb_setup_again_detail">"Home ボタン、再生中、Wi-Fi 名、画像"</string>
+    <string name="adb_setup_again_detail">"Glass Pro Launcher に必要な権限をすべて付与"</string>
     <string name="adb_run_command">"コマンドを実行"</string>
     <string name="adb_command_title">"コマンドを実行"</string>
     <string name="adb_command_hint">"例：pm list packages"</string>

@@ -88,10 +88,10 @@
     <string name="page_next">"Следующая страница  ›"</string>
     <!-- ADB Shell -->
     <string name="menu_adb">"ADB Shell  %1$s  ›"</string>
-    <string name="menu_adb_detail">"Команды на этом ТВ, без компьютера"</string>
+    <string name="menu_adb_detail">"Выполняет команды без компьютера"</string>
     <string name="adb_caption">"ADB Shell"</string>
     <string name="adb_setup_again">"Настроить разрешения заново"</string>
-    <string name="adb_setup_again_detail">"Кнопка Домой, Сейчас играет, имя Wi-Fi, картинки"</string>
+    <string name="adb_setup_again_detail">"Выдаёт все разрешения, нужные Glass Pro Launcher"</string>
     <string name="adb_run_command">"Выполнить команду"</string>
     <string name="adb_command_title">"Выполнить команду"</string>
     <string name="adb_command_hint">"напр. pm list packages"</string>

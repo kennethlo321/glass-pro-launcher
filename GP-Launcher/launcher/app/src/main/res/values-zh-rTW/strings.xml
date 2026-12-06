@@ -80,10 +80,10 @@
     <string name="page_previous">"‹  上一頁"</string>
     <string name="page_next">"下一頁  ›"</string>
     <string name="menu_adb">"ADB Shell  %1$s  ›"</string>
-    <string name="menu_adb_detail">"直接在電視執行指令，不用電腦"</string>
+    <string name="menu_adb_detail">"無需電腦即可執行指令"</string>
     <string name="adb_caption">"ADB Shell"</string>
     <string name="adb_setup_again">"重新設定權限"</string>
-    <string name="adb_setup_again_detail">"Home 鍵、正在播放、Wi-Fi 名稱、圖片"</string>
+    <string name="adb_setup_again_detail">"授予 Glass Pro Launcher 所需的全部權限"</string>
     <string name="adb_run_command">"執行指令"</string>
     <string name="adb_command_title">"執行指令"</string>
     <string name="adb_command_hint">"例如 pm list packages"</string>
