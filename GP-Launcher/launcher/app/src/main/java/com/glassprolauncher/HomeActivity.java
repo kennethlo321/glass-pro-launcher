@@ -1219,7 +1219,7 @@ public class HomeActivity extends Activity {
         boolean clear = look.clear();
         highlight.setShaded(clear);
         for (TextView text : new TextView[] {dockTitle, clock, date}) {
-            if (clear) text.setShadowLayer(dp(10), 0, dp(1), 0xA6000000);
+            if (clear) text.setShadowLayer(dp(6), 0, dp(1), 0x99000000); // drawn past the text's box: header and page don't clip children
             else text.setShadowLayer(0, 0, 0, 0);
         }
     }
