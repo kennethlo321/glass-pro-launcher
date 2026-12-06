@@ -549,7 +549,8 @@
       el('h2', { text: t('quality_title') }),
       el('div', { class: 'choices' },
         choice(s.quality === 'native' || !s.qualityChoice, t('quality_native', { res }), null, () => setSetting({ quality: 'native' }), !s.qualityChoice),
-        choice(s.quality === 'saver' && s.qualityChoice, t('quality_saver'), null, () => setSetting({ quality: 'saver' }), !s.qualityChoice)),
+        // Power saving only exists where the system draws at 1440p or more; elsewhere it would be the same as native
+        s.qualityChoice ? choice(s.quality === 'saver', t('quality_saver'), null, () => setSetting({ quality: 'saver' })) : null),
       el('p', { class: 'note', text: s.qualityChoice ? t('quality_warn')
         : d.panelHeight > d.uiHeight ? t('quality_upscaled', { panel: resName(d.panelHeight, d.panelHeight), ui: res })
         : t('quality_unavailable', { res }) })));

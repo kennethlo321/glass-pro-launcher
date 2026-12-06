@@ -55,6 +55,7 @@ What changed in each version. From 1.3.0 this is a personal fork: versions are b
 - The crop window for backgrounds no longer shows the word "null" under its hint.
 - The phone page no longer calls a 4K TV "1080p": it shows the screen (4K) and the size Android draws apps at
   (1080p on Fire TV), and explains why there is no higher effect resolution to pick.
+  The "1080p power saving" choice now only shows on TVs that draw at 1440p or more, where it does something.
 - Picking a photo or video on the phone could drop the connection: on a busy TV the low-memory killer stopped the
   page's server. It now runs as a foreground service while open, and a 4K video's first frame is decoded straight
   at the size kept instead of full size.
