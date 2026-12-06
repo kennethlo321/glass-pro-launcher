@@ -31,9 +31,9 @@ What changed in each version. From 1.3.0 this is a personal fork: versions are b
 - **Show more of your background.** Two dock options on the phone page, both off unless you turn them on:
   - **Compact dock**: three-quarter size and a little lower, still clear of the TV's edge.
     Down in the app grid it grows back to full size, so it lines up with the grid tiles.
-  - **Fade away when idle**: after 10 seconds without a button press the dock, its app name and the glow fade out. The
-    clock and top bar stay. It fades from the top bar too, and waits for an open menu to close. The next press only
-    brings the dock back, so nothing opens or moves by surprise.
+  - **Fade away when idle**: after 10 seconds without a button press the dock, its app name, the glow and the
+    top-bar buttons fade out; only the clock and date stay. It fades from the top bar too, and waits for an open menu
+    to close. The next press only brings everything back, so nothing opens or moves by surprise.
 - **Safe mode.** Two crashes within a minute (or three within two minutes) set the background aside and return to the
   plain look, with a notice, so a bad setting can't lock you out of your TV.
 

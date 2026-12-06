@@ -1316,11 +1316,11 @@ public class HomeActivity extends Activity {
         if (hideDockWhenIdle && !stopped) main.postDelayed(dockIdle, DOCK_IDLE_MS);
     }
 
-    /** The dock, its name, glow and focus frame fade out; the clock and top bar stay. */
+    /** The dock, its name, glow, focus frame and the top-bar buttons fade out; only the clock and date stay. */
     private void hideDock() {
         dockAway = true;
         hidePeek(); // a Wi-Fi / Bluetooth status peek goes with the focus frame
-        for (View v : new View[] {band, dockRow, dockTitle, highlight, glow}) {
+        for (View v : new View[] {band, dockRow, dockTitle, highlight, glow, pillRow}) {
             v.animate().cancel();
             v.animate().alpha(0f).setDuration(700).setInterpolator(ease).start();
         }
@@ -1328,7 +1328,7 @@ public class HomeActivity extends Activity {
 
     private void showDock(boolean animate) {
         dockAway = false;
-        for (View v : new View[] {band, dockRow, highlight}) {
+        for (View v : new View[] {band, dockRow, highlight, pillRow}) {
             v.animate().cancel();
             if (animate) v.animate().alpha(1f).setDuration(250).setInterpolator(ease).start();
             else v.setAlpha(1f);
