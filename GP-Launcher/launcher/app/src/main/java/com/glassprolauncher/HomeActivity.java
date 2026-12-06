@@ -270,7 +270,7 @@ public class HomeActivity extends Activity {
 
         look = new Look(this, root, wallpaper, findViewById(R.id.videoHolder), findViewById(R.id.videoDim), glow);
         look.addFrostPanel(band, 30, 0x73141417, 0x1FFFFFFF, 1, 0x1F000000);
-        look.addFrostPanel(inputsMenu, 20, 0x991C1C21, 0x33FFFFFF, 1, 0); // menus stay solid to read
+        look.addFrostPanel(inputsMenu, 20, 0x991C1C21, 0x33FFFFFF, 1, 0x59000000); // clear: a light tint, text gets a shadow
         for (View pill : pills) look.addFrostPanel(pill, 20, 0x26FFFFFF, 0x1FFFFFFF, 1, 0x33000000);
         IntentFilter web = new IntentFilter(WebService.ACTION_STATE);
         web.addAction(WebService.ACTION_CHANGED);
@@ -980,6 +980,7 @@ public class HomeActivity extends Activity {
             }
             TextView row = (TextView) inflater.inflate(R.layout.item_input, inputsMenu, false);
             row.setTypeface(Fonts.outfit(this, item.action == null ? 300 : 400));
+            if (look.clear()) row.setShadowLayer(dp(4), 0, dp(1), 0xB3000000); // see-through menu: keep the words readable
             if (item.caption) {
                 row.setTypeface(Fonts.outfit(this, 500));
                 row.setTextSize(17);
@@ -1431,10 +1432,20 @@ public class HomeActivity extends Activity {
         if (style == HINT_CAPTION) {
             moveHint.setBackground(null);
             moveHint.setPadding((int) dp(4), (int) dp(4), (int) dp(4), (int) dp(4));
+        } else if (look.clear()) {
+            // Clear glass: the same see-through look as the menus
+            GradientDrawable bar = new GradientDrawable();
+            bar.setCornerRadius(dp(20));
+            bar.setColor(0x59000000);
+            bar.setStroke(Math.max(1, Math.round(dp(1))), 0x40FFFFFF);
+            moveHint.setBackground(bar);
+            moveHint.setPadding((int) dp(24), (int) dp(12), (int) dp(24), (int) dp(12));
         } else {
             moveHint.setBackgroundResource(R.drawable.menu_bg);
             moveHint.setPadding((int) dp(24), (int) dp(12), (int) dp(24), (int) dp(12));
         }
+        if (look.clear()) moveHint.setShadowLayer(dp(4), 0, dp(1), 0xB3000000);
+        else moveHint.setShadowLayer(0, 0, 0, 0);
         float shown = style == HINT_CAPTION ? 0.95f : 1f;
         // When the page is scrolled up (grid, or moving a tile) the bottom of the screen is empty, so
         // the bar sits there. On the home view the dock fills the bottom, so the bar hangs under the

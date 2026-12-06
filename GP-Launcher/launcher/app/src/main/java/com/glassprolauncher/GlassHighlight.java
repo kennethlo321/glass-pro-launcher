@@ -20,7 +20,7 @@ public class GlassHighlight extends View {
     private final SpringValue x, y, w, h, radius;
     private final Paint fill = new Paint(Paint.ANTI_ALIAS_FLAG);
     private final Paint rim = new Paint(Paint.ANTI_ALIAS_FLAG);
-    /** Clear glass: a dark ring just outside the rim, so the frame shows on a bright background too. */
+    /** Clear glass: a dark hairline along the rim's outer edge, so the frame shows on a bright background too. */
     private final Paint shade = new Paint(Paint.ANTI_ALIAS_FLAG);
     private final RectF shadeRect = new RectF();
     private boolean shaded;
@@ -47,8 +47,8 @@ public class GlassHighlight extends View {
         rim.setStrokeWidth(getResources().getDisplayMetrics().density * 3f);
         rim.setColor(RIM);
         shade.setStyle(Paint.Style.STROKE);
-        shade.setStrokeWidth(getResources().getDisplayMetrics().density * 3f);
-        shade.setColor(0x73000000);
+        shade.setStrokeWidth(getResources().getDisplayMetrics().density);
+        shade.setColor(0x59000000);
         setWillNotDraw(false);
     }
 
@@ -86,7 +86,8 @@ public class GlassHighlight extends View {
         sheen.setLocalMatrix(shaderMatrix);
         float r = radius.value();
         if (shaded) {
-            float o = shade.getStrokeWidth(); // the rim (3dp, centred on the edge) reaches 1.5dp out; this ring sits just past it
+            // A hairline hugging the rim's outer edge (the rim is 3dp, centred on the edge), so it reads as the rim's own edge
+            float o = rim.getStrokeWidth() / 2f + shade.getStrokeWidth() / 2f;
             shadeRect.set(rect.left - o, rect.top - o, rect.right + o, rect.bottom + o);
             canvas.drawRoundRect(shadeRect, r + o, r + o, shade);
         }

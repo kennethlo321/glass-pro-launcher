@@ -26,8 +26,8 @@ What changed in each version. From 1.3.0 this is a personal fork: versions are b
 - **Frosted glass.** Panels can show a blurred copy of the background behind them; on High-tier TVs the frost follows a
   video background as it plays.
 - **Clear glass.** A third glass style: barely-there panels with a thin edge, so the background shows through. The app
-  name, clock and focus frame get a soft shadow so they stay readable on a bright picture. It needs no blur, so it is
-  light enough for any TV.
+  name, clock, menus and focus frame get a soft shadow so they stay readable on a bright picture; menus and notices turn
+  see-through too. It needs no blur, so it is light enough for any TV.
 - **Show more of your background.** Two dock options on the phone page, both off unless you turn them on:
   - **Compact dock**: three-quarter size and a little lower, still clear of the TV's edge.
     Down in the app grid it grows back to full size, so it lines up with the grid tiles.
