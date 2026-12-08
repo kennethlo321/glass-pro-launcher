@@ -4,7 +4,7 @@
 
 # Glass Pro Launcher
 
-### The Apple TV feel, on your Fire TV.
+### The Apple TV feel, on your Android TV / Fire TV.
 
 A calm, minimal home screen in the style of Apple TV, for Fire TV and Android TV.
 No ads, no clutter, no computer needed.
