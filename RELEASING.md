@@ -46,7 +46,8 @@ adb -s 192.168.1.50:5555 install -r GP-Launcher\launcher\app\build\outputs\apk\d
 
 1. Bump the version in `GP-Launcher/launcher/app/build.gradle`: `versionCode` up by 1, `versionName` following
    [semantic versioning](https://semver.org) (`1.4.0` for new features, `1.3.1` for fixes).
-2. Add a `## <version without a last ".0"> · <YYYY-MM-DD>` section at the top of [CHANGELOG.md](CHANGELOG.md).
+2. Add a `## <version without a last ".0"> · <YYYY-MM-DD>` section at the top of [CHANGELOG.md](CHANGELOG.md). The build takes
+   that section into the APK for the TV's What's new, and stops if it isn't there.
 3. Build, install, and commit.
 
 ## Notes

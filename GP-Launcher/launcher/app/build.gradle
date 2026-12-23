@@ -57,8 +57,8 @@ android {
         targetCompatibility JavaVersion.VERSION_17
     }
 
-    // Glass Pro Launcher's CHANGELOG.md goes into the APK: the TV shows the new version's section once after
-    // an update (What's new). Copied at build time, so the changelog is written in one place only.
+    // This version's section of CHANGELOG.md goes into the APK: the TV shows it once after an update (What's new).
+    // Taken out at build time, so the changelog is written in one place only.
     sourceSets { main { assets.srcDir layout.buildDirectory.dir("generated/changelog") } }
 
     lint { abortOnError false; checkReleaseBuilds false }
@@ -67,11 +67,31 @@ android {
     testOptions { unitTests.returnDefaultValues = true }
 }
 
-def copyChangelog = tasks.register("copyChangelog", Copy) {
-    from rootProject.file("../../CHANGELOG.md")
-    into layout.buildDirectory.dir("generated/changelog")
+// Only the section ReleaseNotes.section() looks for (5.1.0 is listed as 5.1); no section, no build: an APK
+// without it would update the TV and never say what's new.
+def packChangelog = tasks.register("packChangelog") {
+    def changelog = rootProject.file("../../CHANGELOG.md")
+    def packed = layout.buildDirectory.file("generated/changelog/CHANGELOG.md")
+    def version = android.defaultConfig.versionName
+    inputs.file(changelog)
+    inputs.property("version", version)
+    outputs.file(packed)
+    doLast {
+        def listed = [version, version.replaceFirst(/^(\d+\.\d+)\.0$/, '$1')]
+        def section = []
+        for (line in changelog.readLines("UTF-8")) {
+            if (line.startsWith("## ")) {
+                if (section) break
+                if (line.substring(3).trim().split(/\s+/)[0] in listed) section << line
+            } else if (section) section << line
+        }
+        if (!section.drop(1).any { it.trim() }) {
+            throw new GradleException("CHANGELOG.md has nothing under \"## ${listed[1]}\": write it before building ${version}.")
+        }
+        packed.get().asFile.setText(section.join("\n").trim() + "\n", "UTF-8")
+    }
 }
-preBuild.dependsOn copyChangelog
+preBuild.dependsOn packChangelog
 
 dependencies {
     implementation 'androidx.recyclerview:recyclerview:1.3.2'
