@@ -66,7 +66,7 @@ https://github.com/user-attachments/assets/b48f2536-5b4a-4bda-ad3d-6344dcc808ce
       <h3>🎨 隨你喜歡</h3>
       在任何應用程式按 Menu，就可以<b>移動</b>、<b>隱藏</b>、<b>改名</b>或換上自己的<b>圖示</b>。偶爾才用的應用程式可放進 🔗 按鈕後面的<b>捷徑</b>。
     </td>
-    <td valign="top"><img src="docs/app-menu-4.6.jpg" alt="應用程式選單：應用程式資訊、移動、隱藏、更多"></td>
+    <td valign="top"><img src="docs/app-menu-5.1.jpg" alt="緊貼應用程式的選單：應用程式資訊、移動、隱藏、重新命名，往下還有更多"></td>
   </tr>
   <tr>
     <td valign="top">
@@ -84,7 +84,7 @@ https://github.com/user-attachments/assets/b48f2536-5b4a-4bda-ad3d-6344dcc808ce
   <tr>
     <td valign="top">
       <h3>💻 不需要電腦</h3>
-      正式支援 <b>Android 7 至最新版本（不限 Fire TV、Google TV、Android TV）</b>：同時支援直接連線（port 5555）及 Android 11+ 無線偵錯 6 位配對碼，設定權限與執行 ADB 指令都不需要電腦。<b>設定 › ADB Shell</b> 亮綠燈 🟢 即完成。
+      正式支援 <b>Android 7 至最新版本（不限 Fire TV、Google TV、Android TV）</b>：同時支援直接連線（port 5555）及 Android 11+ 無線偵錯 6 位配對碼，設定權限與執行 ADB 指令都不需要電腦。<b>設定 › ADB Shell</b> 亮綠燈 🟢 即完成。在 Android 13 以上，更新可能令主頁鍵失效：以配對碼設定的電視會自動修復，或提示你立即修復。
       <br><br>
       <sub>直接連線只在設定期間暫時開啟本機 VPN，資料不會離開電視；無線偵錯配對後直接經加密 TLS 執行，無需 VPN。如果失敗，也可以<a href="README.md#get-it">用電腦設定權限</a>。</sub>
     </td>
@@ -106,28 +106,30 @@ https://github.com/user-attachments/assets/b48f2536-5b4a-4bda-ad3d-6344dcc808ce
   </tr>
 </table>
 
-**另外：** 🎵 頂列顯示正在播放（太長的歌名會捲動一次顯示全部；主畫面上遙控器的倒轉 / 快轉可切上一首 / 下一首） · 📶 一眼看到 Wi-Fi、乙太網路和藍牙狀態 · 🏠 Home 鍵永遠回到 Glass Pro Launcher 的 Dock 第一個應用程式，Fire OS 6 也可以 · 🆕 每次更新後顯示新功能 · ⬆️ 從 GitHub 自動更新 · 🛡️ 設定出問題時自動改用安全外觀 · 🪶 約 927 KB，開源，沒有追蹤，沒有廣告
+**另外：** 🎵 頂列顯示正在播放（太長的歌名會捲動一次顯示全部；主畫面上遙控器的倒轉 / 快轉可切上一首 / 下一首） · 📶 一眼看到 Wi-Fi、乙太網路和藍牙狀態 · 🏠 主頁鍵永遠回到 Glass Pro Launcher 的 Dock 第一個應用程式，Fire OS 6 也可以 · 🆕 每次更新後顯示新功能 · ⬆️ 從 GitHub 自動更新 · 🛡️ 設定出問題時自動改用安全外觀 · 🪶 約 953 KB，開源，沒有追蹤，沒有廣告
 
 ## 🔐 首次啟動：Glass Pro Launcher 需要的權限
 
 感謝你支持 Glass Pro Launcher！
 
-**接下來會出現兩個提示**
+**兩種設定方式**（首次啟動的視窗會逐步說明）
 
-1. **連線要求（VPN）：** 僅使用一次，用來連接電視本身的 ADB，不經過任何伺服器，設定完成後自動關閉。
-2. **「允許 USB 偵錯嗎？」：** 請勾選「一律允許」，再按「確定」。
+- **直接連線**（Fire TV，或已開放 port 5555 的 Android TV）：開啟 **ADB 偵錯**，選「直接連線」，接著會出現兩個提示：
+  1. **連線要求（VPN）：** 僅使用一次，用來連接電視本身的 ADB，不經過任何伺服器，設定完成後自動關閉。
+  2. **「允許 USB 偵錯嗎？」：** 請勾選「一律允許」，再按「確定」。
+- **配對碼連線**（Google TV，或支援配對碼的 Android TV）：開啟**無線偵錯**，選「配對碼連線」，用手機掃描 QR Code，再輸入 6 位數字。不會出現 VPN 要求。
 
 **將會開啟的權限**（全程在電視上完成，不需要電腦）
 
-- `WRITE_SECURE_SETTINGS`：讓 Home 鍵服務保持開啟
+- `WRITE_SECURE_SETTINGS`：讓主頁鍵服務保持開啟
 - `ACCESS_FINE_LOCATION`：讀取 Wi-Fi 名稱（不會讀取你的位置）
 - `READ_EXTERNAL_STORAGE`：「更換圖示」時選擇照片
 - `REQUEST_INSTALL_PACKAGES`：在應用程式內直接安裝更新
 - 通知存取：「播放中」顯示歌曲資訊並控制播放
-- 無障礙服務：按 Home 鍵回到 Glass Pro Launcher，並偵測閒置時間以顯示錦鯉池
+- 無障礙服務：按主頁鍵回到 Glass Pro Launcher，並偵測閒置時間以顯示錦鯉池
 - `BLUETOOTH_CONNECT`（Android 12 以上）：藍牙按鈕顯示開關狀態
-- `ACCESS_RESTRICTED_SETTINGS`（Android 13 以上）：讓側載安裝的 Home 鍵服務保持開啟（Google TV 通常隱藏了手動「允許受限制的設定」選項）
-- `GET_USAGE_STATS`、`SYSTEM_ALERT_WINDOW`、`DUMP`（僅 Fire OS 6）：Fire OS 6 不支援 Home 鍵服務，改用這些權限代替，並偵測閒置時間以顯示錦鯉池
+- `ACCESS_RESTRICTED_SETTINGS`（Android 13 以上）：讓側載安裝的主頁鍵服務保持開啟（Google TV 通常隱藏了手動「允許受限制的設定」選項）
+- `GET_USAGE_STATS`、`SYSTEM_ALERT_WINDOW`、`DUMP`（僅 Fire OS 6）：Fire OS 6 不支援主頁鍵服務，改用這些權限代替，並偵測閒置時間以顯示錦鯉池
 
 **ADB Shell 綠燈**
 
@@ -137,13 +139,14 @@ https://github.com/user-attachments/assets/b48f2536-5b4a-4bda-ad3d-6344dcc808ce
 
 1. **在電視上：** 設定 › My Fire TV › About，連按名稱 7 次。在 Developer Options 開啟 **ADB debugging** 和
    Downloader 的 **Install unknown apps**。
+   Google TV / Android TV：設定 › 系統 › 關於，在 **Android TV 作業系統版本**上連按確定 7 下。
 2. **安裝 APK：** 從 Appstore 下載 **Downloader**，輸入代碼 **7175518**，或以下網址：
 
    ```
    https://github.com/kennethlo321/glass-pro-launcher/releases/latest/download/GlassProLauncher.apk
    ```
 
-3. **開啟 Glass Pro Launcher**，接受 VPN 請求，勾選**一律允許**。完成，按 Home 鍵即可。
+3. **開啟 Glass Pro Launcher**，依照上面的說明選**直接連線**或**配對碼連線**。完成，按主頁鍵即可。
 
 之後的新版本可在電視上的**設定 › 更新**安裝。自行編譯或用電腦設定權限，請看[英文版說明](README.md#get-it)。
 

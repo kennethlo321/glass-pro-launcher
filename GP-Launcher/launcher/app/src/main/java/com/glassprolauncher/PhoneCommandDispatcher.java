@@ -86,25 +86,39 @@ final class PhoneCommandDispatcher {
                 break;
             }
             case "adbSetup":
-                host.adb().setUp();
+                host.adb().setUp(answer(intent, WebApi.ADB_SETUP_RESULT));
                 break;
             case "adbPair":
-                host.adb().pairAndSetUp(intent.getStringExtra("code"), intent.getIntExtra("port", -1));
+                host.adb().pairAndSetUp(intent.getStringExtra("code"), intent.getIntExtra("port", -1), answer(intent, WebApi.ADB_PAIR_RESULT));
                 break;
             case "adbRun": {
                 String id = intent.getStringExtra("id"), cmd = intent.getStringExtra("cmd");
                 if (id == null || cmd == null) break;
                 File out = new File(context.getFilesDir(), WebApi.ADB_RESULT);
-                host.adb().runForPhone(cmd, output -> io.execute(() -> {
-                    try {
-                        Store.writeText(out, new JSONObject().put("id", id).put("output", output).toString());
-                    } catch (Exception ignored) {
-                    }
-                }));
+                host.adb().runForPhone(cmd, output -> writeResult(out, () -> new JSONObject().put("id", id).put("output", output)));
                 break;
             }
             default:
                 break;
         }
+    }
+
+    /** Tells the phone page that asked how setup or pairing ended. */
+    private AdbShell.SetupDone answer(Intent intent, String file) {
+        String id = intent.getStringExtra("id");
+        File out = new File(context.getFilesDir(), file);
+        return (ok, message) -> {
+            if (id != null) writeResult(out, () -> new JSONObject().put("id", id).put("worked", ok).put("message", message));
+        };
+    }
+
+    /** Leaves an answer for the phone page. Not on io: it shuts down with the activity, and an answer may come after that. */
+    private static void writeResult(File out, java.util.concurrent.Callable<JSONObject> answer) {
+        new Thread(() -> {
+            try {
+                Store.writeText(out, answer.call().toString());
+            } catch (Exception ignored) {
+            }
+        }, "glass-adb-result").start();
     }
 }

@@ -43,6 +43,7 @@ final class FrostDrawable extends Drawable {
     private final float radius;
     private final int tint, stroke;
     private final float strokeWidth;
+    private final float density;
     private final Paint bitmapPaint = new Paint(Paint.FILTER_BITMAP_FLAG | Paint.ANTI_ALIAS_FLAG);
     private final Paint fill = new Paint(Paint.ANTI_ALIAS_FLAG);
     private final Paint dim = new Paint(Paint.ANTI_ALIAS_FLAG);
@@ -62,6 +63,7 @@ final class FrostDrawable extends Drawable {
         this.tint = tint;
         this.stroke = stroke;
         this.strokeWidth = strokeWidth;
+        this.density = owner.getResources().getDisplayMetrics().density;
         edge.setStyle(Paint.Style.STROKE);
         edge.setStrokeWidth(strokeWidth);
         edge.setColor(stroke);
@@ -138,7 +140,6 @@ final class FrostDrawable extends Drawable {
      * the blur has no hard edges to split, so they couldn't be seen.
      */
     private void refract(Canvas canvas, GpuBlur gpu, Bitmap blur) {
-        float density = owner.getResources().getDisplayMetrics().density;
         rings.build(box, radius, EdgeRings.band(box, 15 * density));
         for (int i = 0; i < rings.count; i++) {
             rings.bend(ringMatrix, matrix, box, i, 22 * density);

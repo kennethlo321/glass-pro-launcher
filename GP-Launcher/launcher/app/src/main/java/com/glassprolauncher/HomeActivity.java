@@ -124,6 +124,14 @@ public class HomeActivity extends Activity {
     private LinearLayout dockRow, inputsMenu;
     private RecyclerView grid;
     private ImageView wallpaper;
+    /** The open menu is one of a tile's (not a top-bar button's, nor the centred panel). */
+    private boolean menuOnTile;
+    /** The home screen darkened behind a tile's menu. */
+    private PageDim pageDim;
+    private final AccelerateInterpolator menuOut = new AccelerateInterpolator(1.5f);
+    /** Longer than the next of a tile's menus takes to open (Change Icon › reads the pictures first). */
+    private static final long NEXT_MENU_MS = 800;
+    private final Runnable undim = () -> { if (!this.menuOpen) pageDim.hide(menuOut); };
     private GridAdapter adapter;
 
     private final List<AppInfo> dockApps = new ArrayList<>();
@@ -174,9 +182,13 @@ public class HomeActivity extends Activity {
     private final AdbShell adbShell = new AdbShell(this, new AdbShell.Host() {
         @Override public void notice(CharSequence text) { HomeActivity.this.notice(text); }
         @Override public void reloadApps() { loadApps(); }
+        @Override public void homeButtonOff() {
+            main.removeCallbacks(showHomeOff);
+            main.postDelayed(showHomeOff, WHATS_NEW_RETRY_MS);
+        }
     });
 
-    /** A tile's Menu › More ›: Rename, Change Icon ›, Add to / Remove from Settings. */
+    /** The rest of a tile's Menu: Rename, Change Icon ›, Add to / Remove from Shortcuts. */
     private final CustomizeMenus customizeMenus = new CustomizeMenus(this, new CustomizeMenus.Host() {
         @Override public void showTileMenu(List<MenuItem> items, Runnable back, int selectRow) {
             openMenu(focusedTileView(), items);
@@ -215,9 +227,19 @@ public class HomeActivity extends Activity {
     @Override
     protected void attachBaseContext(Context base) {
         Context wrapped = fixedLayout(Lang.wrap(base));
-        // The clock's date and the A–Z order of the grid use the default locale: make it Glass's language too
-        Locale.setDefault(wrapped.getResources().getConfiguration().getLocales().get(0));
         super.attachBaseContext(wrapped);
+        useGlassLocale();
+    }
+
+    /**
+     * The clock's date and the A–Z order of the grid use the default locale: make it Glass's language too.
+     * Android puts the TV's own language back there with every configuration change (a new density, a keyboard).
+     */
+    private void useGlassLocale() {
+        Locale glass = Locale.forLanguageTag(Lang.get(this));
+        if (glass.equals(Locale.getDefault())) return;
+        Locale.setDefault(glass);
+        if (date != null) date.setFormat12Hour(date.getFormat12Hour()); // written again now, not at the next minute
     }
 
     /** The screen the home view is laid out for, in dp; every screen shows it scaled to fit. */
@@ -274,6 +296,7 @@ public class HomeActivity extends Activity {
         grid = findViewById(R.id.grid);
         inputsMenu = findViewById(R.id.inputsMenu);
         wallpaper = findViewById(R.id.wallpaper);
+        pageDim = new PageDim(this, (ViewGroup) root, page);
         pillRow = findViewById(R.id.pills);
         timePill = findViewById(R.id.timePill);
         // The pill moves by its margins (in line with the dock, the corner, a wider time), so a frame on it
@@ -378,6 +401,7 @@ public class HomeActivity extends Activity {
         web.addAction(WebService.ACTION_CHANGED);
         web.addAction(WebService.ACTION_DO);
         registerReceiver(webReceiver, web, WebService.PERMISSION, null); // only Glass Pro Launcher itself may send these
+        WebService.resume(this);
         startFrameMetrics();
         if (safeModeReverted) main.postDelayed(() -> notice(getString(R.string.notice_safe_mode)), 1200);
 
@@ -434,6 +458,8 @@ public class HomeActivity extends Activity {
             }
             root.setBackgroundColor(Color.rgb(122, 127, 134));
             main.post(this::openWelcomeFlow);
+        } else if (WelcomeFlow.takePairing(this)) {
+            main.postDelayed(this::openQrAfterWelcome, 1500);
         } else {
             main.postDelayed(adbShell::setupOnFirstRun, 1500);
         }
@@ -443,6 +469,7 @@ public class HomeActivity extends Activity {
     @Override
     protected void onStart() {
         super.onStart();
+        useGlassLocale(); // a change may have come while another app was in front
         stopped = false;
         topBarStatus.start();
         main.post(this::updatePeek);
@@ -451,10 +478,11 @@ public class HomeActivity extends Activity {
         applyDockStyle();
         if (dockAway) showDock(false); // back from an app: the dock is there to pick the next one
         // Back home (from an app, an install screen, a restart after an update): the focus frame straight onto
-        // what has the focus, once everything is laid out, wherever it was left
+        // what has the focus, once everything is laid out, wherever it was left. With a menu open too (the TV went to
+        // sleep on it), where the frame is faded out: left unplaced, it was missing once the menu closed
         highlight.jumpNext();
         main.post(() -> {
-            if (!menuOpen && !stopped && !WelcomeFlow.shouldShow(this)) moveHighlight();
+            if (!welcomeDialogOpen && !stopped && !WelcomeFlow.shouldShow(this)) moveHighlight();
         });
         restartDockIdle();
         nowPlaying.start();
@@ -779,7 +807,16 @@ public class HomeActivity extends Activity {
         // instant opaque backdrop so desktop never flashes
     }
     private void openWelcomeDialog() {
-        if (stopped) return;
+        if (stopped || welcomeDialogOpen) return; // stopped: onResume asks again
+        if (!root.isLaidOut()) { // opened again with the welcome still to finish: the middle of the screen isn't known yet
+            root.addOnLayoutChangeListener(new View.OnLayoutChangeListener() {
+                @Override public void onLayoutChange(View v, int l, int t, int r, int b, int ol, int ot, int or, int ob) {
+                    v.removeOnLayoutChangeListener(this);
+                    main.post(HomeActivity.this::openWelcomeDialog);
+                }
+            });
+            return;
+        }
         android.view.ViewGroup rg = (android.view.ViewGroup) root;
         for (int i = 0; i < rg.getChildCount(); i++) {
             android.view.View ch = rg.getChildAt(i);
@@ -789,15 +826,27 @@ public class HomeActivity extends Activity {
         items.add(MenuItem.title(WelcomeFlow.title()));
         items.add(MenuItem.paragraph(WelcomeFlow.body(this)));
         items.add(MenuItem.divider());
-        items.add(new MenuItem(WelcomeFlow.startButton(this), () -> {
-            WelcomeFlow.markDone(HomeActivity.this);
-            android.view.ViewGroup rg2 = (android.view.ViewGroup) root;
-            for (int i = 0; i < rg2.getChildCount(); i++) rg2.getChildAt(i).animate().alpha(1f).setDuration(220).start();
-            SafeMode.ready(getFilesDir());
-            main.post(this::recreate);
-        }));
+        items.add(new MenuItem(WelcomeFlow.directButton(this), () -> endWelcome(false)));
+        items.add(new MenuItem(WelcomeFlow.pairButton(this), () -> endWelcome(true)));
         openCentered(items, -1);
         welcomeDialogOpen = true;
+    }
+
+    /** pairing: straight to the phone page's QR code, which the pairing code is entered on, and no VPN request. */
+    private void endWelcome(boolean pairing) {
+        WelcomeFlow.markDone(this, pairing);
+        android.view.ViewGroup rg = (android.view.ViewGroup) root;
+        for (int i = 0; i < rg.getChildCount(); i++) rg.getChildAt(i).animate().alpha(1f).setDuration(220).start();
+        SafeMode.ready(getFilesDir());
+        main.post(this::recreate);
+    }
+
+    private void openQrAfterWelcome() {
+        if (stopped || menuOpen || moving) return;
+        zone = TOP;
+        topIdx = PILL_QR;
+        applyFocus(false);
+        openQrPanel();
     }
 
     private final Runnable showWhatsNew = new Runnable() {
@@ -826,9 +875,38 @@ public class HomeActivity extends Activity {
         }
     };
 
+    /**
+     * An update took the Home button off: says why, once, and what putting it back will show, when nothing else is on
+     * the screen (What's new comes first).
+     */
+    private final Runnable showHomeOff = new Runnable() {
+        @Override public void run() {
+            if (stopped) return; // onResume asks again
+            if (menuOpen || moving || noticeShowing || prefs.getString("whatsNewFor", null) != null) {
+                main.postDelayed(this, WHATS_NEW_RETRY_MS);
+                return;
+            }
+            if (!AdbRepair.tell(HomeActivity.this)) return;
+            List<MenuItem> items = new ArrayList<>();
+            items.add(MenuItem.title(getString(R.string.home_off_title)));
+            items.add(MenuItem.paragraph(ReleaseNotes.render(HomeActivity.this, ReleaseNotes.parse(getString(R.string.home_off_text)))));
+            items.add(MenuItem.divider());
+            int now = items.size();
+            items.add(new MenuItem(getString(R.string.home_off_now), adbShell::setUp));
+            items.add(new MenuItem(getString(R.string.home_off_later), () -> notice(getString(R.string.notice_home_off), 6000)));
+            openCentered(items, now, HOME_OFF_DP);
+            menuOkNotBefore = android.os.SystemClock.uptimeMillis() + 1000; // not by an OK meant for what was there
+        }
+    };
+
     /** The centred glass panel; selectRow is the row focus starts on. */
     private void openCentered(List<MenuItem> items, int selectRow) {
+        openCentered(items, selectRow, CENTER_PANEL_DP);
+    }
+
+    private void openCentered(List<MenuItem> items, int selectRow, int widthDp) {
         centerNext = true;
+        centerDp = widthDp;
         openMenu(pills[topIdx], items);
         menuIdx = selectRow;
         updateMenuSelection();
@@ -918,6 +996,7 @@ public class HomeActivity extends Activity {
             main.removeCallbacks(dwellUnfold);
             if (menuOpen) {
                 closeMenu();
+                pageDim.clear();
                 inputsMenu.animate().cancel();
                 inputsMenu.setAlpha(0f);
                 inputsMenu.setScaleX(1f);
@@ -1041,6 +1120,12 @@ public class HomeActivity extends Activity {
     }
 
     private void onAppsLoaded(AppLoader.Result result) {
+        if (moving) { // the saved order now would undo the move so far (an app updated meanwhile): after it's set down
+            if (appsLoading > 0) appsLoading--;
+            reloadAfterMove = true;
+            return;
+        }
+        String menuFor = menuOpen && menuOnTile ? focusSpot() : null;
         String gridPkg = restoreGridPkg;
         if (gridPkg == null && gridIdx < gridApps.size()) gridPkg = gridApps.get(gridIdx).packageName;
         restoreGridPkg = null;
@@ -1079,6 +1164,9 @@ public class HomeActivity extends Activity {
         }
         if (zone == GRID && gridApps.isEmpty()) zone = DOCK;
         if (zone == DOCK && dockApps.isEmpty()) zone = TOP;
+        // A tile's menu is open and its app has gone or sits elsewhere now: its choices act on the focused tile, so
+        // Hide would have hidden the app that took its place
+        if (menuFor != null && !menuFor.equals(focusSpot())) closeMenu();
 
         // Place the highlight only once the new tiles have real positions
         afterLayout(() -> applyFocus(false));
@@ -1108,7 +1196,10 @@ public class HomeActivity extends Activity {
      * and Fire OS updates apps in batches: wait for the burst to settle, then reload once.
      */
     private static final long PACKAGE_SETTLE_MS = 1_000L;
-    private final Runnable reloadApps = this::loadApps;
+    private final Runnable reloadApps = () -> {
+        if (moving) reloadAfterMove = true; // see onAppsLoaded
+        else loadApps();
+    };
     private final Runnable refreshUpdateDot = this::showUpdateDot;
 
     private final BroadcastReceiver packageReceiver = new BroadcastReceiver() {
@@ -1151,6 +1242,9 @@ public class HomeActivity extends Activity {
             return true; // the held key's repeats must not pick a row in the menu it just opened
         }
         if (event.getAction() != KeyEvent.ACTION_DOWN) return true;
+        // Only the arrows repeat while held: OK still down from choosing Move set the tile down again at once, and
+        // Back or Menu held ended a move and then went on to leave the grid or open a menu
+        if (event.getRepeatCount() > 0 && (key == KeyEvent.KEYCODE_BACK || key == KeyEvent.KEYCODE_MENU || (moving && isOk(key)))) return true;
         if (menuOpen) {
             menuKey(key);
             return true;
@@ -1310,13 +1404,13 @@ public class HomeActivity extends Activity {
         if (!HomeButtonService.visitOriginalHome(this)) notice(getString(R.string.notice_original_home_missing));
     }
 
-    /** Menu (☰): Settings opens its menu (on Now Playing it does nothing: OK opens the app), a tile gets App Info / Move / Hide / More ›. */
+    /** Menu (☰): Settings opens its menu (on Now Playing it does nothing: OK opens the app), a tile gets App Info / Move / Hide / Rename / Change Icon › / Add to Shortcuts. */
     private void menuKey() {
         tileMenu(false);
     }
 
-    /** selectMore: start on More › (Back from it). */
-    private void tileMenu(boolean selectMore) {
+    /** selectIcon: start on Change Icon › (Back from it). */
+    private void tileMenu(boolean selectIcon) {
         if (zone == TOP) {
             if (topIdx == PILL_SHORTCUTS) settingsMenus.openShortcuts();
             else if (topIdx == PILL_SETTINGS) settingsMenus.open();
@@ -1327,19 +1421,22 @@ public class HomeActivity extends Activity {
         if (app == null) return;
         List<MenuItem> items = new ArrayList<>();
         items.add(MenuItem.caption(app.label)); // which app this menu is for
-        if (app.packageName.equals(AppLoader.ORIGINAL_HOME)) {
-            items.add(new MenuItem(getString(R.string.original_home_info), null));
-        }
         items.add(MenuItem.divider());
         // Glass's own shortcut tiles aren't real apps, so they have no info page
         if (!AppLoader.isShortcut(app.packageName)) items.add(new MenuItem(getString(R.string.menu_app_info), this::openAppInfo));
         items.add(new MenuItem(getString(R.string.menu_move), this::startMove));
         items.add(new MenuItem(getString(R.string.menu_hide), this::hideFocused));
-        int moreRow = items.size();
-        items.add(new MenuItem(getString(R.string.menu_more), () -> customizeMenus.openMore(app)));
+        int iconRow = customizeMenus.addItems(app, items);
+        // Menu pressed while the page is still sliding from the last arrow: to where it's going at once, or the menu
+        // opened at a spot the tile then left, over the tile itself
+        if (pageSpring.isRunning() || dockAnimator != null || grid.getScrollState() != RecyclerView.SCROLL_STATE_IDLE) {
+            grid.stopScroll();
+            applyFocus(false);
+        }
+        tileWideNext = true;
         openMenu(focusedTileView(), items);
-        if (selectMore) {
-            menuIdx = moreRow;
+        if (selectIcon) {
+            menuIdx = iconRow;
             updateMenuSelection();
         }
     }
@@ -1364,6 +1461,12 @@ public class HomeActivity extends Activity {
         if (app == null) return;
         launch(new Intent(Settings.ACTION_APPLICATION_DETAILS_SETTINGS,
                 Uri.fromParts("package", app.packageName, null)));
+    }
+
+    /** Which app has the focus, and where. */
+    private String focusSpot() {
+        AppInfo app = focusedApp();
+        return zone + "/" + (zone == DOCK ? dockIdx : gridIdx) + "/" + (app != null ? app.packageName : "");
     }
 
     private AppInfo focusedApp() {
@@ -1394,6 +1497,8 @@ public class HomeActivity extends Activity {
 
     private void applyFocus(boolean animate) {
         boolean crossed = focusZoneBefore >= 0 && focusZoneBefore != zone; // top bar, dock, apps
+        if (menuOpen) pageDim.follow(focusedTileView());
+        else undim.run(); // the focus moved on before a next menu opened
         focusZoneBefore = zone;
         if (animate && crossed) highlight.pop(0.6f);
         // Compact clock: resting on the time pill opens the buttons out of it (OK, Left or Right at once)
@@ -1613,6 +1718,8 @@ public class HomeActivity extends Activity {
         menuBack = null;
         boolean center = centerNext;
         centerNext = false;
+        boolean tileWide = tileWideNext;
+        tileWideNext = false;
         boolean refresh = menuRefresh && menuOpen && inputsMenu.getVisibility() == View.VISIBLE;
         menuRefresh = false;
         qrOpen = false; // openQrPanel sets it again for its own menu
@@ -1748,7 +1855,7 @@ public class HomeActivity extends Activity {
                 if (item.paragraph) { // release notes: as many lines as fit on the screen; longer ones scroll
                     int max = Math.max(4, (int) ((root.getHeight() - dp(CENTER_CHROME_DP)) / row.getLineHeight()));
                     row.setMaxLines(Integer.MAX_VALUE);
-                    int width = (int) dp(CENTER_PANEL_DP) - inputsMenu.getPaddingLeft() - inputsMenu.getPaddingRight()
+                    int width = (int) dp(center ? centerDp : CENTER_PANEL_DP) - inputsMenu.getPaddingLeft() - inputsMenu.getPaddingRight()
                             - row.getPaddingLeft() - row.getPaddingRight();
                     CharSequence text = row.getText();
                     android.text.StaticLayout layout = android.text.StaticLayout.Builder
@@ -1799,7 +1906,17 @@ public class HomeActivity extends Activity {
         }
         updateMenuSelection();
 
-        inputsMenu.measure(panel && menuColumn == null ?View.MeasureSpec.makeMeasureSpec((int) dp(center ? CENTER_PANEL_DP : QR_PANEL_DP), View.MeasureSpec.EXACTLY)
+        // The tile this menu belongs to: null for a top-bar button's and for the centred panel
+        View onTile = center || panel ? null : anchor.findViewById(R.id.tile);
+        int tileMenuW = onTile == null ? 0 : tileMenuWidth(anchor, onTile);
+        if (tileWide && onTile != null) {
+            tileMenuW = fitTileWords(items, tileMenuW);
+            inputsMenu.setMinimumWidth(0);
+        }
+        if (onTile != null) setTileRows(TILE_ROW_DP);
+        if (tileWide && onTile != null) {
+            inputsMenu.measure(View.MeasureSpec.makeMeasureSpec(tileMenuW, View.MeasureSpec.EXACTLY), View.MeasureSpec.UNSPECIFIED);
+        } else inputsMenu.measure(panel && menuColumn == null ? View.MeasureSpec.makeMeasureSpec((int) dp(center ? centerDp : QR_PANEL_DP), View.MeasureSpec.EXACTLY)
                 : View.MeasureSpec.UNSPECIFIED, View.MeasureSpec.UNSPECIFIED);
         if (menuColumn != null) fitQrPanel(anchor, qrRoom);
         // Lock the width to the content: a divider (a plain View) would otherwise stretch the menu
@@ -1813,11 +1930,16 @@ public class HomeActivity extends Activity {
         float inBar = anchor.getParent() == pillRow ? pillScale : 1f; // the top bar is drawn smaller with a small clock
         // (from its left edge, with the time pill on the left)
         if (zone == TOP && !barLeft()) x += anchor.getWidth() * anchor.getScaleX() * inBar - inputsMenu.getMeasuredWidth();
+        if (onTile != null) { // centred on the tile; the wider icon picker starts where the tile's own menu does
+            int[] t = new int[2];
+            onTile.getLocationInWindow(t);
+            x = t[0] - r[0] + (onTile.getWidth() * onTile.getScaleX() * tileScale(anchor) - tileMenuW) / 2f;
+        }
         x = Math.max(dp(24), Math.min(x, root.getWidth() - inputsMenu.getMeasuredWidth() - dp(24)));
         int menuW = inputsMenu.getMeasuredWidth(), menuH = inputsMenu.getMeasuredHeight();
-        float anchorX = a[0] - r[0], anchorY = a[1] - r[1];
+        float anchorY = a[1] - r[1];
         float inDock = anchor.getParent() == dockRow ? dockScale : inBar; // the compact dock is drawn smaller
-        float anchorW = anchor.getWidth() * anchor.getScaleX() * inDock, anchorH = anchor.getHeight() * anchor.getScaleY() * inDock;
+        float anchorH = anchor.getHeight() * anchor.getScaleY() * inDock;
         float y = anchorY + anchorH + dp(12);
         // What's new, release notes: the home screen behind fades out, so the panel (clear glass most of all)
         // sits on the background alone instead of over the clock and the tiles
@@ -1834,17 +1956,44 @@ public class HomeActivity extends Activity {
             // what doesn't fit scrolls as the selection moves
             int room = (int) (dockTop() - dp(16) - y);
             if (menuH > room) fitMenu(Math.max(room, (int) dp(140)));
-        } else if (y + menuH > root.getHeight() - dp(16)) {
-            y = anchorY - menuH - dp(12);
-            if (y < dp(16)) {
-                // Fits neither under nor over the tile (a long tile menu on a middle row): beside it,
-                // on whichever side has room, kept on screen
-                float right = anchorX + anchorW + dp(4);
-                x = right + menuW <= root.getWidth() - dp(24) ? right : Math.max(dp(24), anchorX - menuW + dp(8));
-                y = Math.max(dp(16), Math.min(anchorY, root.getHeight() - menuH - dp(16)));
+        } else {
+            // A tile's menu: right under the tile (its name makes way: it heads the menu), or else right over it but
+            // never up over the clock, the date or the top bar. Always the same length, TILE_MENU_CHOICES and a half,
+            // wherever the tile is: the rest scrolls as the selection moves. Where not even that fits either way it
+            // takes the roomier one
+            float mid = anchorY, half = 0;
+            if (onTile != null) {
+                float s = tileScale(anchor);
+                mid += (onTile.getTop() + onTile.getHeight() / 2f) * s;
+                half = onTile.getHeight() / 2f * Tiles.FOCUS_SCALE * s;
             }
+            y = mid + half + dp(TILE_MENU_GAP_DP);
+            float overEnd = mid - half - dp(TILE_MENU_GAP_DP);
+            int under = (int) (root.getHeight() - dp(16) - y), over = (int) (overEnd - topBarBottom());
+            // A large font or clock leaves less room: the rows a little closer still, before a choice has to go
+            for (int row = TILE_ROW_DP - 1; onTile != null && row >= TILE_ROW_MIN_DP
+                    && Math.min(menuH, tileMenuHeight()) > Math.max(under, over); row--) {
+                setTileRows(row);
+                inputsMenu.measure(View.MeasureSpec.makeMeasureSpec(menuW, View.MeasureSpec.EXACTLY), View.MeasureSpec.UNSPECIFIED);
+                menuH = inputsMenu.getMeasuredHeight();
+            }
+            int room = Math.min(menuH, tileMenuHeight());
+            boolean above = false;
+            if (room > under) {
+                above = room <= over || over >= under;
+                room = Math.min(room, Math.max(above ? over : under, (int) dp(100)));
+            }
+            if (menuH > room) {
+                fitMenu(room);
+                menuH = inputsMenu.getLayoutParams().height;
+            }
+            if (above) y = overEnd - menuH;
         }
         inputsMenu.setX(x);
+        menuOnTile = onTile != null;
+        main.removeCallbacks(undim);
+        if (onTile != null) pageDim.show(anchor, tileScale(anchor), ease);
+        else pageDim.hide(menuOut);
         if (refresh || (peek && peekPill == topIdx && inputsMenu.getVisibility() == View.VISIBLE)) {
             // The same peek with fresh numbers (signal, a device connecting): no fade, no flicker
             inputsMenu.animate().cancel();
@@ -1988,12 +2137,14 @@ public class HomeActivity extends Activity {
         showPage(true);
         main.removeCallbacks(titleBack);
         if (titleUnderMenu) main.postDelayed(titleBack, TITLE_BACK_MS);
+        main.removeCallbacks(undim);
+        pageDim.hide(menuOut); // the lights back up as the menu goes
         highlight.animate().alpha(1f).setDuration(150).start();
         updateHintBar();
         if (menuPop != null) menuPop.cancel();
         // Back into its button: a quick shrink as it fades
         inputsMenu.animate().alpha(0f).scaleX(0.85f).scaleY(0.85f).setDuration(140)
-                .setInterpolator(new AccelerateInterpolator(1.5f))
+                .setInterpolator(menuOut)
                 .setUpdateListener(anim -> look.invalidateFrost())
                 .withEndAction(() -> {
                     inputsMenu.setVisibility(View.GONE);
@@ -2027,10 +2178,10 @@ public class HomeActivity extends Activity {
         return true;
     }
 
-    /** Lines in one page of the notes, for OK on them. */
+    /** Lines in one page of the notes, for OK on them: a few stay, so none is only ever seen in the faded edges. */
     private int notesPage() {
         TextView t = (TextView) scrollView.getChildAt(0);
-        return Math.max(1, scrollView.getHeight() / Math.max(1, t.getLineHeight()) - 1);
+        return Math.max(1, scrollView.getHeight() / Math.max(1, t.getLineHeight()) - 3);
     }
 
     private void menuKey(int key) {
@@ -2064,6 +2215,7 @@ public class HomeActivity extends Activity {
                     break;
                 }
                 closeMenu();
+                if (menuIdx >= 0 && menuEntries.get(menuIdx).opensMenu) pageDim.hold(undim, main, NEXT_MENU_MS);
                 if (menuIdx < 0) break; // a status-only menu (Wi-Fi, Bluetooth): nothing to run
                 menuEntries.get(menuIdx).action.run();
                 break;
@@ -2080,6 +2232,132 @@ public class HomeActivity extends Activity {
                 if (welcomeDialogOpen) break;
                 closeMenu();
         }
+    }
+
+    /** The next openMenu is a tile's own menu: as wide as the tile (tileMenu sets it). */
+    private boolean tileWideNext;
+    /** A tile's menu is never narrower than this (at the standard font size): a small dock's tiles are too narrow for words. */
+    private static final int TILE_MENU_MIN_DP = 150, TILE_MENU_MIN_LARGE_DP = 220;
+    /** The menu's words (item_input.xml), and as small as they get to fit a tile's width before they wrap. */
+    private static final float MENU_SP = 16, MENU_SP_MIN = 14;
+
+    /** A tile's menu shows this many choices and half of the next, however much room there is. */
+    private static final int TILE_MENU_CHOICES = 3;
+    /** Between a tile, as big as focus draws it, and its menu. */
+    private static final int TILE_MENU_GAP_DP = 10;
+
+    /** A tile's menu's rows are set a little closer than other menus', so its length fits under a tile of any row. */
+    private static final int TILE_ROW_DP = 40, TILE_ROW_MIN_DP = 36, TILE_CAPTION_DP = 28, TILE_DIVIDER_DP = 4;
+
+    private void setTileRows(int rowDp) {
+        for (int i = 0; i < menuRows.size(); i++) {
+            View row = menuRows.get(i);
+            ViewGroup.MarginLayoutParams lp = (ViewGroup.MarginLayoutParams) row.getLayoutParams();
+            if (menuEntries.get(i).label == null) lp.topMargin = lp.bottomMargin = (int) dp(TILE_DIVIDER_DP);
+            else if (menuEntries.get(i).caption) lp.height = (int) dp(TILE_CAPTION_DP);
+            else if (lp.height == ViewGroup.LayoutParams.WRAP_CONTENT) row.setMinimumHeight((int) dp(rowDp)); // on two lines
+            else lp.height = (int) dp(rowDp);
+            row.requestLayout();
+        }
+    }
+
+    /** How tall a tile's menu gets: through the middle of the choice after TILE_MENU_CHOICES (all of a shorter one). */
+    private int tileMenuHeight() {
+        int y = inputsMenu.getPaddingTop() + inputsMenu.getPaddingBottom(), choices = 0;
+        for (int i = 0; i < inputsMenu.getChildCount(); i++) {
+            View c = inputsMenu.getChildAt(i);
+            ViewGroup.MarginLayoutParams lp = (ViewGroup.MarginLayoutParams) c.getLayoutParams();
+            if (menuEntries.get(i).action != null && choices++ == TILE_MENU_CHOICES) {
+                return y + lp.topMargin + firstLineMiddle(c, c.getMeasuredHeight());
+            }
+            y += lp.topMargin + c.getMeasuredHeight() + lp.bottomMargin;
+        }
+        return y;
+    }
+
+    /** How much smaller the dock (its own size setting) draws its tiles; 1 in the grid. */
+    private float tileScale(View cell) {
+        return cell.getParent() == dockRow ? dockScale : 1f;
+    }
+
+    /** A tile's menu is as wide as the tile shows when focused. */
+    private int tileMenuWidth(View cell, View tile) {
+        float min = Math.min(TILE_MENU_MIN_LARGE_DP, TILE_MENU_MIN_DP * Math.max(1f, getResources().getConfiguration().fontScale));
+        return Math.round(Math.max(dp(min), tile.getWidth() * Tiles.FOCUS_SCALE * tileScale(cell)));
+    }
+
+    /**
+     * A tile's menu's words at the tile's width: all the choices a little smaller together, down to MENU_SP_MIN,
+     * and what still doesn't fit wraps to a second line. The app's name ends in "…" instead (its tile is right there).
+     * Returns the menu's width: a little more than asked for where two lines would still cut a long word.
+     */
+    private int fitTileWords(List<MenuItem> items, int width) {
+        List<TextView> choices = new ArrayList<>(), all = new ArrayList<>();
+        for (int i = 0; i < items.size(); i++) {
+            if (!(menuRows.get(i) instanceof TextView)) continue; // a divider
+            TextView row = (TextView) menuRows.get(i);
+            if (items.get(i).caption) {
+                row.setEllipsize(TextUtils.TruncateAt.END);
+                continue;
+            }
+            all.add(row);
+            if (items.get(i).action != null) choices.add(row);
+            else row.setTextSize(MENU_SP_MIN);
+        }
+        float room = width - inputsMenu.getPaddingLeft() - inputsMenu.getPaddingRight();
+        for (float sp = MENU_SP; sp >= MENU_SP_MIN; sp -= 0.5f) {
+            boolean fits = true;
+            for (TextView row : choices) {
+                row.setTextSize(sp);
+                fits &= fitsOneLine(row, room);
+            }
+            if (fits) break;
+        }
+        for (TextView row : choices) {
+            float need = twoLines(row) + row.getPaddingLeft() + row.getPaddingRight();
+            if (need > room) {
+                width += (int) Math.ceil(need - room);
+                room = need;
+            }
+        }
+        for (TextView row : all) {
+            if (fitsOneLine(row, room)) continue;
+            row.setSingleLine(false);
+            row.setMaxLines(choices.contains(row) ? 2 : 4);
+            row.setEllipsize(TextUtils.TruncateAt.END);
+            row.setBreakStrategy(android.text.Layout.BREAK_STRATEGY_BALANCED);
+            row.getLayoutParams().height = ViewGroup.LayoutParams.WRAP_CONTENT;
+            row.setPadding(row.getPaddingLeft(), (int) dp(6), row.getPaddingRight(), (int) dp(6));
+        }
+        return width;
+    }
+
+    /**
+     * How wide a row's words must be to go on two lines without breaking a word: at the best of the places the
+     * language lets a line end (between most characters in Chinese and Japanese, also where they are mixed with
+     * Latin words). Korean may break inside a word too, but reads better broken at its spaces only.
+     */
+    private float twoLines(TextView row) {
+        String text = row.getText().toString();
+        TextPaint paint = row.getPaint();
+        float best = android.text.Layout.getDesiredWidth(text, paint);
+        java.text.BreakIterator ends = java.text.BreakIterator.getLineInstance(row.getTextLocale());
+        ends.setText(text);
+        for (int i = ends.next(); i > 0 && i < text.length(); i = ends.next()) {
+            if (hangul(text.charAt(i - 1)) && hangul(text.charAt(i))) continue;
+            best = Math.min(best, Math.max(android.text.Layout.getDesiredWidth(text.substring(0, i).trim(), paint),
+                    android.text.Layout.getDesiredWidth(text.substring(i), paint)));
+        }
+        return best + dp(1);
+    }
+
+    private static boolean hangul(char c) {
+        return c >= 0xAC00 && c <= 0xD7A3;
+    }
+
+    private static boolean fitsOneLine(TextView row, float room) {
+        return Math.ceil(android.text.Layout.getDesiredWidth(row.getText(), row.getPaint()))
+                <= room - row.getPaddingLeft() - row.getPaddingRight();
     }
 
     private void updateMenuSelection() {
@@ -2215,6 +2493,22 @@ public class HomeActivity extends Activity {
         root.getLocationInWindow(r);
         band.getLocationInWindow(at);
         return at[1] - r[1];
+    }
+
+    /**
+     * How far down a tile's menu must stay clear of, in root coordinates: past the date (the big clock) and the
+     * top bar as drawn now, whatever the screen, language or clock size; the screen's margin once they've
+     * scrolled off the top.
+     */
+    private float topBarBottom() {
+        int[] at = new int[2], r = new int[2];
+        root.getLocationInWindow(r);
+        float bottom = 0;
+        for (View v : compact ? new View[] {timePill, pillRow} : new View[] {clock, date, pillRow}) {
+            v.getLocationInWindow(at);
+            bottom = Math.max(bottom, at[1] - r[1] + v.getHeight() * v.getScaleY());
+        }
+        return Math.max(dp(16), bottom + dp(8));
     }
 
     /**
@@ -2960,7 +3254,7 @@ public class HomeActivity extends Activity {
         notice(getString(R.string.notice_move_cancelled));
     }
 
-    /** The phone changed the apps while a tile was being moved: reloaded once it's set down (or put back). */
+    /** The apps changed (from the phone, or one was installed or updated) while a tile was being moved: reloaded once it's set down (or put back). */
     private boolean reloadAfterMove;
 
     private void endMove() {
@@ -3001,22 +3295,41 @@ public class HomeActivity extends Activity {
      * read as another button; instructions and notices sit on a dark bar.
      */
     private void updateHintBar() {
-        if (noticeShowing) return;
+        if (noticeShowing) {
+            // The page moved under it (Home or Back out of the grid): off the dock, or out of the grid's top row
+            if (barAtBottom() != ((((FrameLayout.LayoutParams) moveHint.getLayoutParams()).gravity & Gravity.VERTICAL_GRAVITY_MASK) == Gravity.BOTTOM)) {
+                showBar(moveHint.getText(), HINT_NOTICE);
+            }
+            return;
+        }
         if (moving) showBar(moveHintText(), HINT_BAR);
         else showBar(null, HINT_CAPTION); // no key-hint captions (removed at the owner's request)
     }
 
     /** A confirmation on the dark bar, large and for 4 s (system toasts are hard to read at 3 m). */
     private void notice(CharSequence text) {
+        notice(text, 4000);
+    }
+
+    private void notice(CharSequence text, long ms) {
         noticeShowing = true;
         main.removeCallbacks(endNotice);
         showBar(text, HINT_NOTICE);
-        main.postDelayed(endNotice, 4000);
+        main.postDelayed(endNotice, ms);
+    }
+
+    /**
+     * The bar sits at the bottom of the screen while the page is scrolled up, else at the top. With every app in the
+     * dock there's no grid to scroll to, so a move keeps it at the top too, off the dock.
+     */
+    private boolean barAtBottom() {
+        return zone == GRID || (moving && !gridApps.isEmpty());
     }
 
     private void showBar(CharSequence text, int style) {
         moveHint.animate().cancel();
         if (text == null) {
+            shadeBottom(false);
             if (moveHint.getVisibility() == View.VISIBLE) {
                 moveHint.animate().alpha(0f).setDuration(140)
                         .withEndAction(() -> moveHint.setVisibility(View.GONE)).start();
@@ -3050,7 +3363,7 @@ public class HomeActivity extends Activity {
         FrameLayout.LayoutParams lp = (FrameLayout.LayoutParams) moveHint.getLayoutParams();
         // Notices up there line up with the pill row's outer edge instead (its right edge, or its left edge when
         // the compact pill sits on the left) and grow inwards, so a long one stays inside the margin.
-        boolean bottom = moving || zone == GRID;
+        boolean bottom = barAtBottom();
         boolean underPill = !bottom && style == HINT_CAPTION;
         boolean fromLeft = !bottom && !underPill && barLeft();
         int gravity = bottom ? Gravity.BOTTOM | Gravity.CENTER_HORIZONTAL
@@ -3059,6 +3372,8 @@ public class HomeActivity extends Activity {
                 : fromLeft ? pillRow.getLeft() : 0;
         int right = !bottom && !underPill && !fromLeft ? root.getWidth() - pillRow.getRight() : 0;
         int top = bottom ? 0 : (int) (dp(96) - pillRow.getHeight() * (1f - pillScale));
+        fitBar(root.getWidth() - left - right - (bottom ? 2 * Math.round(dp(BAR_END_DP))
+                : compact ? Math.round(dp(BAR_END_DP)) : clockRight() + Math.round(dp(24))));
         if (lp.gravity != gravity || lp.leftMargin != left || lp.rightMargin != right || lp.topMargin != top) {
             lp.gravity = gravity;
             lp.topMargin = top; // as far under the buttons at any size
@@ -3066,12 +3381,68 @@ public class HomeActivity extends Activity {
             lp.rightMargin = right;
             lp.bottomMargin = bottom ? (int) dp(32) : 0;
             moveHint.setLayoutParams(lp);
+            moveHint.setAlpha(0f); // fades in at its new place
         }
         if (moveHint.getVisibility() != View.VISIBLE) {
             moveHint.setAlpha(0f);
             moveHint.setVisibility(View.VISIBLE);
         }
         moveHint.animate().alpha(shown).setDuration(160).start();
+        shadeBottom(bottom && style != HINT_CAPTION && look.clear());
+    }
+
+    /** Clear glass: the grid darkens towards the bottom of the screen under the bar, whose words mixed with the apps' names. */
+    private View bottomShade;
+    private static final int SHADE_DP = 100;
+
+    private void shadeBottom(boolean on) {
+        if (bottomShade == null) {
+            if (!on) return;
+            bottomShade = new View(this);
+            bottomShade.setBackground(new GradientDrawable(GradientDrawable.Orientation.TOP_BOTTOM,
+                    new int[] {0x00000000, 0xD9000000, 0xE6000000}));
+            bottomShade.setVisibility(View.GONE);
+            ViewGroup into = (ViewGroup) root;
+            into.addView(bottomShade, into.indexOfChild(moveHint), new FrameLayout.LayoutParams(
+                    ViewGroup.LayoutParams.MATCH_PARENT, (int) dp(SHADE_DP), Gravity.BOTTOM));
+        }
+        View shade = bottomShade;
+        shade.animate().cancel();
+        if (on) {
+            if (shade.getVisibility() != View.VISIBLE) {
+                shade.setAlpha(0f);
+                shade.setVisibility(View.VISIBLE);
+            }
+            shade.animate().alpha(1f).setDuration(160).start();
+        } else if (shade.getVisibility() == View.VISIBLE) {
+            shade.animate().alpha(0f).setDuration(140).withEndAction(() -> shade.setVisibility(View.GONE)).start();
+        }
+    }
+
+    /** Where the big clock and the date under it end, on screen: a notice from the right stops short of them. */
+    private int clockRight() {
+        int edge = 0;
+        int[] at = new int[2], origin = new int[2];
+        root.getLocationInWindow(origin);
+        for (View v : new View[] {clock, date}) {
+            v.getLocationInWindow(at);
+            edge = Math.max(edge, at[0] - origin[0] + Math.round(v.getWidth() * v.getScaleX()));
+        }
+        return edge;
+    }
+
+    /** The bar at most this wide: a longer text goes onto more lines of about the same length, and the bar hugs them. */
+    private void fitBar(int room) {
+        if (room <= 0) return; // not laid out yet
+        moveHint.setBreakStrategy(android.text.Layout.BREAK_STRATEGY_BALANCED);
+        moveHint.setMaxWidth(room);
+        moveHint.measure(View.MeasureSpec.makeMeasureSpec(room, View.MeasureSpec.AT_MOST),
+                View.MeasureSpec.makeMeasureSpec(0, View.MeasureSpec.UNSPECIFIED));
+        android.text.Layout lines = moveHint.getLayout();
+        if (lines == null || lines.getLineCount() < 2) return;
+        float longest = 0;
+        for (int i = 0; i < lines.getLineCount(); i++) longest = Math.max(longest, lines.getLineWidth(i));
+        moveHint.setMaxWidth(Math.min(room, (int) Math.ceil(longest) + 1 + moveHint.getPaddingLeft() + moveHint.getPaddingRight()));
     }
 
     private void moveSideways(int d) {
@@ -3132,7 +3503,7 @@ public class HomeActivity extends Activity {
         AppInfo app = focusedApp();
         // Name any app a full-dock swap pushed out, so it doesn't just vanish from the dock
         List<CharSequence> pushed = new ArrayList<>();
-        for (AppInfo before : moveDockBefore) if (!dockApps.contains(before)) pushed.add(before.label);
+        for (AppInfo before : moveDockBefore) if (before != app && !dockApps.contains(before)) pushed.add(before.label);
         String extra = pushed.isEmpty() ? getString(R.string.placed_order_saved)
                 : getString(R.string.placed_moved_to_grid, TextUtils.join(", ", pushed));
         notice(app != null ? getString(R.string.notice_placed, app.label, extra) : getString(R.string.notice_placed_no_app, extra));
@@ -3317,10 +3688,12 @@ public class HomeActivity extends Activity {
 
     private static final int QR_DP = 200, QR_PANEL_DP = 300, QR_MIN_DP = 140, QR_FLOOR_DP = 120, QR_TEXT_DP = 260, QR_TEXT_MAX_DP = 560;
     /** The centred panel (What's new, release notes): its width, and the room its title, buttons and margins take. */
-    private static final int CENTER_PANEL_DP = 640, CENTER_CHROME_DP = 230;
+    private static final int CENTER_PANEL_DP = 640, HOME_OFF_DP = 460, CENTER_CHROME_DP = 230;
     private static final int NOTE_DP = 340; // a note under a settings menu wraps at this width
     /** The next openMenu draws the centred panel (see openCentered). */
     private boolean centerNext;
+    /** How wide the centred panel is. */
+    private int centerDp = CENTER_PANEL_DP;
     /** OK is ignored in the menu before this (uptime ms): see SettingsMenus.Host.holdOk. */
     private long menuOkNotBefore;
     /** The QR panel is the open menu: phone-page news (started, phone connected) redraws it. */
@@ -3411,6 +3784,7 @@ public class HomeActivity extends Activity {
     @Override
     public void onConfigurationChanged(android.content.res.Configuration c) {
         super.onConfigurationChanged(c);
+        useGlassLocale();
         android.content.res.Configuration was = layoutConfig;
         layoutConfig = new android.content.res.Configuration(c);
         // The layout follows the screen's pixels, not the system's density (fixedLayout): a new density alone
@@ -3435,7 +3809,9 @@ public class HomeActivity extends Activity {
                 qrReason = intent.getStringExtra("reason");
                 qrUrl = intent.getStringExtra("url");
                 qrAddress = intent.getStringExtra("address");
-                if (qrOpen && menuOpen) showQrPanel(true);
+                // Stopped for an update, or idle: nothing failed, so the panel just closes
+                if (qrOpen && menuOpen && ("stopped".equals(qrReason) || "idle".equals(qrReason))) closeMenu();
+                else if (qrOpen && menuOpen) showQrPanel(true);
                 else if ("guessing".equals(qrReason)) notice(getString(R.string.notice_web_guessing));
                 return;
             }

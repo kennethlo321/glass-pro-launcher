@@ -22,6 +22,10 @@ final class SpringValue implements Choreographer.FrameCallback {
 
     float value() { return value; }
 
+    boolean isRunning() {
+        return running;
+    }
+
     void snapTo(float v) {
         value = target = v;
         velocity = 0;

@@ -304,9 +304,10 @@ final class GitHubApps {
      * Pre-releases count only for an app that takes betas (chosen on the phone, or see wantsBeta).
      */
     private static void refresh(Context context, Sub s) {
+        HttpURLConnection c = null;
         try {
             String installed = installedVersion(context, s.pkg);
-            HttpURLConnection c = open("https://api.github.com/repos/" + s.repo + "/releases?per_page=30");
+            c = open("https://api.github.com/repos/" + s.repo + "/releases?per_page=30");
             boolean sameInstalled = installed == null ? s.seenInstalled == null : installed.equals(s.seenInstalled);
             if (s.etag != null && s.tag != null && sameInstalled) c.setRequestProperty("If-None-Match", s.etag);
             int code = c.getResponseCode();
@@ -369,6 +370,8 @@ final class GitHubApps {
         } catch (Exception e) {
             Log.w(TAG, "check " + s.repo + " failed: " + e);
             s.state = "failed";
+        } finally {
+            if (c != null) c.disconnect();
         }
     }
 
@@ -384,9 +387,10 @@ final class GitHubApps {
     private static void verify(Context context, Sub s) {
         File f = new File(context.getCacheDir(), VERIFY_FILE);
         Store.delete(f);
+        HttpURLConnection c = null;
         try {
             if (freeSpace(context.getCacheDir()) - s.size < 200L * 1024 * 1024) return; // not now: stays unverified
-            HttpURLConnection c = open(s.assetUrl);
+            c = open(s.assetUrl);
             c.setReadTimeout(30_000);
             try (InputStream in = c.getInputStream(); OutputStream out = new FileOutputStream(f)) {
                 byte[] buf = new byte[64 * 1024];
@@ -416,6 +420,7 @@ final class GitHubApps {
         } catch (Exception e) {
             Log.w(TAG, "verify " + s.repo + " failed: " + e);
         } finally {
+            if (c != null) c.disconnect();
             Store.delete(f);
         }
     }
@@ -511,19 +516,23 @@ final class GitHubApps {
         int id = installer.createSession(params);
         try (PackageInstaller.Session session = installer.openSession(id)) {
             HttpURLConnection c = open(s.assetUrl);
-            c.setReadTimeout(30_000);
-            long size = c.getContentLengthLong();
-            try (InputStream in = c.getInputStream(); OutputStream out = session.openWrite("base.apk", 0, size)) {
-                byte[] buf = new byte[64 * 1024];
-                long done = 0;
-                int shown = -1;
-                for (int n; (n = in.read(buf)) > 0; ) {
-                    out.write(buf, 0, n);
-                    done += n;
-                    int now = size > 0 ? (int) (done * 100 / size) / 10 * 10 : -1;
-                    if (now != shown) percent.accept(shown = now);
+            try {
+                c.setReadTimeout(30_000);
+                long size = c.getContentLengthLong();
+                try (InputStream in = c.getInputStream(); OutputStream out = session.openWrite("base.apk", 0, size)) {
+                    byte[] buf = new byte[64 * 1024];
+                    long done = 0;
+                    int shown = -1;
+                    for (int n; (n = in.read(buf)) > 0; ) {
+                        out.write(buf, 0, n);
+                        done += n;
+                        int now = size > 0 ? (int) (done * 100 / size) / 10 * 10 : -1;
+                        if (now != shown) percent.accept(shown = now);
+                    }
+                    session.fsync(out);
                 }
-                session.fsync(out);
+            } finally {
+                c.disconnect();
             }
             Intent result = new Intent(context, Result.class).putExtra("pkg", s.pkg).putExtra("tag", s.tag)
                     .putExtra("version", s.version == null ? s.tag : s.version);
@@ -555,10 +564,13 @@ final class GitHubApps {
             String name = label(context, pkg), notice;
             if (st == PackageInstaller.STATUS_SUCCESS) {
                 PendingResult pending = goAsync();
-                net.execute(() -> {
-                    edit(context, pkg, x -> x.installedTag = tag);
-                    pending.finish();
-                });
+                new Thread(() -> {
+                    try {
+                        edit(context, pkg, x -> x.installedTag = tag);
+                    } finally {
+                        pending.finish();
+                    }
+                }, "glass-gh-installed").start();
                 notice = text.getString(R.string.notice_gh_installed, name, version);
             } else {
                 String m = intent.getStringExtra(PackageInstaller.EXTRA_STATUS_MESSAGE);
@@ -583,8 +595,9 @@ final class GitHubApps {
      */
     static String releaseNotes(String repo, String tag) {
         if (repo == null || tag == null) return null;
+        HttpURLConnection c = null;
         try {
-            HttpURLConnection c = open("https://api.github.com/repos/" + repo + "/releases/tags/"
+            c = open("https://api.github.com/repos/" + repo + "/releases/tags/"
                     + java.net.URLEncoder.encode(tag, "UTF-8").replace("+", "%20"));
             c.setConnectTimeout(5000);
             c.setReadTimeout(8000);
@@ -597,6 +610,8 @@ final class GitHubApps {
         } catch (Exception e) {
             Log.w(TAG, "release notes " + repo + " failed: " + e);
             return null;
+        } finally {
+            if (c != null) c.disconnect();
         }
     }
 

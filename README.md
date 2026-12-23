@@ -78,7 +78,7 @@ https://github.com/user-attachments/assets/b48f2536-5b4a-4bda-ad3d-6344dcc808ce
       Press Menu on any app to <b>move</b> it, <b>hide</b> it, <b>rename</b> it or give it your own <b>icon</b>.
       Apps you only need now and then go in <b>Shortcuts</b>, behind the 🔗 button.
     </td>
-    <td valign="top"><img src="docs/app-menu-4.6.jpg" alt="An app's menu: App Info, Move, Hide, More"></td>
+    <td valign="top"><img src="docs/app-menu-5.1.jpg" alt="An app's menu, right against the app: App Info, Move, Hide, Rename and more below"></td>
   </tr>
   <tr>
     <td valign="top">
@@ -98,7 +98,8 @@ https://github.com/user-attachments/assets/b48f2536-5b4a-4bda-ad3d-6344dcc808ce
       <h3>💻 No computer needed</h3>
       Works across <b>Android 7 to the latest Android TV, Google TV and Fire TV</b>: set up permissions and run ADB
       commands right from the TV or your phone, via Direct Connection (port 5555) or a 6-digit Wireless Debugging
-      pairing code (Android 11+). Once <b>Settings › ADB Shell</b> turns green 🟢, you're all set.
+      pairing code (Android 11+). Once <b>Settings › ADB Shell</b> turns green 🟢, you're all set. On Android 13 and
+      later an update can switch the Home button off: a TV set up with a pairing code repairs itself, or offers <b>Fix now</b>.
       <br><br>
       <sub>Direct Connection uses a local VPN only while setup runs so nothing leaves the TV; Wireless Debugging runs
       over encrypted TLS with no VPN needed. If self-setup ever fails, you can still give permissions
@@ -125,16 +126,18 @@ https://github.com/user-attachments/assets/b48f2536-5b4a-4bda-ad3d-6344dcc808ce
 
 **Also:** 🎵 Now Playing in the top bar (a long title slides once so you can read it all), and the remote's rewind / fast-forward skip songs from the home screen · 📶 Wi-Fi, Ethernet and Bluetooth status at a glance · 🏠 Home always opens
 Glass Pro Launcher on the dock's first app, on Fire OS 6 too · 🆕 shows what's new after each update · ⬆️ updates itself from GitHub ·
-🛡️ falls back to a safe look if a setting ever crashes it · 🪶 about 927 KB, open source, no trackers, no ads
+🛡️ falls back to a safe look if a setting ever crashes it · 🪶 about 953 KB, open source, no trackers, no ads
 
 ## 🔐 First launch: what Glass Pro Launcher asks for
 
 Thanks for supporting Glass Pro Launcher!
 
-**Two prompts come up next**
+**Two ways to set up** (the first-run window explains both, step by step)
 
-1. **Connection request (VPN):** used only once, to reach the TV's own ADB. Nothing goes through any server, and it closes by itself when setup is done.
-2. **"Allow USB debugging?":** tick **Always allow**, then press **OK**.
+- **Direct connection** (Fire TV, or an Android TV with port 5555 open): turn on **ADB debugging** and choose **Direct connection**. Two prompts come up:
+  1. **Connection request (VPN):** used only once, to reach the TV's own ADB. Nothing goes through any server, and it closes by itself when setup is done.
+  2. **"Allow USB debugging?":** tick **Always allow**, then press **OK**.
+- **Pairing code** (Google TV, or a TV with "Pair device with pairing code"): turn on **Wireless debugging**, choose **Pairing code**, scan the QR code with your phone and enter the 6 digits there. No VPN request.
 
 **Permissions it turns on** (all on the TV, no computer needed)
 
@@ -156,6 +159,7 @@ When setup is done, Settings › ADB Shell shows a green light. It turns red if 
 
 1. **On the TV:** Settings › My Fire TV › About, click the name 7 times. In Developer Options turn on
    **ADB debugging** (Glass Pro Launcher uses it to set itself up) and **Install unknown apps** for Downloader.
+   Google TV / Android TV: Settings › System › About, press OK 7 times on **Android TV OS build**.
 2. **Install the APK.** Get **Downloader** from the Appstore and enter the code **7175518**, or this address:
 
    ```
@@ -164,7 +168,7 @@ When setup is done, Settings › ADB Shell shows a green light. It turns red if 
 
    Or download it from [Releases](https://github.com/kennethlo321/glass-pro-launcher/releases/latest) on a computer and
    `adb install` it.
-3. **Open Glass Pro Launcher**, accept the VPN request (it only lasts while setup runs) and tick **Always allow**. Done: press Home.
+3. **Open Glass Pro Launcher** and choose **Direct connection** or **Pairing code**, as above. Done: press Home.
    If that fails, use the computer commands below.
 
 Later versions install from **Settings › Updates** on the TV. After an update it shows what's new once; a followed

@@ -13,13 +13,11 @@
     <string name="notice_cant_open">"Impossible d'ouvrir ceci ici"</string>
 
     <string name="tile_original_home">"Accueil système"</string>
-    <string name="original_home_info">"Ouvre l'accueil d'origine du téléviseur  ·  Home pour revenir ici"</string>
     <string name="notice_original_home_missing">"Ce téléviseur n'a pas d'autre écran d'accueil"</string>
 
     <string name="menu_app_info">"Infos sur l'app"</string>
     <string name="menu_move">"Déplacer"</string>
     <string name="menu_hide">"Masquer"</string>
-    <string name="menu_more">"Plus  ›"</string>
     <string name="menu_rename">"Renommer"</string>
     <string name="menu_change_icon">"Changer l'icône  ›"</string>
     <string name="menu_add_settings">"Ajouter aux raccourcis"</string>
@@ -56,7 +54,7 @@
 
     <string name="menu_system_settings">"Paramètres système"</string>
     <string name="shortcuts_empty">"Aucun raccourci"</string>
-    <string name="shortcuts_empty_detail">"Sur une tuile : Menu › Plus › Ajouter aux raccourcis"</string>
+    <string name="shortcuts_empty_detail">"Sur une tuile : Menu › Ajouter aux raccourcis"</string>
     <string name="bluetooth_on">"Bluetooth activé"</string>
     <string name="bluetooth_off">"Bluetooth désactivé"</string>
     <string name="bluetooth_none">"Aucun appareil associé"</string>
@@ -98,11 +96,19 @@
     <string name="notice_adb_pair_finding">"Recherche du port d'association sans fil…"</string>
     <string name="notice_adb_pair_no_port">"Port d'association introuvable. Ouvrez « Associer avec un code » sur la TV."</string>
     <string name="notice_adb_pair_failed">"Échec de l'association : %1$s"</string>
+    <string name="notice_adb_pair_wrong_code">"Code incorrect ou expiré. Vérifiez le code sur la TV et réessayez"</string>
     <string name="notice_adb_pair_connecting">"Associé ! Connexion pour accorder les autorisations…"</string>
     <string name="notice_adb_pair_no_connect_port">"Associé, mais port de connexion introuvable. Laissez le débogage sans fil activé."</string>
     <string name="notice_adb_pair_auth_failed">"Connecté, mais l'autorisation a échoué"</string>
     <string name="notice_adb_pair_error">"Erreur ADB sans fil : %1$s"</string>
     <string name="notice_adb_setup_failed">"Configuration inachevée · Paramètres › ADB Shell pour réessayer"</string>
+    <string name="home_off_title">"Réactiver le bouton Home"</string>
+    <string name="home_off_text">"Après une mise à jour installée depuis un fichier, Android retire certaines autorisations à l'application. C'est pourquoi le bouton Home n'ouvre plus Glass Pro Launcher. Vos applications et vos réglages n'ont pas changé.\n\nGlass Pro Launcher peut corriger cela en quelques secondes :\n- Il active le débogage sans fil, puis le désactive une fois terminé.\n- Si Android demande de l'autoriser sur ce réseau, cochez **Toujours autoriser**, puis choisissez **Autoriser**."</string>
+    <string name="home_off_now">"Corriger maintenant"</string>
+    <string name="home_off_later">"Pas maintenant"</string>
+    <string name="notice_home_off">"La mise à jour a désactivé le bouton Home · refaites les autorisations dans Paramètres › ADB Shell"</string>
+    <string name="notice_adb_pair_again">"Le téléviseur a oublié l'association · scannez le QR code avec votre téléphone et associez à nouveau"</string>
+    <string name="notice_adb_port_closed">"Port 5555 injoignable · activez le débogage ADB ou utilisez un code d'association"</string>
     <string name="notice_adb_prompt_again">"La demande d'autorisation du téléviseur a été fermée · Glass Pro Launcher la redemande"</string>
     <string name="adb_prompt_closed_title">"La demande d'autorisation a été fermée"</string>
     <string name="adb_prompt_closed_message">"Le téléviseur n'affiche « Autoriser le débogage USB ? » qu'une fois, jusqu'au redémarrage du débogage ADB.\n\n1. Dans Options pour les développeurs, désactivez puis réactivez le débogage ADB.\n2. De retour dans Glass Pro Launcher : Paramètres › ADB Shell › Refaire les autorisations.\n3. Quand le téléviseur le demande, cochez Toujours autoriser et appuyez sur OK (pas Retour)."</string>

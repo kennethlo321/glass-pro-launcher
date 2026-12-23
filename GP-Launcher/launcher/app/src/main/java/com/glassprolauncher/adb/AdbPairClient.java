@@ -54,7 +54,10 @@ public class AdbPairClient {
     public static class Result {
         public final boolean ok;
         public final String message;
-        Result(boolean ok, String message) { this.ok = ok; this.message = message; }
+        /** The TV was reached and turned the code down: another address would say the same. */
+        public final boolean wrongCode;
+        Result(boolean ok, String message) { this(ok, message, false); }
+        Result(boolean ok, String message, boolean wrongCode) { this.ok = ok; this.message = message; this.wrongCode = wrongCode; }
     }
 
     /** 执行配对（阻塞，需后台线程调用）。自动尝试 IPv4/IPv6 回环地址，适配不同 ROM 的监听方式。 */
@@ -65,7 +68,7 @@ public class AdbPairClient {
         Result last = null;
         for (String h : hosts) {
             last = pairOnce(context, h, pairPort, code);
-            if (last.ok) return last;
+            if (last.ok || last.wrongCode) return last;
         }
         return last != null ? last : new Result(false, "Pairing failed: no reachable address");
     }
@@ -163,7 +166,7 @@ public class AdbPairClient {
                 diag("decrypt ok len=" + (theirInfo == null ? -1 : theirInfo.length));
             } catch (Throwable t) {
                 diag("decrypt FAIL: " + t.getClass().getName() + " " + t.getMessage());
-                return new Result(false, "Pairing failed: wrong or expired code");
+                return new Result(false, "Pairing failed: wrong or expired code", true);
             }
             if (theirInfo == null || theirInfo.length == 0 || theirInfo[0] != TYPE_ADB_DEVICE_GUID) {
                 return new Result(false, "Pairing failed: unexpected device response");
@@ -343,13 +346,6 @@ public class AdbPairClient {
         b.write((int) ((v >> 24) & 0xff));
     }
 
-    private static void writeSshString(ByteArrayOutputStream b, byte[] data) {
-        b.write((data.length >>> 24) & 0xff);
-        b.write((data.length >>> 16) & 0xff);
-        b.write((data.length >>> 8) & 0xff);
-        b.write(data.length & 0xff);
-        b.write(data, 0, data.length);
-    }
 
     private static byte[] stripLeadingZero(byte[] in) {
         int off = 0;
@@ -360,18 +356,6 @@ public class AdbPairClient {
         return out;
     }
 
-    private static byte[] readBytes(java.io.File f) throws Exception {
-        InputStream in = new java.io.FileInputStream(f);
-        byte[] buf = new byte[(int) f.length()];
-        int off = 0;
-        while (off < buf.length) {
-            int r = in.read(buf, off, buf.length - off);
-            if (r < 0) break;
-            off += r;
-        }
-        in.close();
-        return buf;
-    }
 }
 
 

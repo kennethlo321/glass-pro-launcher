@@ -15,14 +15,12 @@
 
     <!-- Glass's own tiles -->
     <string name="tile_original_home">"Inicio del sistema"</string>
-    <string name="original_home_info">"Abre la pantalla de inicio propia de la TV  ·  Inicio vuelve aquí"</string>
     <string name="notice_original_home_missing">"Esta TV no tiene otra pantalla de inicio"</string>
 
     <!-- A tile's menu -->
     <string name="menu_app_info">"Info. de la app"</string>
     <string name="menu_move">"Mover"</string>
     <string name="menu_hide">"Ocultar"</string>
-    <string name="menu_more">"Más  ›"</string>
     <string name="menu_rename">"Cambiar nombre"</string>
     <string name="menu_change_icon">"Cambiar icono  ›"</string>
     <string name="menu_add_settings">"Añadir a Accesos directos"</string>
@@ -63,7 +61,7 @@
     <!-- Settings menu -->
     <string name="menu_system_settings">"Ajustes del sistema"</string>
     <string name="shortcuts_empty">"Aún no hay accesos directos"</string>
-    <string name="shortcuts_empty_detail">"En un mosaico: Menú › Más › Añadir a Accesos directos"</string>
+    <string name="shortcuts_empty_detail">"En un mosaico: Menú › Añadir a Accesos directos"</string>
     <string name="bluetooth_on">"Bluetooth activado"</string>
     <string name="bluetooth_off">"Bluetooth desactivado"</string>
     <string name="bluetooth_none">"No hay dispositivos vinculados"</string>
@@ -106,11 +104,19 @@
     <string name="notice_adb_pair_finding">"Buscando puerto de emparejamiento inalámbrico…"</string>
     <string name="notice_adb_pair_no_port">"Puerto no encontrado. Abre «Emparejar con código» en el televisor."</string>
     <string name="notice_adb_pair_failed">"Error al emparejar: %1$s"</string>
+    <string name="notice_adb_pair_wrong_code">"Código incorrecto o caducado. Comprueba el código en la TV e inténtalo de nuevo"</string>
     <string name="notice_adb_pair_connecting">"¡Emparejado! Conectando para conceder permisos…"</string>
     <string name="notice_adb_pair_no_connect_port">"Emparejado, pero no se encontró el puerto de conexión. Mantén activada la depuración inalámbrica."</string>
     <string name="notice_adb_pair_auth_failed">"Conectado, pero falló la autorización"</string>
     <string name="notice_adb_pair_error">"Error de ADB inalámbrico: %1$s"</string>
     <string name="notice_adb_setup_failed">"La configuración no terminó · Ajustes › ADB Shell para reintentarlo"</string>
+    <string name="home_off_title">"Volver a activar el botón Inicio"</string>
+    <string name="home_off_text">"Tras una actualización instalada desde un archivo, Android retira algunos permisos de la aplicación. Por eso el botón Inicio ya no abre Glass Pro Launcher. Tus aplicaciones y ajustes no han cambiado.\n\nGlass Pro Launcher puede arreglarlo en unos segundos:\n- Activa la depuración inalámbrica y la desactiva al terminar.\n- Si Android pregunta si la permites en esta red, marca **Permitir siempre** y elige **Permitir**."</string>
+    <string name="home_off_now">"Arreglar ahora"</string>
+    <string name="home_off_later">"Ahora no"</string>
+    <string name="notice_home_off">"La actualización desactivó el botón Inicio · configura los permisos de nuevo en Ajustes › ADB Shell"</string>
+    <string name="notice_adb_pair_again">"El televisor olvidó el emparejamiento · escanea el código QR con el teléfono y empareja de nuevo"</string>
+    <string name="notice_adb_port_closed">"Puerto 5555 inaccesible · activa la depuración ADB o usa un código de vinculación"</string>
     <string name="notice_adb_prompt_again">"Se cerró el aviso Permitir de la TV · Glass Pro Launcher lo vuelve a pedir"</string>
     <string name="adb_prompt_closed_title">"Se cerró el aviso Permitir"</string>
     <string name="adb_prompt_closed_message">"La TV solo muestra \"¿Permitir la depuración USB?\" una vez, hasta que la depuración ADB se reinicia.\n\n1. En Opciones para desarrolladores, desactiva la depuración ADB y vuelve a activarla.\n2. De vuelta en Glass Pro Launcher: Ajustes › ADB Shell › Configurar permisos de nuevo.\n3. Cuando la TV pregunte, marca Permitir siempre y pulsa OK (no Atrás)."</string>

@@ -42,7 +42,7 @@ public class HomeButtonService extends AccessibilityService {
     private static final long RECHECK = 60_000L;
     /** A service that connects this soon after boot was racing Amazon's home to the screen. */
     private static final long BOOT_WINDOW = 3 * 60_000L;
-    private static HomeButtonService running;
+    private static volatile HomeButtonService running;
 
     /** The Home button service is connected (Fire OS 6 never connects it: HomeKeeper stands in there). */
     static boolean isRunning() {
@@ -211,6 +211,8 @@ public class HomeButtonService extends AccessibilityService {
 
     /** Set when Glass was just updated and the service hadn't reconnected yet: open Glass once it has. */
     private static volatile boolean openAfterUpdate;
+    /** This process was started by an update. */
+    private static volatile boolean updated;
 
     /**
      * Glass was just replaced by an update. The install restarts it, and Amazon's home comes up while
@@ -220,6 +222,7 @@ public class HomeButtonService extends AccessibilityService {
         @Override
         public void onReceive(Context context, Intent intent) {
             if (!Intent.ACTION_MY_PACKAGE_REPLACED.equals(intent.getAction())) return;
+            updated = true;
             HomeButtonService service = running;
             if (service != null) service.openGlass();
             else {
@@ -251,6 +254,19 @@ public class HomeButtonService extends AccessibilityService {
     private static boolean repairQueued;
     /** Set while a repair switches the service back on, so it looks at the screen once connected. */
     private static boolean repaired;
+    /** A service that came back with a restarted Glass is switched off and on this long after (see restarted). */
+    private static final long REBIND_WAIT = 3_000L;
+
+    /**
+     * Glass was ended (not by an update or a reboot) and Android has just started it again, this service with it.
+     * On Android 9-11 the service then no longer counts as one that may open a screen right after Home: Android holds
+     * Glass back for 5 s at every press, until the service is switched off and on.
+     */
+    private static boolean restarted() {
+        int sdk = android.os.Build.VERSION.SDK_INT;
+        return sdk >= 28 && sdk <= 30 && !updated
+                && SystemClock.elapsedRealtime() - android.os.Process.getStartElapsedRealtime() < RECHECK;
+    }
 
     /**
      * Brings the service back after Android has given up on it. When Glass's process is killed
@@ -327,6 +343,7 @@ public class HomeButtonService extends AccessibilityService {
     protected void onServiceConnected() {
         running = this;
         armScreensaver();
+        if (android.os.Build.VERSION.SDK_INT >= 33) handler.postDelayed(() -> AdbRepair.serviceOn(this), AdbRepair.STEADY);
         registerReceiver(screenOn, new android.content.IntentFilter(Intent.ACTION_SCREEN_ON));
         android.content.IntentFilter pkgFilter = new android.content.IntentFilter();
         pkgFilter.addAction(Intent.ACTION_PACKAGE_ADDED);
@@ -345,11 +362,16 @@ public class HomeButtonService extends AccessibilityService {
             // if the TV is on, or at the next screen-on. (Only after a repair: switching the
             // service on by hand happens in Fire OS Settings, which shares Amazon's home's package.)
             repaired = false;
-            if (getSystemService(PowerManager.class).isInteractive()) {
+            PowerManager pm = getSystemService(PowerManager.class);
+            if (pm != null && pm.isInteractive()) {
                 handler.postDelayed(this::glassIfAmazonHome, 1_500L);
             } else {
                 screenUnknown = true;
             }
+        } else if (restarted()) {
+            handler.postDelayed(() -> {
+                if (restarted()) repair(getApplicationContext(), new Handler(Looper.getMainLooper()));
+            }, REBIND_WAIT); // by then an update has said that it was one
         }
     }
 
@@ -357,6 +379,7 @@ public class HomeButtonService extends AccessibilityService {
     public void onDestroy() {
         super.onDestroy();
         running = null;
+        AdbRepair.serviceOff(this);
         try {
             unregisterReceiver(screenOn);
             unregisterReceiver(packageChanged);
@@ -384,17 +407,21 @@ public class HomeButtonService extends AccessibilityService {
 
     /** Not a time for the pond: the screen is off, or something is playing or mirrored. Also used by HomeKeeper. */
     static boolean busy(Context context, String foreground) {
-        if (!context.getSystemService(PowerManager.class).isInteractive()) return true;
+        PowerManager pm = context.getSystemService(PowerManager.class);
+        if (pm != null && !pm.isInteractive()) return true;
         // A mirrored phone or laptop is driven from that device, with no remote keys or media session
         if (foreground != null && AppLoader.isCastScreen(context, foreground)) return true;
-        if (context.getSystemService(AudioManager.class).isMusicActive()) return true; // films and music both count
+        AudioManager am = context.getSystemService(AudioManager.class);
+        if (am != null && am.isMusicActive()) return true; // films and music both count
         try {
-            for (MediaController c : context.getSystemService(MediaSessionManager.class)
-                    .getActiveSessions(new ComponentName(context, MediaListener.class))) {
-                PlaybackState state = c.getPlaybackState();
-                // Fire TV's YouTube leaves a session at "playing" with speed 0 after it stops: not playing
-                if (state != null && state.getState() == PlaybackState.STATE_PLAYING
-                        && state.getPlaybackSpeed() != 0f) return true;
+            MediaSessionManager msm = context.getSystemService(MediaSessionManager.class);
+            if (msm != null) {
+                for (MediaController c : msm.getActiveSessions(new ComponentName(context, MediaListener.class))) {
+                    PlaybackState state = c.getPlaybackState();
+                    // Fire TV's YouTube leaves a session at "playing" with speed 0 after it stops: not playing
+                    if (state != null && state.getState() == PlaybackState.STATE_PLAYING
+                            && state.getPlaybackSpeed() != 0f) return true;
+                }
             }
         } catch (SecurityException ignored) {
             // no notification access: the audio check above has to do

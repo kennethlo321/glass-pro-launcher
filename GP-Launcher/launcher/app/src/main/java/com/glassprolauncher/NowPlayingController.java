@@ -62,6 +62,8 @@ final class NowPlayingController {
     private long mediaStoppedAt;
     /** The song Now Playing shows (title · artist), so a new one can be told from an update to the same one. */
     private String mediaSong;
+    /** The cover mediaArt shows; null: the music icon. The two change together. */
+    private Bitmap lastArt;
     private ValueAnimator mediaSize;
     private int mediaSizeTo;
 
@@ -87,28 +89,35 @@ final class NowPlayingController {
         this.mediaCap = mediaCap;
         this.density = density;
         this.host = host;
-        this.sessionsChanged = controllers -> main.post(this::pickMedia);
+        this.sessionsChanged = controllers -> main.post(pickMediaRun);
     }
 
     private ComponentName mediaListener() {
         return new ComponentName(context, MediaListener.class);
     }
 
+    private final Runnable pickMediaRun = this::pickMedia;
+
     void start() {
-        try {
-            sessions.addOnActiveSessionsChangedListener(sessionsChanged, mediaListener(), main);
-        } catch (SecurityException e) {
-            // No notification access yet: the pill just opens the music app
+        if (sessions != null) {
+            try {
+                sessions.addOnActiveSessionsChangedListener(sessionsChanged, mediaListener(), main);
+            } catch (SecurityException e) {
+                // No notification access yet: the pill just opens the music app
+            }
         }
         pickMedia();
     }
 
     void stop() {
         main.removeCallbacks(mediaLinger);
+        main.removeCallbacks(pickMediaRun);
         if (mediaSize != null) mediaSize.cancel();
-        try {
-            sessions.removeOnActiveSessionsChangedListener(sessionsChanged);
-        } catch (SecurityException ignored) {
+        if (sessions != null) {
+            try {
+                sessions.removeOnActiveSessionsChangedListener(sessionsChanged);
+            } catch (SecurityException ignored) {
+            }
         }
         setMedia(null);
     }
@@ -129,7 +138,7 @@ final class NowPlayingController {
     private void pickMedia() {
         List<MediaController> list;
         try {
-            list = sessions.getActiveSessions(mediaListener());
+            list = sessions == null ? new ArrayList<>() : sessions.getActiveSessions(mediaListener());
         } catch (SecurityException e) {
             list = new ArrayList<>();
         }
@@ -201,6 +210,15 @@ final class NowPlayingController {
         }
     }
 
+    /** The pill goes, and lets go of the last cover (also while another app is in front). */
+    private void stepAside() {
+        host.showMediaPill(false);
+        host.updateIsland(null, null, null, false);
+        if (lastArt == null) return;
+        lastArt = null;
+        mediaArt.setImageResource(R.drawable.ic_music); // with it, or a next song without a cover would show this one's
+    }
+
     private void updateMedia() {
         main.removeCallbacks(mediaLinger);
         MediaMetadata meta = media == null ? null : media.getMetadata();
@@ -208,8 +226,7 @@ final class NowPlayingController {
         if (TextUtils.isEmpty(title)) {
             // Nothing playing or paused: the pill steps aside, leaving the four round buttons
             mediaStoppedAt = 0;
-            host.showMediaPill(false);
-            host.updateIsland(null, null, null, false);
+            stepAside();
             return;
         }
         PlaybackState now = media.getPlaybackState();
@@ -224,8 +241,7 @@ final class NowPlayingController {
             }
             long left = mediaStoppedAt + MEDIA_LINGER_MS - clock;
             if (left <= 0) { // stopped a minute ago: gone until it plays again
-                host.showMediaPill(false);
-                host.updateIsland(null, null, null, false);
+                stepAside();
                 return;
             }
             main.postDelayed(mediaLinger, left);
@@ -252,11 +268,13 @@ final class NowPlayingController {
         Bitmap art = meta.getBitmap(MediaMetadata.METADATA_KEY_ALBUM_ART);
         if (art == null) art = meta.getBitmap(MediaMetadata.METADATA_KEY_ART);
         if (art == null) art = meta.getBitmap(MediaMetadata.METADATA_KEY_DISPLAY_ICON);
-        if (art != null) mediaArt.setImageBitmap(art);
-        else mediaArt.setImageResource(R.drawable.ic_music);
+        if (art != lastArt) {
+            lastArt = art;
+            if (art != null) mediaArt.setImageBitmap(art);
+            else mediaArt.setImageResource(R.drawable.ic_music);
+        }
 
-        PlaybackState state = media.getPlaybackState();
-        boolean playing = state != null && state.getState() == PlaybackState.STATE_PLAYING;
+        boolean playing = isPlaying;
         // Paused: a pause badge on the art, with the art and text dimmed a little
         mediaPaused.setVisibility(playing ? View.GONE : View.VISIBLE);
         mediaArt.setAlpha(playing ? 1f : 0.5f);

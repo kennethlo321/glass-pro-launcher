@@ -199,6 +199,10 @@ public class WebTest {
         assertNotEquals(key, fresh);
         assertEquals(Gate.Result.OK, g.check(fresh, "phone-one", now));
         assertEquals(Gate.Result.BAD_KEY, g.check(null, "phone-one", now));
+        Gate after = new Gate(); // the app was ended under the phone: it goes on with its key, nobody else gets in
+        after.takeUp(fresh);
+        assertEquals(Gate.Result.BAD_KEY, after.check(key, "phone-two", now));
+        assertEquals(Gate.Result.OK, after.check(fresh, "phone-one", now));
         assertFalse(Gate.constantTimeEquals("abc", "abd"));
         assertFalse(Gate.constantTimeEquals("abc", "abcd"));
         assertTrue(Gate.constantTimeEquals("abc", "abc"));

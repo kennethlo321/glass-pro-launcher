@@ -15,14 +15,12 @@
 
     <!-- Glass's own tiles -->
     <string name="tile_original_home">"Início do sistema"</string>
-    <string name="original_home_info">"Abre a tela inicial da própria TV  ·  Início volta para cá"</string>
     <string name="notice_original_home_missing">"Esta TV não tem outra tela inicial"</string>
 
     <!-- A tile's menu -->
     <string name="menu_app_info">"Informações do app"</string>
     <string name="menu_move">"Mover"</string>
     <string name="menu_hide">"Ocultar"</string>
-    <string name="menu_more">"Mais  ›"</string>
     <string name="menu_rename">"Renomear"</string>
     <string name="menu_change_icon">"Trocar ícone  ›"</string>
     <string name="menu_add_settings">"Adicionar aos Atalhos"</string>
@@ -63,7 +61,7 @@
     <!-- Settings menu -->
     <string name="menu_system_settings">"Configurações do sistema"</string>
     <string name="shortcuts_empty">"Nenhum atalho ainda"</string>
-    <string name="shortcuts_empty_detail">"Em um bloco: Menu › Mais › Adicionar aos Atalhos"</string>
+    <string name="shortcuts_empty_detail">"Em um bloco: Menu › Adicionar aos Atalhos"</string>
     <string name="bluetooth_on">"Bluetooth ligado"</string>
     <string name="bluetooth_off">"Bluetooth desligado"</string>
     <string name="bluetooth_none">"Nenhum dispositivo pareado"</string>
@@ -106,11 +104,19 @@
     <string name="notice_adb_pair_finding">"Procurando porta de pareamento sem fio…"</string>
     <string name="notice_adb_pair_no_port">"Porta não encontrada. Abra «Parear dispositivo com código» na TV."</string>
     <string name="notice_adb_pair_failed">"Falha no pareamento: %1$s"</string>
+    <string name="notice_adb_pair_wrong_code">"Código incorreto ou expirado. Confira o código na TV e tente novamente"</string>
     <string name="notice_adb_pair_connecting">"Pareado! Conectando para conceder permissões…"</string>
     <string name="notice_adb_pair_no_connect_port">"Pareado, mas a porta de conexão não foi encontrada. Mantenha a depuração sem fio ativada."</string>
     <string name="notice_adb_pair_auth_failed">"Conectado, mas a autorização falhou"</string>
     <string name="notice_adb_pair_error">"Erro de ADB sem fio: %1$s"</string>
     <string name="notice_adb_setup_failed">"A configuração não terminou · Configurações › ADB Shell para tentar de novo"</string>
+    <string name="home_off_title">"Reativar o botão Início"</string>
+    <string name="home_off_text">"Depois de uma atualização instalada por arquivo, o Android retira algumas permissões do app. Por isso o botão Início não abre mais o Glass Pro Launcher. Seus apps e configurações não mudaram.\n\nO Glass Pro Launcher resolve isso em alguns segundos:\n- Ele ativa a depuração sem fio e a desativa ao terminar.\n- Se o Android perguntar se você permite nesta rede, marque **Sempre permitir** e escolha **Permitir**."</string>
+    <string name="home_off_now">"Resolver agora"</string>
+    <string name="home_off_later">"Agora não"</string>
+    <string name="notice_home_off">"A atualização desativou o botão Início · configure as permissões de novo em Configurações › ADB Shell"</string>
+    <string name="notice_adb_pair_again">"A TV esqueceu o pareamento · escaneie o código QR com o celular e pareie de novo"</string>
+    <string name="notice_adb_port_closed">"Porta 5555 inacessível · ative a depuração ADB / de rede ou use um código de pareamento"</string>
     <string name="notice_adb_prompt_again">"O aviso Permitir da TV foi fechado · o Glass Pro Launcher está pedindo de novo"</string>
     <string name="adb_prompt_closed_title">"O aviso Permitir foi fechado"</string>
     <string name="adb_prompt_closed_message">"A TV só mostra \"Permitir depuração USB?\" uma vez, até a depuração ADB reiniciar.\n\n1. Em Opções do desenvolvedor, desligue a depuração ADB e ligue de novo.\n2. De volta ao Glass Pro Launcher: Configurações › ADB Shell › Configurar permissões de novo.\n3. Quando a TV perguntar, marque Sempre permitir e aperte OK (não Voltar)."</string>

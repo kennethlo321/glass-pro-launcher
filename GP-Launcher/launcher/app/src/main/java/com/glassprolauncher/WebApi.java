@@ -138,8 +138,10 @@ final class WebApi implements HttpServer.Handler {
             case "/api/screensaver/preview": return post ? onTv("screensaver") : notAllowed();
             case "/api/updates/check": return post ? onTv("updateCheck") : notAllowed();
             case "/api/updates/install": return post ? installUpdate() : notAllowed();
-            case "/api/adb/setup": return post ? onTv("adbSetup") : notAllowed();
+            case "/api/adb/setup": return post ? adbSetup() : notAllowed();
+            case "/api/adb/setup/result": return get ? adbSetupResult(ADB_SETUP_RESULT, r.query.get("id")) : notAllowed();
             case "/api/adb/pair": return post ? adbPair(json(r)) : notAllowed();
+            case "/api/adb/pair/result": return get ? adbSetupResult(ADB_PAIR_RESULT, r.query.get("id")) : notAllowed();
             case "/api/adb/run": return post ? adbRun(json(r)) : notAllowed();
             case "/api/adb/result": return get ? adbResult(r.query.get("id")) : notAllowed();
             case "/api/import": return post ? importBackup(r) : notAllowed();
@@ -618,6 +620,8 @@ final class WebApi implements HttpServer.Handler {
 
     /** Where the home screen leaves the output of a command typed on the phone (see HomeActivity.fromPhone). */
     static final String ADB_RESULT = "adb_result.json";
+    /** The same for how setting up over port 5555, and pairing with a code, ended. */
+    static final String ADB_SETUP_RESULT = "adb_setup_result.json", ADB_PAIR_RESULT = "adb_pair_result.json";
     private static final int ADB_COMMAND_MAX = 2000, ADB_OUTPUT_MAX = 20000;
 
     /** The home screen does it (it holds the screensaver, the updater and ADB, and their prompts on the TV). */
@@ -640,14 +644,40 @@ final class WebApi implements HttpServer.Handler {
         return onTv("updateInstall");
     }
 
+    private Response adbSetup() throws JSONException {
+        String id = Long.toHexString(new java.security.SecureRandom().nextLong());
+        Store.delete(new File(files, ADB_SETUP_RESULT));
+        onTv(new Intent(WebService.ACTION_DO).putExtra("do", "adbSetup").putExtra("id", id));
+        return ok(new JSONObject().put("id", id));
+    }
+
     private Response adbPair(JSONObject body) throws JSONException {
         String code = body.optString("code", "").trim();
         if (!code.matches("\\d{6}")) return error(422, "code");
         int port = body.optInt("port", -1);
-        return onTv(new Intent(WebService.ACTION_DO)
+        String id = Long.toHexString(new java.security.SecureRandom().nextLong());
+        Store.delete(new File(files, ADB_PAIR_RESULT));
+        onTv(new Intent(WebService.ACTION_DO)
                 .putExtra("do", "adbPair")
+                .putExtra("id", id)
                 .putExtra("code", code)
                 .putExtra("port", port));
+        return ok(new JSONObject().put("id", id));
+    }
+
+    /** done: false until it has ended; then whether it worked, and the TV's words for it. */
+    private Response adbSetupResult(String file, String id) throws JSONException {
+        JSONObject o = new JSONObject().put("done", false);
+        byte[] bytes = id == null ? null : Store.read(new File(files, file), 1 << 16);
+        if (bytes == null) return ok(o);
+        try {
+            JSONObject saved = new JSONObject(new String(bytes, java.nio.charset.StandardCharsets.UTF_8));
+            if (id.equals(saved.optString("id"))) {
+                o.put("done", true).put("worked", saved.optBoolean("worked")).put("message", saved.optString("message", ""));
+            }
+        } catch (JSONException ignored) { // half written: asked again in a moment
+        }
+        return ok(o);
     }
 
     private Response adbRun(JSONObject body) throws JSONException {

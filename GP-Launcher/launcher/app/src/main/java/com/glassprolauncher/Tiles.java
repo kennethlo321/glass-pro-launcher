@@ -80,6 +80,8 @@ final class Tiles {
         View label = cell.findViewById(R.id.label);
         float scale = focused ? FOCUS_SCALE : 1f;
         float alpha = focused ? 1f : idleLabelAlpha;
+        label.setTag(R.id.label, alpha);
+        if (label.getTag() != null) alpha = 0f; // covered (coverName)
         tile.animate().cancel();
         label.animate().cancel();
         if (animate) {
@@ -90,6 +92,19 @@ final class Tiles {
             tile.setScaleY(scale);
             label.setAlpha(alpha);
         }
+    }
+
+    /**
+     * The app's name out of the way while the tile's menu, which starts with it, is open right under the tile; then
+     * back. It stays away if the tile is bound or focused again meanwhile.
+     */
+    static void coverName(View cell, boolean cover) {
+        View label = cell.findViewById(R.id.label);
+        if (label == null || cover == (label.getTag() != null)) return;
+        label.setTag(cover ? Boolean.TRUE : null);
+        Object shown = label.getTag(R.id.label);
+        label.animate().cancel();
+        label.animate().alpha(cover || shown == null ? 0f : (Float) shown).setDuration(cover ? 100 : 220).start();
     }
 
     private Tiles() {}

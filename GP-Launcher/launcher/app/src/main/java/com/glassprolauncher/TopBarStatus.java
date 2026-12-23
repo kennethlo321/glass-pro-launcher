@@ -63,15 +63,26 @@ final class TopBarStatus {
     /** A2DP (speakers, headphones) and Headset proxies for publicConnected; bound the first time they're needed. */
     private BluetoothProfile a2dpProxy, headsetProxy;
     private boolean profilesRequested;
+    private boolean started;
+    private final Runnable updateWifiRun = this::updateWifi;
+    private final Runnable showBluetoothPeekRun = this::showBluetoothPeek;
 
     private final ConnectivityManager.NetworkCallback networkCallback = new ConnectivityManager.NetworkCallback() {
-        @Override public void onAvailable(Network n) { main.post(TopBarStatus.this::updateWifi); }
-        @Override public void onLost(Network n) { main.post(TopBarStatus.this::updateWifi); }
-        @Override public void onCapabilitiesChanged(Network n, NetworkCapabilities c) { main.post(TopBarStatus.this::updateWifi); }
+        @Override public void onAvailable(Network n) { main.post(updateWifiRun); }
+        @Override public void onLost(Network n) { main.post(updateWifiRun); }
+        @Override public void onCapabilitiesChanged(Network n, NetworkCapabilities c) { main.post(updateWifiRun); }
     };
 
     private final BluetoothProfile.ServiceListener profileListener = new BluetoothProfile.ServiceListener() {
         @Override public void onServiceConnected(int profile, BluetoothProfile proxy) {
+            if (!started) {
+                BluetoothAdapter adapter = BluetoothAdapter.getDefaultAdapter();
+                try {
+                    if (adapter != null) adapter.closeProfileProxy(profile, proxy);
+                } catch (Exception ignored) {
+                }
+                return;
+            }
             if (profile == BluetoothProfile.A2DP) a2dpProxy = proxy; else headsetProxy = proxy;
             if (host.isBluetoothPillFocusedWithoutMenu()) showBluetoothPeek(); // now it can tell
         }
@@ -83,7 +94,10 @@ final class TopBarStatus {
     private final BroadcastReceiver bluetoothReceiver = new BroadcastReceiver() {
         @Override public void onReceive(Context context, Intent intent) {
             updateBluetooth();
-            if (host.isBluetoothPeekOpen()) main.postDelayed(TopBarStatus.this::showBluetoothPeek, 500); // isConnected settles a moment later
+            if (host.isBluetoothPeekOpen()) {
+                main.removeCallbacks(showBluetoothPeekRun);
+                main.postDelayed(showBluetoothPeekRun, 500); // isConnected settles a moment later
+            }
         }
     };
 
@@ -101,6 +115,7 @@ final class TopBarStatus {
     }
 
     void start() {
+        started = true;
         connectivity.registerDefaultNetworkCallback(networkCallback);
         updateWifi();
         IntentFilter bt = new IntentFilter(BluetoothAdapter.ACTION_STATE_CHANGED);
@@ -111,8 +126,17 @@ final class TopBarStatus {
     }
 
     void stop() {
-        connectivity.unregisterNetworkCallback(networkCallback);
-        activity.unregisterReceiver(bluetoothReceiver);
+        started = false;
+        main.removeCallbacks(updateWifiRun);
+        main.removeCallbacks(showBluetoothPeekRun);
+        try {
+            connectivity.unregisterNetworkCallback(networkCallback);
+        } catch (IllegalArgumentException ignored) {
+        }
+        try {
+            activity.unregisterReceiver(bluetoothReceiver);
+        } catch (IllegalArgumentException ignored) {
+        }
         closeProfileProxies();
     }
 
@@ -128,7 +152,7 @@ final class TopBarStatus {
             text = activity.getString(R.string.net_ethernet);
             icon = R.drawable.ic_ethernet;
         } else if (caps.hasTransport(NetworkCapabilities.TRANSPORT_WIFI)) {
-            WifiInfo info = wifiManager.getConnectionInfo();
+            WifiInfo info = wifiManager != null ? wifiManager.getConnectionInfo() : null;
             String ssid = info == null ? null : info.getSSID();
             if (ssid == null || ssid.equals(WifiManager.UNKNOWN_SSID) || ssid.isEmpty()) {
                 text = activity.getString(R.string.net_wifi); // name hidden: location permission or location mode is off
@@ -161,7 +185,7 @@ final class TopBarStatus {
             items.add(new MenuItem(SettingsMenus.withDot(activity, activity.getString(R.string.net_ethernet), true),
                     ethernetSpeed(network), null));
         } else if (caps.hasTransport(NetworkCapabilities.TRANSPORT_WIFI)) {
-            WifiInfo info = wifiManager.getConnectionInfo();
+            WifiInfo info = wifiManager != null ? wifiManager.getConnectionInfo() : null;
             String ssid = info == null ? null : info.getSSID();
             if (ssid == null || ssid.equals(WifiManager.UNKNOWN_SSID) || ssid.isEmpty()) {
                 // Name hidden (no location permission, or the TV's location service is off): no peek

@@ -17,15 +17,15 @@ import java.util.ArrayList;
 import java.util.List;
 
 /**
- * A tile's own touches, from its Menu (☰) › More ›: Rename, Change Icon › (a picture from Downloads)
- * and Add to / Remove from Settings. What's chosen is kept by Custom; HomeActivity draws the menus.
+ * A tile's own touches, from its Menu (☰): Rename, Change Icon › (a picture from Downloads)
+ * and Add to / Remove from Shortcuts. What's chosen is kept by Custom; HomeActivity draws the menus.
  */
 final class CustomizeMenus {
 
     interface Host {
         /** Shows items under the focused tile. back: what Back / Left does; selectRow: -1 = first selectable. */
         void showTileMenu(List<MenuItem> items, Runnable back, int selectRow);
-        /** The tile's own menu again, with More › selected (Back from More ›). */
+        /** The tile's own menu again, with Change Icon › selected (Back from it). */
         void reopenTileMenu();
         void notice(CharSequence text);
         void reloadApps();
@@ -34,7 +34,7 @@ final class CustomizeMenus {
     }
 
     static final int PERMISSION_REQUEST = 41;
-    /** Pictures per page of the icon picker (the menu can't scroll). */
+    /** Pictures per page of the icon picker. */
     private static final int PAGE_SIZE = 5;
     private static final int NAME_MAX_CHARS = 28;
 
@@ -42,8 +42,6 @@ final class CustomizeMenus {
     private final Host host;
     /** The app whose icon is being picked, kept while the storage permission is asked for. */
     private AppInfo pickingFor;
-    /** The Change Icon › row in More ›, selected again when Back leaves the picker. */
-    private int pickerBackRow = -1;
     private List<File> pictures = new ArrayList<>();
 
     CustomizeMenus(Activity activity, Host host) {
@@ -56,25 +54,23 @@ final class CustomizeMenus {
         return activity.getResources().getDisplayMetrics().density;
     }
 
-    /** A tile's Menu › More ›: Rename, Change Icon ›, Add to / Remove from Settings. */
-    void openMore(AppInfo app) {
-        openMore(app, -1);
-    }
-
-    /** selectRow: -1 = the first row (Back from Change Icon › passes its row, so it comes back selected). */
-    private void openMore(AppInfo app, int selectRow) {
-        List<MenuItem> items = new ArrayList<>();
-        items.add(MenuItem.caption(app.label));
-        items.add(MenuItem.divider());
+    /** Adds Rename, Change Icon › and Add to / Remove from Shortcuts to a tile's Menu; returns Change Icon ›'s row. */
+    int addItems(AppInfo app, List<MenuItem> items) {
         items.add(new MenuItem(activity.getString(R.string.menu_rename), () -> rename(app)));
         int iconRow = items.size();
-        items.add(new MenuItem(activity.getString(R.string.menu_change_icon), () -> pickIcon(app, iconRow)));
+        items.add(toMenu(activity.getString(R.string.menu_change_icon), () -> pickIcon(app)));
         if (!AppLoader.isShortcut(app.packageName)) { // Glass's own tiles can't be opened from Settings
             boolean listed = Custom.isShortcut(activity, app.packageName);
             items.add(new MenuItem(activity.getString(listed ? R.string.menu_remove_settings : R.string.menu_add_settings),
                     () -> setShortcut(app, !listed)));
         }
-        host.showTileMenu(items, host::reopenTileMenu, selectRow);
+        return iconRow;
+    }
+
+    private static MenuItem toMenu(String label, Runnable action) {
+        MenuItem item = new MenuItem(label, action);
+        item.opensMenu = true;
+        return item;
     }
 
     // ---------------------------------------------------------------- Shortcuts pill
@@ -126,9 +122,8 @@ final class CustomizeMenus {
 
     // ---------------------------------------------------------------- Change icon ›
 
-    private void pickIcon(AppInfo app, int moreRow) {
+    private void pickIcon(AppInfo app) {
         pickingFor = app;
-        pickerBackRow = moreRow;
         if (activity.checkSelfPermission(Manifest.permission.READ_EXTERNAL_STORAGE) != PackageManager.PERMISSION_GRANTED) {
             activity.requestPermissions(new String[] {Manifest.permission.READ_EXTERNAL_STORAGE}, PERMISSION_REQUEST);
             return; // onPermissionResult carries on
@@ -192,15 +187,15 @@ final class CustomizeMenus {
             items.add(MenuItem.divider());
             if (page > 0) {
                 prevRow = items.size();
-                items.add(new MenuItem(activity.getString(R.string.page_previous), () -> showPage(page - 1, -1)));
+                items.add(toMenu(activity.getString(R.string.page_previous), () -> showPage(page - 1, -1)));
             }
             if (page < pages - 1) {
                 nextRow = items.size();
-                items.add(new MenuItem(activity.getString(R.string.page_next), () -> showPage(page + 1, 1)));
+                items.add(toMenu(activity.getString(R.string.page_next), () -> showPage(page + 1, 1)));
             }
         }
         int nav = focusNav > 0 ? nextRow : focusNav < 0 ? prevRow : -1;
-        host.showTileMenu(items, () -> openMore(app, pickerBackRow), nav);
+        host.showTileMenu(items, host::reopenTileMenu, nav);
     }
 
     private static String shortName(String name) {

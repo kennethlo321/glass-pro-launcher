@@ -68,7 +68,7 @@ https://github.com/user-attachments/assets/b48f2536-5b4a-4bda-ad3d-6344dcc808ce
       <h3>🎨 À votre goût</h3>
       Appuyez sur Menu sur une appli pour la <b>déplacer</b>, la <b>masquer</b>, la <b>renommer</b> ou lui donner votre propre <b>icône</b>. Les applis dont vous avez rarement besoin vont dans les <b>Raccourcis</b>, derrière le bouton 🔗.
     </td>
-    <td valign="top"><img src="docs/app-menu-4.6.jpg" alt="Le menu d'une appli : Infos, Déplacer, Masquer, Plus"></td>
+    <td valign="top"><img src="docs/app-menu-5.1.jpg" alt="Le menu d'une appli, juste contre elle : Infos, Déplacer, Masquer, Renommer, et la suite en dessous"></td>
   </tr>
   <tr>
     <td valign="top">
@@ -86,7 +86,7 @@ https://github.com/user-attachments/assets/b48f2536-5b4a-4bda-ad3d-6344dcc808ce
   <tr>
     <td valign="top">
       <h3>💻 Pas besoin d'ordinateur</h3>
-      Fonctionne d'<b>Android 7 aux derniers Android TV, Google TV et Fire TV</b> : configurez les autorisations et exécutez des commandes ADB depuis la TV ou votre téléphone, via la connexion directe (port 5555) ou un code de couplage Débogage sans fil à 6 chiffres (Android 11+). Dès que <b>Réglages › ADB Shell</b> passe au vert 🟢, tout est prêt.
+      Fonctionne d'<b>Android 7 aux derniers Android TV, Google TV et Fire TV</b> : configurez les autorisations et exécutez des commandes ADB depuis la TV ou votre téléphone, via la connexion directe (port 5555) ou un code de couplage Débogage sans fil à 6 chiffres (Android 11+). Dès que <b>Réglages › ADB Shell</b> passe au vert 🟢, tout est prêt. Sous Android 13 et plus, une mise à jour peut désactiver le bouton Accueil : une TV configurée par code se répare toute seule, ou vous propose de le faire tout de suite.
       <br><br>
       <sub>La connexion directe n'active un VPN local que pendant la configuration (rien ne quitte la TV) ; le débogage sans fil passe directement par TLS chiffré sans VPN. En cas d'échec, <a href="README.md#get-it">donnez les autorisations depuis un ordinateur</a>.</sub>
     </td>
@@ -108,16 +108,18 @@ https://github.com/user-attachments/assets/b48f2536-5b4a-4bda-ad3d-6344dcc808ce
   </tr>
 </table>
 
-**Et aussi :** 🎵 la lecture en cours en haut de l'écran (un titre trop long défile une fois pour être lu en entier), et les touches retour / avance rapide de la télécommande changent de morceau depuis l'accueil · 📶 Wi-Fi, Ethernet et Bluetooth d'un coup d'œil · 🏠 le bouton Accueil ramène toujours à Glass Pro Launcher, sur la première app du dock, même sous Fire OS 6 · 🆕 les nouveautés affichées après chaque mise à jour · ⬆️ mises à jour depuis GitHub · 🛡️ un affichage sûr si un réglage le fait planter · 🪶 environ 927 Ko, open source, sans pistage ni pubs
+**Et aussi :** 🎵 la lecture en cours en haut de l'écran (un titre trop long défile une fois pour être lu en entier), et les touches retour / avance rapide de la télécommande changent de morceau depuis l'accueil · 📶 Wi-Fi, Ethernet et Bluetooth d'un coup d'œil · 🏠 le bouton Accueil ramène toujours à Glass Pro Launcher, sur la première app du dock, même sous Fire OS 6 · 🆕 les nouveautés affichées après chaque mise à jour · ⬆️ mises à jour depuis GitHub · 🛡️ un affichage sûr si un réglage le fait planter · 🪶 environ 953 Ko, open source, sans pistage ni pubs
 
 ## 🔐 Premier lancement : ce que demande Glass Pro Launcher
 
 Merci de soutenir Glass Pro Launcher !
 
-**Deux demandes s'affichent ensuite**
+**Deux façons de configurer** (la fenêtre du premier lancement les explique pas à pas)
 
-1. **Demande de connexion (VPN) :** utilisée une seule fois, pour joindre l'ADB du téléviseur lui-même. Rien ne passe par un serveur, et elle se ferme d'elle-même une fois la configuration terminée.
-2. **« Autoriser le débogage USB ? » :** cochez **Toujours autoriser**, puis appuyez sur **OK**.
+- **Connexion directe** (Fire TV, ou Android TV avec le port 5555 ouvert) : activez **Débogage ADB** et choisissez **Connexion directe**. Deux demandes s'affichent :
+  1. **Demande de connexion (VPN) :** utilisée une seule fois, pour joindre l'ADB du téléviseur lui-même. Rien ne passe par un serveur, et elle se ferme d'elle-même une fois la configuration terminée.
+  2. **« Autoriser le débogage USB ? » :** cochez **Toujours autoriser**, puis appuyez sur **OK**.
+- **Connexion par code** (Google TV, ou TV avec « Associer l'appareil avec un code d'association ») : activez **Débogage sans fil**, choisissez **Connexion par code**, scannez le QR code avec votre téléphone et saisissez-y les 6 chiffres. Aucune demande de VPN.
 
 **Autorisations activées** (tout se fait sur le téléviseur, sans ordinateur)
 
@@ -139,13 +141,14 @@ Une fois la configuration terminée, Réglages › ADB Shell affiche un voyant v
 
 1. **Sur la TV :** Paramètres › Ma Fire TV › À propos, cliquez 7 fois sur le nom. Dans les Options pour les développeurs,
    activez **Débogage ADB** et **Installer des applis inconnues** pour Downloader.
+   Google TV / Android TV : Paramètres › Système › À propos, appuyez 7 fois sur OK sur **Build Android TV**.
 2. **Installez l'APK :** prenez **Downloader** dans l'Appstore et saisissez le code **7175518**, ou cette adresse :
 
    ```
    https://github.com/kennethlo321/glass-pro-launcher/releases/latest/download/GlassProLauncher.apk
    ```
 
-3. **Ouvrez Glass Pro Launcher**, acceptez la demande de VPN et cochez **Toujours autoriser**. C'est fini : appuyez sur Accueil.
+3. **Ouvrez Glass Pro Launcher** et choisissez **Connexion directe** ou **Connexion par code**, comme ci-dessus. C'est fini : appuyez sur Accueil.
 
 Les versions suivantes s'installent depuis **Paramètres › Mises à jour** sur la TV. Pour compiler vous-même ou donner les autorisations depuis un ordinateur, voir la [version anglaise](README.md#get-it).
 

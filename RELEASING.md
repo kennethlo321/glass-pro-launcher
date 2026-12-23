@@ -29,7 +29,7 @@ cd GP-Launcher\launcher
 - `local.properties` points at the Android SDK (`%LOCALAPPDATA%\Android\Sdk`).
 - The APK lands in `app\build\outputs\apk\debug\app-debug.apk` (about 2.9 MB).
 - For a GitHub release, build `.\gradlew.bat clean assembleRelease` instead: R8 drops unused code and resources, so
-  `app\build\outputs\apk\release\app-release.apk` is about 927 KB. Same key, so it installs over a debug build and back.
+  `app\build\outputs\apk\release\app-release.apk` is about 953 KB. Same key, so it installs over a debug build and back.
   Keep the `clean`: an incremental build rewrites the APK in place and can leave the space of removed files in it
   (a build after the koi pond lost its website files was still 1.66 MB; clean, 1.12 MB).
 

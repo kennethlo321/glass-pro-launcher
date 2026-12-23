@@ -15,14 +15,12 @@
 
     <!-- Glass's own tiles -->
     <string name="tile_original_home">"Home di sistema"</string>
-    <string name="original_home_info">"Apre la schermata Home della TV  ·  Home riporta qui"</string>
     <string name="notice_original_home_missing">"Questa TV non ha un\'altra schermata Home"</string>
 
     <!-- A tile's menu -->
     <string name="menu_app_info">"Info app"</string>
     <string name="menu_move">"Sposta"</string>
     <string name="menu_hide">"Nascondi"</string>
-    <string name="menu_more">"Altro  ›"</string>
     <string name="menu_rename">"Rinomina"</string>
     <string name="menu_change_icon">"Cambia icona  ›"</string>
     <string name="menu_add_settings">"Aggiungi alle Scorciatoie"</string>
@@ -63,7 +61,7 @@
     <!-- Settings menu -->
     <string name="menu_system_settings">"Impostazioni di sistema"</string>
     <string name="shortcuts_empty">"Ancora nessuna scorciatoia"</string>
-    <string name="shortcuts_empty_detail">"Su un riquadro: Menu › Altro › Aggiungi alle Scorciatoie"</string>
+    <string name="shortcuts_empty_detail">"Su un riquadro: Menu › Aggiungi alle Scorciatoie"</string>
     <string name="bluetooth_on">"Bluetooth attivo"</string>
     <string name="bluetooth_off">"Bluetooth disattivato"</string>
     <string name="bluetooth_none">"Nessun dispositivo associato"</string>
@@ -106,11 +104,19 @@
     <string name="notice_adb_pair_finding">"Ricerca porta di accoppiamento wireless…"</string>
     <string name="notice_adb_pair_no_port">"Porta non trovata. Apri «Accoppia dispositivo con codice» sulla TV."</string>
     <string name="notice_adb_pair_failed">"Accoppiamento non riuscito: %1$s"</string>
+    <string name="notice_adb_pair_wrong_code">"Codice errato o scaduto. Controlla il codice sulla TV e riprova"</string>
     <string name="notice_adb_pair_connecting">"Accoppiato! Connessione per concedere i permessi…"</string>
     <string name="notice_adb_pair_no_connect_port">"Accoppiato, ma porta di connessione non trovata. Tieni attivo il debug wireless."</string>
     <string name="notice_adb_pair_auth_failed">"Connesso, ma autorizzazione non riuscita"</string>
     <string name="notice_adb_pair_error">"Errore ADB wireless: %1$s"</string>
     <string name="notice_adb_setup_failed">"Configurazione non completata · Impostazioni › ADB Shell per riprovare"</string>
+    <string name="home_off_title">"Riattiva il tasto Home"</string>
+    <string name="home_off_text">"Dopo un aggiornamento installato da un file, Android revoca alcuni permessi dell'app. Per questo il tasto Home non apre più Glass Pro Launcher. Le tue app e impostazioni non sono cambiate.\n\nGlass Pro Launcher può risolvere in pochi secondi:\n- Attiva il debug wireless e lo disattiva al termine.\n- Se Android chiede di consentirlo su questa rete, spunta **Consenti sempre** e scegli **Consenti**."</string>
+    <string name="home_off_now">"Risolvi ora"</string>
+    <string name="home_off_later">"Non ora"</string>
+    <string name="notice_home_off">"L'aggiornamento ha disattivato il tasto Home · configura di nuovo i permessi in Impostazioni › ADB Shell"</string>
+    <string name="notice_adb_pair_again">"La TV ha dimenticato l'accoppiamento · scansiona il codice QR con il telefono e accoppia di nuovo"</string>
+    <string name="notice_adb_port_closed">"Porta 5555 non raggiungibile · attiva il debug ADB / di rete o usa un codice di associazione"</string>
     <string name="notice_adb_prompt_again">"La richiesta Consenti della TV è stata chiusa · Glass Pro Launcher la ripropone"</string>
     <string name="adb_prompt_closed_title">"La richiesta Consenti è stata chiusa"</string>
     <string name="adb_prompt_closed_message">"La TV mostra \"Consentire il debug USB?\" una sola volta, finché il debug ADB non si riavvia.\n\n1. In Opzioni sviluppatore, disattiva il debug ADB e riattivalo.\n2. Di nuovo in Glass Pro Launcher: Impostazioni › ADB Shell › Configura di nuovo i permessi.\n3. Quando la TV lo chiede, spunta Consenti sempre e premi OK (non Indietro)."</string>

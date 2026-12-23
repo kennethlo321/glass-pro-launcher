@@ -132,7 +132,8 @@ public class HomeKeeper extends Service {
         registerReceiver(packagesChanged, packages, null, handler);
         registerReceiver(homeKey, new IntentFilter(Intent.ACTION_CLOSE_SYSTEM_DIALOGS), null, handler);
         handler.post(this::openIfBooting);
-        if (getSystemService(PowerManager.class).isInteractive()) {
+        PowerManager pm = getSystemService(PowerManager.class);
+        if (pm != null && pm.isInteractive()) {
             handler.post(poll);
             handler.post(idleCheck);
         }
@@ -261,7 +262,7 @@ public class HomeKeeper extends Service {
         lastLaunch = now;
         HomeActivity.homePressedAt = now; // back on the dock's first app, as Home does elsewhere
         ActivityManager am = getSystemService(ActivityManager.class);
-        try {
+        if (am != null) try {
             for (ActivityManager.AppTask task : am.getAppTasks()) {
                 ActivityManager.RecentTaskInfo info = task.getTaskInfo();
                 ComponentName base = info.baseIntent == null ? null : info.baseIntent.getComponent();

@@ -54,6 +54,8 @@ public class MiniTcp {
     static int get16(byte[] b, int o) { return ((b[o] & 0xff) << 8) | (b[o + 1] & 0xff); }
     static int get32(byte[] b, int o) { return ((b[o] & 0xff) << 24) | ((b[o + 1] & 0xff) << 16) | ((b[o + 2] & 0xff) << 8) | (b[o + 3] & 0xff); }
 
+    /** How connect()'s errors start: the port is closed / nothing came back at all. */
+    static final String REFUSED = "RST during connect", NO_REPLY = "no SYN-ACK";
     static final int FIN = 1, SYN = 2, RST = 4, PSH = 8, ACK = 16;
 
     void sendSeg(int flags, int seq, byte[] data, int off, int len) throws IOException {
@@ -133,11 +135,11 @@ public class MiniTcp {
                     if (w <= 0) break;
                     try { lock.wait(w); } catch (InterruptedException e) { throw new IOException(e); }
                 }
-                if (rst) throw new IOException("RST during connect (adbd refused)");
+                if (rst) throw new IOException(REFUSED + " (adbd refused)");
                 if (established) return;
             }
         }
-        throw new IOException("no SYN-ACK from 10.99.0.1:" + dstPort);
+        throw new IOException(NO_REPLY + " from 10.99.0.1:" + dstPort);
     }
 
     public void write(byte[] b, int off, int len) throws IOException {

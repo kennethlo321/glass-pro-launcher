@@ -137,20 +137,24 @@ final class Updater {
         int id = installer.createSession(params);
         try (PackageInstaller.Session session = installer.openSession(id)) {
             HttpURLConnection c = openHttps(release.apkUrl);
-            c.setConnectTimeout(10_000);
-            c.setReadTimeout(30_000);
-            long size = c.getContentLengthLong();
-            try (InputStream in = c.getInputStream(); OutputStream out = session.openWrite("glass.apk", 0, size)) {
-                byte[] buf = new byte[64 * 1024];
-                long done = 0;
-                int shown = -1;
-                for (int n; (n = in.read(buf)) > 0; ) {
-                    out.write(buf, 0, n);
-                    done += n;
-                    int now = size > 0 ? (int) (done * 100 / size) / 10 * 10 : -1; // in steps of 10 %
-                    if (now != shown) percent.accept(shown = now);
+            try {
+                c.setConnectTimeout(10_000);
+                c.setReadTimeout(30_000);
+                long size = c.getContentLengthLong();
+                try (InputStream in = c.getInputStream(); OutputStream out = session.openWrite("glass.apk", 0, size)) {
+                    byte[] buf = new byte[64 * 1024];
+                    long done = 0;
+                    int shown = -1;
+                    for (int n; (n = in.read(buf)) > 0; ) {
+                        out.write(buf, 0, n);
+                        done += n;
+                        int now = size > 0 ? (int) (done * 100 / size) / 10 * 10 : -1;
+                        if (now != shown) percent.accept(shown = now);
+                    }
+                    session.fsync(out);
                 }
-                session.fsync(out);
+            } finally {
+                c.disconnect();
             }
             Intent result = new Intent(context, InstallResult.class).putExtra("version", release.version);
             int flags = PendingIntent.FLAG_UPDATE_CURRENT
@@ -158,7 +162,10 @@ final class Updater {
             PendingIntent sender = PendingIntent.getBroadcast(context, id, result, flags);
             session.commit(sender.getIntentSender());
         } catch (Exception e) {
-            installer.abandonSession(id);
+            try {
+                installer.abandonSession(id);
+            } catch (RuntimeException ignored) {
+            }
             throw e;
         }
     }
@@ -227,14 +234,21 @@ final class Updater {
 
     private static String get(String url) throws Exception {
         HttpURLConnection c = openHttps(url);
-        c.setConnectTimeout(5000);
-        c.setReadTimeout(5000);
-        c.setRequestProperty("Accept", "application/vnd.github+json");
-        try (InputStream in = c.getInputStream()) {
-            ByteArrayOutputStream out = new ByteArrayOutputStream();
-            byte[] buf = new byte[8192];
-            for (int n; (n = in.read(buf)) > 0; ) out.write(buf, 0, n);
-            return out.toString("UTF-8");
+        try {
+            c.setConnectTimeout(5000);
+            c.setReadTimeout(5000);
+            c.setRequestProperty("Accept", "application/vnd.github+json");
+            try (InputStream in = c.getInputStream()) {
+                ByteArrayOutputStream out = new ByteArrayOutputStream();
+                byte[] buf = new byte[8192];
+                for (int n; (n = in.read(buf)) > 0; ) {
+                    out.write(buf, 0, n);
+                    if (out.size() > (4 << 20)) throw new java.io.IOException("too big");
+                }
+                return out.toString("UTF-8");
+            }
+        } finally {
+            c.disconnect();
         }
     }
 

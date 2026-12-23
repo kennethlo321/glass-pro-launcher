@@ -15,14 +15,12 @@
 
     <!-- Glass's own tiles -->
     <string name="tile_original_home">"Системный экран"</string>
-    <string name="original_home_info">"Открывает главный экран телевизора  ·  Домой возвращает сюда"</string>
     <string name="notice_original_home_missing">"У этого телевизора нет другого главного экрана"</string>
 
     <!-- A tile's menu -->
     <string name="menu_app_info">"О приложении"</string>
     <string name="menu_move">"Переместить"</string>
     <string name="menu_hide">"Скрыть"</string>
-    <string name="menu_more">"Ещё  ›"</string>
     <string name="menu_rename">"Переименовать"</string>
     <string name="menu_change_icon">"Сменить значок  ›"</string>
     <string name="menu_add_settings">"Добавить в Ярлыки"</string>
@@ -63,7 +61,7 @@
     <!-- Settings menu -->
     <string name="menu_system_settings">"Системные настройки"</string>
     <string name="shortcuts_empty">"Ярлыков пока нет"</string>
-    <string name="shortcuts_empty_detail">"На плитке: Меню › Ещё › Добавить в Ярлыки"</string>
+    <string name="shortcuts_empty_detail">"На плитке: Меню › Добавить в Ярлыки"</string>
     <string name="bluetooth_on">"Bluetooth включён"</string>
     <string name="bluetooth_off">"Bluetooth выключен"</string>
     <string name="bluetooth_none">"Нет сопряжённых устройств"</string>
@@ -106,11 +104,19 @@
     <string name="notice_adb_pair_finding">"Поиск порта сопряжения беспроводной отладки…"</string>
     <string name="notice_adb_pair_no_port">"Порт не найден. Откройте «Сопряжение по коду» на ТВ."</string>
     <string name="notice_adb_pair_failed">"Ошибка сопряжения: %1$s"</string>
+    <string name="notice_adb_pair_wrong_code">"Неверный или просроченный код. Проверьте код на ТВ и повторите попытку"</string>
     <string name="notice_adb_pair_connecting">"Сопряжено! Подключение для выдачи разрешений…"</string>
     <string name="notice_adb_pair_no_connect_port">"Сопряжено, но порт подключения не найден. Не отключайте беспроводную отладку."</string>
     <string name="notice_adb_pair_auth_failed">"Подключено, но авторизация не удалась"</string>
     <string name="notice_adb_pair_error">"Ошибка беспроводного ADB: %1$s"</string>
     <string name="notice_adb_setup_failed">"Настройка не завершена · Настройки › ADB Shell, чтобы повторить"</string>
+    <string name="home_off_title">"Снова включить кнопку Домой"</string>
+    <string name="home_off_text">"После обновления из файла Android отзывает у приложения часть разрешений. Поэтому кнопка Домой больше не открывает Glass Pro Launcher. Приложения и настройки не изменились.\n\nGlass Pro Launcher исправит это за несколько секунд:\n- Он включит беспроводную отладку, а потом выключит её.\n- Если Android спросит, разрешить ли её в этой сети, отметьте **Всегда разрешать** и выберите **Разрешить**."</string>
+    <string name="home_off_now">"Исправить"</string>
+    <string name="home_off_later">"Не сейчас"</string>
+    <string name="notice_home_off">"После обновления кнопка Домой отключена · настройте разрешения заново: Настройки › ADB Shell"</string>
+    <string name="notice_adb_pair_again">"Телевизор забыл сопряжение · отсканируйте QR-код телефоном и выполните сопряжение заново"</string>
+    <string name="notice_adb_port_closed">"Порт 5555 недоступен · включите отладку ADB или используйте код сопряжения"</string>
     <string name="notice_adb_prompt_again">"Запрос Разрешить на ТВ закрыт · Glass Pro Launcher спрашивает снова"</string>
     <string name="adb_prompt_closed_title">"Запрос Разрешить закрыт"</string>
     <string name="adb_prompt_closed_message">"ТВ показывает \"Разрешить отладку по USB?\" только один раз, пока отладка ADB не перезапустится.\n\n1. В меню Для разработчиков выключите отладку ADB и включите снова.\n2. Вернитесь в Glass Pro Launcher: Настройки › ADB Shell › Настроить разрешения заново.\n3. Когда ТВ спросит, отметьте Всегда разрешать и нажмите OK (не Назад)."</string>

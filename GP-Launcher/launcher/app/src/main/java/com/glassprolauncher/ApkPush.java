@@ -149,14 +149,16 @@ final class ApkPush {
             throws IOException, Refused {
         int count = 0;
         Set<String> names = new HashSet<>();
-        ZipInputStream zip = new ZipInputStream(body);
-        for (ZipEntry entry; (entry = zip.getNextEntry()) != null; ) {
-            if (entry.isDirectory() || !entry.getName().toLowerCase(Locale.ROOT).endsWith(".apk")) continue;
-            if (++count > MAX_SPLITS) throw new Refused("apk");
-            String name = splitName(entry.getName(), names);
-            try (OutputStream out = session.openWrite(name, 0, entry.getSize())) {
-                copy(zip, out, mine);
-                session.fsync(out);
+        // Closing it frees the unzipper; the request's body ignores close, so the phone still gets its answer
+        try (ZipInputStream zip = new ZipInputStream(body)) {
+            for (ZipEntry entry; (entry = zip.getNextEntry()) != null; ) {
+                if (entry.isDirectory() || !entry.getName().toLowerCase(Locale.ROOT).endsWith(".apk")) continue;
+                if (++count > MAX_SPLITS) throw new Refused("apk");
+                String name = splitName(entry.getName(), names);
+                try (OutputStream out = session.openWrite(name, 0, entry.getSize())) {
+                    copy(zip, out, mine);
+                    session.fsync(out);
+                }
             }
         }
         return count;
@@ -351,26 +353,29 @@ final class ApkPush {
                 String pkg = intent.getStringExtra(PackageInstaller.EXTRA_PACKAGE_NAME);
                 PendingResult pending = goAsync();
                 new Thread(() -> {
-                    String label = pkg, version = null;
-                    // Android may take a moment to let its installer of record see a just-installed app
-                    for (int i = 0; i < 6 && pkg != null; i++) {
-                        try {
-                            PackageManager pm = context.getPackageManager();
-                            PackageInfo info = pm.getPackageInfo(pkg, 0);
-                            ApplicationInfo ai = info.applicationInfo;
-                            if (ai != null) label = String.valueOf(ai.loadLabel(pm));
-                            version = info.versionName;
-                            break;
-                        } catch (Exception e) {
+                    try {
+                        String label = pkg, version = null;
+                        // Android may take a moment to let its installer of record see a just-installed app
+                        for (int i = 0; i < 6 && pkg != null; i++) {
                             try {
-                                Thread.sleep(300);
-                            } catch (InterruptedException stop) {
+                                PackageManager pm = context.getPackageManager();
+                                PackageInfo info = pm.getPackageInfo(pkg, 0);
+                                ApplicationInfo ai = info.applicationInfo;
+                                if (ai != null) label = String.valueOf(ai.loadLabel(pm));
+                                version = info.versionName;
                                 break;
+                            } catch (Exception e) {
+                                try {
+                                    Thread.sleep(300);
+                                } catch (InterruptedException stop) {
+                                    break;
+                                }
                             }
                         }
+                        finish(mine, "installed", null, label, version);
+                    } finally {
+                        pending.finish();
                     }
-                    finish(mine, "installed", null, label, version);
-                    pending.finish();
                 }, "glass-apk-installed").start();
                 return;
             }

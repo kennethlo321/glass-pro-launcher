@@ -931,6 +931,21 @@
   const sleep = ms => new Promise(r => setTimeout(r, ms));
 
   /**
+   * Asks the TV every second how something it's doing went, up to so many times: its answer, or null if none came.
+   * A few questions in a row may get lost (the TV's network blinks as setup's VPN comes up): the TV carries on.
+   */
+  async function outcome(path, id, times) {
+    for (let i = 0, lost = 0; i < times; i++) {
+      await sleep(1000);
+      let r;
+      try { r = await api(path + '?id=' + encodeURIComponent(id)); lost = 0; }
+      catch (err) { if (err.status !== 0 || ++lost >= 5) throw err; continue; }
+      if (r.done) return r;
+    }
+    return null;
+  }
+
+  /**
    * The More tab: first what only the phone does well (ADB Shell, then putting apps on the TV and keeping
    * them up to date: Push APK, GitHub Subscriptions (a summary here, the list on its own page), and Glass Pro Launcher's own updates, whose daily switch the
    * subscriptions share), then what the TV's own Settings does just as easily (language, screensaver), then
@@ -1288,6 +1303,8 @@
 
   /** The last command and what it printed: kept when the page redraws. */
   const adb = { cmd: '', output: null, running: false };
+  /** Setting up directly / with a code: why it failed, in the TV's words (a screen there can cover its notice). */
+  const setup = { running: false, text: null }, pairing = { running: false, text: null };
 
   function adbCard(p) {
     const out = el('pre', { class: 'console', hidden: adb.output == null && !adb.running }, adb.running ? t('adb_running') : adb.output || '');
@@ -1295,20 +1312,45 @@
       autocapitalize: 'off', autocorrect: 'off', spellcheck: 'false', 'aria-label': t('adb_command'),
       oninput: e => { adb.cmd = e.target.value; syncPrimary(); },
       onkeydown: e => { if (e.key === 'Enter') { e.preventDefault(); run(); } } });
-    const setupBtn = el('button', { class: 'btn', text: t(p.adbSetUp ? 'adb_setup' : 'adb_setup_first'), onclick: async () => {
-      try { await onTv('/api/adb/setup'); toast(t('adb_setup_sent')); setTimeout(load, 15000); } catch (err) { toast(errorText(err), true); }
-    } });
+    /** Starts it on the TV and waits for how it ended; line, under the button, says so. */
+    async function setUp(state, path, body, paint, line) {
+      if (state.running) return;
+      Object.assign(state, { running: true, text: null });
+      let worked = false;
+      paint();
+      try {
+        const { id } = await onTv(path, body);
+        // Accepting what the TV asks, and asking again, can take a while
+        const r = await outcome(path + '/result', id, 220);
+        worked = !!r && r.worked;
+        if (!worked) state.text = r && r.message || t('adb_timeout');
+      } catch (err) { state.text = errorText(err); }
+      state.running = false;
+      paint();
+      if (worked) { toast('✓ ' + t('adb_ready')); load(); } // the card's own status line turns green
+      else if (!line.isConnected && tab === 'more') render(); // the page was redrawn meanwhile
+    }
+    function paintLine(state, btn, line, started) {
+      btn.disabled = state.running;
+      line.hidden = !state.running && state.text == null;
+      line.className = state.running ? 'desc' : 'fail';
+      line.textContent = state.running ? t(started) : state.text || '';
+    }
+    const setupOut = el('p', { role: 'status', style: 'margin:10px 0 0' });
+    const paintSetup = () => paintLine(setup, setupBtn, setupOut, 'adb_setup_sent');
+    const setupBtn = el('button', { class: 'btn', text: t(p.adbSetUp ? 'adb_setup' : 'adb_setup_first'),
+      onclick: () => setUp(setup, '/api/adb/setup', undefined, paintSetup, setupOut) });
+    paintSetup();
     const codeIn = el('input', { type: 'text', inputmode: 'numeric', maxlength: '6', placeholder: t('adb_pair_code'), style: 'flex:1;min-width:0' });
     const portIn = el('input', { type: 'text', inputmode: 'numeric', placeholder: t('adb_pair_port'), style: 'flex:1;min-width:0' });
-    const pairBtn = el('button', { class: 'btn', text: t('adb_pair_btn'), onclick: async () => {
+    const pairOut = el('p', { role: 'status', style: 'margin:10px 0 0' });
+    const paintPair = () => paintLine(pairing, pairBtn, pairOut, 'adb_pair_sent');
+    const pairBtn = el('button', { class: 'btn', text: t('adb_pair_btn'), onclick: () => {
       const code = codeIn.value.trim();
       if (!/^\d{6}$/.test(code)) { toast(t('adb_pair_invalid'), true); return; }
-      const port = parseInt(portIn.value.trim(), 10) || -1;
-      pairBtn.disabled = true;
-      try { await onTv('/api/adb/pair', { code, port }); toast(t('adb_pair_sent')); setTimeout(load, 15000); }
-      catch (err) { toast(errorText(err), true); }
-      finally { setTimeout(() => { pairBtn.disabled = false; }, 3000); }
+      setUp(pairing, '/api/adb/pair', { code, port: parseInt(portIn.value.trim(), 10) || -1 }, paintPair, pairOut);
     } });
+    paintPair();
     const runBtn = el('button', { class: adb.cmd.trim() ? 'btn primary' : 'btn', text: t('adb_run'), disabled: adb.running, onclick: () => run() });
     function syncPrimary() {
       pairBtn.classList.toggle('primary', /^\d{6}$/.test(codeIn.value.trim()));
@@ -1323,12 +1365,8 @@
       try {
         const { id } = await onTv('/api/adb/run', { cmd });
         // The first time the TV waits for "Allow USB debugging?", so give it a while
-        for (let i = 0; i < 130; i++) {
-          await sleep(1000);
-          const r = await api('/api/adb/result?id=' + encodeURIComponent(id));
-          if (r.done) { adb.output = r.output; break; }
-        }
-        if (adb.output == null) adb.output = t('adb_timeout');
+        const r = await outcome('/api/adb/result', id, 130);
+        adb.output = r ? r.output : t('adb_timeout');
       } catch (err) { adb.output = err.code === 'busy' ? t('adb_running') : errorText(err); }
       adb.running = false;
       runBtn.disabled = false; out.textContent = adb.output;
@@ -1340,11 +1378,13 @@
       el('div', { style: 'border-top:1px solid rgba(255,255,255,.10);margin:16px 0 0;padding:16px 0 0' }),
       el('h3', { style: 'margin-top:0', text: t('adb_setup_title') }),
       el('div', { class: 'row' }, setupBtn),
+      setupOut,
       el('p', { class: 'desc', style: 'margin:8px 0 0;line-height:1.6' }, t('adb_setup_hint'), el('button', { type: 'button', text: t('adb_help_btn'), style: 'display:inline-flex;align-items:center;margin-left:8px;padding:2px 10px;border-radius:999px;border:1px solid rgba(255,255,255,.24);background:rgba(255,255,255,.09);color:rgba(255,255,255,.92);font-size:12px;font-weight:500;vertical-align:middle;cursor:pointer', onclick: () => openAdbHelp('port5555') })),
       el('div', { style: 'border-top:1px solid rgba(255,255,255,.10);margin:16px 0 0;padding:16px 0 0' }),
       el('h3', { style: 'margin-top:0', text: t('adb_pair_title') }),
       el('div', { style: 'display:flex;gap:10px;margin:0 0 10px' }, codeIn, portIn),
       el('div', { class: 'row' }, pairBtn),
+      pairOut,
       el('p', { class: 'desc', style: 'margin:8px 0 0;line-height:1.6' }, t('adb_pair_hint'), el('button', { type: 'button', text: t('adb_help_btn'), style: 'display:inline-flex;align-items:center;margin-left:8px;padding:2px 10px;border-radius:999px;border:1px solid rgba(255,255,255,.24);background:rgba(255,255,255,.09);color:rgba(255,255,255,.92);font-size:12px;font-weight:500;vertical-align:middle;cursor:pointer', onclick: () => openAdbHelp('pair') })),
       el('div', { style: 'border-top:1px solid rgba(255,255,255,.10);margin:16px 0 0;padding:16px 0 0' }),
       el('h3', { style: 'margin-top:0', text: t('adb_command') }),
@@ -1386,287 +1426,276 @@
       'zh-TW': {
         port5555: {
           title: '直接連線（Fire TV / Android TV）設定教學',
-          sub: '適用於有 port 5555 的 Fire TV 及 Android TV',
+          sub: '適用於 Fire TV，或已開放 port 5555 的 Android TV',
           steps: [
-            ['開啟開發者選項', '• Fire TV：設定 › 我的 Fire TV › 關於 › 在電視裝置名稱上連續按確定 7 下。\n• Android TV：設定 › 系統 › 關於 › 在「版本號碼」上連續按確定 7 下。'],
-            ['開啟 ADB / 網路偵錯', '返回開發者選項，開啟「ADB 偵錯」（Fire TV）或「網路偵錯 / USB 偵錯」（Android TV）。'],
-            ['按下「重新設定權限」', '回到此頁面或電視上的 Glass Pro Launcher，按下設定權限按鈕開始。'],
-            ['允許 VPN 連線要求（只用一次）', '系統會彈出連線要求（VPN）。它僅使用一次，用來連接電視本身的 ADB，完全不會經過任何外部伺服器，設定完成後會自動關閉，不會長開。'],
-            ['允許 USB 偵錯', '當電視出現「允許 USB 偵錯嗎？」提示時，請勾選「一律允許」，再按「確定」。'],
-            ['檢查綠燈狀態', '完成後，設定 › ADB Shell 會顯示綠燈。若日後關閉無障礙服務、系統大版本更新或重新安裝 App，可能會變紅燈，再按一次「重新設定權限」即可恢復。']
-          ]
+            ['開啟「開發人員選項」', '• Fire TV：設定 › 我的 Fire TV（My Fire TV，部分電視為 Device & Software）› 關於（About），在裝置名稱上連按確定 7 下。\n• Android TV：設定 › 系統 › 關於，在「Android TV 作業系統版本」上連按確定 7 下。'],
+            ['開啟偵錯', '返回上一頁，進入「開發人員選項」，開啟「ADB 偵錯」（ADB debugging）或「網路偵錯」。'],
+            ['按「設定權限」', '在電視打開 Glass Pro Launcher，再按手機頁上的「設定權限」。'],
+            ['電視出現連線要求（VPN）：按「確定」', '僅使用一次，只連接電視本身，完成後自動關閉。'],
+            ['電視詢問「允許 USB 偵錯嗎？」：勾選「一律允許」，再按「確定」', '電視顯示 ✓ 就完成了。']
+          ],
+          note: '日後若設定 › ADB Shell 變成紅燈，按「重新設定權限」即可恢復。'
         },
         pair: {
           title: '配對碼連線（Google TV / Android 11+）設定教學',
-          sub: '適用於 Google TV 及 Android 11 以上沒有 port 5555 的電視',
+          sub: '適用於 Google TV，或支援配對碼的 Android TV',
           steps: [
-            ['開啟開發者選項', '前往電視：設定 › 系統 › 關於 › 在「Android TV 作業系統版本」上連續按確定 7 下。'],
-            ['開啟「無線偵錯」', '回到 設定 › 系統 › 開發者選項 › 開啟「無線偵錯」，並確認允許此 Wi-Fi 網路。'],
-            ['打開 6 位配對碼', '進入「無線偵錯」，選擇「使用配對碼配對裝置」。請務必保持該配對碼畫面開在電視上，不要關閉。'],
-            ['在手機輸入配對碼', '在上一頁輸入電視顯示的 6 位數字配對碼。若自動偵測不到，可順手填入配對碼下方顯示的 Port 數字，再按「配對並開啟權限」。'],
-            ['不需要經過 VPN', '此方式直接使用電視本機的加密配對（TLS），過程中不會跳出 VPN 連線要求，也不會經過任何外部伺服器。'],
-            ['更新後自動修復', '建議保持「無線偵錯」開啟。若日後 App 更新後 Home 鍵失效（Android 13/14 限制），Glass Pro Launcher 會自動重新啟用服務。']
-          ]
+            ['開啟「開發人員選項」', '設定 › 系統 › 關於，在「Android TV 作業系統版本」上連按確定 7 下。'],
+            ['開啟「無線偵錯」', '設定 › 系統 › 開發人員選項 › 無線偵錯。電視詢問是否允許此網路時，選「允許」。'],
+            ['顯示配對碼', '在「無線偵錯」內，選「使用配對碼配對裝置」這個選項。電視會顯示 6 位數字，請讓這個畫面保持開啟。'],
+            ['在手機輸入配對碼', '返回手機頁，輸入這 6 位數字，再按「配對並開啟權限」。電視顯示 ✓ 就完成了。\n若顯示找不到連接埠，請在 Port 欄填上電視 IP 位址冒號後面的數字，例如 192.168.1.20:37123 就填 37123。']
+          ],
+          note: '這個方式不會出現 VPN 要求。完成後不需要保持開啟「無線偵錯」；日後更新若令主頁鍵失效，Glass Pro Launcher 會提示你修復。'
         }
       },
       'zh-CN': {
         port5555: {
           title: '直接连接（Fire TV / Android TV）设置教程',
-          sub: '适用于有 port 5555 的 Fire TV 及 Android TV',
+          sub: '适用于 Fire TV，或已开放 port 5555 的 Android TV',
           steps: [
-            ['开启开发者选项', '• Fire TV：设置 › 我的 Fire TV › 关于 › 在设备名称上连续按确定 7 次。\n• Android TV：设置 › 系统 › 关于 › 在「版本号」上连续按确定 7 次。'],
-            ['开启 ADB / 网络调试', '返回开发者选项，开启「ADB 调试」（Fire TV）或「网络调试 / USB 调试」（Android TV）。'],
-            ['点击「重新设置权限」', '回到此页面或电视上的 Glass Pro Launcher，点击设置权限按钮开始。'],
-            ['允许 VPN 连接请求（仅一次）', '系统会弹出连接请求（VPN）。它仅使用一次，用于连接电视自身的 ADB，绝不经过任何外部服务器，完成后自动关闭，不会常开。'],
-            ['允许 USB 调试', '当电视出现「允许 USB 调试吗？」时，勾选「一律允许」，再按「确定」。'],
-            ['检查绿灯状态', '完成后，设置 › ADB Shell 会显示绿灯。若关闭无障碍服务、大版本系统更新或重装 App，可能会变红灯，再点一次「重新设置权限」即可恢复。']
-          ]
+            ['开启“开发者选项”', '• Fire TV：设置 › 我的 Fire TV（My Fire TV，部分电视为 Device & Software）› 关于（About），在设备名称上连按确定 7 下。\n• Android TV：设置 › 系统 › 关于，在“Android TV 操作系统版本”上连按确定 7 下。'],
+            ['开启调试', '返回上一页，进入“开发者选项”，开启“ADB 调试”（ADB debugging）或“网络调试”。'],
+            ['点“设置权限”', '在电视打开 Glass Pro Launcher，再点手机页上的“设置权限”。'],
+            ['电视出现连接请求（VPN）：按“确定”', '仅使用一次，只连接电视本身，完成后自动关闭。'],
+            ['电视询问“是否允许 USB 调试？”：勾选“一律允许”，再按“确定”', '电视显示 ✓ 就完成了。']
+          ],
+          note: '日后若设置 › ADB Shell 变成红灯，点“重新设置权限”即可恢复。'
         },
         pair: {
           title: '配对码连接（Google TV / Android 11+）设置教程',
-          sub: '适用于 Google TV 及 Android 11 以上没有 port 5555 的电视',
+          sub: '适用于 Google TV，或支持配对码的 Android TV',
           steps: [
-            ['开启开发者选项', '前往电视：设置 › 系统 › 关于 › 在「Android TV 操作系统版本」上连续按确定 7 次。'],
-            ['开启「无线调试」', '回到 设置 › 系统 › 开发者选项 › 开启「无线调试」，允许此 Wi-Fi 网络。'],
-            ['打开 6 位配对码', '进入「无线调试」，选择「使用配对码配对设备」。请保持配对码弹窗在电视屏幕上，不要关闭。'],
-            ['在手机输入配对码', '在上一页输入电视显示的 6 位配对码。若未自动发现，可填入配对码下方的 Port，再点「配对并开启权限」。'],
-            ['无需经过 VPN', '此方式直接在本机通过加密配对（TLS）完成，不会弹出 VPN 请求，也不经过任何外部服务器。'],
-            ['更新后自动修复', '建议保持「无线调试」开启。日后 App 更新后若 Home 键失效（Android 13/14 限制），Glass Pro Launcher 会自动恢复服务。']
-          ]
+            ['开启“开发者选项”', '设置 › 系统 › 关于，在“Android TV 操作系统版本”上连按确定 7 下。'],
+            ['开启“无线调试”', '设置 › 系统 › 开发者选项 › 无线调试。电视询问是否允许此网络时，选“允许”。'],
+            ['显示配对码', '在“无线调试”内，选“使用配对码配对设备”这个选项。电视会显示 6 位数字，请让这个画面保持开启。'],
+            ['在手机输入配对码', '返回手机页，输入这 6 位数字，再点“配对并开启权限”。电视显示 ✓ 就完成了。\n若显示未找到端口，请在“端口”栏填上电视 IP 地址冒号后面的数字，例如 192.168.1.20:37123 就填 37123。']
+          ],
+          note: '这个方式不会出现 VPN 请求。完成后不需要保持开启“无线调试”；日后更新若令主页键失效，Glass Pro Launcher 会提示你修复。'
         }
       },
       'ja': {
         port5555: {
           title: '直接接続（Fire TV / Android TV）手順',
-          sub: 'ポート 5555 対応の Fire TV / Android TV 向け',
+          sub: 'Fire TV、またはポート 5555 が開いている Android TV 向け',
           steps: [
-            ['開発者向けオプションを有効化', '• Fire TV：設定 › マイ Fire TV › バージョン情報 › デバイス名で決定ボタンを 7 回押す。\n• Android TV：設定 › システム › デバイス情報 › ビルド番号で決定ボタンを 7 回押す。'],
-            ['ADB / ネットワークデバッグをオン', '開発者向けオプションに戻り、ADB デバッグ（Fire TV）またはネットワーク / USB デバッグ（Android TV）をオンにします。'],
-            ['「権限を設定」を押す', 'この画面またはテレビの Glass Pro Launcher で設定ボタンを押します。'],
-            ['VPN 接続リクエストを許可（1 回のみ）', 'VPN 接続の確認が出ます。テレビ本体のローカル ADB に接続するためだけに 1 回だけ使用し、外部サーバーは経由せず完了後に自動で閉じます。'],
-            ['USB デバッグを許可', '「USB デバッグを許可しますか？」が表示されたら「常に許可」にチェックを入れ、「OK」を押します。'],
-            ['緑ランプを確認', '完了すると 設定 › ADB Shell が緑色になります。オフにされた場合、大型更新後、または再インストール後は赤くなるため、もう一度設定してください。']
-          ]
+            ['開発者向けオプションを有効にする', '• Fire TV：設定 › My Fire TV（一部のテレビでは Device & Software）› バージョン情報で、デバイス名を選んで決定ボタンを 7 回押します。\n• Android TV：設定 › システム › デバイス情報で、「Android TV の OS ビルド」を選んで決定ボタンを 7 回押します。'],
+            ['デバッグをオンにする', '1 つ前の画面に戻って開発者向けオプションを開き、「ADB デバッグ」または「ネットワーク デバッグ」をオンにします。'],
+            ['「権限を設定」を押す', 'テレビで Glass Pro Launcher を開き、このスマホ画面の「権限を設定」を押します。'],
+            ['テレビに接続リクエスト（VPN）が出たら「OK」', '一度だけ使い、テレビ本体にだけ接続します。完了すると自動で閉じます。'],
+            ['「USB デバッグを許可しますか？」が出たら「常に許可」にチェックを入れて「OK」', 'テレビに ✓ が表示されたら完了です。']
+          ],
+          note: 'あとで 設定 › ADB Shell が赤くなったら、「権限をもう一度設定」を押すと元に戻ります。'
         },
         pair: {
           title: 'ペアリングコード接続（Google TV / Android 11+）手順',
-          sub: 'Google TV およびポート 5555 がない Android 11+ テレビ向け',
+          sub: 'Google TV、または「ペア設定コードによるデバイスのペア設定」があるテレビ向け',
           steps: [
-            ['開発者向けオプションを有効化', 'テレビで 設定 › システム › デバイス情報 › Android TV OS ビルドで決定ボタンを 7 回押します。'],
-            ['ワイヤレスデバッグをオン', '設定 › システム › 開発者向けオプション › ワイヤレスデバッグをオンにし、現在の Wi-Fi を許可します。'],
-            ['6 桁のペアリングコードを表示', '「ペアリングコードによるデバイスのペア設定」を選び、コード画面を閉じずに表示したままにします。'],
-            ['スマホでコードを入力', '前の画面で 6 桁のコード（必要に応じてコード下のポート番号も）を入力し、ペアリングを押します。'],
-            ['VPN は不要', 'テレビ本機とローカル TLS で直接ペアリングするため、VPN 確認は表示されません。'],
-            ['更新後の自動修復', 'ワイヤレスデバッグをオンのままにしておくと、Android 13/14 でのアプリ更新後に Glass Pro Launcher がホームボタンサービスを自動復旧します。']
-          ]
+            ['開発者向けオプションを有効にする', '設定 › システム › デバイス情報で、「Android TV の OS ビルド」を選んで決定ボタンを 7 回押します。'],
+            ['「ワイヤレス デバッグ」をオンにする', '設定 › システム › 開発者向けオプション › ワイヤレス デバッグ。このネットワークで許可するか聞かれたら「許可」を選びます。'],
+            ['コードを表示する', '「ワイヤレス デバッグ」で「ペア設定コードによるデバイスのペア設定」を選びます。テレビに 6 桁の数字が出ます。その画面は開いたままにします。'],
+            ['スマホでコードを入力する', 'スマホ画面に戻って 6 桁の数字を入力し、「ペアリングして許可」を押します。テレビに ✓ が表示されたら完了です。\nポートが見つからないと出たら、テレビの IP アドレスのコロンの後ろの数字を「ポート」に入力します。例：192.168.1.20:37123 なら 37123。']
+          ],
+          note: 'この方法では VPN の確認は出ません。完了後は「ワイヤレス デバッグ」をオンのままにしなくて大丈夫です。更新でホームボタンが効かなくなったときは、Glass Pro Launcher が修復を案内します。'
         }
       },
       'ko': {
         port5555: {
           title: '직접 연결 (Fire TV / Android TV) 안내',
-          sub: '포트 5555를 지원하는 Fire TV 및 Android TV용',
+          sub: 'Fire TV 또는 포트 5555가 열린 Android TV용',
           steps: [
-            ['개발자 옵션 켜기', '• Fire TV: 설정 › 내 Fire TV › 정보 › 기기 이름에서 확인 버튼을 7번 누릅니다.\n• Android TV: 설정 › 시스템 › 정보 › 빌드 번호에서 확인 버튼을 7번 누릅니다.'],
-            ['ADB / 네트워크 디버깅 켜기', '개발자 옵션으로 돌아가 ADB 디버깅(Fire TV) 또는 네트워크 / USB 디버깅(Android TV)을 켭니다.'],
-            ['권한 설정 버튼 누르기', '이 페이지 또는 TV의 Glass Pro Launcher에서 권한 설정 버튼을 누릅니다.'],
-            ['VPN 연결 요청 허용 (1회만)', 'VPN 연결 요청이 표시됩니다. TV 자체 로컬 ADB 연결에 단 한 번만 사용되며, 외부 서버를 거치지 않고 완료 후 자동으로 꺼집니다.'],
-            ['USB 디버깅 허용', '"USB 디버깅을 허용하시겠습니까?"가 뜨면 "항상 허용"을 체크하고 "확인"을 누릅니다.'],
-            ['초록 불 확인', '완료 후 설정 › ADB Shell이 초록 불이 됩니다. 서비스를 끄거나 큰 OS 업데이트·재설치 후 빨간 불이 되면 다시 설정하세요.']
-          ]
+            ['개발자 옵션 켜기', '• Fire TV: 설정 › 내 Fire TV(My Fire TV, 일부 TV는 Device & Software) › 정보(About)의 기기 이름에서 확인 버튼을 7번 누릅니다.\n• Android TV: 설정 › 시스템 › 정보의 "Android TV OS 빌드"에서 확인 버튼을 7번 누릅니다.'],
+            ['디버깅 켜기', '이전 화면으로 돌아가 개발자 옵션을 열고 "ADB 디버깅"(ADB debugging) 또는 "네트워크 디버깅"을 켭니다.'],
+            ['"권한 설정" 누르기', 'TV에서 Glass Pro Launcher를 열고 이 휴대폰 페이지의 "권한 설정"을 누릅니다.'],
+            ['TV에 연결 요청(VPN)이 뜨면 "확인"', '한 번만 사용하고 TV 자체에만 연결하며, 완료되면 자동으로 닫힙니다.'],
+            ['"USB 디버깅을 허용하시겠습니까?"가 뜨면 "항상 허용"을 체크하고 "확인"', 'TV에 ✓가 표시되면 완료입니다.']
+          ],
+          note: '나중에 설정 › ADB Shell이 빨간 불이 되면 "권한 다시 설정"을 눌러 복구하세요.'
         },
         pair: {
           title: '페어링 코드 연결 (Google TV / Android 11+) 안내',
-          sub: 'Google TV 및 포트 5555가 없는 Android 11+ TV용',
+          sub: 'Google TV 또는 "페어링 코드로 기기 페어링"이 있는 TV용',
           steps: [
-            ['개발자 옵션 켜기', 'TV에서 설정 › 시스템 › 정보 › Android TV OS 빌드에서 확인 버튼을 7번 누릅니다.'],
-            ['무선 디버깅 켜기', '설정 › 시스템 › 개발자 옵션 › 무선 디버깅을 켜고 현재 Wi-Fi를 허용합니다.'],
-            ['6자리 페어링 코드 열기', '무선 디버깅에서 "페어링 코드로 기기 페어링"을 선택하고 팝업을 닫지 않은 채 유지합니다.'],
-            ['휴대폰에 코드 입력', '이전 화면에서 6자리 코드(필요시 아래 포트 번호 포함)를 입력하고 페어링 및 권한 허용을 누릅니다.'],
-            ['VPN 요청 없음', '로컬 TLS로 직접 페어링하므로 VPN 연결 요청이 뜨지 않으며 외부로 전송되지 않습니다.'],
-            ['업데이트 후 자동 복구', '무선 디버깅을 켜 두면 Android 13/14 앱 업데이트 후 Glass Pro Launcher가 홈 버튼 서비스를 자동으로 복구합니다.']
-          ]
+            ['개발자 옵션 켜기', '설정 › 시스템 › 정보의 "Android TV OS 빌드"에서 확인 버튼을 7번 누릅니다.'],
+            ['"무선 디버깅" 켜기', '설정 › 시스템 › 개발자 옵션 › 무선 디버깅. TV에서 이 네트워크를 허용할지 물으면 "허용"을 선택합니다.'],
+            ['페어링 코드 표시', '"무선 디버깅"에서 "페어링 코드로 기기 페어링"을 선택합니다. TV에 6자리 숫자가 나타나면 그 화면을 그대로 켜 두세요.'],
+            ['휴대폰에 코드 입력', '휴대폰 페이지로 돌아와 6자리 숫자를 입력하고 "페어링 및 권한 허용"을 누릅니다. TV에 ✓가 표시되면 완료입니다.\n포트를 찾을 수 없다고 나오면 TV의 IP 주소에서 콜론 뒤의 숫자를 "포트"에 입력하세요. 예: 192.168.1.20:37123이면 37123.']
+          ],
+          note: '이 방법은 VPN 요청이 뜨지 않습니다. 완료 후 "무선 디버깅"을 켜 둘 필요가 없으며, 업데이트로 홈 버튼이 작동하지 않으면 Glass Pro Launcher가 복구를 안내합니다.'
         }
       },
       'fr': {
         port5555: {
           title: 'Guide Connexion directe (Fire TV / Android TV)',
-          sub: 'Pour Fire TV et Android TV avec port 5555',
+          sub: 'Pour Fire TV, ou Android TV avec le port 5555 ouvert',
           steps: [
-            ['Activer les options développeur', '• Fire TV : Paramètres › Ma Fire TV › À propos › appuyez 7 fois sur le nom de l\'appareil.\n• Android TV : Paramètres › Système › À propos › appuyez 7 fois sur Build.'],
-            ['Activer le débogage ADB / réseau', 'Revenez dans Options pour les développeurs et activez Débogage ADB (Fire TV) ou Débogage réseau / USB (Android TV).'],
-            ['Lancer la configuration', 'Revenez ici ou dans Glass Pro Launcher sur la TV et appuyez sur Configurer les autorisations.'],
-            ['Autoriser la demande VPN (une seule fois)', 'Android affiche une demande VPN. Elle sert une seule fois à joindre l\'ADB local de la TV, sans serveur externe, et se ferme automatiquement après.'],
-            ['Autoriser le débogage USB', 'Lorsque « Autoriser le débogage USB ? » apparaît, cochez « Toujours autoriser » puis OK.'],
-            ['Vérifier le voyant vert', 'Réglages › ADB Shell passe au vert. S\'il redevient rouge (désactivation, mise à jour majeure ou réinstallation), relancez la configuration.']
-          ]
+            ['Activer les options pour les développeurs', '• Fire TV : Paramètres › Ma Fire TV (Device & Software sur certaines TV) › À propos. Appuyez 7 fois sur OK sur le nom de l\'appareil.\n• Android TV : Paramètres › Système › À propos. Appuyez 7 fois sur OK sur « Build Android TV ».'],
+            ['Activer le débogage', 'Revenez en arrière, ouvrez Options pour les développeurs et activez « Débogage ADB » ou « Débogage réseau ».'],
+            ['Appuyer sur « Configurer les autorisations »', 'Ouvrez Glass Pro Launcher sur la TV, puis appuyez sur « Configurer les autorisations » sur cette page.'],
+            ['Demande de connexion (VPN) sur la TV : OK', 'Elle ne sert qu\'une fois, ne joint que la TV elle-même et se ferme toute seule à la fin.'],
+            ['« Autoriser le débogage USB ? » sur la TV : cocher « Toujours autoriser », puis OK', 'Quand la TV affiche ✓, c\'est terminé.']
+          ],
+          note: 'Si Réglages › ADB Shell passe au rouge plus tard, appuyez sur « Refaire les autorisations ».'
         },
         pair: {
           title: 'Guide Connexion par code (Google TV / Android 11+)',
-          sub: 'Pour Google TV et les TV Android 11+ sans port 5555',
+          sub: 'Pour Google TV, ou une TV avec « Associer l\'appareil avec un code d\'association »',
           steps: [
-            ['Activer les options développeur', 'Sur la TV : Paramètres › Système › À propos › appuyez 7 fois sur Version du système Android TV.'],
-            ['Activer le débogage sans fil', 'Allez dans Paramètres › Système › Options développeur › activez Débogage sans fil (autorisez ce Wi-Fi).'],
-            ['Afficher le code à 6 chiffres', 'Choisissez « Associer un appareil avec un code ». Laissez cette fenêtre ouverte sur la TV.'],
-            ['Saisir le code ici', 'Retournez sur la page précédente, entrez les 6 chiffres (et le port si besoin), puis validez.'],
-            ['Aucun VPN requis', 'L\'association se fait directement en local via TLS : aucune demande VPN ne s\'affiche.'],
-            ['Réparation automatique', 'Laissez le débogage sans fil activé pour que Glass Pro Launcher rétablisse automatiquement le bouton Accueil après une mise à jour sur Android 13/14.']
-          ]
+            ['Activer les options pour les développeurs', 'Paramètres › Système › À propos. Appuyez 7 fois sur OK sur « Build Android TV ».'],
+            ['Activer « Débogage sans fil »', 'Paramètres › Système › Options pour les développeurs › Débogage sans fil. Si la TV demande d\'autoriser ce réseau, choisissez Autoriser.'],
+            ['Afficher le code', 'Dans « Débogage sans fil », choisissez « Associer l\'appareil avec un code d\'association ». La TV affiche 6 chiffres. Laissez cet écran ouvert.'],
+            ['Saisir le code sur le téléphone', 'Revenez à la page du téléphone, saisissez les 6 chiffres et appuyez sur « Associer et autoriser ». Quand la TV affiche ✓, c\'est terminé.\nSi le port est introuvable, indiquez dans Port le nombre après les deux-points de l\'adresse IP de la TV : pour 192.168.1.20:37123, saisissez 37123.']
+          ],
+          note: 'Aucune demande VPN avec cette méthode. Le débogage sans fil n\'a pas besoin de rester activé ensuite : si une mise à jour bloque le bouton Accueil, Glass Pro Launcher propose de le réparer.'
         }
       },
       'de': {
         port5555: {
           title: 'Anleitung Direktverbindung (Fire TV / Android TV)',
-          sub: 'Für Fire TV und Android TV mit Port 5555',
+          sub: 'Für Fire TV oder Android TV mit offenem Port 5555',
           steps: [
-            ['Entwickleroptionen aktivieren', '• Fire TV: Einstellungen › Mein Fire TV › Info › 7× OK auf dem Gerätenamen drücken.\n• Android TV: Einstellungen › System › Info › 7× OK auf Build drücken.'],
-            ['ADB / Netzwerk-Debugging einschalten', 'Zurück in den Entwickleroptionen ADB-Debugging (Fire TV) bzw. Netzwerk- / USB-Debugging (Android TV) aktivieren.'],
-            ['Einrichtung starten', 'Hier oder in Glass Pro Launcher auf dem TV auf Berechtigungen einrichten tippen.'],
-            ['VPN-Anfrage erlauben (nur einmal)', 'Android fragt einmalig nach einer VPN-Verbindung. Sie verbindet nur lokal mit dem TV-eigenen ADB – kein externer Server – und schließt sich danach automatisch.'],
-            ['USB-Debugging zulassen', 'Bei „USB-Debugging zulassen?“ „Immer zulassen“ anhaken und OK drücken.'],
-            ['Grünes Licht prüfen', 'Einstellungen › ADB Shell leuchtet danach grün. Wird es nach Deaktivierung, großem Update oder Neuinstallation rot, einfach erneut ausführen.']
-          ]
+            ['Entwickleroptionen einschalten', '• Fire TV: Einstellungen › Mein Fire TV (bei manchen TVs Device & Software) › Info. Auf dem Gerätenamen 7-mal OK drücken.\n• Android TV: Einstellungen › System › Info. Auf „Android TV-Betriebssystem-Build“ 7-mal OK drücken.'],
+            ['Debugging einschalten', 'Eine Seite zurück, Entwickleroptionen öffnen und „ADB-Debugging“ oder „Netzwerk-Debugging“ einschalten.'],
+            ['Auf „Berechtigungen einrichten“ tippen', 'Glass Pro Launcher auf dem TV öffnen, dann auf dieser Handy-Seite auf „Berechtigungen einrichten“ tippen.'],
+            ['Verbindungsanfrage (VPN) auf dem TV: OK drücken', 'Sie wird nur einmal gebraucht, erreicht nur den TV selbst und schließt sich danach von selbst.'],
+            ['„USB-Debugging zulassen?“ auf dem TV: „Immer zulassen“ anhaken, dann OK', 'Zeigt der TV ✓, ist alles fertig.']
+          ],
+          note: 'Wird Einstellungen › ADB Shell später rot, tippe auf „Berechtigungen neu einrichten“.'
         },
         pair: {
           title: 'Anleitung Kopplungscode-Verbindung (Google TV / Android 11+)',
-          sub: 'Für Google TV und Android 11+ TVs ohne Port 5555',
+          sub: 'Für Google TV oder TVs mit „Gerät über einen Kopplungscode koppeln“',
           steps: [
-            ['Entwickleroptionen aktivieren', 'Auf dem TV: Einstellungen › System › Info › 7× OK auf Android TV OS-Build drücken.'],
-            ['Kabelloses Debugging aktivieren', 'Unter Einstellungen › System › Entwickleroptionen Kabelloses Debugging einschalten und dieses WLAN zulassen.'],
-            ['6-stelligen Code öffnen', '„Gerät mit Kopplungscode koppeln“ wählen und das Fenster auf dem TV geöffnet lassen.'],
-            ['Code hier eingeben', 'Auf der vorherigen Seite den 6-stelligen Code (optional mit Port) eingeben und bestätigen.'],
-            ['Kein VPN nötig', 'Die Kopplung erfolgt direkt lokal über TLS – es erscheint keine VPN-Abfrage.'],
-            ['Automatische Reparatur', 'Lass Kabelloses Debugging an, damit Glass Pro Launcher den Home-Button-Dienst nach App-Updates unter Android 13/14 selbst wiederherstellt.']
-          ]
+            ['Entwickleroptionen einschalten', 'Einstellungen › System › Info. Auf „Android TV-Betriebssystem-Build“ 7-mal OK drücken.'],
+            ['„Debugging über WLAN“ einschalten', 'Einstellungen › System › Entwickleroptionen › Debugging über WLAN. Fragt der TV nach diesem Netzwerk, „Zulassen“ wählen.'],
+            ['Kopplungscode anzeigen', 'In „Debugging über WLAN“ „Gerät über einen Kopplungscode koppeln“ wählen. Der TV zeigt 6 Ziffern. Dieses Fenster offen lassen.'],
+            ['Code auf dem Handy eingeben', 'Zurück zur Handy-Seite, die 6 Ziffern eingeben und auf „Koppeln & erlauben“ tippen. Zeigt der TV ✓, ist alles fertig.\nWird der Port nicht gefunden, trage unter „Port“ die Zahl nach dem Doppelpunkt der IP-Adresse des TVs ein: bei 192.168.1.20:37123 also 37123.']
+          ],
+          note: 'Auf diesem Weg erscheint keine VPN-Anfrage. Debugging über WLAN muss danach nicht an bleiben: Fällt die Home-Taste nach einem Update aus, bietet Glass Pro Launcher die Reparatur an.'
         }
       },
       'es': {
         port5555: {
           title: 'Guía de conexión directa (Fire TV / Android TV)',
-          sub: 'Para Fire TV y Android TV con puerto 5555',
+          sub: 'Para Fire TV, o Android TV con el puerto 5555 abierto',
           steps: [
-            ['Activar opciones de desarrollador', '• Fire TV: Ajustes › Mi Fire TV › Acerca de › pulsa OK 7 veces en el nombre del dispositivo.\n• Android TV: Ajustes › Sistema › Acerca de › pulsa OK 7 veces en Compilación.'],
-            ['Activar depuración ADB / de red', 'Vuelve a Opciones de desarrollador y activa Depuración ADB (Fire TV) o Depuración de red / USB (Android TV).'],
-            ['Iniciar la configuración', 'Regresa aquí o a Glass Pro Launcher en el TV y pulsa Configurar permisos.'],
-            ['Permitir solicitud VPN (solo una vez)', 'Android pedirá una conexión VPN. Se usa solo una vez para conectar al ADB local del TV, sin servidores externos, y se cierra sola al terminar.'],
-            ['Permitir depuración USB', 'Cuando aparezca «¿Permitir depuración USB?», marca «Permitir siempre» y pulsa OK.'],
-            ['Comprobar la luz verde', 'Ajustes › ADB Shell quedará en verde. Si se pone roja (desactivación, gran actualización o reinstalación), repite la configuración.']
-          ]
+            ['Activa las opciones para desarrolladores', '• Fire TV: Ajustes › Mi Fire TV (Device & Software en algunos televisores) › Acerca de. Pulsa OK 7 veces en el nombre del dispositivo.\n• Android TV: Ajustes › Sistema › Información. Pulsa OK 7 veces en «Compilación del SO de Android TV».'],
+            ['Activa la depuración', 'Vuelve atrás, abre Opciones para desarrolladores y activa «Depuración ADB» o «Depuración de red».'],
+            ['Pulsa «Configurar permisos»', 'Abre Glass Pro Launcher en el televisor y pulsa «Configurar permisos» en esta página del móvil.'],
+            ['Solicitud de conexión (VPN) en el televisor: pulsa OK', 'Solo se usa una vez, solo llega al propio televisor y se cierra sola al terminar.'],
+            ['«¿Permitir depuración por USB?» en el televisor: marca «Permitir siempre» y pulsa OK', 'Cuando el televisor muestre ✓, ya está.']
+          ],
+          note: 'Si más adelante Ajustes › ADB Shell se pone en rojo, pulsa «Configurar permisos de nuevo».'
         },
         pair: {
           title: 'Guía de conexión por código (Google TV / Android 11+)',
-          sub: 'Para Google TV y TVs Android 11+ sin puerto 5555',
+          sub: 'Para Google TV, o un televisor con «Emparejar dispositivo con código de sincronización»',
           steps: [
-            ['Activar opciones de desarrollador', 'En el TV: Ajustes › Sistema › Acerca de › pulsa OK 7 veces en Compilación del SO Android TV.'],
-            ['Activar Depuración inalámbrica', 'Abre Ajustes › Sistema › Opciones de desarrollador y activa Depuración inalámbrica (permite este Wi-Fi).'],
-            ['Abrir el código de 6 dígitos', 'Elige «Emparejar dispositivo con código de emparejamiento» y deja la ventana abierta en el TV.'],
-            ['Introducir el código aquí', 'Vuelve atrás, escribe los 6 dígitos (y el puerto si hace falta) y pulsa emparejar.'],
-            ['Sin aviso de VPN', 'Este método empareja directamente en local por TLS, así que no aparece ninguna solicitud de VPN.'],
-            ['Reparación automática', 'Mantén la Depuración inalámbrica activa para que Glass Pro Launcher reactive el botón Inicio tras actualizar en Android 13/14.']
-          ]
+            ['Activa las opciones para desarrolladores', 'Ajustes › Sistema › Información. Pulsa OK 7 veces en «Compilación del SO de Android TV».'],
+            ['Activa «Depuración inalámbrica»', 'Ajustes › Sistema › Opciones para desarrolladores › Depuración inalámbrica. Si el televisor pregunta por esta red, elige Permitir.'],
+            ['Muestra el código', 'En «Depuración inalámbrica», elige «Emparejar dispositivo con código de sincronización». El televisor muestra 6 dígitos. Deja esa pantalla abierta.'],
+            ['Escribe el código en el móvil', 'Vuelve a la página del móvil, escribe los 6 dígitos y pulsa «Vincular y conceder». Cuando el televisor muestre ✓, ya está.\nSi no encuentra el puerto, escribe en Puerto el número que va tras los dos puntos en la dirección IP del televisor: para 192.168.1.20:37123, escribe 37123.']
+          ],
+          note: 'Con esta forma no aparece ninguna solicitud de VPN. La depuración inalámbrica no tiene que quedarse activada: si una actualización deja sin efecto el botón Inicio, Glass Pro Launcher te ofrece repararlo.'
         }
       },
       'pt-BR': {
         port5555: {
           title: 'Guia de conexão direta (Fire TV / Android TV)',
-          sub: 'Para Fire TV e Android TV com porta 5555',
+          sub: 'Para Fire TV, ou Android TV com a porta 5555 aberta',
           steps: [
-            ['Ativar opções do desenvolvedor', '• Fire TV: Configurações › Meu Fire TV › Sobre › pressione OK 7 vezes no nome do dispositivo.\n• Android TV: Configurações › Sistema › Sobre › pressione OK 7 vezes em Versão.'],
-            ['Ativar depuração ADB / de rede', 'Volte em Opções do desenvolvedor e ative Depuração ADB (Fire TV) ou Depuração de rede / USB (Android TV).'],
-            ['Iniciar a configuração', 'Volte aqui ou ao Glass Pro Launcher na TV e toque em Configurar permissões.'],
-            ['Permitir solicitação VPN (apenas uma vez)', 'O Android pedirá uma conexão VPN. Ela é usada só uma vez para acessar o ADB local da TV, sem servidor externo, e fecha sozinha ao terminar.'],
-            ['Permitir depuração USB', 'Quando aparecer "Permitir depuração USB?", marque "Sempre permitir" e pressione OK.'],
-            ['Verificar a luz verde', 'Configurações › ADB Shell ficará verde. Se ficar vermelha após desativar, grande atualização ou reinstalar, configure novamente.']
-          ]
+            ['Ative as opções do desenvolvedor', '• Fire TV: Configurações › Meu Fire TV (Device & Software em algumas TVs) › Sobre. Pressione OK 7 vezes no nome do dispositivo.\n• Android TV: Configurações › Sistema › Sobre. Pressione OK 7 vezes em "Build do SO do Android TV".'],
+            ['Ative a depuração', 'Volte uma tela, abra Opções do desenvolvedor e ative "Depuração ADB" ou "Depuração de rede".'],
+            ['Toque em "Configurar permissões"', 'Abra o Glass Pro Launcher na TV e toque em "Configurar permissões" nesta página do celular.'],
+            ['Solicitação de conexão (VPN) na TV: pressione OK', 'É usada só uma vez, só chega à própria TV e fecha sozinha ao terminar.'],
+            ['"Permitir a depuração USB?" na TV: marque "Sempre permitir" e pressione OK', 'Quando a TV mostrar ✓, está pronto.']
+          ],
+          note: 'Se depois Configurações › ADB Shell ficar vermelho, toque em "Configurar permissões de novo".'
         },
         pair: {
           title: 'Guia de conexão por código (Google TV / Android 11+)',
-          sub: 'Para Google TV e TVs Android 11+ sem porta 5555',
+          sub: 'Para Google TV, ou TV com "Parear o dispositivo com um código de pareamento"',
           steps: [
-            ['Ativar opções do desenvolvedor', 'Na TV: Configurações › Sistema › Sobre › pressione OK 7 vezes em Compilação do SO Android TV.'],
-            ['Ativar Depuração sem fio', 'Abra Configurações › Sistema › Opções do desenvolvedor e ative Depuração sem fio (permita este Wi-Fi).'],
-            ['Abrir o código de 6 dígitos', 'Escolha "Parear dispositivo com código de pareamento" e mantenha a janela aberta na TV.'],
-            ['Digitar o código aqui', 'Volte, informe os 6 dígitos (e a porta se necessário) e toque em parear.'],
-            ['Sem pedido de VPN', 'Esse método pareia localmente via TLS — nenhum pedido de VPN é exibido.'],
-            ['Reparo automático', 'Mantenha a Depuração sem fio ativada para que o Glass Pro Launcher restaure o botão Início após atualizações no Android 13/14.']
-          ]
+            ['Ative as opções do desenvolvedor', 'Configurações › Sistema › Sobre. Pressione OK 7 vezes em "Build do SO do Android TV".'],
+            ['Ative "Depuração por Wi-Fi"', 'Configurações › Sistema › Opções do desenvolvedor › Depuração por Wi-Fi. Se a TV perguntar sobre esta rede, escolha Permitir.'],
+            ['Mostre o código', 'Em "Depuração por Wi-Fi", escolha "Parear o dispositivo com um código de pareamento". A TV mostra 6 dígitos. Deixe essa tela aberta.'],
+            ['Digite o código no celular', 'Volte à página do celular, digite os 6 dígitos e toque em "Parear e permitir". Quando a TV mostrar ✓, está pronto.\nSe a porta não for encontrada, preencha Porta com o número depois dos dois-pontos no endereço IP da TV: para 192.168.1.20:37123, digite 37123.']
+          ],
+          note: 'Desta forma não aparece solicitação de VPN. A depuração por Wi-Fi não precisa ficar ativada depois: se uma atualização parar o botão Início, o Glass Pro Launcher oferece o reparo.'
         }
       },
       'it': {
         port5555: {
           title: 'Guida Connessione diretta (Fire TV / Android TV)',
-          sub: 'Per Fire TV e Android TV con porta 5555',
+          sub: 'Per Fire TV, o Android TV con la porta 5555 aperta',
           steps: [
-            ['Attivare le opzioni sviluppatore', '• Fire TV: Impostazioni › La mia Fire TV › Informazioni › premi OK 7 volte sul nome del dispositivo.\n• Android TV: Impostazioni › Sistema › Informazioni › premi OK 7 volte su Build.'],
-            ['Attivare debug ADB / di rete', 'Torna in Opzioni sviluppatore e attiva Debug ADB (Fire TV) o Debug di rete / USB (Android TV).'],
-            ['Avviare la configurazione', 'Torna qui o su Glass Pro Launcher sulla TV e premi Configura permessi.'],
-            ['Consentire la richiesta VPN (una sola volta)', 'Android mostrerà una richiesta VPN. Serve una sola volta per collegarsi all\'ADB locale della TV, senza server esterni, e si chiude automaticamente.'],
-            ['Consentire debug USB', 'Quando appare «Consentire debug USB?», seleziona «Consenti sempre» e premi OK.'],
-            ['Controllare la spia verde', 'Impostazioni › ADB Shell diventerà verde. Se torna rossa (disattivazione, aggiornamenti o reinstallazione), ripeti la configurazione.']
-          ]
+            ['Attiva le opzioni sviluppatore', '• Fire TV: Impostazioni › La mia Fire TV (Device & Software su alcune TV) › Informazioni. Premi OK 7 volte sul nome del dispositivo.\n• Android TV: Impostazioni › Sistema › Informazioni. Premi OK 7 volte su «Build sistema operativo Android TV».'],
+            ['Attiva il debug', 'Torna indietro, apri Opzioni sviluppatore e attiva «Debug ADB» o «Debug di rete».'],
+            ['Premi «Configura le autorizzazioni»', 'Apri Glass Pro Launcher sulla TV, poi premi «Configura le autorizzazioni» in questa pagina sul telefono.'],
+            ['Richiesta di connessione (VPN) sulla TV: premi OK', 'Serve una sola volta, raggiunge solo la TV stessa e si chiude da sola al termine.'],
+            ['«Consentire debug USB?» sulla TV: seleziona «Consenti sempre», poi premi OK', 'Quando la TV mostra ✓, hai finito.']
+          ],
+          note: 'Se in seguito Impostazioni › ADB Shell diventa rosso, premi «Configura di nuovo le autorizzazioni».'
         },
         pair: {
           title: 'Guida Connessione con codice (Google TV / Android 11+)',
-          sub: 'Per Google TV e TV Android 11+ senza porta 5555',
+          sub: 'Per Google TV, o una TV con «Accoppia dispositivo con codice di accoppiamento»',
           steps: [
-            ['Attivare le opzioni sviluppatore', 'Sulla TV: Impostazioni › Sistema › Informazioni › premi OK 7 volte su Build SO Android TV.'],
-            ['Attivare Debug wireless', 'Apri Impostazioni › Sistema › Opzioni sviluppatore e attiva Debug wireless (consenti questo Wi-Fi).'],
-            ['Aprire il codice a 6 cifre', 'Seleziona «Associa dispositivo con codice di associazione» e lascia aperta la finestra sulla TV.'],
-            ['Inserire il codice qui', 'Torna indietro, inserisci le 6 cifre (e la porta se necessario) e premi associa.'],
-            ['Nessun VPN richiesto', 'L\'associazione avviene direttamente in locale tramite TLS, senza richieste VPN.'],
-            ['Riparazione automatica', 'Lascia attivo Debug wireless per consentire a Glass Pro Launcher di ripristinare il tasto Home dopo gli aggiornamenti su Android 13/14.']
-          ]
+            ['Attiva le opzioni sviluppatore', 'Impostazioni › Sistema › Informazioni. Premi OK 7 volte su «Build sistema operativo Android TV».'],
+            ['Attiva «Debug wireless»', 'Impostazioni › Sistema › Opzioni sviluppatore › Debug wireless. Se la TV chiede di questa rete, scegli Consenti.'],
+            ['Mostra il codice', 'In «Debug wireless» scegli «Accoppia dispositivo con codice di accoppiamento». La TV mostra 6 cifre. Lascia aperta quella schermata.'],
+            ['Inserisci il codice sul telefono', 'Torna alla pagina sul telefono, inserisci le 6 cifre e premi «Associa e concedi». Quando la TV mostra ✓, hai finito.\nSe la porta non viene trovata, scrivi in Porta il numero dopo i due punti nell\'indirizzo IP della TV: per 192.168.1.20:37123, scrivi 37123.']
+          ],
+          note: 'In questo modo non compare alcuna richiesta VPN. Il debug wireless non deve restare attivo: se un aggiornamento blocca il tasto Home, Glass Pro Launcher propone di ripararlo.'
         }
       },
       'ru': {
         port5555: {
           title: 'Инструкция: прямое подключение (Fire TV / Android TV)',
-          sub: 'Для Fire TV и Android TV с портом 5555',
+          sub: 'Для Fire TV или Android TV с открытым портом 5555',
           steps: [
-            ['Включить параметры разработчика', '• Fire TV: Настройки › Мой Fire TV › О системе › нажмите OK 7 раз на имени устройства.\n• Android TV: Настройки › Система › Об устройстве › нажмите OK 7 раз на номере сборки.'],
-            ['Включить отладку ADB / по сети', 'Вернитесь в «Для разработчиков» и включите отладку ADB (Fire TV) или сетевую / USB-отладку (Android TV).'],
-            ['Запустить настройку', 'Вернитесь сюда или в Glass Pro Launcher на ТВ и нажмите «Настроить разрешения».'],
-            ['Разрешить запрос VPN (один раз)', 'Система покажет запрос VPN. Он нужен только один раз для локального подключения к ADB самого ТВ без внешних серверов и закроется автоматически.'],
-            ['Разрешить отладку по USB', 'Когда появится «Разрешить отладку по USB?», отметьте «Всегда разрешать» и нажмите OK.'],
-            ['Проверить зелёный индикатор', 'Настройки › ADB Shell станет зелёным. Если он станет красным после отключения, обновления или переустановки — повторите настройку.']
-          ]
+            ['Включите режим разработчика', '• Fire TV: Настройки › Мой Fire TV (My Fire TV, на некоторых ТВ — Device & Software) › О системе (About). Нажмите OK 7 раз на имени устройства.\n• Android TV: Настройки › Система › Об устройстве. Нажмите OK 7 раз на «Сборка ОС Android TV».'],
+            ['Включите отладку', 'Вернитесь назад, откройте «Для разработчиков» и включите «Отладка ADB» (ADB debugging) или «Отладка по сети».'],
+            ['Нажмите «Настроить разрешения»', 'Откройте Glass Pro Launcher на ТВ, затем нажмите «Настроить разрешения» на этой странице телефона.'],
+            ['Запрос подключения (VPN) на ТВ: нажмите OK', 'Он нужен один раз, связывается только с самим ТВ и потом закрывается сам.'],
+            ['«Разрешить отладку по USB?» на ТВ: отметьте «Всегда разрешать» и нажмите OK', 'Когда на ТВ появится ✓, всё готово.']
+          ],
+          note: 'Если позже Настройки › ADB Shell станет красным, нажмите «Настроить разрешения заново».'
         },
         pair: {
           title: 'Инструкция: подключение по коду (Google TV / Android 11+)',
-          sub: 'Для Google TV и ТВ на Android 11+ без порта 5555',
+          sub: 'Для Google TV или ТВ с пунктом «Подключить устройство с помощью кода подключения»',
           steps: [
-            ['Включить параметры разработчика', 'На ТВ: Настройки › Система › Об устройстве › нажмите OK 7 раз на сборке ОС Android TV.'],
-            ['Включить беспроводную отладку', 'Откройте Настройки › Система › Для разработчиков и включите «Беспроводная отладка» (разрешите этот Wi-Fi).'],
-            ['Открыть 6-значный код', 'Выберите «Подключить устройство с помощью кода» и не закрывайте окно на экране ТВ.'],
-            ['Ввести код здесь', 'Вернитесь назад, введите 6 цифр (и порт при необходимости) и нажмите кнопку сопряжения.'],
-            ['VPN не требуется', 'Сопряжение идёт напрямую по локальному TLS — запрос VPN не появляется.'],
-            ['Автовосстановление', 'Держите беспроводную отладку включённой, чтобы Glass Pro Launcher автоматически восстанавливал службу Home после обновлений на Android 13/14.']
-          ]
+            ['Включите режим разработчика', 'Настройки › Система › Об устройстве. Нажмите OK 7 раз на «Сборка ОС Android TV».'],
+            ['Включите «Отладка по Wi-Fi»', 'Настройки › Система › Для разработчиков › Отладка по Wi-Fi. Если ТВ спросит об этой сети, выберите «Разрешить».'],
+            ['Покажите код', 'В разделе «Отладка по Wi-Fi» выберите «Подключить устройство с помощью кода подключения». На ТВ появятся 6 цифр. Не закрывайте этот экран.'],
+            ['Введите код на телефоне', 'Вернитесь на страницу телефона, введите 6 цифр и нажмите «Подключить и выдать». Когда на ТВ появится ✓, всё готово.\nЕсли порт не найден, укажите в поле «Порт» число после двоеточия в IP-адресе ТВ: для 192.168.1.20:37123 введите 37123.']
+          ],
+          note: 'Запрос VPN при этом способе не появляется. Отладку по Wi-Fi не нужно держать включённой: если после обновления кнопка Home перестанет работать, Glass Pro Launcher предложит исправить это.'
         }
       },
       'en': {
         port5555: {
           title: 'Direct connection (Fire TV / Android TV) guide',
-          sub: 'For Fire TV and Android TV with port 5555',
+          sub: 'For Fire TV, or an Android TV with port 5555 open',
           steps: [
-            ['Turn on Developer options', '• Fire TV: Settings › My Fire TV › About › press OK 7 times on your device name.\n• Android TV: Settings › System › About › press OK 7 times on Build.'],
-            ['Enable ADB / Network debugging', 'Go back into Developer options and turn on ADB debugging (Fire TV) or Network / USB debugging (Android TV).'],
-            ['Tap Set up permissions', 'Return here or to Glass Pro Launcher on the TV and tap Set up permissions.'],
-            ['Allow the VPN request (one time only)', 'Android will ask for a VPN connection. It is used only once to reach the TV\'s own local ADB — nothing goes through any external server, and it turns off automatically when finished.'],
-            ['Allow USB debugging', 'When "Allow USB debugging?" appears on the TV, tick "Always allow" and press OK.'],
-            ['Check the green light', 'Once done, Settings › ADB Shell turns green. If accessibility is turned off, after a major OS update, or after reinstalling, it turns red — tap Set up permissions again to restore it.']
-          ]
+            ['Turn on Developer options', '• Fire TV: Settings › My Fire TV (Device & Software on some TVs) › About. Press OK 7 times on the device name.\n• Android TV: Settings › System › About. Press OK 7 times on "Android TV OS build".'],
+            ['Turn on debugging', 'Go back one page, open Developer options and turn on "ADB debugging" or "Network debugging".'],
+            ['Tap "Set up permissions"', 'Open Glass Pro Launcher on the TV, then tap "Set up permissions" on this phone page.'],
+            ['Connection request (VPN) on the TV: press OK', 'It\'s used only once, only reaches the TV itself, and closes by itself when done.'],
+            ['"Allow USB debugging?" on the TV: tick "Always allow", then press OK', 'When the TV shows ✓, you\'re done.']
+          ],
+          note: 'If Settings › ADB Shell turns red later, tap "Set up permissions again" to bring it back.'
         },
         pair: {
           title: 'Pairing code (Google TV / Android 11+) guide',
-          sub: 'For Google TV and Android 11+ TVs without port 5555',
+          sub: 'For Google TV, or a TV with "Pair device with pairing code"',
           steps: [
-            ['Turn on Developer options', 'On the TV: Settings › System › About › press OK 7 times on Android TV OS build.'],
-            ['Enable Wireless debugging', 'Open Settings › System › Developer options and turn on Wireless debugging (allow this Wi-Fi network).'],
-            ['Open the 6-digit pairing code', 'Inside Wireless debugging, choose "Pair device with pairing code". Keep that popup open on the TV screen.'],
-            ['Enter the code here', 'Go back and type the 6-digit code shown on the TV (plus the optional Port number if auto-discovery misses it), then tap Pair & Grant.'],
-            ['No VPN prompt needed', 'This method pairs directly on-device over local TLS — no VPN prompt appears and nothing leaves your TV.'],
-            ['Auto-repair after updates', 'Keep Wireless debugging turned on. After app updates on Android 13/14, Glass Pro Launcher automatically re-enables the Home button service.']
-          ]
+            ['Turn on Developer options', 'Settings › System › About. Press OK 7 times on "Android TV OS build".'],
+            ['Turn on Wireless debugging', 'Settings › System › Developer options › Wireless debugging. If the TV asks about this network, choose Allow.'],
+            ['Show the pairing code', 'In Wireless debugging, choose "Pair device with pairing code". The TV shows 6 digits. Keep that screen open.'],
+            ['Enter the code on your phone', 'Go back to the phone page, enter the 6 digits and tap "Pair & Grant". When the TV shows ✓, you\'re done.\nIf it says the port wasn\'t found, fill in Port with the number after the colon in the TV\'s IP address: for 192.168.1.20:37123, enter 37123.']
+          ],
+          note: 'No VPN request appears this way. Wireless debugging doesn\'t have to stay on afterwards: if an update ever stops the Home button, Glass Pro Launcher offers to fix it.'
         }
       }
     };
@@ -1710,7 +1739,8 @@
               el('div', { text: s[1], style: 'font-size:13.5px;color:rgba(255,255,255,.80);line-height:1.55;white-space:pre-line' })
             )
           )
-        )
+        ),
+        el('p', { text: g.note, style: 'margin:16px 2px 0;font-size:12.5px;color:rgba(255,255,255,.65);line-height:1.55' })
       )
     );
     document.body.appendChild(overlay);

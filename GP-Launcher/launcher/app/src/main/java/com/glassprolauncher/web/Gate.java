@@ -36,6 +36,13 @@ public final class Gate {
         return key;
     }
 
+    /** The key from before the app was ended under the phone: that phone goes on with it. */
+    public synchronized void takeUp(String oldKey) {
+        key = oldKey;
+        owner = null;
+        badKeys = 0;
+    }
+
     public synchronized String key() {
         return key;
     }

@@ -13,13 +13,11 @@
     <string name="notice_cant_open">"여기서는 열 수 없습니다"</string>
 
     <string name="tile_original_home">"시스템 홈"</string>
-    <string name="original_home_info">"TV 원래 홈 화면 열기  ·  Home을 누르면 여기로 돌아옴"</string>
     <string name="notice_original_home_missing">"이 TV에는 다른 홈 화면이 없습니다"</string>
 
     <string name="menu_app_info">"앱 정보"</string>
     <string name="menu_move">"이동"</string>
     <string name="menu_hide">"숨기기"</string>
-    <string name="menu_more">"더보기  ›"</string>
     <string name="menu_rename">"이름 바꾸기"</string>
     <string name="menu_change_icon">"아이콘 변경  ›"</string>
     <string name="menu_add_settings">"바로가기에 추가"</string>
@@ -56,7 +54,7 @@
 
     <string name="menu_system_settings">"시스템 설정"</string>
     <string name="shortcuts_empty">"바로가기가 없습니다"</string>
-    <string name="shortcuts_empty_detail">"타일에서 메뉴 › 더보기 › 바로가기에 추가"</string>
+    <string name="shortcuts_empty_detail">"타일에서 메뉴 › 바로가기에 추가"</string>
     <string name="bluetooth_on">"블루투스 켜짐"</string>
     <string name="bluetooth_off">"블루투스 꺼짐"</string>
     <string name="bluetooth_none">"페어링된 기기가 없습니다"</string>
@@ -98,11 +96,19 @@
     <string name="notice_adb_pair_finding">"무선 디버깅 페어링 포트 찾는 중…"</string>
     <string name="notice_adb_pair_no_port">"페어링 포트를 찾을 수 없습니다. TV에서 페어링 코드로 기기 페어링을 열어 주세요."</string>
     <string name="notice_adb_pair_failed">"페어링 실패: %1$s"</string>
+    <string name="notice_adb_pair_wrong_code">"코드가 잘못되었거나 만료되었습니다. TV의 코드를 확인하고 다시 시도하세요"</string>
     <string name="notice_adb_pair_connecting">"페어링 완료! 권한 부여를 위해 연결 중…"</string>
     <string name="notice_adb_pair_no_connect_port">"페어링되었지만 연결 포트를 찾을 수 없습니다. 무선 디버깅을 켜 두세요."</string>
     <string name="notice_adb_pair_auth_failed">"연결되었지만 인증에 실패했습니다"</string>
     <string name="notice_adb_pair_error">"무선 ADB 오류: %1$s"</string>
     <string name="notice_adb_setup_failed">"설정을 마치지 못함 · 설정 › ADB Shell에서 다시 시도"</string>
+    <string name="home_off_title">"Home 버튼 다시 켜기"</string>
+    <string name="home_off_text">"파일로 업데이트를 설치하면 Android가 앱의 일부 권한을 회수합니다. 그래서 지금은 Home 버튼을 눌러도 Glass Pro Launcher로 돌아오지 않습니다. 앱과 설정은 그대로입니다.\n\n몇 초면 해결됩니다:\n- 무선 디버깅을 잠시 켜고, 끝나면 자동으로 끕니다.\n- 이 네트워크에서 허용할지 Android가 물으면 **항상 허용**을 선택한 다음 **허용**을 누르세요."</string>
+    <string name="home_off_now">"지금 해결"</string>
+    <string name="home_off_later">"나중에"</string>
+    <string name="notice_home_off">"업데이트 후 Home 버튼이 꺼졌습니다 · 설정 › ADB Shell에서 권한을 다시 설정하세요"</string>
+    <string name="notice_adb_pair_again">"TV에서 페어링이 해제되었습니다 · 휴대폰으로 QR 코드를 스캔해 다시 페어링하세요"</string>
+    <string name="notice_adb_port_closed">"포트 5555에 연결할 수 없음 · ADB / 네트워크 디버깅을 켜거나 페어링 코드를 사용하세요"</string>
     <string name="notice_adb_prompt_again">"TV의 허용 창이 닫혔습니다 · Glass Pro Launcher가 다시 요청하는 중"</string>
     <string name="adb_prompt_closed_title">"허용 창이 닫혔습니다"</string>
     <string name="adb_prompt_closed_message">"TV는 'USB 디버깅을 허용하시겠습니까?'를 한 번만 표시하며, ADB 디버깅을 다시 시작해야 다시 묻습니다.\n\n1. 개발자 옵션에서 ADB 디버깅을 껐다가 다시 켜세요.\n2. Glass Pro Launcher로 돌아와 설정 › ADB Shell › 권한 다시 설정.\n3. TV가 물으면 항상 허용을 체크하고 확인을 누르세요(뒤로 누르지 마세요)."</string>

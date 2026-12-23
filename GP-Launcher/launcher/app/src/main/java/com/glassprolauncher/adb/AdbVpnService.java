@@ -111,6 +111,11 @@ public class AdbVpnService extends VpnService {
         return START_NOT_STICKY;
     }
 
+    /** Whether a job's error means nothing answers on port 5555 (ADB debugging off, or a TV that only pairs with a code). */
+    public static boolean portClosed(String error) {
+        return error != null && (error.startsWith(MiniTcp.REFUSED) || error.startsWith(MiniTcp.NO_REPLY));
+    }
+
     private void work(List<String> commands, Callback callback) {
         List<String> outputs = new ArrayList<>();
         String error = null;
@@ -140,7 +145,7 @@ public class AdbVpnService extends VpnService {
                     if (wide) setWideVpn();
                     break;
                 } catch (IOException e) {
-                    if (wide || revoked || !String.valueOf(e.getMessage()).startsWith("no SYN-ACK")) throw e;
+                    if (wide || revoked || !String.valueOf(e.getMessage()).startsWith(MiniTcp.NO_REPLY)) throw e;
                     reader.stop = true;
                     try { readerThread.join(1000); } catch (InterruptedException ignored) {}
                     try { tun.close(); } catch (Exception ignored) {}

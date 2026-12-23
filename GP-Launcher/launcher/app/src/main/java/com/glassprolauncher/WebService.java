@@ -31,6 +31,7 @@ public class WebService extends Service {
     static final String ACTION_START = "com.glassprolauncher.web.START";
     static final String ACTION_STOP = "com.glassprolauncher.web.STOP";
     static final String ACTION_RELEASE = "com.glassprolauncher.web.RELEASE";
+    static final String ACTION_KEEP = "com.glassprolauncher.web.KEEP";
     /** To the home screen: extras running, url, phone, reason. */
     static final String ACTION_STATE = "com.glassprolauncher.web.STATE";
     /** To the home screen and the main process: something changed (extra "what"). */
@@ -41,6 +42,9 @@ public class WebService extends Service {
     static final String PERMISSION = "com.glassprolauncher.permission.INTERNAL";
 
     static final long IDLE_MS = 10 * 60_000L;
+    /** The page's key, and until when it may be taken up again (keepPage). */
+    private static final String KEPT = "web_kept";
+    private static final long KEPT_MS = 60_000L;
     static final int[] PORTS = {8080, 8088, 8090, 8888, 0};
 
     private final Gate gate = new Gate();
@@ -49,6 +53,26 @@ public class WebService extends Service {
     private final Handler main = new Handler(Looper.getMainLooper());
     private volatile long lastActivity;
     private boolean lastPhone;
+
+    /**
+     * In the home screen's process, and nothing but a hold on it: bound for as long as the phone page is open. Without
+     * it Android freezes that process on a TV short of memory soon after another screen is in front, and what the phone
+     * asks isn't heard. Pairing needs just that: the TV shows its code in Android's own settings meanwhile.
+     */
+    public static final class Awake extends Service {
+        private final IBinder link = new android.os.Binder();
+
+        @Override
+        public IBinder onBind(Intent intent) {
+            return link;
+        }
+    }
+
+    private final android.content.ServiceConnection awake = new android.content.ServiceConnection() {
+        @Override public void onServiceConnected(android.content.ComponentName name, IBinder link) {}
+        @Override public void onServiceDisconnected(android.content.ComponentName name) {}
+    };
+    private boolean awakeBound;
 
     @Override
     public void onCreate() {
@@ -94,20 +118,65 @@ public class WebService extends Service {
         context.startService(new Intent(context, WebService.class).setAction(ACTION_RELEASE));
     }
 
+    /** Android is about to end the app (AdbShell): the page, if open, comes back with the same key (resume). */
+    static void keepPage(Context context) {
+        try {
+            context.startService(new Intent(context, WebService.class).setAction(ACTION_KEEP));
+        } catch (RuntimeException ignored) { // not allowed from the background: the phone scans the code again
+        }
+    }
+
+    /** The home screen starts: the page goes on if Android ended the app under it a moment ago. */
+    static void resume(Context context) {
+        java.io.File f = new java.io.File(context.getFilesDir(), KEPT);
+        if (!f.exists()) return;
+        if (keptKey(f) != null) start(context);
+        else Store.delete(f);
+    }
+
+    private static String keptKey(java.io.File f) {
+        byte[] b = Store.read(f, 200);
+        String[] kept = b == null ? new String[0] : new String(b, java.nio.charset.StandardCharsets.UTF_8).split(" ");
+        try {
+            long left = kept.length == 2 ? Long.parseLong(kept[0]) - System.currentTimeMillis() : 0;
+            return left > 0 && left <= KEPT_MS ? kept[1] : null;
+        } catch (NumberFormatException e) {
+            return null;
+        }
+    }
+
     @Override
     public int onStartCommand(Intent intent, int flags, int startId) {
         String action = intent == null ? null : intent.getAction();
+        java.io.File keep = new java.io.File(getFilesDir(), KEPT);
+        if (ACTION_KEEP.equals(action)) {
+            if (server == null) {
+                stopSelf(startId); // the page isn't open
+            } else {
+                try {
+                    Store.writeText(keep, System.currentTimeMillis() + KEPT_MS + " " + gate.key());
+                } catch (java.io.IOException ignored) {
+                }
+            }
+            return START_NOT_STICKY;
+        }
         if (ACTION_STOP.equals(action)) {
             shutDown("stopped");
             return START_NOT_STICKY;
         }
         if (ACTION_RELEASE.equals(action)) {
             gate.newKey(); // the phone that was connected has to scan again
+            Store.delete(keep);
             report(null);
             return START_NOT_STICKY;
         }
         // START: a fresh key unless a phone is using the page right now (reopening the QR panel must not cut it off)
-        if (!gate.phoneConnected(System.currentTimeMillis())) gate.newKey();
+        if (!gate.phoneConnected(System.currentTimeMillis())) {
+            String kept = server == null ? keptKey(keep) : null;
+            if (kept != null) gate.takeUp(kept);
+            else gate.newKey();
+        }
+        Store.delete(keep);
         lastActivity = System.currentTimeMillis();
         try {
             if (server == null || !server.isRunning()) {
@@ -121,6 +190,7 @@ public class WebService extends Service {
                 main.postDelayed(idleCheck, 30_000);
             }
             goForeground();
+            if (!awakeBound) awakeBound = bindService(new Intent(this, Awake.class), awake, BIND_AUTO_CREATE);
             report(null);
         } catch (Exception e) {
             server = null;
@@ -176,6 +246,7 @@ public class WebService extends Service {
         main.removeCallbacks(idleCheck);
         if (server != null) server.stop();
         server = null;
+        Store.delete(new java.io.File(getFilesDir(), KEPT));
         stopForeground(true);
         report(reason);
         stopSelf();
@@ -222,6 +293,8 @@ public class WebService extends Service {
     @Override
     public void onDestroy() {
         main.removeCallbacks(idleCheck);
+        if (awakeBound) unbindService(awake);
+        awakeBound = false;
         if (server != null) server.stop();
         server = null;
         java.io.File[] cache = getCacheDir().listFiles();

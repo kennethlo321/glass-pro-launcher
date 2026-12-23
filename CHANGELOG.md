@@ -3,6 +3,52 @@
 What changed in each version. From 1.3 this is a personal fork: versions are built and installed here (see
 [RELEASING.md](RELEASING.md)); 1.2.2 and earlier are upstream Glass TV releases.
 
+## 5.1 · 2026-12-22
+
+### Added
+
+- **The Home button comes back after an update.** On Android 13 and later, an update installed from a file makes Android
+  take the Home button away from Glass Pro Launcher. If the TV is paired over Wireless Debugging, it now repairs itself:
+  in about a second when Wireless Debugging is on. When it's off, a window explains what happened and offers **Fix now**,
+  which turns Wireless Debugging on, puts the Home button back and turns it off again. If you switched the Home button
+  off yourself, it stays off.
+- **The phone page tells you how ADB setup and pairing ended.** It now waits for the TV and shows **✓** or the reason it
+  didn't work, instead of leaving you to look at the TV.
+- **Two buttons in the first-run window.** **Direct connection** works as before; **Pairing code** goes straight to the
+  QR code, with no VPN request, for Google TV and other TVs that pair with a code.
+
+### Changed
+
+- **One menu for an app.** Everything that was under **More ›** (Rename, Change Icon, Add to Shortcuts) is now in the
+  app's own menu, with part of the next choice showing when there's more below.
+- **An app's menu fits its app.** It's as wide as the app's tile and sits right against it, above or below. It's the same
+  length on every row and in the dock, never covers the clock, the date or the top bar, and the rest of the home screen
+  darkens behind it. The app's name shows once, as the menu's title.
+- **Setup steps a first-time user can follow.** The first-run window and both **Help** pages on the phone now start from
+  turning on Developer options, use the names the TV itself shows, and tell you which of the two ways your TV needs.
+- **Set up permissions again works with a paired TV.** It used to go through port 5555 only, so on a Google TV that was
+  paired with a code it could never finish.
+
+### Fixed
+
+- **The first-run window could open in the corner, mostly off the screen,** if Glass Pro Launcher was closed before setup
+  was finished.
+- **The first setup could restart Glass Pro Launcher and cut off the phone page** on Android 11 and Fire OS 8.
+- **Home could take 5 seconds** on Android 11 and Fire OS 8 after the system had closed Glass Pro Launcher.
+- **Pairing with a code did nothing on some Google TVs.** With little memory, Android paused Glass Pro Launcher as soon
+  as the TV's own pairing screen was in front, and the code from the phone was never heard.
+- **No connection after Wireless Debugging was turned off and on.** Some TVs keep announcing the old port next to the
+  new one, and the old one was picked. Pairing, ADB commands and the repair after an update now only use a port that
+  answers.
+- **Moving an app.** Holding OK, Back or Menu no longer drops the app at once or carries on into something else, and an
+  app installed or updated during a move no longer disturbs it.
+- **Hide could hide the wrong app** when the apps changed while an app's menu was open.
+- **Notices no longer run into the clock or the date**, in any language or clock size.
+- **The focus frame could be missing after sleep** when the TV went to sleep with a menu open.
+- **The date and the A–Z order** could go back to the TV's own language instead of the one chosen in Glass Pro Launcher.
+- **Now Playing could show the last song's cover** for a song without one.
+- **The phone page copes with a shaky network:** a few lost answers no longer end what it's waiting for.
+
 ## 5.0 · 2026-12-20
 
 ### Added

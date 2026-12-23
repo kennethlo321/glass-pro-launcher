@@ -204,11 +204,12 @@ public class AdbTlsClient {
         long localId = p.arg1, remoteId = p.arg0;
         writeSyncWrapped(localId, remoteId, "SEND", (remotePath + "," + mode).getBytes(StandardCharsets.UTF_8));
         int off = 0;
+        byte[] chunk = new byte[Math.min(content.length, 64 * 1024)];
         while (off < content.length) {
-            int n = Math.min(content.length - off, 64 * 1024);
-            byte[] chunk = new byte[n];
-            System.arraycopy(content, off, chunk, 0, n);
-            writeSyncWrapped(localId, remoteId, "DATA", chunk);
+            int n = Math.min(content.length - off, chunk.length);
+            byte[] send = n == chunk.length ? chunk : new byte[n];
+            System.arraycopy(content, off, send, 0, n);
+            writeSyncWrapped(localId, remoteId, "DATA", send);
             off += n;
         }
         byte[] mtime = new byte[4];

@@ -28,6 +28,8 @@ final class AdbShell {
     interface Host {
         void notice(CharSequence text);
         void reloadApps();
+        /** An update took the Home button service off, and only the owner can put it back. */
+        void homeButtonOff();
     }
 
     static final int VPN_REQUEST = 43;
@@ -89,12 +91,17 @@ final class AdbShell {
     }
 
     /** In a ":"-separated settings list, written in full ("pkg/pkg.Cls") or short ("pkg/.Cls"). */
-    private static boolean listed(String list, android.content.ComponentName c) {
+    static boolean listed(String list, android.content.ComponentName c) {
         if (list == null) return false;
         for (String entry : list.split(":")) {
             if (entry.equals(c.flattenToString()) || entry.equals(c.flattenToShortString())) return true;
         }
         return false;
+    }
+
+    /** The owner sets up with a pairing code from the phone instead: no VPN request by itself. */
+    static void skipFirstRun(android.content.Context c) {
+        c.getSharedPreferences(PREFS, Activity.MODE_PRIVATE).edit().putBoolean(ASKED, true).commit();
     }
 
     void setupOnFirstRun() {
@@ -108,34 +115,47 @@ final class AdbShell {
      * location (the Wi-Fi name), photos (Change Icon), the Home button service and Now Playing.
      */
     void setUp() {
-        setUp(false);
+        setUp((ok, message) -> { });
     }
 
-    private void setUp(boolean retried) {
+    /** done hears once how it ended, for the phone page. */
+    void setUp(SetupDone done) {
+        if (AdbRepair.canSetUp(activity)) setUpOverWireless(done);
+        else setUpOverPort(false, done);
+    }
+
+    private void setUpOverPort(boolean retried, SetupDone done) {
         String script = buildSetupScript();
-        withVpn(() -> start(Collections.singletonList(script), activity.getString(R.string.notice_adb_setup_start),
-                (outputs, error) -> {
-                    boolean ok = error == null && !outputs.isEmpty() && outputs.get(0).contains(SETUP_OK);
-                    if (com.glassprolauncher.adb.AdbClient.NO_ANSWER.equals(error)) {
-                        promptClosed(retried);
-                        return;
-                    }
-                    host.notice(activity.getString(ok ? R.string.notice_adb_setup_done : R.string.notice_adb_setup_failed));
-                    if (ok) HomeKeeper.start(activity);
-                    if (ok) host.reloadApps();
-                }));
+        withVpn(() -> {
+            boolean started = start(Collections.singletonList(script), activity.getString(R.string.notice_adb_setup_start),
+                    (outputs, error) -> {
+                        if (com.glassprolauncher.adb.AdbClient.NO_ANSWER.equals(error)) {
+                            promptClosed(retried, done);
+                            return;
+                        }
+                        boolean ok = error == null && !outputs.isEmpty() && outputs.get(0).contains(SETUP_OK);
+                        setupEnded(done, ok, activity.getString(ok ? R.string.notice_adb_setup_done
+                                : AdbVpnService.portClosed(error) ? R.string.notice_adb_port_closed : R.string.notice_adb_setup_failed));
+                        if (ok) setUpWorked();
+                    });
+            if (!started) done.done(false, activity.getString(R.string.notice_adb_busy));
+        }, () -> done.done(false, activity.getString(R.string.notice_adb_vpn_denied)));
     }
 
     private String buildSetupScript() {
         String pkg = activity.getPackageName();
         String service = pkg + "/" + HomeButtonService.class.getName();
         String listener = pkg + "/" + MediaListener.class.getName();
+        // Settings › Update installs straight away instead of first sending you to "unknown apps". Android 11 ends the
+        // app at that: last of all there, once how setup ended has got to the phone page, and only if it isn't allowed
+        // yet (asked in the shell: on Fire OS the app itself is told yes whatever it is). No hang-up for that step: the
+        // connection closes right after it starts
+        String allowInstalls = "appops set " + pkg + " REQUEST_INSTALL_PACKAGES allow";
         // The accessibility list keeps whatever else is in it (Glass is added, not swapped in)
         String script = "pm grant " + pkg + " android.permission.WRITE_SECURE_SETTINGS"
                 + " && pm grant " + pkg + " android.permission.ACCESS_FINE_LOCATION"
                 + " && pm grant " + pkg + " android.permission.READ_EXTERNAL_STORAGE"
-                // Settings › Update installs straight away instead of first sending you to "unknown apps"
-                + " && appops set " + pkg + " REQUEST_INSTALL_PACKAGES allow"
+                + (android.os.Build.VERSION.SDK_INT == 30 ? "" : " && " + allowInstalls)
                 // Fire OS 6 never binds the Home button service: HomeKeeper watches the screen in front instead
                 // (7.1 keeps app-op changes in memory for 30 minutes; write them now, or pulling the plug loses it),
                 // and may draw over Amazon's home for the moment after Home (HomeCover). DUMP: when the remote was
@@ -159,19 +179,35 @@ final class AdbShell {
                 + " ''|null) settings put secure enabled_accessibility_services " + service + " ;;"
                 + " *) settings put secure enabled_accessibility_services \"$e:" + service + "\" ;; esac"
                 + " && settings put secure accessibility_enabled 1"
+                + (android.os.Build.VERSION.SDK_INT != 30 ? "" : " && case \"$(appops get " + pkg + " REQUEST_INSTALL_PACKAGES)\" in"
+                + " *': allow'*) ;; *) trap '' HUP; setsid sh -c 'sleep 6; " + allowInstalls + "' >/dev/null 2>&1 </dev/null & ;; esac")
                 + " && echo " + SETUP_OK;
         return script;
     }
 
+    private final java.util.concurrent.atomic.AtomicBoolean pairBusy = new java.util.concurrent.atomic.AtomicBoolean(false);
+
+    /** How setup or pairing ended: the phone page shows it too, as a screen on the TV can cover the notice. */
+    interface SetupDone { void done(boolean ok, String message); }
+
+    private void setupEnded(SetupDone done, boolean ok, String message) {
+        activity.runOnUiThread(() -> host.notice(message));
+        done.done(ok, message);
+    }
+
     /** Android 11+ Wireless Debugging (no PC, no port 5555): pair with 6-digit code and run setup. */
-    void pairAndSetUp(String code, int manualPort) {
+    void pairAndSetUp(String code, int manualPort, SetupDone done) {
         if (android.os.Build.VERSION.SDK_INT < 30) {
-            host.notice(activity.getString(R.string.notice_adb_pair_need_11));
+            setupEnded(done, false, activity.getString(R.string.notice_adb_pair_need_11));
             return;
         }
         String c = code == null ? "" : code.trim();
         if (!c.matches("\\d{6}")) {
-            host.notice(activity.getString(R.string.notice_adb_pair_code));
+            setupEnded(done, false, activity.getString(R.string.notice_adb_pair_code));
+            return;
+        }
+        if (!pairBusy.compareAndSet(false, true)) {
+            setupEnded(done, false, activity.getString(R.string.notice_adb_busy));
             return;
         }
         host.notice(activity.getString(R.string.notice_adb_pair_finding));
@@ -181,7 +217,7 @@ final class AdbShell {
                         ? manualPort
                         : com.glassprolauncher.adb.AdbMdns.findLocalPort(activity, com.glassprolauncher.adb.AdbMdns.PAIRING, 12000);
                 if (pairPort <= 0) {
-                    activity.runOnUiThread(() -> host.notice(activity.getString(R.string.notice_adb_pair_no_port)));
+                    setupEnded(done, false, activity.getString(R.string.notice_adb_pair_no_port));
                     return;
                 }
                 String[] pairHosts = new String[]{localWifiIp(), "127.0.0.1", "::1"};
@@ -190,19 +226,20 @@ final class AdbShell {
                     if (ph == null || ph.isEmpty()) continue;
                     android.util.Log.i("AdbTls", "trying pair on " + ph + ":" + pairPort);
                     pr = com.glassprolauncher.adb.AdbPairClient.pair(activity, ph, pairPort, c);
-                    if (pr != null && pr.ok) break;
+                    if (pr != null && (pr.ok || pr.wrongCode)) break;
                 }
                 
                 if (pr == null || !pr.ok) {
                     String msg = (pr != null && pr.message != null) ? pr.message : "";
-                    activity.runOnUiThread(() -> host.notice(activity.getString(R.string.notice_adb_pair_failed, msg)));
+                    setupEnded(done, false, pr != null && pr.wrongCode ? activity.getString(R.string.notice_adb_pair_wrong_code)
+                            : activity.getString(R.string.notice_adb_pair_failed, msg));
                     return;
                 }
                 activity.runOnUiThread(() -> host.notice(activity.getString(R.string.notice_adb_pair_connecting)));
                 Thread.sleep(1500);
                 int connectPort = com.glassprolauncher.adb.AdbMdns.findLocalPort(activity, com.glassprolauncher.adb.AdbMdns.CONNECT, 12000);
                 if (connectPort <= 0) {
-                    activity.runOnUiThread(() -> host.notice(activity.getString(R.string.notice_adb_pair_no_connect_port)));
+                    setupEnded(done, false, activity.getString(R.string.notice_adb_pair_no_connect_port));
                     return;
                 }
                 com.glassprolauncher.adb.AdbTlsIdentity id = com.glassprolauncher.adb.AdbTlsIdentity.loadOrCreate(activity);
@@ -227,7 +264,7 @@ final class AdbShell {
                     }
                 }
                 if (client == null) {
-                    activity.runOnUiThread(() -> host.notice(activity.getString(R.string.notice_adb_pair_auth_failed)));
+                    setupEnded(done, false, activity.getString(R.string.notice_adb_pair_auth_failed));
                     return;
                 }
                 try {
@@ -235,18 +272,17 @@ final class AdbShell {
                     String out = client.shell(buildSetupScript());
                     android.util.Log.i("AdbTls", "shell out=" + out);
                     boolean ok = out != null && out.contains(SETUP_OK);
-                    activity.runOnUiThread(() -> {
-                        host.notice(activity.getString(ok ? R.string.notice_adb_setup_done : R.string.notice_adb_setup_failed));
-                        if (ok) HomeKeeper.start(activity);
-                        if (ok) host.reloadApps();
-                    });
+                    setupEnded(done, ok, activity.getString(ok ? R.string.notice_adb_setup_done : R.string.notice_adb_setup_failed));
+                    if (ok) activity.runOnUiThread(this::setUpWorked);
                 } finally {
                     client.close();
                 }
 
             } catch (Throwable t) {
                 String msg = t.getMessage() != null ? t.getMessage() : t.getClass().getSimpleName();
-                activity.runOnUiThread(() -> host.notice(activity.getString(R.string.notice_adb_pair_error, msg)));
+                setupEnded(done, false, activity.getString(R.string.notice_adb_pair_error, msg));
+            } finally {
+                pairBusy.set(false);
             }
         }, "adb-tls-pair").start();
     }
@@ -257,7 +293,7 @@ final class AdbShell {
      * restarts it itself when it already may (set up before, from here or a computer) and asks
      * again once; otherwise it tells you how to do that in Developer options.
      */
-    private void promptClosed(boolean retried) {
+    private void promptClosed(boolean retried, SetupDone done) {
         android.content.ContentResolver cr = activity.getContentResolver();
         boolean canRestart = activity.checkSelfPermission(android.Manifest.permission.WRITE_SECURE_SETTINGS)
                 == android.content.pm.PackageManager.PERMISSION_GRANTED;
@@ -271,10 +307,14 @@ final class AdbShell {
                     Thread.sleep(3000); // adbd back up and listening
                 } catch (Exception ignored) {
                 }
-                activity.runOnUiThread(() -> setUp(true));
+                activity.runOnUiThread(() -> {
+                    if (!activity.isFinishing() && !activity.isDestroyed()) setUpOverPort(true, done);
+                    else done.done(false, closedMeanwhile());
+                });
             }, "glass-adb-restart").start();
             return;
         }
+        done.done(false, activity.getString(R.string.adb_prompt_closed_title)); // what to do is on the TV
         if (activity.isFinishing() || activity.isDestroyed()) return;
         AlertDialog dialog = new AlertDialog.Builder(activity, android.R.style.Theme_DeviceDefault_Dialog_Alert)
                 .setTitle(R.string.adb_prompt_closed_title)
@@ -300,6 +340,7 @@ final class AdbShell {
 
     /** Settings › ADB Shell › Run a command: type it, see what it printed. */
     void askForCommand() {
+        if (activity.isFinishing() || activity.isDestroyed()) return;
         EditText input = new EditText(activity);
         input.setSingleLine(true);
         input.setHint(R.string.adb_command_hint);
@@ -345,14 +386,18 @@ final class AdbShell {
      */
     void runForPhone(String command, java.util.function.Consumer<String> done) {
         String cmd = command.trim();
-        if (cmd.isEmpty()) return;
+        if (cmd.isEmpty()) {
+            done.accept(activity.getString(R.string.adb_output_empty));
+            return;
+        }
         runWithTlsFallback(cmd, done, () -> done.accept(activity.getString(R.string.notice_adb_vpn_denied)));
     }
 
     private void runWithTlsFallback(String cmd, java.util.function.Consumer<String> done, Runnable vpnDenied) {
         Runnable runViaVpn = () -> withVpn(() -> {
             boolean started = start(Collections.singletonList(cmd), activity.getString(R.string.notice_adb_running),
-                    (outputs, error) -> done.accept(error != null
+                    (outputs, error) -> done.accept(AdbVpnService.portClosed(error) ? activity.getString(R.string.notice_adb_port_closed)
+                            : error != null
                             ? activity.getString(R.string.notice_adb_failed, error)
                             : outputs.isEmpty() || outputs.get(0).isEmpty() ? activity.getString(R.string.adb_output_empty)
                             : outputs.get(0)));
@@ -411,11 +456,20 @@ final class AdbShell {
             }
             if (ranTls) {
                 String finalOut = tlsOutput;
+                // Also when the activity is gone: the phone page waits for this (showOutput checks for itself)
                 activity.runOnUiThread(() -> done.accept(finalOut));
             } else {
-                activity.runOnUiThread(runViaVpn);
+                activity.runOnUiThread(() -> {
+                    if (!activity.isFinishing() && !activity.isDestroyed()) runViaVpn.run();
+                    else done.accept(closedMeanwhile());
+                });
             }
         }, "adb-tls-cmd").start();
+    }
+
+    /** For the phone, which waits for an answer: the home screen it needed is gone. */
+    private String closedMeanwhile() {
+        return activity.getString(R.string.notice_adb_failed, "Glass Pro Launcher was closed");
     }
 
     private void showOutput(String cmd, String output) {
@@ -491,65 +545,85 @@ final class AdbShell {
     }
 
     private static final java.util.concurrent.atomic.AtomicBoolean REPAIRING = new java.util.concurrent.atomic.AtomicBoolean(false);
-    private static long lastRepairMs = 0L;
+    private static volatile long lastRepairMs = -30_000L;
 
-    /** Android 13+ only (never runs on Fire OS): silently re-allows ACCESS_RESTRICTED_SETTINGS after updates/reboots using the saved TLS key. */
+    /**
+     * Back on the home screen with the Home button service gone (an update blocked it again): puts it back without a
+     * word where Wireless Debugging is on, else the home screen says what to do (see AdbRepair).
+     */
     void repairViaTlsIfNeeded() {
-        if (android.os.Build.VERSION.SDK_INT < 33) return;
-        java.io.File tlsDir = new java.io.File(activity.getFilesDir(), "adb_tls");
-        if (!new java.io.File(tlsDir, "adb_key.pk8").exists() || !new java.io.File(tlsDir, "adb_cert.pem").exists()) return;
-        if (activity.checkSelfPermission(android.Manifest.permission.WRITE_SECURE_SETTINGS)
-                != android.content.pm.PackageManager.PERMISSION_GRANTED) return;
-        android.content.ContentResolver cr = activity.getContentResolver();
-        android.content.ComponentName me = new android.content.ComponentName(activity, HomeButtonService.class);
-        String enabled = android.provider.Settings.Secure.getString(cr,
-                android.provider.Settings.Secure.ENABLED_ACCESSIBILITY_SERVICES);
-        boolean a11yOn = android.provider.Settings.Secure.getInt(cr,
-                android.provider.Settings.Secure.ACCESSIBILITY_ENABLED, 0) == 1;
-        if (a11yOn && listed(enabled, me)) return;
+        android.content.Context app = activity.getApplicationContext();
+        boolean needed = AdbRepair.needed(app);
+        if (!needed && !AdbRepair.turnedOn(app)) return;
         long now = android.os.SystemClock.elapsedRealtime();
-        if (now - lastRepairMs < 30_000L) return;
+        if (needed && now - lastRepairMs < 30_000L) return;
         if (!REPAIRING.compareAndSet(false, true)) return;
-        lastRepairMs = now;
         new Thread(() -> {
             try {
-                int connectPort = com.glassprolauncher.adb.AdbMdns.findLocalPort(activity, com.glassprolauncher.adb.AdbMdns.CONNECT, 8000);
-                if (connectPort <= 0) {
-                    android.util.Log.i("AdbTls", "repair: connect port not found (Wireless Debugging off?)");
+                if (!needed) {
+                    AdbRepair.switchOffAgain(app); // a set up the TV was switched off in the middle of
                     return;
                 }
-                com.glassprolauncher.adb.AdbTlsIdentity id = com.glassprolauncher.adb.AdbTlsIdentity.loadOrCreate(activity);
-                String[] hosts = new String[]{"127.0.0.1", "::1", localWifiIp()};
-                com.glassprolauncher.adb.AdbTlsClient client = null;
-                for (String h : hosts) {
-                    if (h == null || h.isEmpty()) continue;
-                    try {
-                        com.glassprolauncher.adb.AdbTlsClient c2 = new com.glassprolauncher.adb.AdbTlsClient();
-                        c2.tls = true;
-                        c2.setClientCert(id.privateKey, id.certPem);
-                        if (c2.connect(h, connectPort, id.privateKey)) { client = c2; break; }
-                        c2.close();
-                    } catch (Throwable ignored) {}
-                }
-                if (client == null) return;
-                try {
-                    String out = client.shell(buildSetupScript());
-                    boolean ok = out != null && out.contains(SETUP_OK);
-                    android.util.Log.i("AdbTls", "repair ok=" + ok);
-                    if (ok) {
-                        activity.runOnUiThread(() -> {
-                            HomeKeeper.start(activity);
-                            host.reloadApps();
-                        });
-                    }
-                } finally {
-                    client.close();
-                }
-            } catch (Throwable t) {
-                android.util.Log.w("AdbTls", "repair error: " + t.getMessage());
+                boolean ok = AdbRepair.repair(app, buildSetupScript(), SETUP_OK, 8000);
+                lastRepairMs = android.os.SystemClock.elapsedRealtime();
+                activity.runOnUiThread(() -> {
+                    if (ok) setUpWorked();
+                    else host.homeButtonOff();
+                });
             } finally {
                 REPAIRING.set(false);
             }
         }, "adb-tls-repair").start();
+    }
+
+    /**
+     * Paired before: the permissions over Wireless Debugging. Where it's off it's switched on for this, and Android may
+     * ask about the network ("Always allow", as the notice says).
+     */
+    private void setUpOverWireless(SetupDone done) {
+        if (!REPAIRING.compareAndSet(false, true)) {
+            setupEnded(done, false, activity.getString(R.string.notice_adb_busy));
+            return;
+        }
+        android.content.Context app = activity.getApplicationContext();
+        host.notice(activity.getString(R.string.notice_adb_setup_start));
+        new Thread(() -> {
+            int how;
+            boolean port = false;
+            try {
+                how = AdbRepair.setUp(app, buildSetupScript(), SETUP_OK, activity::hasWindowFocus);
+                if (how == AdbRepair.NOT_LET_IN || how == AdbRepair.NOT_FOUND) port = portOpen();
+            } finally {
+                REPAIRING.set(false);
+            }
+            if (port) {
+                activity.runOnUiThread(() -> {
+                    if (!activity.isFinishing() && !activity.isDestroyed()) setUpOverPort(false, done);
+                    else done.done(false, closedMeanwhile());
+                });
+                return;
+            }
+            boolean ok = how == AdbRepair.DONE;
+            if (ok) activity.runOnUiThread(this::setUpWorked);
+            setupEnded(done, ok, activity.getString(ok ? R.string.notice_adb_setup_done
+                    : how == AdbRepair.NOT_LET_IN ? R.string.notice_adb_pair_again : R.string.notice_adb_setup_failed));
+        }, "adb-tls-setup").start();
+    }
+
+    private void setUpWorked() {
+        HomeKeeper.start(activity);
+        host.reloadApps();
+        // Android 11 may end the app in a few seconds (see buildSetupScript): the phone using the page carries on after it
+        if (android.os.Build.VERSION.SDK_INT == 30) WebService.keepPage(activity);
+    }
+
+    /** Network debugging (port 5555) is on as well: the way in without a pairing. */
+    private static boolean portOpen() {
+        try (java.net.Socket s = new java.net.Socket()) {
+            s.connect(new java.net.InetSocketAddress("127.0.0.1", 5555), 700);
+            return true;
+        } catch (java.io.IOException e) {
+            return false;
+        }
     }
 }

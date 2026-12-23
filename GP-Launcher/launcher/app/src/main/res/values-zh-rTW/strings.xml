@@ -13,13 +13,11 @@
     <string name="notice_cant_open">"無法在這裡開啟"</string>
 
     <string name="tile_original_home">"系統主頁"</string>
-    <string name="original_home_info">"開啟電視原本的主頁  ·  按 Home 返回這裡"</string>
     <string name="notice_original_home_missing">"這部電視沒有其他主頁"</string>
 
     <string name="menu_app_info">"應用程式資訊"</string>
     <string name="menu_move">"移動"</string>
     <string name="menu_hide">"隱藏"</string>
-    <string name="menu_more">"更多  ›"</string>
     <string name="menu_rename">"重新命名"</string>
     <string name="menu_change_icon">"更換圖示  ›"</string>
     <string name="menu_add_settings">"加入捷徑"</string>
@@ -56,7 +54,7 @@
 
     <string name="menu_system_settings">"系統設定"</string>
     <string name="shortcuts_empty">"未有捷徑"</string>
-    <string name="shortcuts_empty_detail">"在應用程式上按選單 › 更多 › 加入捷徑"</string>
+    <string name="shortcuts_empty_detail">"在應用程式上按選單 › 加入捷徑"</string>
     <string name="bluetooth_on">"藍牙已開啟"</string>
     <string name="bluetooth_off">"藍牙已關閉"</string>
     <string name="bluetooth_none">"沒有已配對的裝置"</string>
@@ -92,17 +90,25 @@
     <string name="adb_close">"關閉"</string>
     <string name="adb_output_empty">"（沒有輸出）"</string>
     <string name="notice_adb_setup_start">"正在設定 Glass Pro Launcher · 請在電視上剔選「一律允許」，再按確定"</string>
-    <string name="notice_adb_setup_done">"✓  Glass Pro Launcher 設定完成：Home 鍵、正在播放及權限"</string>
+    <string name="notice_adb_setup_done">"✓  Glass Pro Launcher 設定完成：主頁鍵、正在播放及權限"</string>
     <string name="notice_adb_pair_need_11">"無線偵錯需要 Android 11 以上版本"</string>
     <string name="notice_adb_pair_code">"請輸入 6 位數配對碼"</string>
     <string name="notice_adb_pair_finding">"正在尋找無線偵錯配對連接埠…"</string>
     <string name="notice_adb_pair_no_port">"找不到配對連接埠，請在電視開啟「使用配對碼配對裝置」。"</string>
     <string name="notice_adb_pair_failed">"配對失敗：%1$s"</string>
+    <string name="notice_adb_pair_wrong_code">"配對碼錯誤或已過期，請核對電視上的配對碼後再試一次"</string>
     <string name="notice_adb_pair_connecting">"已配對！正在連線以授予權限…"</string>
     <string name="notice_adb_pair_no_connect_port">"已配對，但找不到連線連接埠，請保持開啟無線偵錯。"</string>
     <string name="notice_adb_pair_auth_failed">"已連線，但授權失敗"</string>
     <string name="notice_adb_pair_error">"無線 ADB 錯誤：%1$s"</string>
     <string name="notice_adb_setup_failed">"設定未完成 · 可在「設定 › ADB Shell」再試"</string>
+    <string name="home_off_title">"主頁鍵需要重新啟用"</string>
+    <string name="home_off_text">"透過安裝檔更新後，Android 會收回應用程式的部分權限，因此主頁鍵暫時無法返回 Glass Pro Launcher。您的應用程式和設定都沒有改變。\n\nGlass Pro Launcher 只需幾秒即可修復：\n- 暫時開啟無線偵錯，完成後自動關閉。\n- 若 Android 詢問是否允許，請勾選**一律允許**，再選**允許**。"</string>
+    <string name="home_off_now">"立即處理"</string>
+    <string name="home_off_later">"暫不處理"</string>
+    <string name="notice_home_off">"更新後主頁鍵已停用，請到「設定 › ADB Shell」重新設定權限"</string>
+    <string name="notice_adb_pair_again">"電視已忘記配對，請用手機掃描 QR Code 重新配對"</string>
+    <string name="notice_adb_port_closed">"無法連線到 port 5555 · 請開啟 ADB／網路偵錯，或改用配對碼"</string>
     <string name="notice_adb_prompt_again">"電視的允許提示被關閉了 · Glass Pro Launcher 正在重新詢問"</string>
     <string name="adb_prompt_closed_title">"允許提示被關閉了"</string>
     <string name="adb_prompt_closed_message">"電視只會顯示一次「允許 USB 偵錯？」，要重新啟動 ADB 偵錯才會再問。\n\n1. 在「開發人員選項」把 ADB 偵錯關閉，再開啟。\n2. 回到 Glass Pro Launcher：設定 › ADB Shell › 重新設定權限。\n3. 電視詢問時，剔選「一律允許」，再按確定（不要按返回）。"</string>

@@ -13,6 +13,7 @@ final class MenuItem {
     Drawable endIcon; // at the row's right edge, so a column of them lines up (the Bluetooth peek's dots), or null
     android.graphics.Bitmap picture; // a whole row that is a picture (the QR code); label is its description
     boolean paragraph; // several lines of text that wrap (release notes in the centred panel); focus skips it
+    boolean opensMenu; // leads to another of the same tile's menus: the page stays dark in between
     boolean title; // the centred panel's heading, larger
 
     static MenuItem paragraph(CharSequence text) {

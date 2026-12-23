@@ -68,6 +68,7 @@ final class Look {
     private boolean videoShowing;
     /** Where frames are copied for the live blur (PixelCopy answers here, off the main thread). */
     private HandlerThread copyThread;
+    private Handler copyHandler;
     /** A remote button was pressed this recently (uptime ms): the live blur waits, so the focus moves smoothly. */
     private volatile long lastKeyAt;
     /** The dock and buttons have faded away: nothing frosted is showing, so nothing is blurred. */
@@ -268,7 +269,10 @@ final class Look {
             if (made != null && VideoCheck.dark(made)) made.recycle();
             Bitmap blur = made != null && !made.isRecycled() ? made : null;
             main.post(() -> {
-                if (!key.equals(loadedKey)) return;
+                if (!key.equals(loadedKey)) {
+                    if (blur != null) blur.recycle();
+                    return;
+                }
                 frostSource.blur = blur != null ? blur.copy(Bitmap.Config.ARGB_8888, true) : null;
                 if (blur != null) blur.recycle();
                 applyFrost(frostSource.blur != null);
@@ -340,6 +344,7 @@ final class Look {
 
     void onDestroy() {
         onStop();
+        main.removeCallbacksAndMessages(null);
         work.shutdownNow();
     }
 
@@ -470,11 +475,10 @@ final class Look {
             main.postDelayed(this, GPU_FRAME_MS);
             // Nothing frosted showing, or the focus is moving: skip this frame (the last blur stays)
             if (panelsHidden || SystemClock.uptimeMillis() - lastKeyAt < QUIET_AFTER_KEY_MS) return;
-            if (liveBusy || visibleRect == null || copyThread == null) return;
+            if (liveBusy || visibleRect == null || copyHandler == null) return;
             Bitmap target = gpuShowing == liveA ? liveB : liveA;
             if (target == null) return;
             liveBusy = true;
-            Handler copyHandler = new Handler(copyThread.getLooper());
             try {
                 PixelCopy.request(videoView, visibleRect, target, result -> {
                     if (result != PixelCopy.SUCCESS || VideoCheck.dark(target)) { // a black copy (some TVs can't copy some videos): the last blur stays
@@ -541,11 +545,14 @@ final class Look {
             liveA = Bitmap.createBitmap(w, h, Bitmap.Config.ARGB_8888);
             liveB = Bitmap.createBitmap(w, h, Bitmap.Config.ARGB_8888);
         } catch (OutOfMemoryError e) {
+            liveA = null;
+            liveB = null;
             gpu = null;
             return; // stays on the still's blur
         }
         copyThread = new HandlerThread("live-frost");
         copyThread.start();
+        copyHandler = new Handler(copyThread.getLooper());
         main.post(liveTick);
     }
 
@@ -566,6 +573,7 @@ final class Look {
         liveBusy = false;
         if (copyThread != null) copyThread.quitSafely();
         copyThread = null;
+        copyHandler = null;
         if (wasGpu) invalidateFrost(); // back to the still's blur
     }
 }
