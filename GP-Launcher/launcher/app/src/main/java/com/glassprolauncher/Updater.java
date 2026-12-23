@@ -81,6 +81,11 @@ final class Updater {
         return new Release(version, p.getString("updateNotes", ""), p.getString("updateUrl", null));
     }
 
+    /** The same, but null while it is already downloading or being installed: not offered twice. */
+    static Release offered(Context context) {
+        return Installing.contains(context.getPackageName()) ? null : available(context);
+    }
+
     /** True once a day while checks are on; after a failed check (offline), an hour later. */
     static boolean due(Context context) {
         SharedPreferences p = prefs(context);
@@ -156,7 +161,8 @@ final class Updater {
             } finally {
                 c.disconnect();
             }
-            Intent result = new Intent(context, InstallResult.class).putExtra("version", release.version);
+            Intent result = new Intent(context, InstallResult.class).putExtra("version", release.version)
+                    .putExtra("session", id);
             int flags = PendingIntent.FLAG_UPDATE_CURRENT
                     | (android.os.Build.VERSION.SDK_INT >= 31 ? PendingIntent.FLAG_MUTABLE : 0);
             PendingIntent sender = PendingIntent.getBroadcast(context, id, result, flags);
@@ -176,10 +182,12 @@ final class Updater {
         public void onReceive(Context context, Intent intent) {
             int status = intent.getIntExtra(PackageInstaller.EXTRA_STATUS, PackageInstaller.STATUS_FAILURE);
             if (status == PackageInstaller.STATUS_PENDING_USER_ACTION) {
+                Installing.asking(context.getPackageName(), intent.getIntExtra("session", -1));
                 Intent confirm = intent.getParcelableExtra(Intent.EXTRA_INTENT);
-                if (confirm != null) context.startActivity(confirm.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK));
+                if (confirm != null) Installing.ask(context, confirm);
                 return;
             }
+            Installing.end(context.getPackageName());
             if (status == PackageInstaller.STATUS_SUCCESS) return; // Glass restarts as the new version
             Context text = Lang.wrap(context);
             int why;
@@ -190,8 +198,7 @@ final class Updater {
             } else if (status == PackageInstaller.STATUS_FAILURE_STORAGE) why = R.string.update_failed_space;
             else why = R.string.update_failed;
             Log.w(TAG, "install failed: " + status + " " + intent.getStringExtra(PackageInstaller.EXTRA_STATUS_MESSAGE));
-            context.startActivity(new Intent(context, HomeActivity.class)
-                    .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK).putExtra("updateFailed", text.getString(why)));
+            HomeActivity.tell(text.getString(why));
         }
     }
 

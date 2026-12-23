@@ -1025,6 +1025,18 @@
     async function reload(redraw = true) {
       data = await api('/api/github');
       if (redraw && card.isConnected) fill();
+      if (data.busy) watchBusy();
+    }
+
+    /** One update at a time: while the TV is on one, the install buttons wait, and come back by themselves. */
+    let watching = false;
+    async function watchBusy() {
+      if (watching) return;
+      watching = true;
+      try {
+        while (data.busy && card.isConnected) { await sleep(2000); data = await api('/api/github'); }
+        if (card.isConnected) fill();
+      } catch (_) { /* the TV went away: the next tap says so */ } finally { watching = false; }
     }
 
     /** Polls until the TV has handled the change (the app's entry looks as wanted). */
@@ -1060,9 +1072,10 @@
           el('div', {}, el('div', { class: 'name', text: s.label }), el('div', { class: cls + ' state', text })),
           el('span', { class: 'chev', 'aria-hidden': 'true', text: '›' })));
       if (s.update) row.append(el('div', { class: 'row', style: 'margin-top:8px' },
-        el('button', { class: 'btn primary', text: t('gh_install', { v: s.version || s.tag }), onclick: async () => {
-          try { await onTv('/api/github/install', { pkg: s.pkg }); toast(t('updates_installing')); }
-          catch (err) { toast(err.code === 'none' ? t('gh_all_latest') : errorText(err), true); }
+        el('button', { class: 'btn primary', disabled: !!data.busy, text: !data.busy ? t('gh_install', { v: s.version || s.tag })
+          : data.busy === s.pkg ? t('updates_installing') : t('updates_busy'), onclick: async () => {
+          try { await onTv('/api/github/install', { pkg: s.pkg }); toast(t('updates_installing')); await sleep(700); await reload(); }
+          catch (err) { toast(err.code === 'none' ? t('gh_all_latest') : err.code === 'busy' ? t('updates_busy') : errorText(err), true); }
         } })));
       if (!shown) return row;
       const more = el('div', { class: 'gh-more' },
@@ -1246,7 +1259,7 @@
         el('button', { class: 'btn primary', text: t('updates_install'), onclick: async () => {
           if (!confirm(t('updates_install_confirm'))) return;
           try { await onTv('/api/updates/install'); toast(t('updates_installing')); }
-          catch (err) { toast(err.code === 'none' ? t('updates_latest') : errorText(err), true); }
+          catch (err) { toast(err.code === 'none' ? t('updates_latest') : err.code === 'busy' ? t('updates_busy') : errorText(err), true); }
         } })) : null,
       el('div', { class: 'choices' },
         choice(u.daily, t('updates_daily'), null, () => setPref({ updates: 'daily' })),

@@ -132,10 +132,10 @@
     <string name="updates_daily">"每天检查"</string>
     <string name="updates_off">"关闭"</string>
     <string name="updates_check_now">"立即检查"</string>
-    <string name="whats_new_title">"Glass Pro Launcher %s 新功能"</string>
+    <string name="whats_new_title">"Glass Pro Launcher %s 更新内容"</string>
     <string name="whats_new_ok">"好"</string>
     <string name="whats_new_never">"不再显示"</string>
-    <string name="notice_whats_new_off">"以后不会再显示新功能。可在手机（更多）重新开启。"</string>
+    <string name="notice_whats_new_off">"以后不会再显示更新内容。可在手机（更多）重新开启。"</string>
     <string name="gh_notes_loading">"正在加载更新说明…"</string>
     <string name="gh_notes_install">"更新"</string>
     <string name="gh_notes_later">"以后再说"</string>
@@ -177,6 +177,8 @@
     <string name="notice_gh_available">"%1$s %2$s 已发布 · 设置"</string>
     <string name="notice_gh_downloading">"正在下载 %1$s %2$s…"</string>
     <string name="notice_gh_downloading_percent">"正在下载 %1$s %2$s · %3$d%%"</string>
+    <string name="notice_installing">"正在安装 %1$s %2$s…"</string>
+    <string name="menu_update_waits">"等待 %s 安装完成"</string>
     <string name="notice_gh_installed">"✓  %1$s 已更新至 %2$s"</string>
     <string name="gh_failed_cancelled">"%s：已取消更新"</string>
     <string name="gh_failed_key">"%s：这个版本由其他人签名，不能替换已安装的应用"</string>

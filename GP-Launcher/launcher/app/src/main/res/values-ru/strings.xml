@@ -188,6 +188,8 @@
     <string name="notice_gh_available">"Доступно %1$s %2$s · Настройки"</string>
     <string name="notice_gh_downloading">"Загрузка %1$s %2$s…"</string>
     <string name="notice_gh_downloading_percent">"Загрузка %1$s %2$s · %3$d%%"</string>
+    <string name="notice_installing">"Установка %1$s %2$s…"</string>
+    <string name="menu_update_waits">"Ожидает установки %s"</string>
     <string name="notice_gh_installed">"✓  %1$s обновлено до %2$s"</string>
     <string name="gh_failed_cancelled">"%s: обновление отменено"</string>
     <string name="gh_failed_key">"%s: эта версия подписана другим ключом и не может заменить установленное приложение"</string>

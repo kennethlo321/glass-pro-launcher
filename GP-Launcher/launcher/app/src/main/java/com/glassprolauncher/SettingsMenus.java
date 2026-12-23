@@ -56,24 +56,38 @@ final class SettingsMenus {
         this.host = host;
     }
 
+    /** The main list as last opened, and the update that was on its way then (its rows depend on it). */
+    private List<MenuItem> rootItems;
+    private String rootBusy;
+
     void open() {
         open(null);
+    }
+
+    /** The main list is on screen and an update has begun or ended since: its update rows are out of date. */
+    boolean outOfDate(List<MenuItem> shown) {
+        return shown == rootItems && !java.util.Objects.equals(rootBusy, Installing.busy());
     }
 
     /** returnTo: the submenu ("language" / "screensaver" / "hidden" / "adb" / "updates") being left, so its row comes back selected. */
     private void open(String returnTo) {
         int minutes = HomeButtonService.screensaverMinutes(activity);
         List<MenuItem> items = new ArrayList<>();
-        Updater.Release update = Updater.available(activity);
+        rootItems = items;
+        rootBusy = Installing.busy();
+        String wait = rootBusy == null ? null : activity.getString(R.string.menu_update_waits, rootBusy); // one at a time
+        Updater.Release update = Updater.offered(activity);
         if (update != null) { // always first while a newer Glass is waiting
-            items.add(new MenuItem(activity.getString(R.string.menu_update_to, Updater.shown(update.version)),
-                    activity.getString(R.string.menu_update_to_detail), () -> host.installUpdate(update)));
+            String label = activity.getString(R.string.menu_update_to, Updater.shown(update.version));
+            items.add(wait != null ? MenuItem.dimmed(label, wait)
+                    : new MenuItem(label, activity.getString(R.string.menu_update_to_detail), () -> host.installUpdate(update)));
         }
-        List<GitHubApps.Sub> apps = GitHubApps.updates(activity);
+        List<GitHubApps.Sub> apps = GitHubApps.offered(activity);
         for (GitHubApps.Sub app : apps) { // then apps followed on GitHub (phone page › More)
-            items.add(new MenuItem(activity.getString(R.string.gh_update_to, GitHubApps.label(activity, app.pkg),
-                    app.version != null ? app.version : app.tag),
-                    activity.getString(R.string.gh_update_detail, app.repo), () -> host.installGitHub(app)));
+            String label = activity.getString(R.string.gh_update_to, GitHubApps.label(activity, app.pkg),
+                    app.version != null ? app.version : app.tag);
+            items.add(wait != null ? MenuItem.dimmed(label, wait)
+                    : new MenuItem(label, activity.getString(R.string.gh_update_detail, app.repo), () -> host.installGitHub(app)));
         }
         if (update != null || !apps.isEmpty()) items.add(MenuItem.divider()); // one line under all the updates
         items.add(new MenuItem(activity.getString(R.string.menu_system_settings), this::openSystemSettings));

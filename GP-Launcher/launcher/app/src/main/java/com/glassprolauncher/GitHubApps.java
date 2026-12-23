@@ -491,6 +491,13 @@ final class GitHubApps {
         }
     }
 
+    /** The updates to offer: without those already downloading or being installed. */
+    static List<Sub> offered(Context context) {
+        List<Sub> out = updates(context);
+        out.removeIf(s -> Installing.contains(s.pkg));
+        return out;
+    }
+
     /** Followed apps with a newer release ready to install. */
     static List<Sub> updates(Context context) {
         List<Sub> out = new ArrayList<>();
@@ -535,7 +542,8 @@ final class GitHubApps {
                 c.disconnect();
             }
             Intent result = new Intent(context, Result.class).putExtra("pkg", s.pkg).putExtra("tag", s.tag)
-                    .putExtra("version", s.version == null ? s.tag : s.version);
+                    .putExtra("version", s.version == null ? s.tag : s.version)
+                    .putExtra("session", id);
             int flags = PendingIntent.FLAG_UPDATE_CURRENT | (Build.VERSION.SDK_INT >= 31 ? PendingIntent.FLAG_MUTABLE : 0);
             session.commit(PendingIntent.getBroadcast(context, id, result, flags).getIntentSender());
         } catch (Exception e) {
@@ -553,13 +561,15 @@ final class GitHubApps {
         public void onReceive(Context context, Intent intent) {
             int st = intent.getIntExtra(PackageInstaller.EXTRA_STATUS, PackageInstaller.STATUS_FAILURE);
             if (st == PackageInstaller.STATUS_PENDING_USER_ACTION) {
+                Installing.asking(intent.getStringExtra("pkg"), intent.getIntExtra("session", -1));
                 Intent confirm = intent.getParcelableExtra(Intent.EXTRA_INTENT);
-                if (confirm != null) context.startActivity(confirm.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK));
+                if (confirm != null) Installing.ask(context, confirm);
                 return;
             }
             String pkg = intent.getStringExtra("pkg"), tag = intent.getStringExtra("tag");
             String version = intent.getStringExtra("version");
             if (pkg == null) return;
+            Installing.end(pkg);
             Context text = Lang.wrap(context);
             String name = label(context, pkg), notice;
             if (st == PackageInstaller.STATUS_SUCCESS) {
@@ -582,8 +592,7 @@ final class GitHubApps {
                         : "space".equals(why) ? R.string.gh_failed_space : R.string.gh_failed;
                 notice = text.getString(res, name);
             }
-            context.startActivity(new Intent(context, HomeActivity.class)
-                    .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK).putExtra("updateFailed", notice));
+            HomeActivity.tell(notice);
         }
     }
 

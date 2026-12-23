@@ -112,7 +112,7 @@ https://github.com/user-attachments/assets/b48f2536-5b4a-4bda-ad3d-6344dcc808ce
   </tr>
 </table>
 
-**그 밖에:** 🎵 상단에 재생 중인 곡 (긴 제목은 한 번 스크롤해 전부 표시, 홈 화면에서 리모컨의 되감기 / 빨리감기로 이전·다음 곡) · 📶 Wi-Fi, 유선, 블루투스 상태를 한눈에 · 🏠 홈 버튼을 누르면 언제나 Glass Pro Launcher 독의 첫 번째 앱으로(Fire OS 6에서도) · 🆕 업데이트할 때마다 새 기능 안내 · ⬆️ GitHub에서 자동 업데이트 · 🛡️ 설정에 문제가 생겨도 안전한 모습으로 시작 · 🪶 약 813 KB, 오픈 소스, 추적 없음, 광고 없음
+**그 밖에:** 🎵 상단에 재생 중인 곡 (긴 제목은 한 번 스크롤해 전부 표시, 홈 화면에서 리모컨의 되감기 / 빨리감기로 이전·다음 곡) · 📶 Wi-Fi, 유선, 블루투스 상태를 한눈에 · 🏠 홈 버튼을 누르면 언제나 Glass Pro Launcher 독의 첫 번째 앱으로(Fire OS 6에서도) · 🆕 업데이트할 때마다 새 기능 안내 · ⬆️ GitHub에서 자동 업데이트 · 🛡️ 설정에 문제가 생겨도 안전한 모습으로 시작 · 🪶 약 836 KB, 오픈 소스, 추적 없음, 광고 없음
 
 ## 🔐 처음 실행할 때: Glass Pro Launcher가 요청하는 권한
 
@@ -129,7 +129,7 @@ Glass Pro Launcher를 응원해 주셔서 감사합니다!
 
 - `WRITE_SECURE_SETTINGS`: 홈 버튼 서비스를 켜진 상태로 유지
 - `ACCESS_FINE_LOCATION`: Wi-Fi 이름 읽기 (위치는 읽지 않습니다)
-- `READ_EXTERNAL_STORAGE`: "아이콘 변경"에서 사진 선택
+- `READ_EXTERNAL_STORAGE` / `READ_MEDIA_IMAGES` (Android 13+): "아이콘 변경"에서 사진 선택
 - `REQUEST_INSTALL_PACKAGES`: 앱에서 바로 업데이트 설치
 - 알림 접근: "재생 중"에 곡 정보를 표시하고 재생 제어
 - 접근성 서비스: 홈 버튼으로 Glass Pro Launcher에 돌아가고, 사용하지 않는 시간을 감지해 잉어 연못 표시
@@ -154,7 +154,7 @@ Glass Pro Launcher를 응원해 주셔서 감사합니다!
 
 3. **Glass Pro Launcher를 열고** 위 설명대로 **직접 연결** 또는 **페어링 코드 연결**을 선택하세요. 끝입니다. 홈 버튼을 누르세요.
 
-새 버전은 TV의 **설정 › 업데이트**에서 설치할 수 있습니다. 직접 빌드하거나 컴퓨터로 권한을 설정하는 방법은 [영어 버전](README.md#get-it)을 참고하세요.
+새 버전은 TV의 **설정 › 업데이트**에서 설치할 수 있습니다. 업데이트는 하나씩 설치되며, 설치 중에는 홈 화면에 표시됩니다. 직접 빌드하거나 컴퓨터로 권한을 설정하는 방법은 [영어 버전](README.md#get-it)을 참고하세요.
 
 ## ☕ Glass Pro Launcher 후원하기
 

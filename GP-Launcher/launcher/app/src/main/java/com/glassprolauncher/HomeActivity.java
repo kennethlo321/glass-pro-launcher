@@ -406,7 +406,9 @@ public class HomeActivity extends Activity {
         IntentFilter web = new IntentFilter(WebService.ACTION_STATE);
         web.addAction(WebService.ACTION_CHANGED);
         web.addAction(WebService.ACTION_DO);
-        registerReceiver(webReceiver, web, WebService.PERMISSION, null); // only Glass Pro Launcher itself may send these
+        // Only Glass Pro Launcher itself may send these
+        if (android.os.Build.VERSION.SDK_INT >= 33) registerReceiver(webReceiver, web, WebService.PERMISSION, null, Context.RECEIVER_NOT_EXPORTED);
+        else registerReceiver(webReceiver, web, WebService.PERMISSION, null);
         WebService.resume(this);
         startFrameMetrics();
         if (safeModeReverted) main.postDelayed(() -> notice(getString(R.string.notice_safe_mode)), 1200);
@@ -469,7 +471,6 @@ public class HomeActivity extends Activity {
         } else {
             main.postDelayed(adbShell::setupOnFirstRun, 1500);
         }
-        handleUpdateFailed(getIntent());
     }
 
     @Override
@@ -538,6 +539,9 @@ public class HomeActivity extends Activity {
     }
 
     private void installUpdate(Updater.Release update) {
+        String self = getPackageName();
+        if (!beginUpdate(self, "Glass Pro Launcher", Updater.shown(update.version))) return;
+        showUpdateDot();
         notice(getString(R.string.notice_update_downloading, Updater.shown(update.version)));
         WebService.stop(this); // no phone mid-upload while the app is replaced
         Context app = getApplicationContext();
@@ -549,7 +553,11 @@ public class HomeActivity extends Activity {
                         : getString(R.string.notice_update_downloading_percent, Updater.shown(update.version), percent))));
                 // the TV's confirm screen follows
             } catch (Exception e) {
-                main.post(() -> notice(getString(R.string.notice_update_download_failed)));
+                Installing.end(self);
+                main.post(() -> {
+                    showUpdateDot();
+                    notice(getString(R.string.notice_update_download_failed));
+                });
             }
         });
     }
@@ -566,6 +574,7 @@ public class HomeActivity extends Activity {
             List<GitHubApps.Sub> now = GitHubApps.updates(app);
             main.post(() -> {
                 showUpdateDot();
+                if (Installing.busy() != null) return; // its notice is on screen; the dot says there is more
                 for (GitHubApps.Sub s : now) {
                     if (before.contains(s.pkg + " " + s.tag)) continue;
                     notice(getString(R.string.notice_gh_available, GitHubApps.label(this, s.pkg), versionText(s)));
@@ -949,6 +958,8 @@ public class HomeActivity extends Activity {
 
     private void installGitHub(GitHubApps.Sub app) {
         String name = GitHubApps.label(this, app.pkg), version = versionText(app);
+        if (!beginUpdate(app.pkg, name, version)) return;
+        showUpdateDot();
         notice(getString(R.string.notice_gh_downloading, name, version));
         Context context = getApplicationContext();
         GitHubApps.net.execute(() -> {
@@ -958,9 +969,51 @@ public class HomeActivity extends Activity {
                         ? getString(R.string.notice_gh_downloading, name, version)
                         : getString(R.string.notice_gh_downloading_percent, name, version, percent))));
             } catch (Exception e) {
-                main.post(() -> notice(getString(R.string.notice_update_download_failed)));
+                Installing.end(app.pkg);
+                main.post(() -> {
+                    showUpdateDot();
+                    notice(getString(R.string.notice_update_download_failed));
+                });
             }
         });
+    }
+
+    /** A new intent came with this return to the front: Home (or opened from elsewhere), not a screen above that closed. */
+    private boolean backByIntent;
+    private static final long INSTALL_WATCH_MS = 1000;
+    /** The notice on screen is "Installing": it makes way for a menu. */
+    private boolean installingShown;
+
+    /** While the TV installs an update (its own screen is gone by then): says so until Android answers. */
+    private final Runnable watchInstalls = new Runnable() {
+        @Override public void run() {
+            Installing.Item item = Installing.current(SystemClock.uptimeMillis());
+            if (item == null) {
+                showUpdateDot();
+                return;
+            }
+            if (inputsMenu.getVisibility() != View.VISIBLE) { // a menu has that place; back once it closes
+                notice(getString(R.string.notice_installing, item.name, item.version));
+                installingShown = true;
+            }
+            main.postDelayed(this, INSTALL_WATCH_MS);
+        }
+    };
+
+    /** Back in front: from the TV's install screen, is it installing now, or was that left unanswered? */
+    private void installScreenGone(boolean byHome) {
+        long now = SystemClock.uptimeMillis();
+        List<Integer> left = Installing.homeIsBack(byHome || !Installing.allowed(this), now);
+        if (!left.isEmpty()) {
+            Context app = getApplicationContext();
+            io.execute(() -> {
+                for (int session : left) Installing.abandon(app, session);
+            });
+            showUpdateDot();
+        }
+        main.removeCallbacks(watchInstalls);
+        // after a moment: Cancel has been answered by then
+        if (Installing.current(now) != null) main.postDelayed(watchInstalls, 500);
     }
 
     /** The small blue dot on the Settings button while a newer Glass, or a newer release of a followed app, is waiting. */
@@ -968,23 +1021,71 @@ public class HomeActivity extends Activity {
         Context app = getApplicationContext();
         if (io.isShutdown()) return;
         io.execute(() -> {
-            boolean any = Updater.available(app) != null || !GitHubApps.updates(app).isEmpty();
+            boolean any = Updater.offered(app) != null || !GitHubApps.offered(app).isEmpty();
             main.post(() -> {
                 if (isFinishing() || isDestroyed()) return;
                 findViewById(R.id.updateDot).setVisibility(any ? View.VISIBLE : View.GONE);
                 timePillDot.setVisibility(any ? View.VISIBLE : View.GONE); // compact clock, buttons folded away: on the time
+                refreshSettingsMenu();
             });
         });
     }
 
-    /** A failed update install comes back here with why. True if the intent was that. */
-    private boolean handleUpdateFailed(Intent intent) {
-        String failed = intent.getStringExtra("updateFailed");
-        if (failed == null) return false;
-        intent.removeExtra("updateFailed");
-        main.postDelayed(() -> notice(failed), 600);
-        return true;
+    /** An update began or ended with the Settings menu open: its update rows can be chosen again, or not for now. */
+    private void refreshSettingsMenu() {
+        if (!menuOpen || !settingsMenus.outOfDate(menuEntries)) return;
+        CharSequence chosen = menuIdx >= 0 && menuIdx < menuEntries.size() ? menuEntries.get(menuIdx).label : null;
+        menuRefresh = true;
+        settingsMenus.open();
+        for (int i = 0; chosen != null && i < menuEntries.size(); i++) { // the selection stays on its row
+            MenuItem item = menuEntries.get(i);
+            if (item.action == null || !chosen.toString().equals(String.valueOf(item.label))) continue;
+            menuIdx = i;
+            updateMenuSelection();
+            break;
+        }
     }
+
+    /** False, and says so, while another update is on its way: one at a time. */
+    private boolean beginUpdate(String pkg, String name, String version) {
+        if (Installing.begin(pkg, name, version)) return true;
+        String busy = Installing.busy();
+        if (busy != null) notice(getString(R.string.menu_update_waits, busy));
+        return false;
+    }
+
+    /** The home screen while it is in front, else null (main thread). */
+    private static HomeActivity front;
+    /** How an update went, for the next time the home screen is in front. */
+    private static String installNews;
+
+    /**
+     * How an update went. Said now if the home screen is in front, else when it next is: it never comes to the front
+     * for this, over an app someone is watching by now.
+     */
+    static void tell(String news) {
+        installNews = news;
+        if (front != null) front.installNewsCame();
+    }
+
+    private void installNewsCame() {
+        if (installNews == null) return;
+        showUpdateDot();
+        main.removeCallbacks(showInstallNews);
+        main.postDelayed(showInstallNews, 600);
+    }
+
+    private final Runnable showInstallNews = new Runnable() {
+        @Override public void run() {
+            if (installNews == null || front != HomeActivity.this) return; // onResume asks again
+            if (inputsMenu.getVisibility() == View.VISIBLE) { // a menu has the notice's place
+                main.postDelayed(this, 500);
+                return;
+            }
+            notice(installNews);
+            installNews = null;
+        }
+    };
 
     @Override
     protected void onStop() {
@@ -1021,7 +1122,9 @@ public class HomeActivity extends Activity {
     @Override
     protected void onPause() {
         super.onPause();
+        if (front == this) front = null;
         main.removeCallbacks(showWhatsNew);
+        main.removeCallbacks(watchInstalls);
         main.removeCallbacks(okLongPress); // OK's release may never reach us now
         okHeld = false;
         okLongPressed = false;
@@ -1039,6 +1142,10 @@ public class HomeActivity extends Activity {
     @Override
     protected void onResume() {
         super.onResume();
+        front = this;
+        installNewsCame();
+        installScreenGone(backByIntent || homePressedAt != 0);
+        backByIntent = false;
         if (adbShell != null) adbShell.repairViaTlsIfNeeded();
         HomeCover.glassResumed();
         if (!welcomeDialogOpen && welcomePickerKey == null && WelcomeFlow.isPendingWelcome(this)) {
@@ -1076,7 +1183,7 @@ public class HomeActivity extends Activity {
     @Override
     protected void onNewIntent(Intent intent) {
         super.onNewIntent(intent);
-        if (handleUpdateFailed(intent)) return;
+        backByIntent = true;
         if (intent.getBooleanExtra("reload", false)) { // sent by configure.sh
             loadApps();
             look.apply(true);
@@ -1742,6 +1849,10 @@ public class HomeActivity extends Activity {
         // Any menu (a top-bar button's reaches down to the dock's glass; an app's opens right over the name):
         // the app name above the dock fades out from under it
         setTitleUnderMenu(true);
+        if (installingShown) { // it stays up for as long as the TV installs, right where the menu opens
+            main.removeCallbacks(endNotice);
+            endNotice.run();
+        }
         menuEntries = items;
         menuOkNotBefore = 0; // a new menu takes OK at once, unless its opener says otherwise (holdOk)
         menuFrameIdx = -1; // its frame pops in with the menu, not on its own
@@ -1852,12 +1963,13 @@ public class HomeActivity extends Activity {
                 row.setPadding((int) (row.getPaddingLeft() + check), row.getPaddingTop(),
                         row.getPaddingRight(), row.getPaddingBottom());
             }
+            if (item.dim) row.setTextColor(0x80FFFFFF);
             if (item.detail != null) {
                 SpannableStringBuilder text = new SpannableStringBuilder(item.label).append('\n');
                 int start = text.length();
                 text.append(item.detail);
                 text.setSpan(new RelativeSizeSpan(0.95f), start, text.length(), Spanned.SPAN_EXCLUSIVE_EXCLUSIVE);
-                text.setSpan(new ForegroundColorSpan(0xD9FFFFFF), start, text.length(), Spanned.SPAN_EXCLUSIVE_EXCLUSIVE);
+                text.setSpan(new ForegroundColorSpan(item.dim ? 0x80FFFFFF : 0xD9FFFFFF), start, text.length(), Spanned.SPAN_EXCLUSIVE_EXCLUSIVE);
                 row.setSingleLine(false);
                 row.setMaxLines(4);
                 if (!panel) row.setMaxWidth((int) dp(NOTE_DP));
@@ -3318,6 +3430,7 @@ public class HomeActivity extends Activity {
     private boolean noticeShowing;
     private final Runnable endNotice = () -> {
         noticeShowing = false;
+        installingShown = false;
         updateHintBar();
     };
 
@@ -3348,6 +3461,7 @@ public class HomeActivity extends Activity {
 
     private void notice(CharSequence text, long ms) {
         noticeShowing = true;
+        installingShown = false;
         main.removeCallbacks(endNotice);
         showBar(text, HINT_NOTICE);
         main.postDelayed(endNotice, ms);

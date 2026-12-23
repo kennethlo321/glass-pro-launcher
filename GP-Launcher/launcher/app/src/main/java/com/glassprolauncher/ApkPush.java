@@ -340,7 +340,7 @@ final class ApkPush {
                 Intent confirm = intent.getParcelableExtra(Intent.EXTRA_INTENT);
                 if (confirm != null) {
                     try {
-                        context.startActivity(confirm.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK));
+                        Installing.ask(context, confirm);
                     } catch (RuntimeException e) {
                         Log.w(TAG, "no install screen: " + e);
                         finish(mine, "failed", "blocked", null, null);

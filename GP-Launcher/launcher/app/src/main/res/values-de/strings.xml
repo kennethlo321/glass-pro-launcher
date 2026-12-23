@@ -186,6 +186,8 @@
     <string name="notice_gh_available">"%1$s %2$s ist verfügbar · Einstellungen"</string>
     <string name="notice_gh_downloading">"%1$s %2$s wird geladen …"</string>
     <string name="notice_gh_downloading_percent">"%1$s %2$s wird geladen · %3$d %%"</string>
+    <string name="notice_installing">"%1$s %2$s wird installiert …"</string>
+    <string name="menu_update_waits">"Wartet auf die Installation von %s"</string>
     <string name="notice_gh_installed">"✓  %1$s auf %2$s aktualisiert"</string>
     <string name="gh_failed_cancelled">"%s: Update abgebrochen"</string>
     <string name="gh_failed_key">"%s: Diese Version ist anders signiert und kann die installierte App nicht ersetzen"</string>

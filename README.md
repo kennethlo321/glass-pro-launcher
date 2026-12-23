@@ -134,7 +134,7 @@ https://github.com/user-attachments/assets/b48f2536-5b4a-4bda-ad3d-6344dcc808ce
 
 **Also:** 🎵 Now Playing in the top bar (a long title slides once so you can read it all), and the remote's rewind / fast-forward skip songs from the home screen · 📶 Wi-Fi, Ethernet and Bluetooth status at a glance · 🏠 Home always opens
 Glass Pro Launcher on the dock's first app, on Fire OS 6 too · 🆕 shows what's new after each update · ⬆️ updates itself from GitHub ·
-🛡️ falls back to a safe look if a setting ever crashes it · 🪶 about 813 KB, open source, no trackers, no ads
+🛡️ falls back to a safe look if a setting ever crashes it · 🪶 about 836 KB, open source, no trackers, no ads
 
 ## 🔐 First launch: what Glass Pro Launcher asks for
 
@@ -151,7 +151,7 @@ Thanks for supporting Glass Pro Launcher!
 
 - `WRITE_SECURE_SETTINGS`: keeps the Home button service on
 - `ACCESS_FINE_LOCATION`: reads the Wi-Fi name (your location is never read)
-- `READ_EXTERNAL_STORAGE`: picks photos in **Change Icon**
+- `READ_EXTERNAL_STORAGE` / `READ_MEDIA_IMAGES` (Android 13+): picks photos in **Change Icon**
 - `REQUEST_INSTALL_PACKAGES`: installs updates straight from the app
 - Notification access: Now Playing shows the song and controls playback
 - Accessibility service: Home goes back to Glass Pro Launcher, and idle time is noticed to show the koi pond
@@ -180,7 +180,8 @@ When setup is done, Settings › ADB Shell shows a green light. It turns red if 
    If that fails, use the computer commands below.
 
 Later versions install from **Settings › Updates** on the TV. After an update it shows what's new once; a followed
-GitHub app shows its release notes before it updates.
+GitHub app shows its release notes before it updates. Updates install one at a time, and the home screen says when one is
+still installing.
 
 <details>
 <summary><b>Build it yourself instead</b></summary>
@@ -222,7 +223,7 @@ adb -s 192.168.1.50:5555 shell settings put secure accessibility_enabled 1
 adb -s 192.168.1.50:5555 shell cmd notification allow_listener com.glassprolauncher/com.glassprolauncher.MediaListener
 adb -s 192.168.1.50:5555 shell pm grant com.glassprolauncher android.permission.WRITE_SECURE_SETTINGS
 adb -s 192.168.1.50:5555 shell pm grant com.glassprolauncher android.permission.ACCESS_FINE_LOCATION
-adb -s 192.168.1.50:5555 shell pm grant com.glassprolauncher android.permission.READ_EXTERNAL_STORAGE
+adb -s 192.168.1.50:5555 shell pm grant com.glassprolauncher android.permission.READ_EXTERNAL_STORAGE  # Android 13+: READ_MEDIA_IMAGES
 adb -s 192.168.1.50:5555 shell appops set com.glassprolauncher REQUEST_INSTALL_PACKAGES allow
 ```
 

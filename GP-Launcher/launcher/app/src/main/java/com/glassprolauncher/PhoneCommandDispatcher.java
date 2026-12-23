@@ -49,7 +49,7 @@ final class PhoneCommandDispatcher {
                 host.checkForUpdate(true);
                 break;
             case "updateInstall": {
-                Updater.Release update = Updater.available(context);
+                Updater.Release update = Updater.offered(context);
                 if (update != null) host.installUpdate(update);
                 else host.checkForUpdate(true);
                 break;
@@ -77,7 +77,7 @@ final class PhoneCommandDispatcher {
                 Context app = context.getApplicationContext();
                 io.execute(() -> {
                     GitHubApps.Sub match = null;
-                    for (GitHubApps.Sub s : GitHubApps.updates(app)) if (s.pkg.equals(pkg)) { match = s; break; }
+                    for (GitHubApps.Sub s : GitHubApps.offered(app)) if (s.pkg.equals(pkg)) { match = s; break; }
                     GitHubApps.Sub target = match;
                     if (target != null) main.post(() -> {
                         if (host.isAlive()) host.installGitHub(target);

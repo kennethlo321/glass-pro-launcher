@@ -6,6 +6,7 @@ import android.app.AlertDialog;
 import android.content.pm.PackageManager;
 import android.graphics.Bitmap;
 import android.graphics.drawable.BitmapDrawable;
+import android.os.Build;
 import android.text.InputType;
 import android.view.WindowManager;
 import android.view.inputmethod.EditorInfo;
@@ -34,6 +35,9 @@ final class CustomizeMenus {
     }
 
     static final int PERMISSION_REQUEST = 41;
+    /** What reading the pictures in Downloads takes: pictures have their own permission from Android 13. */
+    static final String PICTURES = Build.VERSION.SDK_INT >= 33
+            ? Manifest.permission.READ_MEDIA_IMAGES : Manifest.permission.READ_EXTERNAL_STORAGE;
     /** Pictures per page of the icon picker. */
     private static final int PAGE_SIZE = 5;
     private static final int NAME_MAX_CHARS = 28;
@@ -126,8 +130,8 @@ final class CustomizeMenus {
 
     private void pickIcon(AppInfo app) {
         pickingFor = app;
-        if (activity.checkSelfPermission(Manifest.permission.READ_EXTERNAL_STORAGE) != PackageManager.PERMISSION_GRANTED) {
-            activity.requestPermissions(new String[] {Manifest.permission.READ_EXTERNAL_STORAGE}, PERMISSION_REQUEST);
+        if (activity.checkSelfPermission(PICTURES) != PackageManager.PERMISSION_GRANTED) {
+            activity.requestPermissions(new String[] {PICTURES}, PERMISSION_REQUEST);
             return; // onPermissionResult carries on
         }
         loadPictures();

@@ -14,11 +14,18 @@ final class MenuItem {
     android.graphics.Bitmap picture; // a whole row that is a picture (the QR code); label is its description
     boolean paragraph; // several lines of text that wrap (release notes in the centred panel); focus skips it
     boolean opensMenu; // leads to another of the same tile's menus: the page stays dark in between
+    boolean dim; // can't be chosen for now (its detail says why); focus skips it
     boolean title; // the centred panel's heading, larger
 
     static MenuItem paragraph(CharSequence text) {
         MenuItem item = new MenuItem(text, null);
         item.paragraph = true;
+        return item;
+    }
+
+    static MenuItem dimmed(CharSequence label, String why) {
+        MenuItem item = new MenuItem(label, why, null);
+        item.dim = true;
         return item;
     }
 

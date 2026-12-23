@@ -14,7 +14,9 @@
     <!-- Optional: lets Glass switch its Home button service back on if Android ever gives up on it
          (see HomeButtonService.ensureRunning); granted over adb by install.sh -->
     <!-- Tile menu › Change icon: pictures in the Downloads folder (asked for the first time it's used) -->
-    <uses-permission android:name="android.permission.READ_EXTERNAL_STORAGE" />
+    <uses-permission android:name="android.permission.READ_EXTERNAL_STORAGE" android:maxSdkVersion="32" />
+    <!-- The same from Android 13, where it has its own permission -->
+    <uses-permission android:name="android.permission.READ_MEDIA_IMAGES" />
     <!-- Installing an update downloaded from GitHub Releases (Settings › Updates), and apps sent from the phone page (Push APK) -->
     <uses-permission android:name="android.permission.REQUEST_INSTALL_PACKAGES" />
     <!-- The Bluetooth pill shows whether Bluetooth is on -->
@@ -22,6 +24,9 @@
     <uses-permission android:name="android.permission.BLUETOOTH_CONNECT" />
     <!-- Settings › ADB Shell and first-run setup: the short-lived VPN that carries Glass's own adb (adb/AdbVpnService) -->
     <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
+    <!-- Android 14 wants each foreground service's purpose: the adb VPN's, and the phone page's (files to and from the phone) -->
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_SYSTEM_EXEMPTED" />
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_DATA_SYNC" />
     <uses-permission android:name="android.permission.WRITE_SECURE_SETTINGS"
         tools:ignore="ProtectedPermissions" />
 
@@ -150,6 +155,7 @@
         <service
             android:name=".adb.AdbVpnService"
             android:exported="false"
+            android:foregroundServiceType="systemExempted"
             android:permission="android.permission.BIND_VPN_SERVICE">
             <intent-filter>
                 <action android:name="android.net.VpnService" />
@@ -184,7 +190,8 @@
         <service
             android:name=".WebService"
             android:process=":web"
-            android:exported="false" />
+            android:exported="false"
+            android:foregroundServiceType="dataSync" />
         <!-- Holds the home screen's process awake while the phone page is open (no android:process: that is where it runs) -->
         <service android:name=".WebService$Awake" android:exported="false" />
 

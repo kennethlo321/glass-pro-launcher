@@ -112,7 +112,7 @@ https://github.com/user-attachments/assets/b48f2536-5b4a-4bda-ad3d-6344dcc808ce
   </tr>
 </table>
 
-**另外：** 🎵 頂列顯示正在播放（太長的歌名會捲動一次顯示全部；主畫面上遙控器的倒轉 / 快轉可切上一首 / 下一首） · 📶 一眼看到 Wi-Fi、乙太網路和藍牙狀態 · 🏠 主頁鍵永遠回到 Glass Pro Launcher 的 Dock 第一個應用程式，Fire OS 6 也可以 · 🆕 每次更新後顯示新功能 · ⬆️ 從 GitHub 自動更新 · 🛡️ 設定出問題時自動改用安全外觀 · 🪶 約 813 KB，開源，沒有追蹤，沒有廣告
+**另外：** 🎵 頂列顯示正在播放（太長的歌名會捲動一次顯示全部；主畫面上遙控器的倒轉 / 快轉可切上一首 / 下一首） · 📶 一眼看到 Wi-Fi、乙太網路和藍牙狀態 · 🏠 主頁鍵永遠回到 Glass Pro Launcher 的 Dock 第一個應用程式，Fire OS 6 也可以 · 🆕 每次更新後顯示更新內容 · ⬆️ 從 GitHub 自動更新 · 🛡️ 設定出問題時自動改用安全外觀 · 🪶 約 836 KB，開源，沒有追蹤，沒有廣告
 
 ## 🔐 首次啟動：Glass Pro Launcher 需要的權限
 
@@ -129,7 +129,7 @@ https://github.com/user-attachments/assets/b48f2536-5b4a-4bda-ad3d-6344dcc808ce
 
 - `WRITE_SECURE_SETTINGS`：讓主頁鍵服務保持開啟
 - `ACCESS_FINE_LOCATION`：讀取 Wi-Fi 名稱（不會讀取你的位置）
-- `READ_EXTERNAL_STORAGE`：「更換圖示」時選擇照片
+- `READ_EXTERNAL_STORAGE` / `READ_MEDIA_IMAGES` (Android 13+)：「更換圖示」時選擇照片
 - `REQUEST_INSTALL_PACKAGES`：在應用程式內直接安裝更新
 - 通知存取：「播放中」顯示歌曲資訊並控制播放
 - 無障礙服務：按主頁鍵回到 Glass Pro Launcher，並偵測閒置時間以顯示錦鯉池
@@ -154,7 +154,7 @@ https://github.com/user-attachments/assets/b48f2536-5b4a-4bda-ad3d-6344dcc808ce
 
 3. **開啟 Glass Pro Launcher**，依照上面的說明選**直接連線**或**配對碼連線**。完成，按主頁鍵即可。
 
-之後的新版本可在電視上的**設定 › 更新**安裝。自行編譯或用電腦設定權限，請看[英文版說明](README.md#get-it)。
+之後的新版本可在電視上的**設定 › 更新**安裝。更新會逐一安裝，安裝期間主畫面會顯示「正在安裝」。自行編譯或用電腦設定權限，請看[英文版說明](README.md#get-it)。
 
 ## ☕ 支持 Glass Pro Launcher
 

@@ -114,7 +114,7 @@ https://github.com/user-attachments/assets/b48f2536-5b4a-4bda-ad3d-6344dcc808ce
   </tr>
 </table>
 
-**Et aussi :** 🎵 la lecture en cours en haut de l'écran (un titre trop long défile une fois pour être lu en entier), et les touches retour / avance rapide de la télécommande changent de morceau depuis l'accueil · 📶 Wi-Fi, Ethernet et Bluetooth d'un coup d'œil · 🏠 le bouton Accueil ramène toujours à Glass Pro Launcher, sur la première app du dock, même sous Fire OS 6 · 🆕 les nouveautés affichées après chaque mise à jour · ⬆️ mises à jour depuis GitHub · 🛡️ un affichage sûr si un réglage le fait planter · 🪶 environ 813 Ko, open source, sans pistage ni pubs
+**Et aussi :** 🎵 la lecture en cours en haut de l'écran (un titre trop long défile une fois pour être lu en entier), et les touches retour / avance rapide de la télécommande changent de morceau depuis l'accueil · 📶 Wi-Fi, Ethernet et Bluetooth d'un coup d'œil · 🏠 le bouton Accueil ramène toujours à Glass Pro Launcher, sur la première app du dock, même sous Fire OS 6 · 🆕 les nouveautés affichées après chaque mise à jour · ⬆️ mises à jour depuis GitHub · 🛡️ un affichage sûr si un réglage le fait planter · 🪶 environ 836 Ko, open source, sans pistage ni pubs
 
 ## 🔐 Premier lancement : ce que demande Glass Pro Launcher
 
@@ -131,7 +131,7 @@ Merci de soutenir Glass Pro Launcher !
 
 - `WRITE_SECURE_SETTINGS` : garde le service du bouton Accueil activé
 - `ACCESS_FINE_LOCATION` : lit le nom du Wi-Fi (votre position n'est jamais lue)
-- `READ_EXTERNAL_STORAGE` : choisit des photos dans **Changer l'icône**
+- `READ_EXTERNAL_STORAGE` / `READ_MEDIA_IMAGES` (Android 13+) : choisit des photos dans **Changer l'icône**
 - `REQUEST_INSTALL_PACKAGES` : installe les mises à jour directement depuis l'app
 - Accès aux notifications : « En lecture » affiche le morceau et contrôle la lecture
 - Service d'accessibilité : Accueil ramène à Glass Pro Launcher, et l'inactivité est détectée pour afficher le bassin de koïs
@@ -156,7 +156,7 @@ Une fois la configuration terminée, Réglages › ADB Shell affiche un voyant v
 
 3. **Ouvrez Glass Pro Launcher** et choisissez **Connexion directe** ou **Connexion par code**, comme ci-dessus. C'est fini : appuyez sur Accueil.
 
-Les versions suivantes s'installent depuis **Paramètres › Mises à jour** sur la TV. Pour compiler vous-même ou donner les autorisations depuis un ordinateur, voir la [version anglaise](README.md#get-it).
+Les versions suivantes s'installent depuis **Paramètres › Mises à jour** sur la TV. Les mises à jour s'installent une par une, et l'écran d'accueil indique quand une installation est en cours. Pour compiler vous-même ou donner les autorisations depuis un ordinateur, voir la [version anglaise](README.md#get-it).
 
 ## ☕ Soutenir Glass Pro Launcher
 

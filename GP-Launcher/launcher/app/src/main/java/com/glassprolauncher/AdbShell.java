@@ -154,7 +154,7 @@ final class AdbShell {
         // The accessibility list keeps whatever else is in it (Glass is added, not swapped in)
         String script = "pm grant " + pkg + " android.permission.WRITE_SECURE_SETTINGS"
                 + " && pm grant " + pkg + " android.permission.ACCESS_FINE_LOCATION"
-                + " && pm grant " + pkg + " android.permission.READ_EXTERNAL_STORAGE"
+                + " && pm grant " + pkg + " " + CustomizeMenus.PICTURES
                 + (android.os.Build.VERSION.SDK_INT == 30 ? "" : " && " + allowInstalls)
                 // Fire OS 6 never binds the Home button service: HomeKeeper watches the screen in front instead
                 // (7.1 keeps app-op changes in memory for 30 minutes; write them now, or pulling the plug loses it),

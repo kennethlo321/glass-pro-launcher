@@ -107,7 +107,9 @@ final class WelcomeFlow {
 
     /** The steps for both ways (which one a TV needs, only its own settings tell), then what the permissions are for. */
     static CharSequence body(Context ctx) {
-        return ReleaseNotes.render(ctx, ReleaseNotes.parse(text(Lang.get(ctx))));
+        // Reading pictures has another name from Android 13: the text says this TV's
+        String text = text(Lang.get(ctx)).replace("READ_EXTERNAL_STORAGE", CustomizeMenus.PICTURES.replace("android.permission.", ""));
+        return ReleaseNotes.render(ctx, ReleaseNotes.parse(text));
     }
 
     /** Markdown, as ReleaseNotes reads it. */

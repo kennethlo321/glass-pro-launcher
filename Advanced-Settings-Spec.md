@@ -760,3 +760,12 @@ Glass Pro Launcher 係主畫面；佢開唔到，用家連設定都入唔到。�
 - **選單**：跟 port 號排；闊度跟最長嗰個名，最窄 150dp（Kenneth：「個框畫寛得濟」），Shortcuts 一樣，兩個嘅名都喺框入面置中；設定照舊最窄 220dp；網絡同藍牙嘅狀態框冇最窄，跟字（試過統一 150dp，「Ethernet ●」右邊吉咗一截，Kenneth：「怪怪地」「轉番冇最窄啦」）。
 - **儲存**：`hdmi_tried.properties`（主畫面 process 寫）、`hdmi.properties`（手機頁寫），兩個都唔入備份，因為換咗部電視就唔啱。
 - **測試**：`HdmiInputsTest` 7 個；Kenneth 部 Fire TV（TCL，Fire OS 8.1）試開成功。其他牌子電視、HDR、遊戲模式未試。
+
+### 5.2.1：更新安裝中嘅提示、目標版本 Android 14（2026-12-23，Kenneth：「㩒咗安裝 系統視窗彈走途中 Glass Pro Launcher會彈多之個個app有更新」）
+
+- **安裝中**（`Installing`）：電視嘅安裝視窗自己閂咗＝用戶已同意，出「正在安裝」，更新行同藍點即刻消失，直到系統報結果（最多等 3 分鐘）。用主頁鍵離開＝未答，取消嗰次安裝。session 進度喺同意之後唔會變，所以要睇主畫面點樣返嚟。
+- **安裝視窗用自己嘅 task**（`FLAG_ACTIVITY_MULTIPLE_TASK`）：否則之前離開咗嘅視窗會返嚟頂替新嗰個。
+- **一次一個**（Kenneth：「好」）：設定波波照開得，其他更新行變暗；手機頁同 API（`/api/github/install`、`/api/updates/install`）回 409 `busy`。
+- **結果**：主畫面喺前面同冇選單開住先出提示，唔會搶到其他 app 前面。
+- **targetSdk 34**：Android 14 嘅 Play Protect 會攔全新安裝嘅 33 或以下版本（30 至 33 都試過被攔，34 放行）。連帶要：前景服務類型（adb VPN `systemExempted`、手機頁 `dataSync`）、`READ_MEDIA_IMAGES`（Android 13+）、`RECEIVER_NOT_EXPORTED`。
+- **測試**：Android 7.1、11、14 電視模擬器；Android 15 手機模擬器（Wi-Fi 名、配對碼）。

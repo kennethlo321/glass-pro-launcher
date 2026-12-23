@@ -3,6 +3,27 @@
 What changed in each version. From 1.3 this is a personal fork: versions are built and installed here (see
 [RELEASING.md](RELEASING.md)); 1.2.2 and earlier are upstream Glass TV releases.
 
+## 5.2.1 · 2026-12-23
+
+### Fixed
+
+- **An app you had just updated was offered again** while the TV was still installing it, so it was easy to install it
+  twice. The home screen now says "Installing…" until it's done, and the blue dot goes away at once.
+- **The TV could ask about the wrong app.** If you left its install screen with Home, the next update showed that old
+  screen again. Leaving it now cancels that update, and you can start it again any time.
+- **A finished install no longer brings the home screen up** over the app you're watching. You see the result the next
+  time you're home.
+- **First install on Google TV.** Google Play Protect could block a new version of Glass Pro Launcher as "built for an
+  older version of Android". It's now built for Android 14.
+
+### Changed
+
+- **One update at a time.** While one is on its way, the others wait, dimmed, in Settings and on the phone page, and come
+  back by themselves.
+- **Change Icon on Android 13 and later** may ask once more for access to your photos, because Android has a new permission
+  for them.
+- **Clearer wording in Chinese, Japanese and Korean** for What's new.
+
 ## 5.2 · 2026-12-23
 
 ### Added

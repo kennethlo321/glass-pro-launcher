@@ -685,6 +685,56 @@ public class CoreTest {
         assertEquals(0f, Luma.tone(Luma.FROST, 0.12f), 0f);
     }
 
+    @Test
+    public void anUpdateOnItsWayIsNotStartedTwice() {
+        assertTrue(Installing.begin("app.one", "One", "2.0"));
+        assertTrue(Installing.contains("app.one"));
+        assertFalse(Installing.begin("app.one", "One", "2.0")); // a second press while it downloads or installs
+        assertFalse(Installing.begin("app.two", "Two", "3.0")); // another app's waits for it: one at a time
+        assertFalse(Installing.contains("app.two"));
+        assertEquals("One", Installing.busy());
+        Installing.end("app.two");                              // not on its way: changes nothing
+        assertEquals("One", Installing.busy());
+        Installing.end("app.one");
+        assertFalse(Installing.contains("app.one"));
+        assertNull(Installing.busy());
+        assertTrue(Installing.begin("app.two", "Two", "3.0"));
+        Installing.end("app.two");
+        assertTrue(Installing.begin("app.one", "One", "2.0"));  // failed or cancelled: offered again
+        Installing.end("app.one");
+        Installing.end(null);
+    }
+
+    @Test
+    public void whatBecameOfAnUpdateAfterTheInstallScreen() {
+        Installing.begin("app.one", "One", "2.0");
+        assertTrue(Installing.homeIsBack(true, 1000).isEmpty()); // Home while it downloads changes nothing
+        assertTrue(Installing.contains("app.one"));
+        assertNull(Installing.current(1000));
+
+        // Install pressed: installing for as long as the TV takes, Home pressed meanwhile or not
+        Installing.asking("app.one", 7);
+        assertTrue(Installing.homeIsBack(false, 2000).isEmpty());
+        assertEquals("One", Installing.current(2500).name);
+        assertTrue(Installing.homeIsBack(true, 9000).isEmpty());
+        assertEquals("One", Installing.current(62_000).name);
+        Installing.end("app.one");
+        assertNull(Installing.current(63_000));
+
+        // The install screen left with Home: offered again
+        Installing.begin("app.one", "One", "2.0");
+        Installing.asking("app.one", 7);
+        assertEquals(java.util.Collections.singletonList(7), Installing.homeIsBack(true, 3000));
+        assertFalse(Installing.contains("app.one"));
+
+        // Android never answered: not forever
+        Installing.begin("app.one", "One", "2.0");
+        Installing.asking("app.one", 7);
+        Installing.homeIsBack(false, 5000);
+        assertNull(Installing.current(5001 + Installing.GIVE_UP_AFTER_MS));
+        assertFalse(Installing.contains("app.one"));
+    }
+
     @SuppressWarnings("unused")
     private static List<Long> list(Long... v) {
         return Arrays.asList(v);

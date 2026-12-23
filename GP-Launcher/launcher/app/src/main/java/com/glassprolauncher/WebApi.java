@@ -647,6 +647,7 @@ final class WebApi implements HttpServer.Handler {
         } catch (NumberFormatException e) {
             return error(409, "none");
         }
+        if (Installing.onTv(context) != null) return error(409, "busy");
         return onTv("updateInstall");
     }
 
@@ -873,6 +874,8 @@ final class WebApi implements HttpServer.Handler {
         o.put("max", GitHubApps.MAX);
         o.put("daily", shared.updateChecks);
         o.put("triedAt", shared.ghTriedAt);
+        String busy = Installing.onTv(context);
+        o.put("busy", busy == null ? JSONObject.NULL : busy);
         return ok(o);
     }
 
@@ -909,6 +912,7 @@ final class WebApi implements HttpServer.Handler {
 
     private Response githubInstall(JSONObject body) {
         String pkg = body.optString("pkg", "");
+        if (Installing.onTv(context) != null) return error(409, "busy"); // one update at a time
         for (GitHubApps.Sub s : GitHubApps.load(context)) {
             if (s.pkg.equals(pkg) && GitHubApps.hasUpdate(context, s)) {
                 return onTv(new Intent(WebService.ACTION_DO).putExtra("do", "ghInstall").putExtra("pkg", pkg));

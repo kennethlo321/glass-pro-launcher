@@ -92,9 +92,13 @@ public class AdbVpnService extends VpnService {
         } else {
             nb = new Notification.Builder(this).setPriority(Notification.PRIORITY_MIN);
         }
-        startForeground(1, nb
-                .setContentTitle("Glass-Pro-Launcher").setContentText("ADB")
-                .setSmallIcon(android.R.drawable.ic_menu_manage).build());
+        try {
+            startForeground(1, nb
+                    .setContentTitle("Glass-Pro-Launcher").setContentText("ADB")
+                    .setSmallIcon(android.R.drawable.ic_menu_manage).build());
+        } catch (RuntimeException e) { // Android 12+ may refuse it from the background: the job still runs, just less protected
+            Log.w(TAG, "not in the foreground", e);
+        }
         List<String> commands;
         Callback callback;
         synchronized (lock) {
