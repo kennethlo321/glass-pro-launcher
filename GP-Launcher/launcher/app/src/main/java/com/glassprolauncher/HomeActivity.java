@@ -147,6 +147,8 @@ public class HomeActivity extends Activity {
     private ValueAnimator glowAnimator;
 
     private boolean menuOpen;
+    /** The button that shows the TV's HDMI inputs (PILL_WIFI, PILL_BLUETOOTH or PILL_SHORTCUTS; HdmiInputs), or -1. */
+    private int hdmiPill = -1;
     /** The pill whose status peek is showing (PILL_WIFI / PILL_BLUETOOTH), or -1. */
     private int peekPill = -1;
     private int menuIdx;
@@ -169,7 +171,10 @@ public class HomeActivity extends Activity {
         @Override public void notice(CharSequence text) { HomeActivity.this.notice(text); }
         @Override public void launch(Intent intent) { HomeActivity.this.launch(intent); }
         @Override public void reloadApps() { loadApps(); }
-        @Override public void showShortcutsMenu(List<MenuItem> items) { openMenu(pills[PILL_SHORTCUTS], items); }
+        @Override public void showShortcutsMenu(List<MenuItem> items) {
+            narrowNext = true; // app names, like the HDMI inputs'
+            openMenu(pills[PILL_SHORTCUTS], items);
+        }
         @Override public AdbShell adb() { return adbShell; }
         @Override public void checkForUpdate(boolean asked) { HomeActivity.this.checkForUpdate(asked); }
         @Override public void installUpdate(Updater.Release update) { HomeActivity.this.installUpdate(update); }
@@ -348,12 +353,13 @@ public class HomeActivity extends Activity {
                     @Override public boolean isWifiPeekOpen() { return peekPill == PILL_WIFI; }
                     @Override public boolean isBluetoothPeekOpen() { return peekPill == PILL_BLUETOOTH; }
                     @Override public boolean isBluetoothPillFocusedWithoutMenu() {
-                        return zone == TOP && topIdx == PILL_BLUETOOTH && !menuOpen;
+                        return zone == TOP && topIdx == PILL_BLUETOOTH && hdmiPill != PILL_BLUETOOTH && !menuOpen;
                     }
                     @Override public void openPeekMenu(View anchor, List<MenuItem> items) { openMenu(anchor, items, true); }
                     @Override public void hidePeek() { HomeActivity.this.hidePeek(); }
                     @Override public void openSystemSettings() { settingsMenus.openSystemSettings(); }
                 });
+        applyHdmiPlace();
         phoneCommands = new PhoneCommandDispatcher(this, main, io, new PhoneCommandDispatcher.Host() {
             @Override public void checkForUpdate(boolean asked) { HomeActivity.this.checkForUpdate(asked); }
             @Override public void installUpdate(Updater.Release update) { HomeActivity.this.installUpdate(update); }
@@ -1378,6 +1384,7 @@ public class HomeActivity extends Activity {
     private void activate() {
         if (zone == TOP) {
             if (topIdx == PILL_MEDIA) nowPlaying.openMediaApp();
+            else if (topIdx == hdmiPill) openInputs();
             else if (topIdx == PILL_WIFI) launch(new Intent(Settings.ACTION_WIFI_SETTINGS));
             else if (topIdx == PILL_BLUETOOTH) topBarStatus.openBluetoothSettings();
             else if (topIdx == PILL_SHORTCUTS) settingsMenus.openShortcuts();
@@ -1388,6 +1395,28 @@ public class HomeActivity extends Activity {
             if (app != null && app.packageName.equals(AppLoader.ORIGINAL_HOME)) openOriginalHome();
             else if (app != null) launch(app.launchIntent);
         }
+    }
+
+    private void applyHdmiPlace() {
+        String place = HdmiInputs.place(getFilesDir());
+        hdmiPill = HdmiInputs.WIFI.equals(place) ? PILL_WIFI : HdmiInputs.BLUETOOTH.equals(place) ? PILL_BLUETOOTH
+                : HdmiInputs.SHORTCUTS.equals(place) ? PILL_SHORTCUTS : -1;
+        boolean onShortcuts = hdmiPill == PILL_SHORTCUTS;
+        ((ImageView) findViewById(R.id.shortcutsIcon)).setImageResource(onShortcuts ? R.drawable.ic_hdmi : R.drawable.ic_shortcuts);
+        pills[PILL_SHORTCUTS].setContentDescription(onShortcuts ? getString(R.string.hdmi_inputs) : null);
+        if (hdmiPill >= 0 && peekPill == hdmiPill) hidePeek();
+        topBarStatus.setHdmiPlace(place);
+    }
+
+    /** The TV's HDMI ports, always in the order of their numbers; the ones hidden on the phone page are left out. */
+    private void openInputs() {
+        List<MenuItem> items = new ArrayList<>();
+        for (HdmiInputs.Input input : HdmiInputs.inputs(this)) {
+            if (!input.hidden) items.add(new MenuItem(input.shown(), () -> HdmiActivity.open(this, input)));
+        }
+        if (items.isEmpty()) return;
+        narrowNext = true; // names only, most of them short: 220dp would be half empty
+        openMenu(pills[hdmiPill], items);
     }
 
     /** Menu › Hide: the tile leaves the dock/grid (the app stays installed); Settings › Hidden apps restores it. */
@@ -1412,7 +1441,8 @@ public class HomeActivity extends Activity {
     /** selectIcon: start on Change Icon › (Back from it). */
     private void tileMenu(boolean selectIcon) {
         if (zone == TOP) {
-            if (topIdx == PILL_SHORTCUTS) settingsMenus.openShortcuts();
+            if (topIdx == hdmiPill) openInputs();
+            else if (topIdx == PILL_SHORTCUTS) settingsMenus.openShortcuts();
             else if (topIdx == PILL_SETTINGS) settingsMenus.open();
             else if (topIdx == PILL_QR) openQrPanel();
             return;
@@ -1731,8 +1761,10 @@ public class HomeActivity extends Activity {
         inputsMenu.removeAllViews();
         inputsMenu.getLayoutParams().height = ViewGroup.LayoutParams.WRAP_CONTENT; // as tall as it needs (fitMenu may cap it)
         menuOffset = 0;
-        // Menus keep the layout's 220dp minimum; a status peek is only as wide as its text
-        inputsMenu.setMinimumWidth(peek ? 0 : (int) dp(220));
+        // Menus keep the layout's 220dp minimum (the HDMI inputs' and Shortcuts' a tile's menu's); a status peek is only as wide as its text
+        boolean names = narrowNext;
+        narrowNext = false;
+        inputsMenu.setMinimumWidth(peek ? 0 : (int) dp(names ? TILE_MENU_MIN_DP : 220));
         inputsMenu.getLayoutParams().width = ViewGroup.LayoutParams.WRAP_CONTENT;
         LayoutInflater inflater = LayoutInflater.from(this);
         menuIdx = -1;
@@ -1792,6 +1824,7 @@ public class HomeActivity extends Activity {
             }
             TextView row = (TextView) inflater.inflate(R.layout.item_input, inputsMenu, false);
             row.setTypeface(Fonts.outfit(this, item.action == null ? 300 : 400));
+            if (names) row.setGravity(Gravity.CENTER); // a short name in the middle of the box, not at its left with a gap after it
             if (look.clear() || look.frost()) row.setShadowLayer(dp(4), 0, dp(1), 0xB3000000); // see-through or light frosted menu: keep the words readable
             if (item.title) {
                 row.setTypeface(Fonts.outfit(this, 500));
@@ -2041,7 +2074,7 @@ public class HomeActivity extends Activity {
 
     private int wantedPeek() {
         return !menuOpen && !moving && !stopped && zone == TOP && !barFolded
-                && (topIdx == PILL_WIFI || topIdx == PILL_BLUETOOTH) ? topIdx : -1;
+                && (topIdx == PILL_WIFI || topIdx == PILL_BLUETOOTH) && topIdx != hdmiPill ? topIdx : -1;
     }
 
     /**
@@ -2236,6 +2269,8 @@ public class HomeActivity extends Activity {
 
     /** The next openMenu is a tile's own menu: as wide as the tile (tileMenu sets it). */
     private boolean tileWideNext;
+    /** The next openMenu has its words centred and is as wide as its longest choice, down to TILE_MENU_MIN_DP (the HDMI inputs, Shortcuts). */
+    private boolean narrowNext;
     /** A tile's menu is never narrower than this (at the standard font size): a small dock's tiles are too narrow for words. */
     private static final int TILE_MENU_MIN_DP = 150, TILE_MENU_MIN_LARGE_DP = 220;
     /** The menu's words (item_input.xml), and as small as they get to fit a tile's width before they wrap. */
@@ -3823,6 +3858,10 @@ public class HomeActivity extends Activity {
             if ("updates".equals(what)) { // daily checks switched on or off from the phone
                 showUpdateDot();
                 if (Updater.enabled(HomeActivity.this)) checkForUpdate(false);
+                return;
+            }
+            if ("hdmi".equals(what)) { // the HDMI inputs' button, or their names
+                applyHdmiPlace();
                 return;
             }
             if ("language".equals(what) || "all".equals(what)) {

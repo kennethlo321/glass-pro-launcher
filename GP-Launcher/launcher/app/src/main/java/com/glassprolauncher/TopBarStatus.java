@@ -60,6 +60,9 @@ final class TopBarStatus {
     /** The network pill's icon now: ic_wifi, ic_ethernet or ic_wifi_off (0 before the first update). */
     private int wifiIconRes;
 
+    /** The network / Bluetooth button shows the TV's HDMI inputs instead (HdmiInputs). */
+    private boolean hdmiOnWifi, hdmiOnBluetooth;
+
     /** A2DP (speakers, headphones) and Headset proxies for publicConnected; bound the first time they're needed. */
     private BluetoothProfile a2dpProxy, headsetProxy;
     private boolean profilesRequested;
@@ -140,7 +143,20 @@ final class TopBarStatus {
         closeProfileProxies();
     }
 
+    /** place: HdmiInputs.OFF, WIFI, BLUETOOTH or SHORTCUTS (that one's icon is HomeActivity's). */
+    void setHdmiPlace(String place) {
+        hdmiOnWifi = HdmiInputs.WIFI.equals(place);
+        hdmiOnBluetooth = HdmiInputs.BLUETOOTH.equals(place);
+        updateWifi();
+        updateBluetooth();
+    }
+
     void updateWifi() {
+        if (hdmiOnWifi) {
+            wifiPill.setContentDescription(activity.getString(R.string.hdmi_inputs));
+            if (wifiIconRes != R.drawable.ic_hdmi) wifiIcon.setImageResource(wifiIconRes = R.drawable.ic_hdmi);
+            return;
+        }
         Network network = connectivity.getActiveNetwork();
         NetworkCapabilities caps = network == null ? null : connectivity.getNetworkCapabilities(network);
         String text;
@@ -359,6 +375,12 @@ final class TopBarStatus {
 
     /** The Bluetooth pill: one icon while Bluetooth is on, a crossed-out one while it is off (or the TV has none). */
     void updateBluetooth() {
+        if (hdmiOnBluetooth) {
+            bluetoothIcon.setImageResource(R.drawable.ic_hdmi);
+            bluetoothIcon.setAlpha(0.9f);
+            bluetoothPill.setContentDescription(activity.getString(R.string.hdmi_inputs));
+            return;
+        }
         boolean on = false;
         BluetoothAdapter adapter = BluetoothAdapter.getDefaultAdapter();
         try {

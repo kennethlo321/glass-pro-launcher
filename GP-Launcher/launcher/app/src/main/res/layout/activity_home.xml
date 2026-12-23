@@ -177,7 +177,7 @@
             </FrameLayout>
 
             <FrameLayout android:id="@+id/pillShortcuts" style="@style/IconPill">
-                <ImageView style="@style/IconPillIcon" android:src="@drawable/ic_shortcuts" />
+                <ImageView android:id="@+id/shortcutsIcon" style="@style/IconPillIcon" android:src="@drawable/ic_shortcuts" />
             </FrameLayout>
 
             <FrameLayout android:id="@+id/pillSettings" style="@style/IconPill">

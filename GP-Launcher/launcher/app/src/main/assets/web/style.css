@@ -191,3 +191,9 @@ a.btn { text-decoration: none; }
 .wheel-item { height: 40px; line-height: 40px; text-align: center; scroll-snap-align: center; font-size: 17px;
   font-variant-numeric: tabular-nums; color: var(--muted); cursor: pointer; }
 .wheel-item.on { color: inherit; font-weight: 600; }
+
+/* Manage inputs: one block per HDMI port */
+.hdmi-input { padding: 14px 0; border-top: 1px solid rgba(255,255,255,0.1); }
+.hdmi-input:last-child { padding-bottom: 0; }
+.hdmi-show { display: flex; align-items: center; gap: 10px; }
+.hdmi-show .note { margin: 0; }

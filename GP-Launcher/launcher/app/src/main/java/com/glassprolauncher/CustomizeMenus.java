@@ -59,7 +59,9 @@ final class CustomizeMenus {
         items.add(new MenuItem(activity.getString(R.string.menu_rename), () -> rename(app)));
         int iconRow = items.size();
         items.add(toMenu(activity.getString(R.string.menu_change_icon), () -> pickIcon(app)));
-        if (!AppLoader.isShortcut(app.packageName)) { // Glass's own tiles can't be opened from Settings
+        // Glass's own tiles can't be opened from there; with the HDMI inputs on its button there is no Shortcuts list to see
+        if (!AppLoader.isShortcut(app.packageName)
+                && !HdmiInputs.SHORTCUTS.equals(HdmiInputs.place(activity.getFilesDir()))) {
             boolean listed = Custom.isShortcut(activity, app.packageName);
             items.add(new MenuItem(activity.getString(listed ? R.string.menu_remove_settings : R.string.menu_add_settings),
                     () -> setShortcut(app, !listed)));

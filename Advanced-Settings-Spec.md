@@ -744,9 +744,19 @@ Glass Pro Launcher 係主畫面；佢開唔到，用家連設定都入唔到。�
 
 - **Fire OS 6 閒置計時**：無障礙服務唔行就冇按鍵事件，所以 HomeKeeper 用 `Debug.dumpService("power")` 讀 `mLastUserActivityTime`（開機後毫秒）同 `mWakefulness`。要 DUMP 權限（`pm grant` 得，manifest `maxSdkVersion 25`），Set up permissions 喺 sdk ≤ 25 加咗。夠鐘、`Awake`、錦鯉池未開、冇播緊嘢就開；未夠鐘就等到夠鐘（最多 60 秒再睇一次，因為中途可能改咗設定）。無障礙服務有行就照舊由佢計，HomeKeeper 唔理。
 - **C：早過電視自己嘅屏保**：Secure `screensaver_enabled` 同 `screensaver_activate_on_sleep` 開咗，電視會喺 `screen_off_timeout` 開自己嘅屏保（Fire TV「Start Time」就係呢個；Never 係好大嘅數）。如果佢早過揀咗嘅分鐘，錦鯉池提早 5 秒開，最快 30 秒。所有 Android 版本都適用（`HomeButtonService.pondDelay`）。
-- **A：講俾用戶知**：Settings 嘅 Screensaver 一行變成「Koi pond before the TV's own screensaver (N min)」；Screensaver 選單底加一段說明同 Fire TV 改 Never 嘅路徑。說明段喺細選單入面自動換行（340dp），唔會撐闊選單。11 種語言；「min」唔使分單複數。
+- **A：講俾用戶知**：Settings 嘅 Screensaver 一行變成「Koi pond before the TV's own screensaver (N min)」；Screensaver 選單底加一段說明（Fire TV 改 Never 嘅路徑已移走，只留喺 README；手機頁用同一段字）。說明段喺細選單入面自動換行（340dp），唔會撐闊選單。11 種語言；「min」唔使分單複數。
 - **測試**（Android 7.1.1 TV 模擬器，無障礙冇行，扮 Fire OS 6）：
   - 揀 2 分鐘、電視屏保 Never：最後一下掣後 ~120 秒開錦鯉池。
   - 電視屏保 1 分鐘（`screen_off_timeout 60000`、`activate_on_sleep 1`）：~55 秒開錦鯉池，比電視早 5 秒。
   - 選單提示正常；單元測試加咗 `pondDelay` 同 power dump 解析。
 - **已知限制**：錦鯉池保持亮屏 `screen_off_timeout` 咁耐之後放手，之後電視自己嘅屏保可能接手。
+
+### HDMI 輸入（2026-12-23，Kenneth：「我想加個個人要嘅hdmi inputs功能」「開始吧」；未出版本）
+
+- **喺邊度開**：手機頁「更多」嘅 HDMI 卡（GitHub 連結卡上面）：不顯示／取代 Wi-Fi／取代藍牙／取代 Shortcuts（取代咗 Shortcuts 時，app 選單唔會再有「加入捷徑」；原本加咗嘅名單留低，轉返就見返）。開咗之後多一格「Manage inputs ›」，入去新頁改名、隱藏（最後一個顯示緊嘅唔畀隱藏）。
+- **點顯示**：`HdmiActivity` 用 `TvView` 喺自己畫面開 HDMI，唔使 ADB／VPN。返回鍵或主頁鍵一下返主畫面；冇晒畫面 10 秒自動返（一開始就冇訊號就等 3 分鐘）。播緊 HDMI 唔會彈錦鯉屏保。
+- **邊啲機有**：`HdmiInputs.offered`：系統要列到 HDMI passthrough 輸入（電視盒／手指冇）。揀咗之後會真係開一次試，試唔到就收起張卡，直到系統更新先再試。
+- **冇紅綠點**：每部電視報「有冇插嘢」嘅方法唔同，熄咗嘅遊戲機亦似冇插。
+- **選單**：跟 port 號排；闊度跟最長嗰個名，最窄 150dp（Kenneth：「個框畫寛得濟」），Shortcuts 一樣，兩個嘅名都喺框入面置中；設定照舊最窄 220dp；網絡同藍牙嘅狀態框冇最窄，跟字（試過統一 150dp，「Ethernet ●」右邊吉咗一截，Kenneth：「怪怪地」「轉番冇最窄啦」）。
+- **儲存**：`hdmi_tried.properties`（主畫面 process 寫）、`hdmi.properties`（手機頁寫），兩個都唔入備份，因為換咗部電視就唔啱。
+- **測試**：`HdmiInputsTest` 7 個；Kenneth 部 Fire TV（TCL，Fire OS 8.1）試開成功。其他牌子電視、HDR、遊戲模式未試。

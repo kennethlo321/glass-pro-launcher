@@ -80,7 +80,12 @@
     <string name="screensaver_preview">"▶  Preview now"</string>
     <string name="notice_screensaver_off">"✓  Screensaver off"</string>
     <string name="screensaver_early">"Koi pond before the TV's own screensaver (%d min)"</string>
-    <string name="screensaver_tv_first">"The TV's own screensaver starts after %d min idle, so the koi pond starts just before it. To use the time you pick here, turn the TV's screensaver off. On Fire TV: Settings › Display &amp; Sounds › Screensaver › Start Time › Never."</string>
+    <string name="screensaver_tv_first">"The TV's screensaver starts after %d min, so the koi pond starts just before it. Turn the TV's off to use your own time."</string>
+    <string name="hdmi_inputs">"HDMI inputs"</string>
+    <string name="hdmi_hint">"%s  ·  Press Back to return"</string>
+    <string name="hdmi_no_signal">"%s  ·  No signal. Turn on the device, or press Back to return."</string>
+    <string name="notice_hdmi_failed">"Couldn't show %s"</string>
+    <string name="hdmi_unsupported">"This TV doesn't let other apps show its HDMI inputs."</string>
     <string name="hidden_none">"None hidden"</string>
     <string name="hidden_some">"Shows the apps you've hidden"</string>
     <string name="hidden_caption">"Hidden Apps · OK shows it again"</string>

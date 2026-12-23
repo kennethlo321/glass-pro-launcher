@@ -98,6 +98,15 @@
             </intent-filter>
         </activity>
 
+        <!-- One of the TV's HDMI ports (HdmiInputs), over the home screen in the same task: Back and Home end it -->
+        <activity
+            android:name=".HdmiActivity"
+            android:exported="false"
+            android:screenOrientation="landscape"
+            android:hardwareAccelerated="true"
+            android:theme="@style/Theme.Glass"
+            android:configChanges="keyboard|keyboardHidden|navigation|orientation|screenLayout|screenSize|smallestScreenSize|uiMode|density|fontScale|locale|layoutDirection" />
+
         <!-- Koi pond screensaver: its own task, so closing it returns to whatever was on screen.
              Exported (it only shows the pond) so it can be started over ADB for testing.
              Its own process too: Fire OS kills every process that has the WebView loaded when it

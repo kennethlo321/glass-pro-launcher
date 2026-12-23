@@ -395,6 +395,9 @@ public class HomeButtonService extends AccessibilityService {
         if (delay > 0) handler.postDelayed(idle, delay);
     }
 
+    /** Fire TV's own screen for its HDMI ports. */
+    private static final String FIRE_TV_INPUTS = "com.amazon.tv.inputpreference.service";
+
     /** The idle time has passed: show the pond, unless something is playing or the screen is off. */
     private final Runnable idle = () -> {
         if (pondShowing) return;
@@ -411,6 +414,8 @@ public class HomeButtonService extends AccessibilityService {
         if (pm != null && !pm.isInteractive()) return true;
         // A mirrored phone or laptop is driven from that device, with no remote keys or media session
         if (foreground != null && AppLoader.isCastScreen(context, foreground)) return true;
+        // So is a console on one of the TV's HDMI ports: in Glass's own screen, or in Fire TV's
+        if (HdmiActivity.playing || FIRE_TV_INPUTS.equals(foreground)) return true;
         AudioManager am = context.getSystemService(AudioManager.class);
         if (am != null && am.isMusicActive()) return true; // films and music both count
         try {

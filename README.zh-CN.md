@@ -69,6 +69,12 @@ https://github.com/user-attachments/assets/b48f2536-5b4a-4bda-ad3d-6344dcc808ce
     <td valign="top"><img src="docs/app-menu-5.1.jpg" alt="紧贴应用的菜单：应用信息、移动、隐藏、重命名，往下还有更多"></td>
   </tr>
   <tr>
+    <td colspan="2" valign="top">
+      <h3>🎮 5.2 新功能：HDMI 输入</h3>
+      直接从主屏幕切换到接在电视上的游戏机或机顶盒，按<b>返回键</b>或<b>主页键</b>即可返回。在手机页面的<b>更多 › HDMI 输入</b>，可选择替换 Wi-Fi、蓝牙或快捷方式按钮，并为每个输入改名或隐藏。适用于有 HDMI 接口，且允许其他应用显示输入的电视；电视盒和电视棒没有 HDMI 输入，因此不会出现此选项。
+    </td>
+  </tr>
+  <tr>
     <td valign="top">
       <h3>📱 用手机设置</h3>
       用手机扫描电视上的 <b>QR</b> 按钮，就可以：
@@ -106,7 +112,7 @@ https://github.com/user-attachments/assets/b48f2536-5b4a-4bda-ad3d-6344dcc808ce
   </tr>
 </table>
 
-**另外：** 🎵 顶栏显示正在播放（太长的歌名会滚动一次显示全部；主画面上遥控器的快退 / 快进可切上一首 / 下一首） · 📶 一眼看到 Wi-Fi、以太网和蓝牙状态 · 🏠 主页键永远回到 Glass Pro Launcher 的 Dock 第一个应用程序，Fire OS 6 也可以 · 🆕 每次更新后显示新功能 · ⬆️ 从 GitHub 自动更新 · 🛡️ 设置出问题时自动改用安全外观 · 🪶 约 802 KB，开源，没有追踪，没有广告
+**另外：** 🎵 顶栏显示正在播放（太长的歌名会滚动一次显示全部；主画面上遥控器的快退 / 快进可切上一首 / 下一首） · 📶 一眼看到 Wi-Fi、以太网和蓝牙状态 · 🏠 主页键永远回到 Glass Pro Launcher 的 Dock 第一个应用程序，Fire OS 6 也可以 · 🆕 每次更新后显示新功能 · ⬆️ 从 GitHub 自动更新 · 🛡️ 设置出问题时自动改用安全外观 · 🪶 约 813 KB，开源，没有追踪，没有广告
 
 ## 🔐 首次启动：Glass Pro Launcher 需要的权限
 

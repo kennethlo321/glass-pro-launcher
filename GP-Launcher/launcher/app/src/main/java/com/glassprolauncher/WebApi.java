@@ -144,6 +144,9 @@ final class WebApi implements HttpServer.Handler {
             case "/api/adb/pair/result": return get ? adbSetupResult(ADB_PAIR_RESULT, r.query.get("id")) : notAllowed();
             case "/api/adb/run": return post ? adbRun(json(r)) : notAllowed();
             case "/api/adb/result": return get ? adbResult(r.query.get("id")) : notAllowed();
+            case "/api/hdmi": return post ? hdmi(json(r)) : notAllowed();
+            case "/api/hdmi/result": return get ? adbSetupResult(HDMI_RESULT, r.query.get("id")) : notAllowed();
+            case "/api/hdmi/input": return post ? hdmiInput(json(r)) : notAllowed();
             case "/api/import": return post ? importBackup(r) : notAllowed();
             case "/api/apk": return post ? pushApk(r) : notAllowed();
             case "/api/apk/status": return get ? apkStatus(r.query.get("id")) : notAllowed();
@@ -273,6 +276,7 @@ final class WebApi implements HttpServer.Handler {
         updates.put("triedAt", shared.updateTriedAt);
         prefs.put("updates", updates);
         prefs.put("adbSetUp", AdbShell.isSetUp(context));
+        if (HdmiInputs.offered(context)) prefs.put("hdmi", hdmiState());
         prefs.put("github", "https://github.com/" + Updater.REPO);
         o.put("prefs", prefs);
         Map<String, String> names = Custom.names(context);
@@ -622,6 +626,8 @@ final class WebApi implements HttpServer.Handler {
     static final String ADB_RESULT = "adb_result.json";
     /** The same for how setting up over port 5555, and pairing with a code, ended. */
     static final String ADB_SETUP_RESULT = "adb_setup_result.json", ADB_PAIR_RESULT = "adb_pair_result.json";
+    /** And for whether the TV's HDMI inputs could be shown (HdmiActivity.test). */
+    static final String HDMI_RESULT = "hdmi_result.json";
     private static final int ADB_COMMAND_MAX = 2000, ADB_OUTPUT_MAX = 20000;
 
     /** The home screen does it (it holds the screensaver, the updater and ADB, and their prompts on the TV). */
@@ -728,6 +734,64 @@ final class WebApi implements HttpServer.Handler {
         } catch (JSONException ignored) { // the old command's file, or half written: asked again in a moment
         }
         return ok(o);
+    }
+
+    // ---------------------------------------------------------------- More tab: HDMI inputs
+
+    private JSONObject hdmiState() throws JSONException {
+        JSONArray inputs = new JSONArray();
+        for (HdmiInputs.Input i : HdmiInputs.inputs(context)) {
+            inputs.put(new JSONObject().put("port", i.port).put("label", i.label).put("name", i.name).put("hidden", i.hidden));
+        }
+        return new JSONObject().put("place", HdmiInputs.place(files)).put("inputs", inputs);
+    }
+
+    /**
+     * Which button shows the TV's HDMI inputs. The first time it isn't set yet: the TV is asked to try one, and
+     * the phone gets the id to ask about; once that has worked it sends its choice again.
+     */
+    private Response hdmi(JSONObject body) throws JSONException {
+        String place = body.optString("place", "");
+        if (!HdmiInputs.isPlace(place)) return error(422, "place");
+        if (!place.equals(HdmiInputs.OFF) && !HdmiInputs.works(files)) {
+            if (!HdmiInputs.offered(context)) return error(409, "none");
+            String id = Long.toHexString(new java.security.SecureRandom().nextLong());
+            Store.delete(new File(files, HDMI_RESULT));
+            onTv(new Intent(WebService.ACTION_DO).putExtra("do", "hdmiTest").putExtra("id", id));
+            return ok(new JSONObject().put("id", id));
+        }
+        synchronized (writeLock) {
+            try {
+                HdmiInputs.setPlace(files, place);
+            } catch (IOException e) {
+                return error(500, "save");
+            }
+        }
+        changed("hdmi");
+        return ok(new JSONObject());
+    }
+
+    /** One port's name ("" for the TV's own) or whether it's hidden. The last one shown stays. */
+    private Response hdmiInput(JSONObject body) {
+        int port = body.optInt("port", 0);
+        synchronized (writeLock) {
+            List<HdmiInputs.Input> inputs = HdmiInputs.inputs(context);
+            boolean known = false;
+            for (HdmiInputs.Input i : inputs) known |= i.port == port;
+            if (!known) return error(404, "port");
+            try {
+                if (body.has("name")) {
+                    String name = body.optString("name", "").trim();
+                    if (name.length() > Limits.MAX_NAME_LENGTH) return error(422, "name");
+                    HdmiInputs.setName(files, port, name);
+                }
+                if (body.has("hidden") && !HdmiInputs.setHidden(files, inputs, port, body.optBoolean("hidden"))) return error(409, "last");
+            } catch (IOException e) {
+                return error(500, "save");
+            }
+        }
+        changed("hdmi");
+        return ok(new JSONObject());
     }
 
     // ---------------------------------------------------------------- More tab: Push APK

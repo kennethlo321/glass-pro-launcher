@@ -3,6 +3,28 @@
 What changed in each version. From 1.3 this is a personal fork: versions are built and installed here (see
 [RELEASING.md](RELEASING.md)); 1.2.2 and earlier are upstream Glass TV releases.
 
+## 5.2 · 2026-12-23
+
+### Added
+
+- **Your TV's HDMI inputs on the home screen.** Pick a console or a box plugged into the TV right from the top bar, and
+  press **Back** or **Home** to come straight back. When you switch the device off, the home screen returns by itself
+  after about 10 seconds. To turn it on, scan the **QR** button and open **More › HDMI Inputs** on your phone, then choose
+  which button it replaces: Wi-Fi, Bluetooth or Shortcuts.
+- **Name your inputs.** **Manage inputs ›** on the phone page renames them ("Nintendo Switch" instead of "HDMI 1") and
+  hides the ones you don't use.
+- **Only where it works.** TV boxes and sticks have no HDMI inputs, so they don't get the option. The first time you turn
+  it on, the TV opens an input for a moment to check that it allows this; if it doesn't, the option goes away.
+
+### Changed
+
+- **The Shortcuts menu fits its names:** as wide as the longest one, with the names in the middle.
+- **A shorter note in the Screensaver menu** about the TV's own screensaver.
+
+### Fixed
+
+- **The koi pond could start over a console** played through one of the TV's HDMI inputs.
+
 ## 5.1.1 · 2026-12-22
 
 ### Changed

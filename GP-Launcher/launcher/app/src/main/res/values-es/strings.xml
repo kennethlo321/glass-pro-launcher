@@ -75,7 +75,12 @@
     <string name="screensaver_preview">"▶  Ver ahora"</string>
     <string name="notice_screensaver_off">"✓  Salvapantallas desactivado"</string>
     <string name="screensaver_early">"Estanque koi antes del salvapantallas de la TV (%d min)"</string>
-    <string name="screensaver_tv_first">"El salvapantallas de la TV empieza tras %d min, así que el estanque koi aparece justo antes. Para usar el tiempo que elijas aquí, desactiva el salvapantallas de la TV. En Fire TV: Configuración › Pantalla y sonidos › Salvapantallas › Hora de inicio › Nunca."</string>
+    <string name="screensaver_tv_first">"El salvapantallas de la TV empieza tras %d min, así que el estanque koi aparece justo antes. Desactiva el de la TV para usar tu propio tiempo."</string>
+    <string name="hdmi_inputs">"Entradas HDMI"</string>
+    <string name="hdmi_hint">"%s  ·  Pulsa Atrás para volver al inicio"</string>
+    <string name="hdmi_no_signal">"%s  ·  Sin señal. Enciende el dispositivo o pulsa Atrás."</string>
+    <string name="notice_hdmi_failed">"No se pudo mostrar %s"</string>
+    <string name="hdmi_unsupported">"Esta TV no permite que otras apps muestren sus entradas HDMI."</string>
     <string name="hidden_none">"Ninguna oculta"</string>
     <string name="hidden_some">"Muestra las apps que has ocultado"</string>
     <string name="hidden_caption">"Apps ocultas · OK la vuelve a mostrar"</string>

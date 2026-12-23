@@ -71,6 +71,12 @@ https://github.com/user-attachments/assets/b48f2536-5b4a-4bda-ad3d-6344dcc808ce
     <td valign="top"><img src="docs/app-menu-5.1.jpg" alt="Le menu d'une appli, juste contre elle : Infos, Déplacer, Masquer, Renommer, et la suite en dessous"></td>
   </tr>
   <tr>
+    <td colspan="2" valign="top">
+      <h3>🎮 Nouveau dans la 5.2 : vos entrées HDMI</h3>
+      Passez à une console ou à un boîtier branché sur la TV directement depuis l'accueil ; <b>Retour</b> ou <b>Accueil</b> vous ramène aussitôt. Sur la page du téléphone, <b>Plus › Entrées HDMI</b> les place sur le bouton Wi-Fi, Bluetooth ou Raccourcis, et permet de renommer ou de masquer chacune. Pour les TV dotées de ports HDMI qui laissent les autres applis les afficher ; les boîtiers et clés n'en ont pas.
+    </td>
+  </tr>
+  <tr>
     <td valign="top">
       <h3>📱 Réglages depuis votre téléphone</h3>
       Scannez le bouton <b>QR</b> sur la TV. Sur votre téléphone, vous pouvez :
@@ -108,7 +114,7 @@ https://github.com/user-attachments/assets/b48f2536-5b4a-4bda-ad3d-6344dcc808ce
   </tr>
 </table>
 
-**Et aussi :** 🎵 la lecture en cours en haut de l'écran (un titre trop long défile une fois pour être lu en entier), et les touches retour / avance rapide de la télécommande changent de morceau depuis l'accueil · 📶 Wi-Fi, Ethernet et Bluetooth d'un coup d'œil · 🏠 le bouton Accueil ramène toujours à Glass Pro Launcher, sur la première app du dock, même sous Fire OS 6 · 🆕 les nouveautés affichées après chaque mise à jour · ⬆️ mises à jour depuis GitHub · 🛡️ un affichage sûr si un réglage le fait planter · 🪶 environ 802 Ko, open source, sans pistage ni pubs
+**Et aussi :** 🎵 la lecture en cours en haut de l'écran (un titre trop long défile une fois pour être lu en entier), et les touches retour / avance rapide de la télécommande changent de morceau depuis l'accueil · 📶 Wi-Fi, Ethernet et Bluetooth d'un coup d'œil · 🏠 le bouton Accueil ramène toujours à Glass Pro Launcher, sur la première app du dock, même sous Fire OS 6 · 🆕 les nouveautés affichées après chaque mise à jour · ⬆️ mises à jour depuis GitHub · 🛡️ un affichage sûr si un réglage le fait planter · 🪶 environ 813 Ko, open source, sans pistage ni pubs
 
 ## 🔐 Premier lancement : ce que demande Glass Pro Launcher
 

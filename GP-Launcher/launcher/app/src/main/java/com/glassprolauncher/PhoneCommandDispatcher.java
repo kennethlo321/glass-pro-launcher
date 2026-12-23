@@ -91,6 +91,12 @@ final class PhoneCommandDispatcher {
             case "adbPair":
                 host.adb().pairAndSetUp(intent.getStringExtra("code"), intent.getIntExtra("port", -1), answer(intent, WebApi.ADB_PAIR_RESULT));
                 break;
+            case "hdmiTest": {
+                java.util.List<HdmiInputs.Input> inputs = HdmiInputs.inputs(context);
+                String id = intent.getStringExtra("id");
+                if (id != null && !inputs.isEmpty()) HdmiActivity.test(context, inputs.get(0), id);
+                break;
+            }
             case "adbRun": {
                 String id = intent.getStringExtra("id"), cmd = intent.getStringExtra("cmd");
                 if (id == null || cmd == null) break;
@@ -110,6 +116,12 @@ final class PhoneCommandDispatcher {
         return (ok, message) -> {
             if (id != null) writeResult(out, () -> new JSONObject().put("id", id).put("worked", ok).put("message", message));
         };
+    }
+
+    /** The same from another of Glass's screens. */
+    static void writeAnswer(Context context, String file, String id, boolean worked, String message) {
+        File out = new File(context.getFilesDir(), file);
+        writeResult(out, () -> new JSONObject().put("id", id).put("worked", worked).put("message", message));
     }
 
     /** Leaves an answer for the phone page. Not on io: it shuts down with the activity, and an answer may come after that. */

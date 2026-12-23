@@ -75,7 +75,12 @@
     <string name="screensaver_preview">"▶  Посмотреть сейчас"</string>
     <string name="notice_screensaver_off">"✓  Заставка выключена"</string>
     <string name="screensaver_early">"Пруд с карпами через %d мин простоя, раньше заставки телевизора"</string>
-    <string name="screensaver_tv_first">"Заставка телевизора включается через %d мин, поэтому пруд с карпами появляется чуть раньше. Чтобы использовать выбранное здесь время, отключите заставку телевизора. На Fire TV: Настройки › Экран и звук › Заставка › Время запуска › Никогда."</string>
+    <string name="screensaver_tv_first">"Заставка телевизора включается через %d мин, поэтому пруд с карпами появляется чуть раньше. Отключите её, чтобы использовать своё время."</string>
+    <string name="hdmi_inputs">"Входы HDMI"</string>
+    <string name="hdmi_hint">"%s  ·  «Назад» — вернуться на главный экран"</string>
+    <string name="hdmi_no_signal">"%s  ·  Нет сигнала. Включите устройство или нажмите «Назад»."</string>
+    <string name="notice_hdmi_failed">"Не удалось показать %s"</string>
+    <string name="hdmi_unsupported">"Этот ТВ не разрешает другим приложениям показывать входы HDMI."</string>
     <string name="hidden_none">"Ничего не скрыто"</string>
     <string name="hidden_some">"Показывает скрытые вами приложения"</string>
     <string name="hidden_caption">"Скрытые приложения · OK вернёт"</string>

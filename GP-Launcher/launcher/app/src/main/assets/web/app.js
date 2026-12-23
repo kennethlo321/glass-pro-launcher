@@ -125,7 +125,7 @@
 
   let S = null;
   let tab = 'apps';
-  /** A page opened from a tab (only 'github' so far), or null. It has its own history entry, so the phone's Back closes it. */
+  /** A page opened from a tab ('github', 'hdmi'), or null. It has its own history entry, so the phone's Back closes it. */
   let page = null;
   let pinger = null;
   let openApp = null;
@@ -175,6 +175,7 @@
     const main = $('#main');
     main.replaceChildren();
     if (page === 'github') renderGitHubPage(main);
+    else if (page === 'hdmi') renderHdmiPage(main);
     else if (tab === 'apps') renderApps(main);
     else if (tab === 'background') renderBackground(main);
     else if (tab === 'display') renderDisplay(main);
@@ -948,12 +949,14 @@
   /**
    * The More tab: first what only the phone does well (ADB Shell, then putting apps on the TV and keeping
    * them up to date: Push APK, GitHub Subscriptions (a summary here, the list on its own page), and Glass Pro Launcher's own updates, whose daily switch the
-   * subscriptions share), then what the TV's own Settings does just as easily (language, screensaver), then
+   * subscriptions share), then what the TV's own Settings does just as easily (language, screensaver) and the HDMI inputs (only on a TV that has them), then
    * where it comes from (GitHub), and last the backup, which is needed least often.
    */
   function renderMore(main) {
     const p = S.prefs;
-    main.append(adbCard(p), pushCard(), githubCard(), updatesCard(p), languageCard(p), screensaverCard(p), aboutCard(p), backupCard());
+    main.append(adbCard(p), pushCard(), githubCard(), updatesCard(p), languageCard(p), screensaverCard(p));
+    if (p.hdmi) main.append(hdmiCard(p.hdmi));
+    main.append(aboutCard(p), backupCard());
   }
 
   /**
@@ -1144,6 +1147,76 @@
           try { await onTv('/api/screensaver/preview'); toast(t('sent_tv')); } catch (err) { toast(errorText(err), true); }
         } })),
       p.screensaverNote ? el('p', { class: 'note', style: 'margin-top:10px;line-height:1.55', text: p.screensaverNote }) : null);
+  }
+
+  /**
+   * The TV's HDMI inputs, on the home screen's Wi-Fi or Bluetooth button. Only sent by a TV that has them. The first
+   * time, the TV opens one for a moment to see whether it may; one that doesn't allow it no longer has this card.
+   */
+  function hdmiCard(h) {
+    const line = el('p', { class: 'note', style: 'margin:10px 0 0', hidden: '' });
+    const say = (text, cls) => { line.className = cls; line.textContent = text; line.hidden = false; };
+    const pick = el('select', { 'aria-label': t('hdmi_title'), onchange: async () => {
+      const place = pick.value;
+      pick.disabled = true;
+      try {
+        let r = await onTv('/api/hdmi', { place });
+        if (r.id) {
+          say(t('hdmi_testing'), 'note');
+          const tried = await outcome('/api/hdmi/result', r.id, 20);
+          if (!tried || !tried.worked) {
+            await load();
+            toast(tried && tried.message || t('hdmi_no_answer'), true);
+            return;
+          }
+          r = await onTv('/api/hdmi', { place });
+        }
+        await load();
+        toast(place === 'off' ? t('saved') : t('hdmi_on'));
+      } catch (err) {
+        pick.disabled = false;
+        pick.value = h.place;
+        line.hidden = true;
+        toast(errorText(err), true);
+      }
+    } }, [['off', t('hdmi_off')], ['wifi', t('hdmi_wifi')], ['bluetooth', t('hdmi_bluetooth')], ['shortcuts', t('hdmi_shortcuts')]].map(([v, text]) =>
+      el('option', { value: v, selected: v === h.place, text })));
+    return el('section', { class: 'card' },
+      el('h2', { text: t('hdmi_title') }), el('p', { class: 'desc', text: t('hdmi_desc') }), pick, line,
+      h.place === 'off' ? null : el('div', { class: 'row', style: 'margin-top:10px' },
+        el('button', { class: 'btn', text: t('hdmi_manage') + ' ›', onclick: () => openPage('hdmi') })));
+  }
+
+  /** The HDMI inputs' own page: a name for each, and which of them the home screen shows. Saved as they're changed. */
+  function renderHdmiPage(main) {
+    const h = S.prefs.hdmi;
+    if (!h || h.place === 'off') { page = null; render(); return; }
+    async function change(i, json) {
+      await onTv('/api/hdmi/input', { port: i.port, ...json });
+      Object.assign(i, json);
+      toast(t('saved'));
+    }
+    main.append(el('section', { class: 'card' },
+      el('button', { class: 'back-link', text: '‹ ' + t('back'), onclick: () => { closePage(); render(); scrollTo(0, 0); } }),
+      el('h2', { text: t('hdmi_title') }), el('p', { class: 'desc', text: t('hdmi_manage_desc') }),
+      h.inputs.map(i => {
+        const name = el('input', { type: 'text', value: i.name, placeholder: i.label, maxlength: String(S.limits.nameMax),
+          autocomplete: 'off', 'aria-label': t('hdmi_name', { port: i.label }), onchange: async () => {
+            const to = name.value.trim();
+            if (to === i.name) return;
+            try { await change(i, { name: to }); } catch (err) { name.value = i.name; toast(errorText(err), true); }
+          } });
+        const show = el('input', { type: 'checkbox', checked: !i.hidden, onchange: async () => {
+          const hidden = !show.checked;
+          show.disabled = true;
+          try { await change(i, { hidden }); }
+          catch (err) { show.checked = !i.hidden; toast(err.code === 'last' ? t('hdmi_last') : errorText(err), true); }
+          show.disabled = false;
+        } });
+        return el('div', { class: 'hdmi-input' },
+          el('label', { class: 'switch', style: 'margin:0 0 8px' }, el('b', { text: i.label }), el('span', { class: 'hdmi-show' }, el('span', { class: 'note', text: t('hdmi_show') }), show)),
+          name);
+      })));
   }
 
   function updatesCard(p) {

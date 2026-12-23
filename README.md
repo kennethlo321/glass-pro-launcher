@@ -81,6 +81,14 @@ https://github.com/user-attachments/assets/b48f2536-5b4a-4bda-ad3d-6344dcc808ce
     <td valign="top"><img src="docs/app-menu-5.1.jpg" alt="An app's menu, right against the app: App Info, Move, Hide, Rename and more below"></td>
   </tr>
   <tr>
+    <td colspan="2" valign="top">
+      <h3>🎮 New in 5.2: your HDMI inputs</h3>
+      Switch to a console or a box plugged into your TV right from the home screen; <b>Back</b> or <b>Home</b> brings you
+      straight back. On the phone page, <b>More › HDMI Inputs</b> puts them on the Wi-Fi, Bluetooth or Shortcuts button, and lets
+      you rename or hide each one. For TVs with HDMI ports that let other apps show them; boxes and sticks have none.
+    </td>
+  </tr>
+  <tr>
     <td valign="top">
       <h3>📱 Set it up from your phone</h3>
       Scan the <b>QR</b> button on the TV. On your phone you can:
@@ -126,7 +134,7 @@ https://github.com/user-attachments/assets/b48f2536-5b4a-4bda-ad3d-6344dcc808ce
 
 **Also:** 🎵 Now Playing in the top bar (a long title slides once so you can read it all), and the remote's rewind / fast-forward skip songs from the home screen · 📶 Wi-Fi, Ethernet and Bluetooth status at a glance · 🏠 Home always opens
 Glass Pro Launcher on the dock's first app, on Fire OS 6 too · 🆕 shows what's new after each update · ⬆️ updates itself from GitHub ·
-🛡️ falls back to a safe look if a setting ever crashes it · 🪶 about 802 KB, open source, no trackers, no ads
+🛡️ falls back to a safe look if a setting ever crashes it · 🪶 about 813 KB, open source, no trackers, no ads
 
 ## 🔐 First launch: what Glass Pro Launcher asks for
 
