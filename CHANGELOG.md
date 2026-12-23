@@ -3,6 +3,13 @@
 What changed in each version. From 1.3 this is a personal fork: versions are built and installed here (see
 [RELEASING.md](RELEASING.md)); 1.2.2 and earlier are upstream Glass TV releases.
 
+## 5.1.1 · 2026-12-22
+
+### Changed
+
+- **A smaller download: 802 KB, down from 953 KB.** The app's banner picture is stored more compactly, and the APK carries
+  only its own version's What's new instead of the whole history. Everything works as before.
+
 ## 5.1 · 2026-12-22
 
 ### Added
