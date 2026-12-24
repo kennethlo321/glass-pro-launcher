@@ -459,6 +459,7 @@ public class HomeActivity extends Activity {
         loadApps();
         // Just installed: Glass gives itself its permissions (VPN request, then "Allow USB debugging?" on the TV)
         if (WelcomeFlow.shouldShow(this)) {
+            welcoming = true;
             android.view.ViewGroup rg = (android.view.ViewGroup) root;
             for (int i = 0; i < rg.getChildCount(); i++) {
                 View ch = rg.getChildAt(i);
@@ -467,6 +468,7 @@ public class HomeActivity extends Activity {
             root.setBackgroundColor(Color.rgb(122, 127, 134));
             main.post(this::openWelcomeFlow);
         } else if (WelcomeFlow.takePairing(this)) {
+            welcoming = true; // a second OK on the welcome's button mustn't open an app instead
             main.postDelayed(this::openQrAfterWelcome, 1500);
         } else {
             main.postDelayed(adbShell::setupOnFirstRun, 1500);
@@ -504,7 +506,9 @@ public class HomeActivity extends Activity {
         String version = Updater.currentVersion(this), last = prefs.getString("lastVersion", null);
         if (!version.equals(last)) { // the first start after an update says so
             prefs.edit().putString("lastVersion", version).apply();
-            if (last != null && ReleaseNotes.showAfterUpdate(this) && ReleaseNotes.whatsNew(this, version, null) != null) {
+            if (WelcomeFlow.shouldShow(this)) {
+                // still on the welcome: nothing is new to someone who hasn't started
+            } else if (last != null && ReleaseNotes.showAfterUpdate(this) && ReleaseNotes.whatsNew(this, version, null) != null) {
                 // Shown once the home screen has settled. Updated again before that: what was still to be shown counts too
                 String since = prefs.getString("whatsNewFor", null) != null ? prefs.getString("whatsNewSince", last) : last;
                 prefs.edit().putString("whatsNewFor", version).putString("whatsNewSince", since).apply();
@@ -512,8 +516,6 @@ public class HomeActivity extends Activity {
                 main.postDelayed(() -> notice(getString(R.string.notice_updated_to, Updater.shown(version))), 600);
             }
         }
-        main.removeCallbacks(showWhatsNew);
-        if (prefs.getString("whatsNewFor", null) != null) main.postDelayed(showWhatsNew, WHATS_NEW_AFTER_MS);
     }
 
     // ---------------------------------------------------------------- updates (Settings › Updates)
@@ -600,9 +602,11 @@ public class HomeActivity extends Activity {
     private static final long WHATS_NEW_AFTER_MS = 3000, WHATS_NEW_RETRY_MS = 2000;
     private java.util.function.Predicate<KeyEvent> welcomePickerKey;
     private boolean welcomeDialogOpen;
+    /** From the first start until the welcome is over: between its screens no key gets through to the home screen behind. */
+    private boolean welcoming;
 
     private void openWelcomeFlow() {
-        if (stopped) return;
+        if (stopped || welcomePickerKey != null) return; // stopped: onResume asks again
         if (WelcomeFlow.isPendingWelcome(this)) {
             openWelcomeDialog();
             return;
@@ -859,6 +863,7 @@ public class HomeActivity extends Activity {
     }
 
     private void openQrAfterWelcome() {
+        welcoming = false;
         if (stopped || menuOpen || moving) return;
         zone = TOP;
         topIdx = PILL_QR;
@@ -1151,10 +1156,14 @@ public class HomeActivity extends Activity {
         backByIntent = false;
         if (adbShell != null) adbShell.repairViaTlsIfNeeded();
         HomeCover.glassResumed();
+        // Here, not in onStart: a short pause (Home pressed or sent again right after the update) takes it off the queue
+        main.removeCallbacks(showWhatsNew);
+        if (prefs.getString("whatsNewFor", null) != null) main.postDelayed(showWhatsNew, WHATS_NEW_AFTER_MS);
         if (!welcomeDialogOpen && welcomePickerKey == null && WelcomeFlow.isPendingWelcome(this)) {
             main.post(this::openWelcomeDialog);
             return;
         }
+        if (welcoming && welcomePickerKey == null && WelcomeFlow.shouldShow(this)) main.post(this::openWelcomeFlow);
         // Fire OS 6: HomeKeeper brings Glass back with moveToFront after Home, which never calls onNewIntent
         // (and from Glass itself, only pauses and resumes it). Only a fresh press: a stale one mustn't move it later.
         long pressed = homePressedAt;
@@ -1204,7 +1213,7 @@ public class HomeActivity extends Activity {
 
     /** The focus onto the dock's first app; with an empty dock, onto the first app below it. */
     private void focusDockStart(boolean animate) {
-        if (welcomeDialogOpen || welcomePickerKey != null) return;
+        if (welcoming) return;
         closeMenu();
         if (dockAway) showDock(animate);
         restartDockIdle();
@@ -1334,6 +1343,7 @@ public class HomeActivity extends Activity {
     public boolean dispatchKeyEvent(KeyEvent event) {
         if (welcomePickerKey != null && welcomePickerKey.test(event)) return true;
         int key = event.getKeyCode();
+        if (welcoming && !welcomeDialogOpen) return handles(key) || super.dispatchKeyEvent(event);
         if (nowPlaying.skipKey(event)) return true;
         if (event.getAction() == KeyEvent.ACTION_DOWN) {
             lastKeyAt = android.os.SystemClock.uptimeMillis();

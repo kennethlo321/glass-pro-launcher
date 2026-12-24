@@ -1579,7 +1579,7 @@
             ['開発者向けオプションを有効にする', '設定 › システム › デバイス情報で、「Android TV の OS ビルド」を選んで決定ボタンを 7 回押します。'],
             ['「ワイヤレス デバッグ」をオンにする', '設定 › システム › 開発者向けオプション › ワイヤレス デバッグ。このネットワークで許可するか聞かれたら「許可」を選びます。'],
             ['コードを表示する', '「ワイヤレス デバッグ」で「ペア設定コードによるデバイスのペア設定」を選びます。テレビに 6 桁の数字が出ます。その画面は開いたままにします。'],
-            ['スマホでコードを入力する', 'スマホ画面に戻って 6 桁の数字を入力し、「ペアリングして許可」を押します。テレビに ✓ が表示されたら完了です。\nポートが見つからないと出たら、テレビの IP アドレスのコロンの後ろの数字を「ポート」に入力します。例：192.168.1.20:37123 なら 37123。']
+            ['スマホでコードを入力する', 'スマホ画面に戻って 6 桁の数字を入力し、「ペアリングして権限を許可」を押します。テレビに ✓ が表示されたら完了です。\nポートが見つからないと出たら、テレビの IP アドレスのコロンの後ろの数字を「ポート」に入力します。例：192.168.1.20:37123 なら 37123。']
           ],
           note: 'この方法では VPN の確認は出ません。完了後は「ワイヤレス デバッグ」をオンのままにしなくて大丈夫です。更新でホームボタンが効かなくなったときは、Glass Pro Launcher が修復を案内します。'
         }
@@ -1629,7 +1629,7 @@
             ['Activer les options pour les développeurs', 'Paramètres › Système › À propos. Appuyez 7 fois sur OK sur « Build Android TV ».'],
             ['Activer « Débogage sans fil »', 'Paramètres › Système › Options pour les développeurs › Débogage sans fil. Si la TV demande d\'autoriser ce réseau, choisissez Autoriser.'],
             ['Afficher le code', 'Dans « Débogage sans fil », choisissez « Associer l\'appareil avec un code d\'association ». La TV affiche 6 chiffres. Laissez cet écran ouvert.'],
-            ['Saisir le code sur le téléphone', 'Revenez à la page du téléphone, saisissez les 6 chiffres et appuyez sur « Associer et autoriser ». Quand la TV affiche ✓, c\'est terminé.\nSi le port est introuvable, indiquez dans Port le nombre après les deux-points de l\'adresse IP de la TV : pour 192.168.1.20:37123, saisissez 37123.']
+            ['Saisir le code sur le téléphone', 'Revenez à la page du téléphone, saisissez les 6 chiffres et appuyez sur « Associer et accorder les autorisations ». Quand la TV affiche ✓, c\'est terminé.\nSi le port est introuvable, indiquez dans Port le nombre après les deux-points de l\'adresse IP de la TV : pour 192.168.1.20:37123, saisissez 37123.']
           ],
           note: 'Aucune demande VPN avec cette méthode. Le débogage sans fil n\'a pas besoin de rester activé ensuite : si une mise à jour bloque le bouton Accueil, Glass Pro Launcher propose de le réparer.'
         }
@@ -1654,7 +1654,7 @@
             ['Entwickleroptionen einschalten', 'Einstellungen › System › Info. Auf „Android TV-Betriebssystem-Build“ 7-mal OK drücken.'],
             ['„Debugging über WLAN“ einschalten', 'Einstellungen › System › Entwickleroptionen › Debugging über WLAN. Fragt der TV nach diesem Netzwerk, „Zulassen“ wählen.'],
             ['Kopplungscode anzeigen', 'In „Debugging über WLAN“ „Gerät über einen Kopplungscode koppeln“ wählen. Der TV zeigt 6 Ziffern. Dieses Fenster offen lassen.'],
-            ['Code auf dem Handy eingeben', 'Zurück zur Handy-Seite, die 6 Ziffern eingeben und auf „Koppeln & erlauben“ tippen. Zeigt der TV ✓, ist alles fertig.\nWird der Port nicht gefunden, trage unter „Port“ die Zahl nach dem Doppelpunkt der IP-Adresse des TVs ein: bei 192.168.1.20:37123 also 37123.']
+            ['Code auf dem Handy eingeben', 'Zurück zur Handy-Seite, die 6 Ziffern eingeben und auf „Koppeln & Berechtigungen erteilen“ tippen. Zeigt der TV ✓, ist alles fertig.\nWird der Port nicht gefunden, trage unter „Port“ die Zahl nach dem Doppelpunkt der IP-Adresse des TVs ein: bei 192.168.1.20:37123 also 37123.']
           ],
           note: 'Auf diesem Weg erscheint keine VPN-Anfrage. Debugging über WLAN muss danach nicht an bleiben: Fällt die Home-Taste nach einem Update aus, bietet Glass Pro Launcher die Reparatur an.'
         }
@@ -1679,7 +1679,7 @@
             ['Activa las opciones para desarrolladores', 'Ajustes › Sistema › Información. Pulsa OK 7 veces en «Compilación del SO de Android TV».'],
             ['Activa «Depuración inalámbrica»', 'Ajustes › Sistema › Opciones para desarrolladores › Depuración inalámbrica. Si el televisor pregunta por esta red, elige Permitir.'],
             ['Muestra el código', 'En «Depuración inalámbrica», elige «Emparejar dispositivo con código de sincronización». El televisor muestra 6 dígitos. Deja esa pantalla abierta.'],
-            ['Escribe el código en el móvil', 'Vuelve a la página del móvil, escribe los 6 dígitos y pulsa «Vincular y conceder». Cuando el televisor muestre ✓, ya está.\nSi no encuentra el puerto, escribe en Puerto el número que va tras los dos puntos en la dirección IP del televisor: para 192.168.1.20:37123, escribe 37123.']
+            ['Escribe el código en el móvil', 'Vuelve a la página del móvil, escribe los 6 dígitos y pulsa «Vincular y conceder permisos». Cuando el televisor muestre ✓, ya está.\nSi no encuentra el puerto, escribe en Puerto el número que va tras los dos puntos en la dirección IP del televisor: para 192.168.1.20:37123, escribe 37123.']
           ],
           note: 'Con esta forma no aparece ninguna solicitud de VPN. La depuración inalámbrica no tiene que quedarse activada: si una actualización deja sin efecto el botón Inicio, Glass Pro Launcher te ofrece repararlo.'
         }
@@ -1704,7 +1704,7 @@
             ['Ative as opções do desenvolvedor', 'Configurações › Sistema › Sobre. Pressione OK 7 vezes em "Build do SO do Android TV".'],
             ['Ative "Depuração por Wi-Fi"', 'Configurações › Sistema › Opções do desenvolvedor › Depuração por Wi-Fi. Se a TV perguntar sobre esta rede, escolha Permitir.'],
             ['Mostre o código', 'Em "Depuração por Wi-Fi", escolha "Parear o dispositivo com um código de pareamento". A TV mostra 6 dígitos. Deixe essa tela aberta.'],
-            ['Digite o código no celular', 'Volte à página do celular, digite os 6 dígitos e toque em "Parear e permitir". Quando a TV mostrar ✓, está pronto.\nSe a porta não for encontrada, preencha Porta com o número depois dos dois-pontos no endereço IP da TV: para 192.168.1.20:37123, digite 37123.']
+            ['Digite o código no celular', 'Volte à página do celular, digite os 6 dígitos e toque em "Parear e conceder permissões". Quando a TV mostrar ✓, está pronto.\nSe a porta não for encontrada, preencha Porta com o número depois dos dois-pontos no endereço IP da TV: para 192.168.1.20:37123, digite 37123.']
           ],
           note: 'Desta forma não aparece solicitação de VPN. A depuração por Wi-Fi não precisa ficar ativada depois: se uma atualização parar o botão Início, o Glass Pro Launcher oferece o reparo.'
         }
@@ -1729,7 +1729,7 @@
             ['Attiva le opzioni sviluppatore', 'Impostazioni › Sistema › Informazioni. Premi OK 7 volte su «Build sistema operativo Android TV».'],
             ['Attiva «Debug wireless»', 'Impostazioni › Sistema › Opzioni sviluppatore › Debug wireless. Se la TV chiede di questa rete, scegli Consenti.'],
             ['Mostra il codice', 'In «Debug wireless» scegli «Accoppia dispositivo con codice di accoppiamento». La TV mostra 6 cifre. Lascia aperta quella schermata.'],
-            ['Inserisci il codice sul telefono', 'Torna alla pagina sul telefono, inserisci le 6 cifre e premi «Associa e concedi». Quando la TV mostra ✓, hai finito.\nSe la porta non viene trovata, scrivi in Porta il numero dopo i due punti nell\'indirizzo IP della TV: per 192.168.1.20:37123, scrivi 37123.']
+            ['Inserisci il codice sul telefono', 'Torna alla pagina sul telefono, inserisci le 6 cifre e premi «Associa e concedi autorizzazioni». Quando la TV mostra ✓, hai finito.\nSe la porta non viene trovata, scrivi in Porta il numero dopo i due punti nell\'indirizzo IP della TV: per 192.168.1.20:37123, scrivi 37123.']
           ],
           note: 'In questo modo non compare alcuna richiesta VPN. Il debug wireless non deve restare attivo: se un aggiornamento blocca il tasto Home, Glass Pro Launcher propone di ripararlo.'
         }
@@ -1754,7 +1754,7 @@
             ['Включите режим разработчика', 'Настройки › Система › Об устройстве. Нажмите OK 7 раз на «Сборка ОС Android TV».'],
             ['Включите «Отладка по Wi-Fi»', 'Настройки › Система › Для разработчиков › Отладка по Wi-Fi. Если ТВ спросит об этой сети, выберите «Разрешить».'],
             ['Покажите код', 'В разделе «Отладка по Wi-Fi» выберите «Подключить устройство с помощью кода подключения». На ТВ появятся 6 цифр. Не закрывайте этот экран.'],
-            ['Введите код на телефоне', 'Вернитесь на страницу телефона, введите 6 цифр и нажмите «Подключить и выдать». Когда на ТВ появится ✓, всё готово.\nЕсли порт не найден, укажите в поле «Порт» число после двоеточия в IP-адресе ТВ: для 192.168.1.20:37123 введите 37123.']
+            ['Введите код на телефоне', 'Вернитесь на страницу телефона, введите 6 цифр и нажмите «Подключить и выдать разрешения». Когда на ТВ появится ✓, всё готово.\nЕсли порт не найден, укажите в поле «Порт» число после двоеточия в IP-адресе ТВ: для 192.168.1.20:37123 введите 37123.']
           ],
           note: 'Запрос VPN при этом способе не появляется. Отладку по Wi-Fi не нужно держать включённой: если после обновления кнопка Home перестанет работать, Glass Pro Launcher предложит исправить это.'
         }
@@ -1779,7 +1779,7 @@
             ['Turn on Developer options', 'Settings › System › About. Press OK 7 times on "Android TV OS build".'],
             ['Turn on Wireless debugging', 'Settings › System › Developer options › Wireless debugging. If the TV asks about this network, choose Allow.'],
             ['Show the pairing code', 'In Wireless debugging, choose "Pair device with pairing code". The TV shows 6 digits. Keep that screen open.'],
-            ['Enter the code on your phone', 'Go back to the phone page, enter the 6 digits and tap "Pair & Grant". When the TV shows ✓, you\'re done.\nIf it says the port wasn\'t found, fill in Port with the number after the colon in the TV\'s IP address: for 192.168.1.20:37123, enter 37123.']
+            ['Enter the code on your phone', 'Go back to the phone page, enter the 6 digits and tap "Pair & Grant permissions". When the TV shows ✓, you\'re done.\nIf it says the port wasn\'t found, fill in Port with the number after the colon in the TV\'s IP address: for 192.168.1.20:37123, enter 37123.']
           ],
           note: 'No VPN request appears this way. Wireless debugging doesn\'t have to stay on afterwards: if an update ever stops the Home button, Glass Pro Launcher offers to fix it.'
         }

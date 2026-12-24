@@ -6,7 +6,8 @@ import android.content.pm.PackageInfo;
 
 /**
  * First-install-only onboarding flow (Language picker -> Welcome to Glass Pro Launcher -> ADB setup).
- * Strictly skipped on every app update so existing users never see it.
+ * Strictly skipped on every app update so existing users never see it. Only someone who left it at the language picker
+ * and then updated (a newer APK installed by hand) gets it again: they never set anything up.
  */
 final class WelcomeFlow {
     private static final String PREFS = "home";
@@ -20,7 +21,8 @@ final class WelcomeFlow {
         SharedPreferences prefs = ctx.getSharedPreferences(PREFS, Context.MODE_PRIVATE);
         if (prefs.getBoolean(KEY_PENDING_WELCOME, false)) return true;
         if (prefs.getBoolean(KEY_SHOWN, false)) return false;
-        boolean fresh = isFreshInstall(ctx) && !hasLegacySetup(ctx);
+        boolean fresh = !hasLegacySetup(ctx) && (isFreshInstall(ctx)
+                || leftUnfinished(ctx.getSharedPreferences("focus", Context.MODE_PRIVATE).getString("lastVersion", null)));
         if (!fresh) {
             prefs.edit().putBoolean(KEY_SHOWN, true).apply();
             return false;
@@ -52,6 +54,14 @@ final class WelcomeFlow {
         boolean pairing = prefs.getBoolean(KEY_PAIRING, false);
         if (prefs.contains(KEY_PAIRING)) prefs.edit().remove(KEY_PAIRING).apply();
         return pairing;
+    }
+
+    /**
+     * Updated from this version (HomeActivity keeps it) without the welcome ever done. Since 5.0, the first with a
+     * welcome, every start has noted it as done or not needed, so without that note it was left open.
+     */
+    static boolean leftUnfinished(String lastVersion) {
+        return lastVersion != null && Updater.compare(lastVersion, "5.0.0") >= 0;
     }
 
     private static boolean isFreshInstall(Context ctx) {

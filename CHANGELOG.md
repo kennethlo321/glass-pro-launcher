@@ -10,11 +10,19 @@ What changed in each version. From 1.3 this is a personal fork: versions are bui
 - **What's new covers the updates you skipped.** Going straight from 5.0 to 5.2.2, say, you also see what 5.1 and the
   others brought, one short line each, under this version's own notes.
 
+### Changed
+
+- **The pairing button on the phone page says what it does:** **Pair & Grant permissions**.
+
 ### Fixed
 
 - **"Installing…" was left behind when the dock faded away.** With the compact clock it now slides into the corner with
   the time and back again. With the big clock it moves up to where the buttons were, and if your clock fades too, it goes
   with it and you see the result when it's done.
+- **What's new sometimes didn't open after an update** until the next time you came back to the home screen.
+- **Setup left at the language screen is there again after an update.** If you installed a newer version by hand before
+  choosing a language, the welcome was gone and the TV asked about a VPN connection straight away.
+- **The first setup can't be pressed away.** Between its screens a quick second press could reach the home screen behind.
 
 ## 5.2.1 · 2026-12-23
 

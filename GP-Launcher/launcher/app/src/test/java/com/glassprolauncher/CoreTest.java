@@ -532,6 +532,13 @@ public class CoreTest {
         assertNull(ReleaseNotes.section(null, "4.2.0"));
     }
 
+    @Test public void onlyAWelcomeLeftUnfinishedComesBackAfterAnUpdate() {
+        assertTrue(WelcomeFlow.leftUnfinished("5.0.0"));
+        assertTrue(WelcomeFlow.leftUnfinished("5.2.1"));
+        assertFalse(WelcomeFlow.leftUnfinished("4.7.7")); // before the welcome: set up long ago
+        assertFalse(WelcomeFlow.leftUnfinished(null));
+    }
+
     @Test public void skippedVersionsAreListedNewestFirst() {
         String log = "## 5.3 · 2027-01-01\n\n### Added\n\n- **New.** Text\n\n## 5.2 · 2026-12-23\n- HDMI\n- Names\n\n## 5.1.1 · 2026-12-22\n- Smaller\n"
                 + "\n## 5.1 · 2026-12-22\n- Home\n\n## 5.0 · 2026-12-20\n- ADB\n\n## 4.7.7 · 2026-12-19\n- Dot\n\n## 4.7.2 · 2026-12-17\n- Pill\n";
