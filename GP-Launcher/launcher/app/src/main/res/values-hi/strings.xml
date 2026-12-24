@@ -1,0 +1,198 @@
+<resources>
+    <string name="music">"संगीत"</string>
+
+    <!-- Top bar -->
+    <string name="net_offline">"ऑफ़लाइन"</string>
+    <string name="net_ethernet">"ईथरनेट"</string>
+    <string name="net_wifi">"वाई-फ़ाई"</string>
+    <string name="net_connected">"कनेक्ट है"</string>
+    <string name="net_signal">"सिग्नल %1$d%%"</string>
+    <string name="media_nothing">"कुछ नहीं चल रहा"</string>
+    <string name="media_paused">"रुका हुआ"</string>
+    <string name="notice_cant_open_app">"वह ऐप्लिकेशन नहीं खुल सका"</string>
+    <string name="notice_cant_open">"यह यहां नहीं खुल सकता"</string>
+
+    <!-- Glass's own tiles -->
+    <string name="tile_original_home">"सिस्टम होम"</string>
+    <string name="notice_original_home_missing">"इस टीवी पर कोई दूसरी होम स्क्रीन नहीं है"</string>
+
+    <!-- A tile's menu -->
+    <string name="menu_app_info">"ऐप्लिकेशन की जानकारी"</string>
+    <string name="menu_move">"जगह बदलें"</string>
+    <string name="menu_hide">"छिपाएं"</string>
+    <string name="menu_rename">"नाम बदलें"</string>
+    <string name="menu_change_icon">"आइकॉन बदलें  ›"</string>
+    <string name="menu_add_settings">"शॉर्टकट में जोड़ें"</string>
+    <string name="menu_remove_settings">"शॉर्टकट से हटाएं"</string>
+    <string name="notice_hidden">"✓  %s छिपाया गया · सेटिंग › छिपे ऐप्लिकेशन से वापस दिखाएं"</string>
+    <string name="notice_added_settings">"✓  %s शॉर्टकट में जोड़ा गया"</string>
+    <string name="notice_removed_settings">"✓  %s शॉर्टकट से हटाया गया"</string>
+
+    <!-- Move -->
+    <string name="move_hint">"%1$s की जगह बदल रही है   ·   %2$sतीर: ले जाएं   ·   OK: रखें   ·   वापस: रद्द करें"</string>
+    <string name="move_hint_down">"नीचे: ग्रिड में   ·   "</string>
+    <string name="move_hint_up">"ऊपर: डॉक में   ·   "</string>
+    <string name="move_hint_app">"ऐप्लिकेशन"</string>
+    <string name="notice_move_cancelled">"✕  जगह बदलना रद्द · क्रम वही है"</string>
+    <string name="notice_placed">"✓  %1$s रखा गया%2$s"</string>
+    <string name="notice_placed_no_app">"✓  रखा गया%s"</string>
+    <string name="placed_order_saved">" · क्रम सेव हुआ"</string>
+    <string name="placed_moved_to_grid">" · %s ग्रिड में गया"</string>
+
+    <!-- Rename -->
+    <string name="rename_title">"%s का नाम बदलें"</string>
+    <string name="rename_save">"सेव करें"</string>
+    <string name="rename_original">"मूल नाम"</string>
+    <string name="rename_cancel">"रद्द करें"</string>
+    <string name="notice_name_back">"✓  मूल नाम वापस आया"</string>
+    <string name="notice_renamed">"✓  नया नाम: %s"</string>
+
+    <!-- Change Icon -->
+    <string name="icon_caption">"%s का आइकॉन · Download फ़ोल्डर से"</string>
+    <string name="icon_original">"मूल आइकॉन"</string>
+    <string name="icon_none">"Download फ़ोल्डर में कोई तस्वीर नहीं"</string>
+    <string name="icon_none_detail">"PNG, JPG या WebP; चौड़ी तस्वीर पूरी टाइल भरती है"</string>
+    <string name="notice_storage_needed">"Download फ़ोल्डर की तस्वीरें पढ़ने के लिए Glass Pro Launcher को स्टोरेज की अनुमति चाहिए"</string>
+    <string name="notice_icon_failed">"%s को आइकॉन नहीं बनाया जा सका"</string>
+    <string name="notice_new_icon">"✓  %s का नया आइकॉन"</string>
+    <string name="notice_icon_back">"✓  %s का मूल आइकॉन वापस आया"</string>
+
+    <!-- Settings menu -->
+    <string name="menu_system_settings">"सिस्टम सेटिंग"</string>
+    <string name="shortcuts_empty">"अभी कोई शॉर्टकट नहीं"</string>
+    <string name="shortcuts_empty_detail">"किसी टाइल पर: मेन्यू › शॉर्टकट में जोड़ें"</string>
+    <string name="bluetooth_on">"ब्लूटूथ चालू"</string>
+    <string name="bluetooth_off">"ब्लूटूथ बंद"</string>
+    <string name="bluetooth_none">"कोई जोड़ा गया डिवाइस नहीं"</string>
+    <string name="menu_screensaver">"स्क्रीनसेवर  ›"</string>
+    <string name="menu_hidden_apps">"छिपे ऐप्लिकेशन  ›"</string>
+    <string name="menu_language">"भाषा  ›"</string>
+    <string name="screensaver_caption">"स्क्रीनसेवर"</string>
+    <string name="screensaver_off">"बंद"</string>
+    <string name="screensaver_idle">"%d मिनट इस्तेमाल न होने पर मछलियों का तालाब"</string>
+    <string name="screensaver_after">"%d मिनट बाद"</string>
+    <string name="screensaver_preview">"▶  अभी देखें"</string>
+    <string name="notice_screensaver_off">"✓  स्क्रीनसेवर बंद"</string>
+    <string name="screensaver_early">"टीवी के स्क्रीनसेवर से पहले मछलियों का तालाब (%d मि॰)"</string>
+    <string name="screensaver_tv_first">"टीवी का स्क्रीनसेवर %d मि॰ बाद शुरू होता है, इसलिए मछलियों का तालाब उससे ठीक पहले आता है। अपना समय चुनने के लिए टीवी का स्क्रीनसेवर बंद करें।"</string>
+    <string name="hdmi_inputs">"HDMI इनपुट"</string>
+    <string name="hdmi_hint">"%s  ·  लौटने के लिए वापस दबाएं"</string>
+    <string name="hdmi_no_signal">"%s  ·  सिग्नल नहीं है। डिवाइस चालू करें या वापस दबाएं।"</string>
+    <string name="notice_hdmi_failed">"%s नहीं दिखाया जा सका"</string>
+    <string name="hdmi_unsupported">"यह टीवी दूसरे ऐप्लिकेशन को HDMI इनपुट दिखाने नहीं देता।"</string>
+    <string name="hidden_none">"कुछ नहीं छिपा"</string>
+    <string name="hidden_some">"आपके छिपाए ऐप्लिकेशन दिखाता है"</string>
+    <string name="hidden_caption">"छिपे ऐप्लिकेशन · वापस दिखाने के लिए OK"</string>
+    <string name="hidden_empty">"कुछ नहीं छिपा  ·  लौटने के लिए OK"</string>
+    <string name="language_caption">"भाषा"</string>
+    <string name="page_previous">"‹  पिछला पेज"</string>
+    <string name="page_next">"अगला पेज  ›"</string>
+    <!-- ADB Shell -->
+    <string name="menu_adb">"ADB Shell  %1$s  ›"</string>
+    <string name="menu_adb_detail">"बिना कंप्यूटर के कमांड चलाता है"</string>
+    <string name="menu_adb_detail_missing">"अनुमतियां अधूरी हैं — फिर कोशिश के लिए यहां दबाएं या फ़ोन पेज (QR कोड) से जोड़ें"</string>
+    <string name="adb_caption">"ADB Shell"</string>
+    <string name="adb_setup_again">"अनुमतियां फिर से सेट करें"</string>
+    <string name="adb_setup_again_detail">"Glass Pro Launcher की सभी ज़रूरी अनुमतियां देता है"</string>
+    <string name="adb_run_command">"कमांड चलाएं"</string>
+    <string name="adb_command_title">"कमांड चलाएं"</string>
+    <string name="adb_command_hint">"जैसे, pm list packages"</string>
+    <string name="adb_run">"चलाएं"</string>
+    <string name="adb_run_another">"एक और"</string>
+    <string name="adb_close">"बंद करें"</string>
+    <string name="adb_output_empty">"(कोई आउटपुट नहीं)"</string>
+    <string name="notice_adb_setup_start">"Glass Pro Launcher सेट हो रहा है · टीवी पर हमेशा अनुमति दें पर निशान लगाकर OK दबाएं"</string>
+    <string name="notice_adb_setup_done">"✓  Glass Pro Launcher तैयार है: होम बटन, अभी चल रहा है और अनुमतियां"</string>
+    <string name="notice_adb_pair_need_11">"वॉयरलेस डीबगिंग के लिए Android 11+ चाहिए"</string>
+    <string name="notice_adb_pair_code">"6 अंकों का जोड़ने का कोड डालें"</string>
+    <string name="notice_adb_pair_finding">"वॉयरलेस डीबगिंग का पोर्ट खोजा जा रहा है…"</string>
+    <string name="notice_adb_pair_no_port">"पोर्ट नहीं मिला। टीवी पर जोड़ने का कोड इस्तेमाल करके, डिवाइस जोड़ें खोलें।"</string>
+    <string name="notice_adb_pair_failed">"नहीं जुड़ सका: %1$s"</string>
+    <string name="notice_adb_pair_wrong_code">"कोड गलत है या उसका समय खत्म हो गया। टीवी पर कोड देखकर फिर कोशिश करें"</string>
+    <string name="notice_adb_pair_connecting">"कोड सही है! अनुमतियां देने के लिए कनेक्ट हो रहा है…"</string>
+    <string name="notice_adb_pair_no_connect_port">"कोड सही है, लेकिन कनेक्शन पोर्ट नहीं मिला। वॉयरलेस डीबगिंग चालू रखें।"</string>
+    <string name="notice_adb_pair_auth_failed">"कनेक्ट हुआ, लेकिन अनुमति नहीं मिली"</string>
+    <string name="notice_adb_pair_error">"वॉयरलेस ADB की गड़बड़ी: %1$s"</string>
+    <string name="notice_adb_setup_failed">"सेटअप पूरा नहीं हुआ · सेटिंग › ADB Shell में फिर कोशिश करें"</string>
+    <string name="home_off_title">"होम बटन फिर से चालू करें"</string>
+    <string name="home_off_text">"फ़ाइल से अपडेट इंस्टॉल होने पर Android ऐप्लिकेशन की कुछ अनुमतियां वापस ले लेता है। इसलिए होम बटन अब Glass Pro Launcher नहीं खोलता। आपके ऐप्लिकेशन और सेटिंग नहीं बदले हैं।\n\nGlass Pro Launcher इसे कुछ सेकंड में ठीक कर सकता है:\n- यह वॉयरलेस डीबगिंग चालू करता है और काम पूरा होने पर बंद कर देता है।\n- अगर Android पूछे कि इस नेटवर्क पर अनुमति देनी है या नहीं, तो **हमेशा अनुमति दें** पर निशान लगाएं, फिर **अनुमति दें** चुनें।"</string>
+    <string name="home_off_now">"अभी ठीक करें"</string>
+    <string name="home_off_later">"अभी नहीं"</string>
+    <string name="notice_home_off">"अपडेट से होम बटन बंद हो गया · सेटिंग › ADB Shell में अनुमतियां फिर से सेट करें"</string>
+    <string name="notice_adb_pair_again">"टीवी पेयरिंग भूल गया · फ़ोन से QR कोड स्कैन करके फिर से जोड़ें"</string>
+    <string name="notice_adb_port_closed">"पोर्ट 5555 से कनेक्ट नहीं हो सका · ADB / नेटवर्क डीबग चालू करें या जोड़ने का कोड इस्तेमाल करें"</string>
+    <string name="notice_adb_prompt_again">"टीवी पर अनुमति का संदेश बंद हो गया · Glass Pro Launcher फिर पूछ रहा है"</string>
+    <string name="adb_prompt_closed_title">"अनुमति का संदेश बंद हो गया"</string>
+    <string name="adb_prompt_closed_message">"ADB डीबग फिर से शुरू होने तक टीवी \"USB डीबगिंग करने दें?\" सिर्फ़ एक बार दिखाता है।\n\n1. डेवलपर के लिए सेटिंग और टूल में ADB डीबग बंद करके फिर चालू करें।\n2. Glass Pro Launcher में लौटें: सेटिंग › ADB Shell › अनुमतियां फिर से सेट करें।\n3. टीवी पूछे तो हमेशा अनुमति दें पर निशान लगाएं और OK दबाएं (वापस नहीं)।"</string>
+    <string name="adb_open_developer_options">"डेवलपर के लिए सेटिंग और टूल"</string>
+    <string name="notice_adb_vpn_denied">"ADB इस्तेमाल करने के लिए Glass Pro Launcher का VPN अनुरोध स्वीकार करना ज़रूरी है"</string>
+    <string name="notice_adb_busy">"ADB व्यस्त है · थोड़ी देर में फिर कोशिश करें"</string>
+    <string name="notice_adb_running">"चल रहा है · पहली बार टीवी पर हमेशा अनुमति दें पर निशान लगाएं"</string>
+    <string name="notice_adb_failed">"नहीं चला: %s"</string>
+    <!-- Updates (Settings › Updates) -->
+    <string name="menu_update_to">"Glass Pro Launcher %s पर अपडेट करें"</string>
+    <string name="menu_update_to_detail">"अपडेट इंस्टॉल करता है"</string>
+    <string name="menu_updates">"अपडेट  ›"</string>
+    <string name="updates_daily_detail">"रोज़ नए वर्शन देखता है"</string>
+    <string name="updates_off_detail">"बंद · सिर्फ़ आपके कहने पर देखता है"</string>
+    <string name="updates_caption">"• Glass Pro Launcher %s"</string>
+    <string name="updates_daily">"रोज़ देखें"</string>
+    <string name="updates_off">"बंद"</string>
+    <string name="updates_check_now">"अभी देखें"</string>
+    <string name="whats_new_title">"Glass Pro Launcher %s में नया क्या है"</string>
+    <string name="whats_new_skipped">"आपके छोड़े हुए अपडेट"</string>
+    <string name="whats_new_older">"पुराने अपडेट GitHub पर हैं।"</string>
+    <string name="whats_new_ok">"ठीक है"</string>
+    <string name="whats_new_never">"फिर न दिखाएं"</string>
+    <string name="notice_whats_new_off">"नया क्या है अब नहीं दिखेगा। इसे फ़ोन (ज़्यादा) से फिर चालू करें।"</string>
+    <string name="gh_notes_loading">"रिलीज़ नोट लोड हो रहे हैं…"</string>
+    <string name="gh_notes_install">"अपडेट करें"</string>
+    <string name="gh_notes_later">"अभी नहीं"</string>
+    <string name="gh_notes_none">"इस रिलीज़ में कोई नोट नहीं है।"</string>
+    <string name="gh_notes_failed">"रिलीज़ नोट लोड नहीं हो सके। कनेक्शन जांचें।"</string>
+    <string name="notice_updates_daily">"✓  Glass Pro Launcher रोज़ नए वर्शन देखता है"</string>
+    <string name="notice_updates_off">"✓  अपने-आप जांच बंद है"</string>
+    <string name="notice_updated_to">"✓  Glass Pro Launcher %s पर अपडेट हो गया"</string>
+    <string name="notice_update_checking">"अपडेट देखे जा रहे हैं…"</string>
+    <string name="notice_update_available">"Glass Pro Launcher %s उपलब्ध है · सेटिंग › अपडेट"</string>
+    <string name="notice_update_check_failed">"अपडेट नहीं देखे जा सके · क्या टीवी ऑनलाइन है?"</string>
+    <string name="notice_update_latest">"✓  Glass Pro Launcher %s सबसे नया है"</string>
+    <string name="notice_update_downloading">"Glass Pro Launcher %s डाउनलोड हो रहा है…"</string>
+    <string name="notice_update_downloading_percent">"Glass Pro Launcher %1$s डाउनलोड हो रहा है · %2$d%%"</string>
+    <string name="notice_update_download_failed">"डाउनलोड नहीं हुआ · फिर कोशिश के लिए सेटिंग खोलें"</string>
+    <string name="update_failed_cancelled">"अपडेट रद्द हुआ"</string>
+    <string name="update_failed_key">"इस अपडेट पर अलग कुंजी के हस्ताक्षर हैं, इसलिए यह इस Glass Pro Launcher पर इंस्टॉल नहीं हो सकता"</string>
+    <string name="update_failed_space">"अपडेट के लिए जगह कम है"</string>
+    <string name="update_failed">"अपडेट इंस्टॉल नहीं हुआ"</string>
+
+    <!-- Advanced Settings: the QR pill's panel -->
+    <string name="qr_caption">"फ़ोन पर बेहतर सेटिंग"</string>
+    <string name="qr_scan">"फ़ोन के कैमरे से स्कैन करें"</string>
+    <string name="qr_starting">"शुरू हो रहा है…"</string>
+    <string name="qr_offline">"पहले टीवी को वाई-फ़ाई या ईथरनेट से कनेक्ट करें"</string>
+    <string name="qr_failed">"शुरू नहीं हो सका। फिर कोशिश करें"</string>
+    <string name="qr_phone_connected">"✓  फ़ोन कनेक्ट हो गया"</string>
+    <string name="qr_same_wifi">"फ़ोन और टीवी एक ही नेटवर्क पर होने चाहिए"</string>
+    <string name="qr_disconnect">"फ़ोन डिसकनेक्ट करें"</string>
+    <string name="qr_done">"हो गया"</string>
+    <string name="notice_safe_mode">"✓  बार-बार क्रैश होने पर बैकग्राउंड रीसेट किया गया"</string>
+    <string name="notice_tier_lowered">"आसानी से चलाने के लिए इफ़ेक्ट कम किए गए"</string>
+    <string name="notice_web_guessing">"बहुत सारी गलत कुंजियों की वजह से फ़ोन पेज बंद हुआ"</string>
+    <string name="gh_update_to">"%1$s को %2$s पर अपडेट करें"</string>
+    <string name="gh_update_detail">"GitHub से · %s"</string>
+    <plurals name="gh_caption">
+        <item quantity="one">"• GitHub सदस्यताएं: %d ऐप्लिकेशन"</item>
+        <item quantity="other">"• GitHub सदस्यताएं: %d ऐप्लिकेशन"</item>
+    </plurals>
+    <string name="notice_gh_available">"%1$s %2$s उपलब्ध है · सेटिंग"</string>
+    <string name="notice_gh_downloading">"%1$s %2$s डाउनलोड हो रहा है…"</string>
+    <string name="notice_gh_downloading_percent">"%1$s %2$s डाउनलोड हो रहा है · %3$d%%"</string>
+    <string name="notice_installing">"%1$s %2$s इंस्टॉल हो रहा है…"</string>
+    <string name="menu_update_waits">"%s के इंस्टॉल होने का इंतज़ार है"</string>
+    <string name="notice_gh_installed">"✓  %1$s को %2$s पर अपडेट किया गया"</string>
+    <string name="gh_failed_cancelled">"%s: अपडेट रद्द हुआ"</string>
+    <string name="gh_failed_key">"%s: इस रिलीज़ पर किसी और के हस्ताक्षर हैं, इसलिए यह इंस्टॉल ऐप्लिकेशन की जगह नहीं ले सकता"</string>
+    <string name="gh_failed_older">"%s: टीवी पर यही या इससे नया वर्शन पहले से है"</string>
+    <string name="gh_failed_space">"%s: अपडेट के लिए जगह कम है"</string>
+    <string name="gh_failed">"%s: अपडेट इंस्टॉल नहीं हुआ"</string>
+</resources>

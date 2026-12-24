@@ -92,7 +92,7 @@ public class HdmiActivity extends Activity {
         words = new TextView(this);
         words.setTextColor(Color.WHITE);
         words.setTextSize(18);
-        words.setTypeface(Fonts.outfit(this, 400));
+        words.setTypeface(Fonts.system(400));
         words.setGravity(Gravity.CENTER);
         float dp = getResources().getDisplayMetrics().density;
         words.setPadding(Math.round(22 * dp), Math.round(12 * dp), Math.round(22 * dp), Math.round(12 * dp));

@@ -3,6 +3,28 @@
 What changed in each version. From 1.3 this is a personal fork: versions are built and installed here (see
 [RELEASING.md](RELEASING.md)); 1.2.2 and earlier are upstream Glass TV releases.
 
+## 5.3 · 2026-12-24
+
+### Added
+
+- **Nine more languages, twenty in all:** Bahasa Indonesia, Čeština, Nederlands, Polski, Tiếng Việt, Türkçe, Українська,
+  हिन्दी and ไทย. The TV, the phone page, the welcome and the Help guides are all translated, and
+  the README comes in the same twenty, laid out to read well on a phone too.
+
+### Changed
+
+- **The language lists are in order:** English, 繁體中文 and 简体中文 first, then the others by name. The one on a new
+  install scrolls, with half of the next row showing.
+- **Text uses the TV's own font**, which covers every language. The clock keeps its Outfit digits.
+- **The app is 976 KB** (839 KB before): the nine languages add more than the smaller font saves.
+
+### Fixed
+
+- **Chinese, Japanese and Korean had it backwards on the phone page:** reordering apps needs **Done** before the TV
+  changes, while a new name or picture shows right away.
+- **Clearer wording in every language:** buttons and menus are called by the names you see on screen, and TV settings by
+  the names Android uses.
+
 ## 5.2.3 · 2026-12-24
 
 ### Fixed

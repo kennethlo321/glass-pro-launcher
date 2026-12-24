@@ -83,7 +83,7 @@
     <string name="page_next">"下一页  ›"</string>
     <string name="menu_adb">"ADB Shell  %1$s  ›"</string>
     <string name="menu_adb_detail">"无需电脑即可执行命令"</string>
-    <string name="menu_adb_detail_missing">"尚未获取所有权限，请按此重试，或扫描 QR Code 到手机页用配对码连接"</string>
+    <string name="menu_adb_detail_missing">"尚未获取所有权限，请按此重试，或扫描二维码到手机页用配对码连接"</string>
     <string name="adb_caption">"ADB Shell"</string>
     <string name="adb_setup_again">"重新设置权限"</string>
     <string name="adb_setup_again_detail">"授予 Glass Pro Launcher 所需的全部权限"</string>
@@ -94,12 +94,12 @@
     <string name="adb_run_another">"再执行"</string>
     <string name="adb_close">"关闭"</string>
     <string name="adb_output_empty">"（没有输出）"</string>
-    <string name="notice_adb_setup_start">"正在设置 Glass Pro Launcher · 请在电视上勾选“始终允许”，再按确定"</string>
+    <string name="notice_adb_setup_start">"正在设置 Glass Pro Launcher · 请在电视上勾选“一律允许”，再按确定"</string>
     <string name="notice_adb_setup_done">"✓  Glass Pro Launcher 设置完成：主页键、正在播放和权限"</string>
     <string name="notice_adb_pair_need_11">"无线调试需要 Android 11 及以上版本"</string>
     <string name="notice_adb_pair_code">"请输入 6 位配对码"</string>
     <string name="notice_adb_pair_finding">"正在查找无线调试配对端口…"</string>
-    <string name="notice_adb_pair_no_port">"未找到配对端口，请在电视打开「使用配对码配对设备」。"</string>
+    <string name="notice_adb_pair_no_port">"未找到配对端口，请在电视打开“使用配对码配对设备”。"</string>
     <string name="notice_adb_pair_failed">"配对失败：%1$s"</string>
     <string name="notice_adb_pair_wrong_code">"配对码错误或已过期，请核对电视上的配对码后重试"</string>
     <string name="notice_adb_pair_connecting">"已配对！正在连接以授予权限…"</string>
@@ -108,20 +108,20 @@
     <string name="notice_adb_pair_error">"无线 ADB 错误：%1$s"</string>
     <string name="notice_adb_setup_failed">"设置未完成 · 可在“设置 › ADB Shell”中重试"</string>
     <string name="home_off_title">"主页键需要重新启用"</string>
-    <string name="home_off_text">"通过安装包更新后，Android 会收回应用的部分权限，因此主页键暂时无法返回 Glass Pro Launcher。您的应用和设置都没有改变。\n\nGlass Pro Launcher 只需几秒即可修复：\n- 暂时开启无线调试，完成后自动关闭。\n- 若 Android 询问是否允许，请勾选**一律允许**，再选**允许**。"</string>
+    <string name="home_off_text">"通过安装包更新后，Android 会收回应用的部分权限，因此主页键暂时无法返回 Glass Pro Launcher。你的应用和设置都没有改变。\n\nGlass Pro Launcher 只需几秒即可修复：\n- 暂时开启无线调试，完成后自动关闭。\n- 若 Android 询问是否允许，请勾选**始终允许**，再选**允许**。"</string>
     <string name="home_off_now">"立即处理"</string>
     <string name="home_off_later">"暂不处理"</string>
     <string name="notice_home_off">"更新后主页键已停用，请到“设置 › ADB Shell”重新设置权限"</string>
-    <string name="notice_adb_pair_again">"电视已忘记配对，请用手机扫描 QR Code 重新配对"</string>
-    <string name="notice_adb_port_closed">"无法连接到 port 5555 · 请开启 ADB／网络调试，或改用配对码"</string>
+    <string name="notice_adb_pair_again">"电视已忘记配对，请用手机扫描二维码重新配对"</string>
+    <string name="notice_adb_port_closed">"无法连接到端口 5555 · 请开启 ADB／网络调试，或改用配对码"</string>
     <string name="notice_adb_prompt_again">"电视的允许提示被关闭了 · Glass Pro Launcher 正在重新询问"</string>
     <string name="adb_prompt_closed_title">"允许提示被关闭了"</string>
-    <string name="adb_prompt_closed_message">"电视只会显示一次“允许 USB 调试？”，要重新启动 ADB 调试才会再问。\n\n1. 在“开发者选项”中关闭 ADB 调试，再开启。\n2. 回到 Glass Pro Launcher：设置 › ADB Shell › 重新设置权限。\n3. 电视询问时，勾选“始终允许”，再按确定（不要按返回）。"</string>
+    <string name="adb_prompt_closed_message">"电视只会显示一次“允许 USB 调试？”，要重新启动 ADB 调试才会再问。\n\n1. 在“开发者选项”中关闭 ADB 调试，再开启。\n2. 回到 Glass Pro Launcher：设置 › ADB Shell › 重新设置权限。\n3. 电视询问时，勾选“一律允许”，再按确定（不要按返回）。"</string>
     <string name="adb_open_developer_options">"开发者选项"</string>
     <string name="notice_adb_vpn_denied">"Glass Pro Launcher 需要你接受 VPN 请求才能使用 ADB"</string>
     <string name="notice_adb_busy">"ADB 正忙 · 请稍后再试"</string>
-    <string name="notice_adb_running">"执行中 · 第一次请在电视上勾选“始终允许”"</string>
-    <string name="notice_adb_failed">"未能执行：%s"</string>
+    <string name="notice_adb_running">"执行中 · 第一次请在电视上勾选“一律允许”"</string>
+    <string name="notice_adb_failed">"无法执行：%s"</string>
     <!-- Updates (Settings › Updates) -->
     <string name="menu_update_to">"更新到 Glass Pro Launcher %s"</string>
     <string name="menu_update_to_detail">"安装更新"</string>
@@ -156,7 +156,7 @@
     <string name="update_failed_cancelled">"已取消更新"</string>
     <string name="update_failed_key">"此更新使用不同的密钥签名，无法覆盖安装当前的 Glass Pro Launcher"</string>
     <string name="update_failed_space">"空间不足，无法更新"</string>
-    <string name="update_failed">"更新未能安装"</string>
+    <string name="update_failed">"无法安装更新"</string>
 
     <!-- Advanced Settings: the QR pill's panel -->
     <string name="qr_caption">"在手机上使用高级设置"</string>
@@ -174,7 +174,7 @@
     <string name="gh_update_to">"将 %1$s 更新至 %2$s"</string>
     <string name="gh_update_detail">"来自 GitHub · %s"</string>
     <plurals name="gh_caption">
-        <item quantity="other">"• GitHub 订阅：%d 个应用程序"</item>
+        <item quantity="other">"• GitHub 订阅：%d 个应用"</item>
     </plurals>
     <string name="notice_gh_available">"%1$s %2$s 已发布 · 设置"</string>
     <string name="notice_gh_downloading">"正在下载 %1$s %2$s…"</string>
@@ -186,5 +186,5 @@
     <string name="gh_failed_key">"%s：这个版本由其他人签名，不能替换已安装的应用"</string>
     <string name="gh_failed_older">"%s：电视上已是这个版本或更新的版本"</string>
     <string name="gh_failed_space">"%s：空间不足，无法更新"</string>
-    <string name="gh_failed">"%s：更新未能安装"</string>
+    <string name="gh_failed">"%s：无法安装更新"</string>
 </resources>

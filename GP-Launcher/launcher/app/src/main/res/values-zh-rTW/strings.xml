@@ -1,9 +1,9 @@
 <resources>
-    <!-- 繁體中文 (香港用字) -->
+    <!-- 繁體中文 (台灣用字) -->
     <string name="music">"音樂"</string>
 
     <string name="net_offline">"離線"</string>
-    <string name="net_ethernet">"有線網絡"</string>
+    <string name="net_ethernet">"乙太網路"</string>
     <string name="net_wifi">"Wi-Fi"</string>
     <string name="net_connected">"已連線"</string>
     <string name="net_signal">"訊號 %1$d%%"</string>
@@ -13,7 +13,7 @@
     <string name="notice_cant_open">"無法在這裡開啟"</string>
 
     <string name="tile_original_home">"系統主頁"</string>
-    <string name="notice_original_home_missing">"這部電視沒有其他主頁"</string>
+    <string name="notice_original_home_missing">"這台電視沒有其他主頁"</string>
 
     <string name="menu_app_info">"應用程式資訊"</string>
     <string name="menu_move">"移動"</string>
@@ -30,10 +30,10 @@
     <string name="move_hint_down">"下：移到格子   ·   "</string>
     <string name="move_hint_up">"上：移到 Dock   ·   "</string>
     <string name="move_hint_app">"應用程式"</string>
-    <string name="notice_move_cancelled">"✕  已取消移動 · 次序不變"</string>
+    <string name="notice_move_cancelled">"✕  已取消移動 · 順序不變"</string>
     <string name="notice_placed">"✓  已放好 %1$s%2$s"</string>
     <string name="notice_placed_no_app">"✓  已放好%s"</string>
-    <string name="placed_order_saved">" · 次序已儲存"</string>
+    <string name="placed_order_saved">" · 順序已儲存"</string>
     <string name="placed_moved_to_grid">" · %s 已移到格子"</string>
 
     <string name="rename_title">"重新命名 %s"</string>
@@ -46,14 +46,14 @@
     <string name="icon_caption">"%s 的圖示 · 來自「下載」"</string>
     <string name="icon_original">"原本圖示"</string>
     <string name="icon_none">"「下載」中沒有圖片"</string>
-    <string name="icon_none_detail">"PNG、JPG 或 WebP；闊圖會填滿整格"</string>
+    <string name="icon_none_detail">"PNG、JPG 或 WebP；寬圖會填滿整格"</string>
     <string name="notice_storage_needed">"Glass Pro Launcher 需要儲存空間權限才能讀取「下載」中的圖片"</string>
     <string name="notice_icon_failed">"無法使用 %s 作為圖示"</string>
     <string name="notice_new_icon">"✓  已更換 %s 的圖示"</string>
     <string name="notice_icon_back">"✓  已還原 %s 的原本圖示"</string>
 
     <string name="menu_system_settings">"系統設定"</string>
-    <string name="shortcuts_empty">"未有捷徑"</string>
+    <string name="shortcuts_empty">"尚無捷徑"</string>
     <string name="shortcuts_empty_detail">"在應用程式上按選單 › 加入捷徑"</string>
     <string name="bluetooth_on">"藍牙已開啟"</string>
     <string name="bluetooth_off">"藍牙已關閉"</string>
@@ -75,7 +75,7 @@
     <string name="notice_hdmi_failed">"無法顯示 %s"</string>
     <string name="hdmi_unsupported">"這台電視不允許其他應用程式顯示 HDMI 輸入。"</string>
     <string name="hidden_none">"沒有隱藏的應用程式"</string>
-    <string name="hidden_some">"顯示你隱藏了的應用程式"</string>
+    <string name="hidden_some">"顯示你隱藏的應用程式"</string>
     <string name="hidden_caption">"已隱藏的應用程式 · 按 OK 重新顯示"</string>
     <string name="hidden_empty">"沒有隱藏的應用程式  ·  按 OK 返回"</string>
     <string name="language_caption">"語言"</string>
@@ -94,7 +94,7 @@
     <string name="adb_run_another">"再執行"</string>
     <string name="adb_close">"關閉"</string>
     <string name="adb_output_empty">"（沒有輸出）"</string>
-    <string name="notice_adb_setup_start">"正在設定 Glass Pro Launcher · 請在電視上剔選「一律允許」，再按確定"</string>
+    <string name="notice_adb_setup_start">"正在設定 Glass Pro Launcher · 請在電視上勾選「一律允許」，再按確定"</string>
     <string name="notice_adb_setup_done">"✓  Glass Pro Launcher 設定完成：主頁鍵、正在播放及權限"</string>
     <string name="notice_adb_pair_need_11">"無線偵錯需要 Android 11 以上版本"</string>
     <string name="notice_adb_pair_code">"請輸入 6 位數配對碼"</string>
@@ -108,7 +108,7 @@
     <string name="notice_adb_pair_error">"無線 ADB 錯誤：%1$s"</string>
     <string name="notice_adb_setup_failed">"設定未完成 · 可在「設定 › ADB Shell」再試"</string>
     <string name="home_off_title">"主頁鍵需要重新啟用"</string>
-    <string name="home_off_text">"透過安裝檔更新後，Android 會收回應用程式的部分權限，因此主頁鍵暫時無法返回 Glass Pro Launcher。您的應用程式和設定都沒有改變。\n\nGlass Pro Launcher 只需幾秒即可修復：\n- 暫時開啟無線偵錯，完成後自動關閉。\n- 若 Android 詢問是否允許，請勾選**一律允許**，再選**允許**。"</string>
+    <string name="home_off_text">"透過安裝檔更新後，Android 會收回應用程式的部分權限，因此主頁鍵暫時無法返回 Glass Pro Launcher。你的應用程式和設定都沒有改變。\n\nGlass Pro Launcher 只需幾秒即可修復：\n- 暫時開啟無線偵錯，完成後自動關閉。\n- 若 Android 詢問是否允許，請勾選**一律允許**，再選**允許**。"</string>
     <string name="home_off_now">"立即處理"</string>
     <string name="home_off_later">"暫不處理"</string>
     <string name="notice_home_off">"更新後主頁鍵已停用，請到「設定 › ADB Shell」重新設定權限"</string>
@@ -116,12 +116,12 @@
     <string name="notice_adb_port_closed">"無法連線到 port 5555 · 請開啟 ADB／網路偵錯，或改用配對碼"</string>
     <string name="notice_adb_prompt_again">"電視的允許提示被關閉了 · Glass Pro Launcher 正在重新詢問"</string>
     <string name="adb_prompt_closed_title">"允許提示被關閉了"</string>
-    <string name="adb_prompt_closed_message">"電視只會顯示一次「允許 USB 偵錯？」，要重新啟動 ADB 偵錯才會再問。\n\n1. 在「開發人員選項」把 ADB 偵錯關閉，再開啟。\n2. 回到 Glass Pro Launcher：設定 › ADB Shell › 重新設定權限。\n3. 電視詢問時，剔選「一律允許」，再按確定（不要按返回）。"</string>
+    <string name="adb_prompt_closed_message">"電視只會顯示一次「允許 USB 偵錯？」，要重新啟動 ADB 偵錯才會再問。\n\n1. 在「開發人員選項」把 ADB 偵錯關閉，再開啟。\n2. 回到 Glass Pro Launcher：設定 › ADB Shell › 重新設定權限。\n3. 電視詢問時，勾選「一律允許」，再按確定（不要按返回）。"</string>
     <string name="adb_open_developer_options">"開發人員選項"</string>
     <string name="notice_adb_vpn_denied">"Glass Pro Launcher 需要你接受 VPN 要求才能使用 ADB"</string>
     <string name="notice_adb_busy">"ADB 忙碌中 · 請稍後再試"</string>
-    <string name="notice_adb_running">"執行中 · 第一次請在電視上剔選「一律允許」"</string>
-    <string name="notice_adb_failed">"未能執行：%s"</string>
+    <string name="notice_adb_running">"執行中 · 第一次請在電視上勾選「一律允許」"</string>
+    <string name="notice_adb_failed">"無法執行：%s"</string>
     <!-- Updates (Settings › Updates) -->
     <string name="menu_update_to">"更新至 Glass Pro Launcher %s"</string>
     <string name="menu_update_to_detail">"安裝更新"</string>
@@ -148,7 +148,7 @@
     <string name="notice_updated_to">"✓  已更新至 Glass Pro Launcher %s"</string>
     <string name="notice_update_checking">"正在檢查更新…"</string>
     <string name="notice_update_available">"有新版 Glass Pro Launcher %s · 設定 › 更新"</string>
-    <string name="notice_update_check_failed">"未能檢查更新 · 電視有連上網絡嗎？"</string>
+    <string name="notice_update_check_failed">"無法檢查更新 · 電視有連上網路嗎？"</string>
     <string name="notice_update_latest">"✓  Glass Pro Launcher %s 已是最新版本"</string>
     <string name="notice_update_downloading">"正在下載 Glass Pro Launcher %s…"</string>
     <string name="notice_update_downloading_percent">"正在下載 Glass Pro Launcher %1$s · %2$d%%"</string>
@@ -156,7 +156,7 @@
     <string name="update_failed_cancelled">"已取消更新"</string>
     <string name="update_failed_key">"此更新使用不同的金鑰簽署，無法覆蓋安裝目前的 Glass Pro Launcher"</string>
     <string name="update_failed_space">"空間不足，無法更新"</string>
-    <string name="update_failed">"更新未能安裝"</string>
+    <string name="update_failed">"無法安裝更新"</string>
 
     <!-- Advanced Settings: the QR pill's panel -->
     <string name="qr_caption">"在手機上使用進階設定"</string>
@@ -165,7 +165,7 @@
     <string name="qr_offline">"請先將電視連接 Wi-Fi 或乙太網路"</string>
     <string name="qr_failed">"無法啟動，請再試一次"</string>
     <string name="qr_phone_connected">"✓  手機已連線"</string>
-    <string name="qr_same_wifi">"手機與電視須連接同一個網絡"</string>
+    <string name="qr_same_wifi">"手機與電視須連接同一個網路"</string>
     <string name="qr_disconnect">"中斷手機連線"</string>
     <string name="qr_done">"完成"</string>
     <string name="notice_safe_mode">"✓  因多次當機，背景已還原"</string>
@@ -186,5 +186,5 @@
     <string name="gh_failed_key">"%s：這個版本由其他人簽署，不能取代已安裝的應用程式"</string>
     <string name="gh_failed_older">"%s：電視上已是這個版本或更新的版本"</string>
     <string name="gh_failed_space">"%s：空間不足，無法更新"</string>
-    <string name="gh_failed">"%s：更新未能安裝"</string>
+    <string name="gh_failed">"%s：無法安裝更新"</string>
 </resources>

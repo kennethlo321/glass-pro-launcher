@@ -19,7 +19,7 @@ final class Tiles {
         TextView label = cell.findViewById(R.id.label);
         tile.setClipToOutline(true);
         label.setText(app.label);
-        label.setTypeface(Fonts.outfit(cell.getContext(), 400));
+        label.setTypeface(Fonts.system(400));
         if (app.banner != null) {
             banner.setImageDrawable(app.banner);
             banner.setVisibility(View.VISIBLE);

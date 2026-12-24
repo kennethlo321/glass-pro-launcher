@@ -11,6 +11,7 @@ import java.io.File;
 import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
 import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.Iterator;
 import java.util.LinkedHashMap;
 import java.util.List;
@@ -26,7 +27,13 @@ public class TranslationsTest {
 
     private static final File RES = new File("src/main/res");
     private static final File I18N = new File("src/main/assets/web/i18n.json");
-    private static final String[] LANGS = {"en", "zh-TW", "zh-CN", "ja", "ko", "fr", "de", "es", "pt-BR", "it", "ru"};
+    private static final String[] LANGS = Arrays.stream(Lang.LANGUAGES).map(l -> l[0]).toArray(String[]::new);
+
+    /** The res folder of a language tag. Android still calls Indonesian "in". */
+    private static File folder(String tag) {
+        String d = tag.equals("en") ? "values" : tag.equals("id") ? "values-in" : "values-" + tag.replace("-", "-r");
+        return new File(RES, d);
+    }
 
     private static Map<String, String> strings(File xml) throws Exception {
         Map<String, String> out = new LinkedHashMap<>();
@@ -51,7 +58,8 @@ public class TranslationsTest {
         Pattern format = Pattern.compile("%(\\d\\$)?[sd]");
         File[] dirs = RES.listFiles((d, n) -> n.startsWith("values-") && new File(d, n + "/strings.xml").isFile());
         assertNotNull(dirs);
-        assertEquals(10, dirs.length);
+        assertEquals(LANGS.length - 1, dirs.length);
+        for (String lang : LANGS) assertTrue(lang, new File(folder(lang), "strings.xml").isFile());
         List<String> problems = new ArrayList<>();
         for (File dir : dirs) {
             Map<String, String> t = strings(new File(dir, "strings.xml"));
@@ -107,12 +115,57 @@ public class TranslationsTest {
             if (all.getJSONObject("en").getString(k).equals("Disconnect phone")) key = k;
         }
         if (key == null) return; // the page has no such button
-        String[][] dirs = {{"en", "values"}, {"zh-TW", "values-zh-rTW"}, {"zh-CN", "values-zh-rCN"}, {"ja", "values-ja"},
-                {"ko", "values-ko"}, {"fr", "values-fr"}, {"de", "values-de"}, {"es", "values-es"},
-                {"pt-BR", "values-pt-rBR"}, {"it", "values-it"}, {"ru", "values-ru"}};
-        for (String[] d : dirs) {
-            String tv = strings(new File(RES, d[1] + "/strings.xml")).get("qr_disconnect");
-            assertEquals(d[0], all.getJSONObject(d[0]).getString(key), tv);
+        for (String lang : LANGS) {
+            String tv = strings(new File(folder(lang), "strings.xml")).get("qr_disconnect");
+            assertEquals(lang, all.getJSONObject(lang).getString(key), tv);
+        }
+    }
+
+    /** The first setup and the phone page's Help are kept in code, where a missing language would quietly show English. */
+    @Test public void setupTextsComplete() throws Exception {
+        String js = new String(Files.readAllBytes(new File("src/main/assets/web/app.js").toPath()), StandardCharsets.UTF_8);
+        String home = new String(Files.readAllBytes(new File("src/main/java/com/glassprolauncher/HomeActivity.java").toPath()), StandardCharsets.UTF_8);
+        String flow = new String(Files.readAllBytes(new File("src/main/java/com/glassprolauncher/WelcomeFlow.java").toPath()), StandardCharsets.UTF_8);
+        TreeSet<String> texts = new TreeSet<>();
+        for (String lang : LANGS) {
+            assertTrue(lang + ": the picker's line", home.contains("greetings.put(\"" + lang + "\""));
+            assertTrue(lang + ": Help", js.contains("'" + lang + "': {\n") || js.contains("'" + lang + "': {\r\n")
+                    || js.contains("\n      " + lang + ": {"));
+            assertTrue(lang + ": same welcome text as another", texts.add(WelcomeFlow.text(lang)));
+            // direct button, pairing button, text
+            if (!lang.equals("en")) assertEquals(lang, 4, flow.split(Pattern.quote("case \"" + lang + "\": return"), -1).length);
+        }
+    }
+
+    /** Texts that send people to a button or a menu name it as it's written there. */
+    @Test public void buttonsNamedAsWritten() throws Exception {
+        JSONObject all = new JSONObject(new String(Files.readAllBytes(new File("src/main/assets/web/i18n.json").toPath()), StandardCharsets.UTF_8));
+        String js = new String(Files.readAllBytes(new File("src/main/assets/web/app.js").toPath()), StandardCharsets.UTF_8).replace("\\'", "'");
+        for (String lang : LANGS) {
+            JSONObject web = all.getJSONObject(lang);
+            Map<String, String> tv = strings(new File(folder(lang), "strings.xml"));
+            tv.replaceAll((key, text) -> text.replaceAll("^\"|\"$", "").replace("\\'", "'"));
+            // the order of the apps waits for Done; the other changes don't
+            assertTrue(lang + ": reorder_hint", web.getString("reorder_hint").contains(web.getString("done")));
+            assertTrue(lang + ": gh_off", web.getString("gh_off").contains(web.getString("gh_check")));
+            assertEquals(lang, web.getString("adb_setup"), tv.get("adb_setup_again"));
+            assertEquals(lang, web.getString("updates_check"), tv.get("updates_check_now"));
+            assertTrue(lang + ": Settings › Updates",
+                    tv.get("notice_update_available").contains(tv.get("menu_updates").replace("›", "").trim()));
+            for (String key : new String[]{"adb_setup", "adb_setup_first", "adb_pair_btn"})
+                assertTrue(lang + ": Help names " + key, js.contains(web.getString(key)));
+            assertTrue(lang + ": welcome names Help", WelcomeFlow.text(lang).contains(web.getString("adb_help_btn")));
+        }
+    }
+
+    /** English and Chinese first, then each script by name: a new language goes in its place, not at the end. */
+    @Test public void languagesInOrder() {
+        assertEquals("en,zh-TW,zh-CN", String.join(",", Arrays.copyOf(LANGS, 3)));
+        java.text.Collator byName = java.text.Collator.getInstance(java.util.Locale.ROOT);
+        for (int i = 4; i < Lang.LANGUAGES.length; i++) {
+            String a = Lang.LANGUAGES[i - 1][1], b = Lang.LANGUAGES[i][1];
+            if (Character.UnicodeScript.of(a.charAt(0)) != Character.UnicodeScript.of(b.charAt(0))) continue;
+            assertTrue(a + " before " + b, byName.compare(a, b) < 0);
         }
     }
 }

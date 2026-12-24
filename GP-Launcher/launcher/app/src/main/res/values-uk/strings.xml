@@ -1,0 +1,200 @@
+<resources>
+    <string name="music">"Музика"</string>
+
+    <!-- Top bar -->
+    <string name="net_offline">"Немає мережі"</string>
+    <string name="net_ethernet">"Ethernet"</string>
+    <string name="net_wifi">"Wi-Fi"</string>
+    <string name="net_connected">"Підключено"</string>
+    <string name="net_signal">"Сигнал %1$d%%"</string>
+    <string name="media_nothing">"Нічого не відтворюється"</string>
+    <string name="media_paused">"Призупинено"</string>
+    <string name="notice_cant_open_app">"Не вдалося відкрити цей додаток"</string>
+    <string name="notice_cant_open">"Тут це не відкривається"</string>
+
+    <!-- Glass's own tiles -->
+    <string name="tile_original_home">"Системний екран"</string>
+    <string name="notice_original_home_missing">"На цьому ТВ немає іншого головного екрана"</string>
+
+    <!-- A tile's menu -->
+    <string name="menu_app_info">"Про додаток"</string>
+    <string name="menu_move">"Перемістити"</string>
+    <string name="menu_hide">"Приховати"</string>
+    <string name="menu_rename">"Перейменувати"</string>
+    <string name="menu_change_icon">"Змінити значок  ›"</string>
+    <string name="menu_add_settings">"Додати до ярликів"</string>
+    <string name="menu_remove_settings">"Вилучити з ярликів"</string>
+    <string name="notice_hidden">"✓  %s приховано · повернути: Налаштування › Приховані додатки"</string>
+    <string name="notice_added_settings">"✓  %s додано до ярликів"</string>
+    <string name="notice_removed_settings">"✓  %s вилучено з ярликів"</string>
+
+    <!-- Move -->
+    <string name="move_hint">"Переміщення: %1$s   ·   %2$sСтрілки: рух   ·   OK: поставити   ·   Назад: скасувати"</string>
+    <string name="move_hint_down">"Вниз: у сітку   ·   "</string>
+    <string name="move_hint_up">"Вгору: у док   ·   "</string>
+    <string name="move_hint_app">"додаток"</string>
+    <string name="notice_move_cancelled">"✕  Переміщення скасовано · порядок не змінено"</string>
+    <string name="notice_placed">"✓  %1$s поставлено%2$s"</string>
+    <string name="notice_placed_no_app">"✓  Поставлено%s"</string>
+    <string name="placed_order_saved">" · порядок збережено"</string>
+    <string name="placed_moved_to_grid">" · %s переміщено в сітку"</string>
+
+    <!-- Rename -->
+    <string name="rename_title">"Перейменувати %s"</string>
+    <string name="rename_save">"Зберегти"</string>
+    <string name="rename_original">"Початкова назва"</string>
+    <string name="rename_cancel">"Скасувати"</string>
+    <string name="notice_name_back">"✓  Початкову назву повернено"</string>
+    <string name="notice_renamed">"✓  Нова назва: %s"</string>
+
+    <!-- Change Icon -->
+    <string name="icon_caption">"Значок для %s · з папки Download"</string>
+    <string name="icon_original">"Початковий значок"</string>
+    <string name="icon_none">"У папці Download немає зображень"</string>
+    <string name="icon_none_detail">"PNG, JPG або WebP; широкі заповнюють плитку"</string>
+    <string name="notice_storage_needed">"Glass Pro Launcher потребує доступу до сховища, щоб читати зображення з папки Download"</string>
+    <string name="notice_icon_failed">"Не вдалося використати %s як значок"</string>
+    <string name="notice_new_icon">"✓  Новий значок для %s"</string>
+    <string name="notice_icon_back">"✓  Початковий значок для %s повернено"</string>
+
+    <!-- Settings menu -->
+    <string name="menu_system_settings">"Системні налаштування"</string>
+    <string name="shortcuts_empty">"Ярликів ще немає"</string>
+    <string name="shortcuts_empty_detail">"На плитці: Меню › Додати до ярликів"</string>
+    <string name="bluetooth_on">"Bluetooth увімкнено"</string>
+    <string name="bluetooth_off">"Bluetooth вимкнено"</string>
+    <string name="bluetooth_none">"Немає сполучених пристроїв"</string>
+    <string name="menu_screensaver">"Заставка  ›"</string>
+    <string name="menu_hidden_apps">"Приховані додатки  ›"</string>
+    <string name="menu_language">"Мова  ›"</string>
+    <string name="screensaver_caption">"Заставка"</string>
+    <string name="screensaver_off">"Вимкнено"</string>
+    <string name="screensaver_idle">"Ставок із коропами коі через %d хв бездіяльності"</string>
+    <string name="screensaver_after">"Через %d хв"</string>
+    <string name="screensaver_preview">"▶  Переглянути зараз"</string>
+    <string name="notice_screensaver_off">"✓  Заставку вимкнено"</string>
+    <string name="screensaver_early">"Ставок із коі перед заставкою ТВ (%d хв)"</string>
+    <string name="screensaver_tv_first">"Заставка ТВ вмикається через %d хв, тому ставок із коі з’являється перед нею. Щоб діяв ваш час, вимкніть заставку ТВ."</string>
+    <string name="hdmi_inputs">"Входи HDMI"</string>
+    <string name="hdmi_hint">"%s  ·  Натисніть Назад, щоб повернутися"</string>
+    <string name="hdmi_no_signal">"%s  ·  Немає сигналу. Увімкніть пристрій або натисніть Назад."</string>
+    <string name="notice_hdmi_failed">"Не вдалося показати %s"</string>
+    <string name="hdmi_unsupported">"Цей ТВ не дозволяє іншим додаткам показувати входи HDMI."</string>
+    <string name="hidden_none">"Нічого не приховано"</string>
+    <string name="hidden_some">"Показує приховані вами додатки"</string>
+    <string name="hidden_caption">"Приховані додатки · OK повертає"</string>
+    <string name="hidden_empty">"Нічого не приховано  ·  OK, щоб повернутися"</string>
+    <string name="language_caption">"Мова"</string>
+    <string name="page_previous">"‹  Попередня сторінка"</string>
+    <string name="page_next">"Наступна сторінка  ›"</string>
+    <!-- ADB Shell -->
+    <string name="menu_adb">"ADB Shell  %1$s  ›"</string>
+    <string name="menu_adb_detail">"Виконує команди без комп’ютера"</string>
+    <string name="menu_adb_detail_missing">"Дозволи неповні — натисніть, щоб спробувати ще раз, або підключіть через сторінку в телефоні (QR-код)"</string>
+    <string name="adb_caption">"ADB Shell"</string>
+    <string name="adb_setup_again">"Налаштувати дозволи знову"</string>
+    <string name="adb_setup_again_detail">"Надає всі дозволи, потрібні Glass Pro Launcher"</string>
+    <string name="adb_run_command">"Виконати команду"</string>
+    <string name="adb_command_title">"Виконати команду"</string>
+    <string name="adb_command_hint">"напр. pm list packages"</string>
+    <string name="adb_run">"Виконати"</string>
+    <string name="adb_run_another">"Ще одну"</string>
+    <string name="adb_close">"Закрити"</string>
+    <string name="adb_output_empty">"(немає виводу)"</string>
+    <string name="notice_adb_setup_start">"Налаштування Glass Pro Launcher · на ТВ позначте Завжди дозволяти, потім OK"</string>
+    <string name="notice_adb_setup_done">"✓  Glass Pro Launcher налаштовано: кнопка «Додому», Зараз грає та дозволи"</string>
+    <string name="notice_adb_pair_need_11">"Для налагодження через Wi-Fi потрібен Android 11+"</string>
+    <string name="notice_adb_pair_code">"Введіть 6-значний код підключення"</string>
+    <string name="notice_adb_pair_finding">"Пошук порту налагодження через Wi-Fi…"</string>
+    <string name="notice_adb_pair_no_port">"Порт не знайдено. Відкрийте на ТВ Підключати пристрій за допомогою коду підключення."</string>
+    <string name="notice_adb_pair_failed">"Не вдалося підключити: %1$s"</string>
+    <string name="notice_adb_pair_wrong_code">"Неправильний або прострочений код. Перевірте код на ТВ і спробуйте ще раз"</string>
+    <string name="notice_adb_pair_connecting">"Код прийнято! З’єднання для надання дозволів…"</string>
+    <string name="notice_adb_pair_no_connect_port">"Код прийнято, але порт з’єднання не знайдено. Не вимикайте налагодження через Wi-Fi."</string>
+    <string name="notice_adb_pair_auth_failed">"З’єднано, але авторизація не вдалася"</string>
+    <string name="notice_adb_pair_error">"Помилка бездротового ADB: %1$s"</string>
+    <string name="notice_adb_setup_failed">"Налаштування не завершено · спробуйте ще раз: Налаштування › ADB Shell"</string>
+    <string name="home_off_title">"Знову ввімкніть кнопку «Додому»"</string>
+    <string name="home_off_text">"Після оновлення, встановленого з файлу, Android відбирає в додатка частину дозволів. Тому кнопка «Додому» більше не відкриває Glass Pro Launcher. Ваші додатки й налаштування не змінилися.\n\nGlass Pro Launcher може виправити це за кілька секунд:\n- Увімкне налагодження через Wi-Fi, а потім знову вимкне його.\n- Якщо Android запитає, чи дозволити його в цій мережі, позначте **Завжди дозволяти** й виберіть **Дозволити**."</string>
+    <string name="home_off_now">"Виправити зараз"</string>
+    <string name="home_off_later">"Не зараз"</string>
+    <string name="notice_home_off">"Оновлення вимкнуло кнопку «Додому» · налаштуйте дозволи знову: Налаштування › ADB Shell"</string>
+    <string name="notice_adb_pair_again">"ТВ забув підключення · відскануйте QR-код телефоном і підключіть знову"</string>
+    <string name="notice_adb_port_closed">"Порт 5555 недоступний · увімкніть налагодження ADB / мережеве або скористайтеся кодом підключення"</string>
+    <string name="notice_adb_prompt_again">"Запит на ТВ закрито · Glass Pro Launcher запитує знову"</string>
+    <string name="adb_prompt_closed_title">"Запит на дозвіл закрито"</string>
+    <string name="adb_prompt_closed_message">"ТВ показує \"Дозволити налагодження USB?\" лише раз, доки налагодження ADB не перезапуститься.\n\n1. У параметрах розробника вимкніть налагодження ADB і ввімкніть знову.\n2. Поверніться до Glass Pro Launcher: Налаштування › ADB Shell › Налаштувати дозволи знову.\n3. Коли ТВ запитає, позначте Завжди дозволяти й натисніть OK (не Назад)."</string>
+    <string name="adb_open_developer_options">"Параметри розробника"</string>
+    <string name="notice_adb_vpn_denied">"Щоб використовувати ADB, прийміть запит VPN від Glass Pro Launcher"</string>
+    <string name="notice_adb_busy">"ADB зайнято · спробуйте за мить"</string>
+    <string name="notice_adb_running">"Виконується · першого разу позначте на ТВ Завжди дозволяти"</string>
+    <string name="notice_adb_failed">"Не виконано: %s"</string>
+    <!-- Updates (Settings › Updates) -->
+    <string name="menu_update_to">"Оновити до Glass Pro Launcher %s"</string>
+    <string name="menu_update_to_detail">"Встановлює оновлення"</string>
+    <string name="menu_updates">"Оновлення  ›"</string>
+    <string name="updates_daily_detail">"Щодня шукає нові версії"</string>
+    <string name="updates_off_detail">"Вимкнено · перевіряє лише за вашим запитом"</string>
+    <string name="updates_caption">"• Glass Pro Launcher %s"</string>
+    <string name="updates_daily">"Перевіряти щодня"</string>
+    <string name="updates_off">"Вимкнено"</string>
+    <string name="updates_check_now">"Перевірити зараз"</string>
+    <string name="whats_new_title">"Що нового в Glass Pro Launcher %s"</string>
+    <string name="whats_new_skipped">"Пропущені оновлення"</string>
+    <string name="whats_new_older">"Попередні оновлення є на GitHub."</string>
+    <string name="whats_new_ok">"OK"</string>
+    <string name="whats_new_never">"Більше не показувати"</string>
+    <string name="notice_whats_new_off">"Новини більше не показуватимуться. Увімкнути їх знову можна з телефона (Більше)."</string>
+    <string name="gh_notes_loading">"Завантаження приміток до випуску…"</string>
+    <string name="gh_notes_install">"Оновити"</string>
+    <string name="gh_notes_later">"Не зараз"</string>
+    <string name="gh_notes_none">"Цей випуск не має приміток."</string>
+    <string name="gh_notes_failed">"Не вдалося завантажити примітки. Перевірте з’єднання."</string>
+    <string name="notice_updates_daily">"✓  Glass Pro Launcher щодня шукає нові версії"</string>
+    <string name="notice_updates_off">"✓  Автоматичну перевірку вимкнено"</string>
+    <string name="notice_updated_to">"✓  Оновлено до Glass Pro Launcher %s"</string>
+    <string name="notice_update_checking">"Пошук оновлень…"</string>
+    <string name="notice_update_available">"Доступний Glass Pro Launcher %s · Налаштування › Оновлення"</string>
+    <string name="notice_update_check_failed">"Не вдалося перевірити оновлення · чи є на ТВ інтернет?"</string>
+    <string name="notice_update_latest">"✓  Glass Pro Launcher %s — найновіша версія"</string>
+    <string name="notice_update_downloading">"Завантаження Glass Pro Launcher %s…"</string>
+    <string name="notice_update_downloading_percent">"Завантаження Glass Pro Launcher %1$s · %2$d%%"</string>
+    <string name="notice_update_download_failed">"Не вдалося завантажити · спробуйте ще раз у налаштуваннях"</string>
+    <string name="update_failed_cancelled">"Оновлення скасовано"</string>
+    <string name="update_failed_key">"Це оновлення підписано іншим ключем, тому його не можна встановити поверх цього Glass Pro Launcher"</string>
+    <string name="update_failed_space">"Недостатньо місця для оновлення"</string>
+    <string name="update_failed">"Оновлення не встановлено"</string>
+
+    <!-- Advanced Settings: the QR pill's panel -->
+    <string name="qr_caption">"Розширені налаштування на телефоні"</string>
+    <string name="qr_scan">"Відскануйте камерою телефона"</string>
+    <string name="qr_starting">"Запуск…"</string>
+    <string name="qr_offline">"Спершу підключіть ТВ до Wi-Fi або Ethernet"</string>
+    <string name="qr_failed">"Не вдалося запустити. Спробуйте ще раз"</string>
+    <string name="qr_phone_connected">"✓  Телефон підключено"</string>
+    <string name="qr_same_wifi">"Телефон і ТВ мають бути в одній мережі"</string>
+    <string name="qr_disconnect">"Відключити телефон"</string>
+    <string name="qr_done">"Готово"</string>
+    <string name="notice_safe_mode">"✓  Фон скинуто після повторних збоїв"</string>
+    <string name="notice_tier_lowered">"Ефекти зменшено задля плавності"</string>
+    <string name="notice_web_guessing">"Сторінку на телефоні закрито: забагато неправильних ключів"</string>
+    <string name="gh_update_to">"Оновити %1$s до %2$s"</string>
+    <string name="gh_update_detail">"З GitHub · %s"</string>
+    <plurals name="gh_caption">
+        <item quantity="one">"• Підписки GitHub: %d додаток"</item>
+        <item quantity="few">"• Підписки GitHub: %d додатки"</item>
+        <item quantity="many">"• Підписки GitHub: %d додатків"</item>
+        <item quantity="other">"• Підписки GitHub: %d додатка"</item>
+    </plurals>
+    <string name="notice_gh_available">"Доступно %1$s %2$s · Налаштування"</string>
+    <string name="notice_gh_downloading">"Завантаження %1$s %2$s…"</string>
+    <string name="notice_gh_downloading_percent">"Завантаження %1$s %2$s · %3$d%%"</string>
+    <string name="notice_installing">"Встановлення %1$s %2$s…"</string>
+    <string name="menu_update_waits">"Очікування встановлення %s"</string>
+    <string name="notice_gh_installed">"✓  %1$s оновлено до %2$s"</string>
+    <string name="gh_failed_cancelled">"%s: оновлення скасовано"</string>
+    <string name="gh_failed_key">"%s: цей випуск підписав хтось інший, тому він не може замінити встановлений додаток"</string>
+    <string name="gh_failed_older">"%s: на ТВ уже є ця або новіша версія"</string>
+    <string name="gh_failed_space">"%s: недостатньо місця для оновлення"</string>
+    <string name="gh_failed">"%s: оновлення не встановлено"</string>
+</resources>

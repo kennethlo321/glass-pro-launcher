@@ -1,0 +1,197 @@
+<resources>
+    <string name="music">"Musik"</string>
+
+    <!-- Top bar -->
+    <string name="net_offline">"Offline"</string>
+    <string name="net_ethernet">"Ethernet"</string>
+    <string name="net_wifi">"Wi-Fi"</string>
+    <string name="net_connected">"Terhubung"</string>
+    <string name="net_signal">"Sinyal %1$d%%"</string>
+    <string name="media_nothing">"Tidak ada yang diputar"</string>
+    <string name="media_paused">"Dijeda"</string>
+    <string name="notice_cant_open_app">"Tidak dapat membuka aplikasi itu"</string>
+    <string name="notice_cant_open">"Tidak dapat dibuka di sini"</string>
+
+    <!-- Glass's own tiles -->
+    <string name="tile_original_home">"Layar Utama Sistem"</string>
+    <string name="notice_original_home_missing">"TV ini tidak punya layar utama lain"</string>
+
+    <!-- A tile's menu -->
+    <string name="menu_app_info">"Info Aplikasi"</string>
+    <string name="menu_move">"Pindahkan"</string>
+    <string name="menu_hide">"Sembunyikan"</string>
+    <string name="menu_rename">"Ganti Nama"</string>
+    <string name="menu_change_icon">"Ubah Ikon  ›"</string>
+    <string name="menu_add_settings">"Tambahkan ke Pintasan"</string>
+    <string name="menu_remove_settings">"Hapus dari Pintasan"</string>
+    <string name="notice_hidden">"✓  %s disembunyikan · tampilkan lagi di Setelan › Aplikasi Tersembunyi"</string>
+    <string name="notice_added_settings">"✓  %s ditambahkan ke Pintasan"</string>
+    <string name="notice_removed_settings">"✓  %s dihapus dari Pintasan"</string>
+
+    <!-- Move -->
+    <string name="move_hint">"Memindahkan %1$s   ·   %2$sPanah: pindah   ·   OK: letakkan   ·   Kembali: batal"</string>
+    <string name="move_hint_down">"Bawah: ke daftar aplikasi   ·   "</string>
+    <string name="move_hint_up">"Atas: ke dock   ·   "</string>
+    <string name="move_hint_app">"aplikasi"</string>
+    <string name="notice_move_cancelled">"✕  Pemindahan dibatalkan · urutan tidak berubah"</string>
+    <string name="notice_placed">"✓  %1$s diletakkan%2$s"</string>
+    <string name="notice_placed_no_app">"✓  Diletakkan%s"</string>
+    <string name="placed_order_saved">" · urutan disimpan"</string>
+    <string name="placed_moved_to_grid">" · %s dipindahkan ke daftar aplikasi"</string>
+
+    <!-- Rename -->
+    <string name="rename_title">"Ganti nama %s"</string>
+    <string name="rename_save">"Simpan"</string>
+    <string name="rename_original">"Nama asli"</string>
+    <string name="rename_cancel">"Batal"</string>
+    <string name="notice_name_back">"✓  Nama asli dipulihkan"</string>
+    <string name="notice_renamed">"✓  Nama diubah menjadi %s"</string>
+
+    <!-- Change Icon -->
+    <string name="icon_caption">"Ikon untuk %s · dari folder Download"</string>
+    <string name="icon_original">"Ikon asli"</string>
+    <string name="icon_none">"Tidak ada gambar di folder Download"</string>
+    <string name="icon_none_detail">"PNG, JPG, atau WebP; gambar lebar memenuhi ubin"</string>
+    <string name="notice_storage_needed">"Glass Pro Launcher perlu izin penyimpanan untuk membaca gambar di folder Download"</string>
+    <string name="notice_icon_failed">"Tidak dapat memakai %s sebagai ikon"</string>
+    <string name="notice_new_icon">"✓  Ikon baru untuk %s"</string>
+    <string name="notice_icon_back">"✓  Ikon asli %s dipulihkan"</string>
+
+    <!-- Settings menu -->
+    <string name="menu_system_settings">"Setelan Sistem"</string>
+    <string name="shortcuts_empty">"Belum ada pintasan"</string>
+    <string name="shortcuts_empty_detail">"Pada ubin: Menu › Tambahkan ke Pintasan"</string>
+    <string name="bluetooth_on">"Bluetooth aktif"</string>
+    <string name="bluetooth_off">"Bluetooth nonaktif"</string>
+    <string name="bluetooth_none">"Tidak ada perangkat yang disandingkan"</string>
+    <string name="menu_screensaver">"Screensaver  ›"</string>
+    <string name="menu_hidden_apps">"Aplikasi Tersembunyi  ›"</string>
+    <string name="menu_language">"Bahasa  ›"</string>
+    <string name="screensaver_caption">"Screensaver"</string>
+    <string name="screensaver_off">"Nonaktif"</string>
+    <string name="screensaver_idle">"Kolam koi setelah %d menit tanpa aktivitas"</string>
+    <string name="screensaver_after">"Setelah %d menit"</string>
+    <string name="screensaver_preview">"▶  Pratinjau sekarang"</string>
+    <string name="notice_screensaver_off">"✓  Screensaver nonaktif"</string>
+    <string name="screensaver_early">"Kolam koi sebelum screensaver TV (%d mnt)"</string>
+    <string name="screensaver_tv_first">"Screensaver TV mulai setelah %d mnt, jadi kolam koi muncul sesaat sebelumnya. Matikan screensaver TV untuk memakai waktu pilihan Anda."</string>
+    <string name="hdmi_inputs">"Input HDMI"</string>
+    <string name="hdmi_hint">"%s  ·  Tekan Kembali untuk kembali"</string>
+    <string name="hdmi_no_signal">"%s  ·  Tidak ada sinyal. Nyalakan perangkat, atau tekan Kembali."</string>
+    <string name="notice_hdmi_failed">"Tidak dapat menampilkan %s"</string>
+    <string name="hdmi_unsupported">"TV ini tidak mengizinkan aplikasi lain menampilkan input HDMI."</string>
+    <string name="hidden_none">"Tidak ada yang disembunyikan"</string>
+    <string name="hidden_some">"Menampilkan aplikasi yang Anda sembunyikan"</string>
+    <string name="hidden_caption">"Aplikasi Tersembunyi · OK untuk menampilkan lagi"</string>
+    <string name="hidden_empty">"Tidak ada yang disembunyikan  ·  OK untuk kembali"</string>
+    <string name="language_caption">"Bahasa"</string>
+    <string name="page_previous">"‹  Halaman sebelumnya"</string>
+    <string name="page_next">"Halaman berikutnya  ›"</string>
+    <!-- ADB Shell -->
+    <string name="menu_adb">"ADB Shell  %1$s  ›"</string>
+    <string name="menu_adb_detail">"Menjalankan perintah tanpa komputer"</string>
+    <string name="menu_adb_detail_missing">"Izin belum lengkap — tekan di sini untuk mencoba lagi, atau sambungkan lewat halaman ponsel (kode QR)"</string>
+    <string name="adb_caption">"ADB Shell"</string>
+    <string name="adb_setup_again">"Siapkan izin lagi"</string>
+    <string name="adb_setup_again_detail">"Memberikan semua izin yang diperlukan Glass Pro Launcher"</string>
+    <string name="adb_run_command">"Jalankan perintah"</string>
+    <string name="adb_command_title">"Jalankan perintah"</string>
+    <string name="adb_command_hint">"mis. pm list packages"</string>
+    <string name="adb_run">"Jalankan"</string>
+    <string name="adb_run_another">"Perintah lain"</string>
+    <string name="adb_close">"Tutup"</string>
+    <string name="adb_output_empty">"(tidak ada output)"</string>
+    <string name="notice_adb_setup_start">"Menyiapkan Glass Pro Launcher · di TV, centang Selalu izinkan, lalu OK"</string>
+    <string name="notice_adb_setup_done">"✓  Glass Pro Launcher siap: tombol Beranda, Sedang Diputar, dan izin"</string>
+    <string name="notice_adb_pair_need_11">"Proses debug nirkabel memerlukan Android 11+"</string>
+    <string name="notice_adb_pair_code">"Masukkan kode penyambungan 6 digit"</string>
+    <string name="notice_adb_pair_finding">"Mencari port penyambungan Proses debug nirkabel…"</string>
+    <string name="notice_adb_pair_no_port">"Port penyambungan tidak ditemukan. Buka Sambungkan perangkat dengan kode penyambungan di TV."</string>
+    <string name="notice_adb_pair_failed">"Gagal menghubungkan: %1$s"</string>
+    <string name="notice_adb_pair_wrong_code">"Kode salah atau kedaluwarsa. Periksa kode di TV, lalu coba lagi"</string>
+    <string name="notice_adb_pair_connecting">"Penyambungan berhasil! Menghubungkan untuk memberikan izin…"</string>
+    <string name="notice_adb_pair_no_connect_port">"Perangkat sudah disambungkan, tetapi port koneksi tidak ditemukan. Biarkan Proses debug nirkabel tetap aktif."</string>
+    <string name="notice_adb_pair_auth_failed">"Tersambung, tetapi otorisasi gagal"</string>
+    <string name="notice_adb_pair_error">"Error ADB nirkabel: %1$s"</string>
+    <string name="notice_adb_setup_failed">"Penyiapan belum selesai · coba lagi di Setelan › ADB Shell"</string>
+    <string name="home_off_title">"Aktifkan lagi tombol Beranda"</string>
+    <string name="home_off_text">"Setelah pembaruan yang diinstal dari file, Android mencabut sebagian izin aplikasi. Karena itu tombol Beranda tidak lagi membuka Glass Pro Launcher. Aplikasi dan setelan Anda tidak berubah.\n\nGlass Pro Launcher dapat memperbaikinya dalam beberapa detik:\n- Proses debug nirkabel dinyalakan, lalu dimatikan lagi setelah selesai.\n- Jika Android bertanya apakah mengizinkannya di jaringan ini, centang **Selalu izinkan**, lalu pilih **Izinkan**."</string>
+    <string name="home_off_now">"Perbaiki sekarang"</string>
+    <string name="home_off_later">"Nanti saja"</string>
+    <string name="notice_home_off">"Pembaruan mematikan tombol Beranda · siapkan izin lagi di Setelan › ADB Shell"</string>
+    <string name="notice_adb_pair_again">"TV lupa penyambungannya · pindai kode QR dengan ponsel dan sambungkan lagi"</string>
+    <string name="notice_adb_port_closed">"Tidak dapat menjangkau port 5555 · nyalakan debugging ADB / jaringan, atau pakai kode penyambungan"</string>
+    <string name="notice_adb_prompt_again">"Permintaan izin di TV ditutup · Glass Pro Launcher meminta lagi"</string>
+    <string name="adb_prompt_closed_title">"Permintaan izin ditutup"</string>
+    <string name="adb_prompt_closed_message">"TV hanya menampilkan \"Izinkan debugging USB?\" sekali, sampai debugging ADB dimulai ulang.\n\n1. Di Opsi developer, matikan debugging ADB, lalu nyalakan lagi.\n2. Kembali ke Glass Pro Launcher: Setelan › ADB Shell › Siapkan izin lagi.\n3. Saat TV bertanya, centang Selalu izinkan, lalu tekan OK (bukan Kembali)."</string>
+    <string name="adb_open_developer_options">"Opsi developer"</string>
+    <string name="notice_adb_vpn_denied">"Glass Pro Launcher perlu permintaan VPN disetujui untuk memakai ADB"</string>
+    <string name="notice_adb_busy">"ADB sedang sibuk · coba lagi sebentar lagi"</string>
+    <string name="notice_adb_running">"Berjalan · untuk pertama kali, centang Selalu izinkan di TV"</string>
+    <string name="notice_adb_failed">"Tidak dijalankan: %s"</string>
+    <!-- Updates (Settings › Updates) -->
+    <string name="menu_update_to">"Perbarui ke Glass Pro Launcher %s"</string>
+    <string name="menu_update_to_detail">"Menginstal pembaruan"</string>
+    <string name="menu_updates">"Pembaruan  ›"</string>
+    <string name="updates_daily_detail">"Memeriksa versi baru setiap hari"</string>
+    <string name="updates_off_detail">"Nonaktif · hanya memeriksa saat Anda minta"</string>
+    <string name="updates_caption">"• Glass Pro Launcher %s"</string>
+    <string name="updates_daily">"Periksa setiap hari"</string>
+    <string name="updates_off">"Nonaktif"</string>
+    <string name="updates_check_now">"Periksa sekarang"</string>
+    <string name="whats_new_title">"Yang baru di Glass Pro Launcher %s"</string>
+    <string name="whats_new_skipped">"Pembaruan yang Anda lewati"</string>
+    <string name="whats_new_older">"Pembaruan sebelumnya ada di GitHub."</string>
+    <string name="whats_new_ok">"OK"</string>
+    <string name="whats_new_never">"Jangan tampilkan lagi"</string>
+    <string name="notice_whats_new_off">"Info pembaruan tidak akan ditampilkan lagi. Nyalakan kembali dari ponsel (Lainnya)."</string>
+    <string name="gh_notes_loading">"Memuat catatan rilis…"</string>
+    <string name="gh_notes_install">"Perbarui"</string>
+    <string name="gh_notes_later">"Nanti saja"</string>
+    <string name="gh_notes_none">"Rilis ini tidak punya catatan."</string>
+    <string name="gh_notes_failed">"Tidak dapat memuat catatan rilis. Periksa koneksi."</string>
+    <string name="notice_updates_daily">"✓  Glass Pro Launcher memeriksa versi baru setiap hari"</string>
+    <string name="notice_updates_off">"✓  Pemeriksaan otomatis nonaktif"</string>
+    <string name="notice_updated_to">"✓  Diperbarui ke Glass Pro Launcher %s"</string>
+    <string name="notice_update_checking">"Memeriksa pembaruan…"</string>
+    <string name="notice_update_available">"Glass Pro Launcher %s tersedia · Setelan › Pembaruan"</string>
+    <string name="notice_update_check_failed">"Tidak dapat memeriksa pembaruan · apakah TV online?"</string>
+    <string name="notice_update_latest">"✓  Glass Pro Launcher %s adalah versi terbaru"</string>
+    <string name="notice_update_downloading">"Mendownload Glass Pro Launcher %s…"</string>
+    <string name="notice_update_downloading_percent">"Mendownload Glass Pro Launcher %1$s · %2$d%%"</string>
+    <string name="notice_update_download_failed">"Download gagal · buka Setelan untuk mencoba lagi"</string>
+    <string name="update_failed_cancelled">"Pembaruan dibatalkan"</string>
+    <string name="update_failed_key">"Pembaruan ini ditandatangani dengan kunci berbeda, jadi tidak dapat diinstal di atas Glass Pro Launcher ini"</string>
+    <string name="update_failed_space">"Ruang tidak cukup untuk pembaruan"</string>
+    <string name="update_failed">"Pembaruan tidak terinstal"</string>
+
+    <!-- Advanced Settings: the QR pill's panel -->
+    <string name="qr_caption">"Setelan Lanjutan di ponsel"</string>
+    <string name="qr_scan">"Pindai dengan kamera ponsel"</string>
+    <string name="qr_starting">"Memulai…"</string>
+    <string name="qr_offline">"Sambungkan TV ke Wi-Fi atau Ethernet dulu"</string>
+    <string name="qr_failed">"Tidak dapat memulai. Coba lagi"</string>
+    <string name="qr_phone_connected">"✓  Ponsel terhubung"</string>
+    <string name="qr_same_wifi">"Ponsel dan TV harus berada di jaringan yang sama"</string>
+    <string name="qr_disconnect">"Putuskan ponsel"</string>
+    <string name="qr_done">"Selesai"</string>
+    <string name="notice_safe_mode">"✓  Latar belakang direset setelah beberapa kali error"</string>
+    <string name="notice_tier_lowered">"Efek diturunkan agar tetap lancar"</string>
+    <string name="notice_web_guessing">"Halaman ponsel ditutup karena terlalu banyak kunci salah"</string>
+    <string name="gh_update_to">"Perbarui %1$s ke %2$s"</string>
+    <string name="gh_update_detail">"Dari GitHub · %s"</string>
+    <plurals name="gh_caption">
+        <item quantity="other">"• Langganan GitHub: %d aplikasi"</item>
+    </plurals>
+    <string name="notice_gh_available">"%1$s %2$s tersedia · Setelan"</string>
+    <string name="notice_gh_downloading">"Mendownload %1$s %2$s…"</string>
+    <string name="notice_gh_downloading_percent">"Mendownload %1$s %2$s · %3$d%%"</string>
+    <string name="notice_installing">"Menginstal %1$s %2$s…"</string>
+    <string name="menu_update_waits">"Menunggu %s diinstal"</string>
+    <string name="notice_gh_installed">"✓  %1$s diperbarui ke %2$s"</string>
+    <string name="gh_failed_cancelled">"%s: pembaruan dibatalkan"</string>
+    <string name="gh_failed_key">"%s: rilis ini ditandatangani pihak lain, jadi tidak dapat mengganti aplikasi yang terinstal"</string>
+    <string name="gh_failed_older">"%s: TV sudah punya versi ini atau yang lebih baru"</string>
+    <string name="gh_failed_space">"%s: ruang tidak cukup untuk pembaruan"</string>
+    <string name="gh_failed">"%s: pembaruan tidak terinstal"</string>
+</resources>

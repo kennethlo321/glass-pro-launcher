@@ -73,7 +73,7 @@
     <string name="hdmi_hint">"%s  ·  Retour pour revenir à l'accueil"</string>
     <string name="hdmi_no_signal">"%s  ·  Aucun signal. Allumez l'appareil, ou appuyez sur Retour."</string>
     <string name="notice_hdmi_failed">"Impossible d'afficher %s"</string>
-    <string name="hdmi_unsupported">"Cette TV ne permet pas aux autres applis d'afficher ses entrées HDMI."</string>
+    <string name="hdmi_unsupported">"Cette TV ne permet pas aux autres apps d'afficher ses entrées HDMI."</string>
     <string name="hidden_none">"Aucune app masquée"</string>
     <string name="hidden_some">"Afficher les apps que vous avez masquées"</string>
     <string name="hidden_caption">"Apps masquées · OK pour la réafficher"</string>
@@ -95,11 +95,11 @@
     <string name="adb_close">"Fermer"</string>
     <string name="adb_output_empty">"(aucune sortie)"</string>
     <string name="notice_adb_setup_start">"Configuration de Glass Pro Launcher · sur le téléviseur, cochez Toujours autoriser, puis OK"</string>
-    <string name="notice_adb_setup_done">"✓  Glass Pro Launcher est configuré : bouton Home, lecture en cours et autorisations"</string>
+    <string name="notice_adb_setup_done">"✓  Glass Pro Launcher est configuré : bouton Accueil, lecture en cours et autorisations"</string>
     <string name="notice_adb_pair_need_11">"Le débogage sans fil nécessite Android 11+"</string>
     <string name="notice_adb_pair_code">"Saisissez le code d'association à 6 chiffres"</string>
     <string name="notice_adb_pair_finding">"Recherche du port d'association sans fil…"</string>
-    <string name="notice_adb_pair_no_port">"Port d'association introuvable. Ouvrez « Associer avec un code » sur la TV."</string>
+    <string name="notice_adb_pair_no_port">"Port d'association introuvable. Ouvrez « Associer l'appareil avec un code d'association » sur la TV."</string>
     <string name="notice_adb_pair_failed">"Échec de l'association : %1$s"</string>
     <string name="notice_adb_pair_wrong_code">"Code incorrect ou expiré. Vérifiez le code sur la TV et réessayez"</string>
     <string name="notice_adb_pair_connecting">"Associé ! Connexion pour accorder les autorisations…"</string>
@@ -107,11 +107,11 @@
     <string name="notice_adb_pair_auth_failed">"Connecté, mais l'autorisation a échoué"</string>
     <string name="notice_adb_pair_error">"Erreur ADB sans fil : %1$s"</string>
     <string name="notice_adb_setup_failed">"Configuration inachevée · Paramètres › ADB Shell pour réessayer"</string>
-    <string name="home_off_title">"Réactiver le bouton Home"</string>
-    <string name="home_off_text">"Après une mise à jour installée depuis un fichier, Android retire certaines autorisations à l'application. C'est pourquoi le bouton Home n'ouvre plus Glass Pro Launcher. Vos applications et vos réglages n'ont pas changé.\n\nGlass Pro Launcher peut corriger cela en quelques secondes :\n- Il active le débogage sans fil, puis le désactive une fois terminé.\n- Si Android demande de l'autoriser sur ce réseau, cochez **Toujours autoriser**, puis choisissez **Autoriser**."</string>
+    <string name="home_off_title">"Réactiver le bouton Accueil"</string>
+    <string name="home_off_text">"Après une mise à jour installée depuis un fichier, Android retire certaines autorisations à l'app. C'est pourquoi le bouton Accueil n'ouvre plus Glass Pro Launcher. Vos apps et vos réglages n'ont pas changé.\n\nGlass Pro Launcher peut corriger cela en quelques secondes :\n- Il active le débogage sans fil, puis le désactive une fois terminé.\n- Si Android demande de l'autoriser sur ce réseau, cochez **Toujours autoriser**, puis choisissez **Autoriser**."</string>
     <string name="home_off_now">"Corriger maintenant"</string>
     <string name="home_off_later">"Pas maintenant"</string>
-    <string name="notice_home_off">"La mise à jour a désactivé le bouton Home · refaites les autorisations dans Paramètres › ADB Shell"</string>
+    <string name="notice_home_off">"La mise à jour a désactivé le bouton Accueil · refaites les autorisations dans Paramètres › ADB Shell"</string>
     <string name="notice_adb_pair_again">"Le téléviseur a oublié l'association · scannez le QR code avec votre téléphone et associez à nouveau"</string>
     <string name="notice_adb_port_closed">"Port 5555 injoignable · activez le débogage ADB ou utilisez un code d'association"</string>
     <string name="notice_adb_prompt_again">"La demande d'autorisation du téléviseur a été fermée · Glass Pro Launcher la redemande"</string>
@@ -147,7 +147,7 @@
     <string name="notice_updates_off">"✓  Vérifications automatiques désactivées"</string>
     <string name="notice_updated_to">"✓  Mis à jour vers Glass Pro Launcher %s"</string>
     <string name="notice_update_checking">"Recherche de mises à jour…"</string>
-    <string name="notice_update_available">"Glass Pro Launcher %s est disponible · Paramètres › Mettre à jour"</string>
+    <string name="notice_update_available">"Glass Pro Launcher %s est disponible · Paramètres › Mises à jour"</string>
     <string name="notice_update_check_failed">"Impossible de vérifier · le téléviseur est-il en ligne ?"</string>
     <string name="notice_update_latest">"✓  Glass Pro Launcher %s est la dernière version"</string>
     <string name="notice_update_downloading">"Téléchargement de Glass Pro Launcher %s…"</string>
@@ -174,8 +174,8 @@
     <string name="gh_update_to">"Mettre à jour %1$s vers %2$s"</string>
     <string name="gh_update_detail">"Depuis GitHub · %s"</string>
     <plurals name="gh_caption">
-        <item quantity="one">"• Abonnements GitHub : %d application"</item>
-        <item quantity="other">"• Abonnements GitHub : %d applications"</item>
+        <item quantity="one">"• Abonnements GitHub : %d app"</item>
+        <item quantity="other">"• Abonnements GitHub : %d apps"</item>
     </plurals>
     <string name="notice_gh_available">"%1$s %2$s est disponible · Paramètres"</string>
     <string name="notice_gh_downloading">"Téléchargement de %1$s %2$s…"</string>

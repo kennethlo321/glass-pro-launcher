@@ -9,7 +9,7 @@
 A calm, minimal home screen in the style of Apple TV, for Fire TV and Android TV.
 No ads, no clutter, no computer needed.
 
-**English** · [繁體中文](README.zh-TW.md) · [简体中文](README.zh-CN.md) · [日本語](README.ja.md) · [한국어](README.ko.md) · [Français](README.fr.md)
+**English** · [繁體中文](README.zh-TW.md) · [简体中文](README.zh-CN.md) · [Bahasa Indonesia](README.id.md) · [Čeština](README.cs.md) · [Deutsch](README.de.md) · [Español](README.es.md) · [Français](README.fr.md) · [Italiano](README.it.md) · [Nederlands](README.nl.md) · [Polski](README.pl.md) · [Português (Brasil)](README.pt-BR.md) · [Tiếng Việt](README.vi.md) · [Türkçe](README.tr.md) · [Русский](README.ru.md) · [Українська](README.uk.md) · [हिन्दी](README.hi.md) · [ไทย](README.th.md) · [日本語](README.ja.md) · [한국어](README.ko.md)
 
 <sub>Built on [Glass TV](https://github.com/R4maa/glass-tv-launcher) and [Fire TV Glass](https://github.com/ivantrj/firetv-glass-launcher) · [credits](#credits-and-licences)</sub>
 
@@ -26,119 +26,106 @@ https://github.com/user-attachments/assets/b48f2536-5b4a-4bda-ad3d-6344dcc808ce
 
 ## Why Glass Pro Launcher
 
-<table>
-  <tr>
-    <td colspan="2" valign="top">
-      <h3>💻 Full setup, no computer</h3>
-      Works across <b>Android 7 to the latest Android TV, Google TV and Fire TV</b>: set up permissions and run ADB
-      commands right from the TV or your phone, via Direct Connection (port 5555) or a 6-digit Wireless Debugging
-      pairing code (Android 11+). Once <b>Settings › ADB Shell</b> turns green 🟢, you're all set. On Android 13 and
-      later an update can switch the Home button off: a TV set up with a pairing code repairs itself, or offers <b>Fix now</b>.
-      <br><br>
-      <sub>Direct Connection uses a local VPN only while setup runs so nothing leaves the TV; Wireless Debugging runs
-      over encrypted TLS with no VPN needed. If self-setup ever fails, you can still give permissions
-      <a href="#get-it">from a computer</a>.</sub>
-      <br><br>
-      <img src="docs/settings-5.2.jpg" alt="Settings menu with a green dot next to ADB Shell" width="560"> <img src="docs/phone-setup-5.2.jpg" alt="Direct connection and Pairing code on the phone page" width="174">
-    </td>
-  </tr>
-  <tr>
-    <td colspan="2" valign="top">
-      <h3>🪶 Only 839 KB</h3>
-      Smaller than most photos on your phone: quick to download, and it leaves the TV's storage for your apps. Open source, no trackers, no ads.
-    </td>
-  </tr>
-  <tr>
-    <td width="50%" valign="top">
-      <h3>✨ Clean, like Apple TV</h3>
-      Big glassy tiles, a quiet dock and a clock. No sponsored rows, no ads. Press down for every app in a tidy grid.
-    </td>
-    <td width="50%" valign="top"><img src="docs/home-5.2.jpg" alt="The home screen: a big clock, round buttons and a glass dock"><br><br><img src="docs/all-apps-5.2.jpg" alt="Every app in a grid under the dock"></td>
-  </tr>
-  <tr>
-    <td colspan="2" valign="top">
-      <h3>🎬 Your own video behind your apps</h3>
-      Send a photo or a short video (up to 4K) from your phone and it becomes the background. Every video is
-      test-played on your TV first, so only ones it plays smoothly are used. Leave the remote alone and the dock fades
-      away, leaving just the clock and your video; any button brings it back.
-      <br><br>
-      <img src="docs/live-background-5.2.gif" alt="A video as the background: the dock and buttons fade away, leaving the clock" width="640">
-    </td>
-  </tr>
-  <tr>
-    <td colspan="2" valign="top">
-      <h3>🪟 Real glass</h3>
-      <b>Frosted</b> glass blurs your video live; <b>Clear</b> glass lets it shine through. Keep the big clock, or go
-      <b>Compact</b>: the time sits in a small glass pill that bursts into buttons when you reach it, on
-      the left or the right, and grows to show the song while music plays. Menus and the focus frame bounce as you move.
-      <br><br>
-      Basic, Frosted and Clear, top to bottom: a bright rim catches the light, a soft shadow adds depth, and the edges bend what's behind them. Set <b>Effects</b> to Quality to see it all.
-      <br><br>
-      <img src="docs/glass-5.2.jpg" alt="The dock in basic, frosted and clear glass" width="640">
-      <br><br>
-      <img src="docs/glass-menus-5.2.jpg" alt="An app menu and the network status in frosted glass" width="640">
-    </td>
-  </tr>
-  <tr>
-    <td valign="top">
-      <h3>📱 Set it up from your phone</h3>
-      Scan the <b>QR</b> button on the TV. On your phone you can:
-      <ul>
-        <li>change the background, glass, dock and icons</li>
-        <li>reorder your apps by dragging them, in and out of the dock</li>
-        <li>back up your setup and restore it on another TV</li>
-      </ul>
-      It all stays on your home network.
-    </td>
-    <td valign="top"><img src="docs/phone-background-5.2.jpg" alt="Choosing a background on the phone page" width="180"> <img src="docs/phone-reorder-5.2.jpg" alt="Dragging apps into order on the phone page" width="180"></td>
-  </tr>
-  <tr>
-    <td valign="top">
-      <h3>📦 Install and update apps from your phone</h3>
-      <b>Push APK</b>: pick an .apk, .apks or .xapk on your phone and the TV installs it. No Downloader, no USB.
-      <br><br>
-      <b>GitHub Subscriptions</b>: link an app to its GitHub page and it stays up to date, even apps that can't update themselves.
-    </td>
-    <td valign="top"><img src="docs/phone-more-5.2.jpg" alt="Push APK and GitHub Subscriptions on the phone page" width="400"></td>
-  </tr>
-  <tr>
-    <td colspan="2" valign="top">
-      <h3>🎮 Your HDMI inputs, on the home screen</h3>
-      Switch to a console or a box plugged into your TV right from the home screen; <b>Back</b> or <b>Home</b> brings you
-      straight back. On the phone page, <b>More › HDMI Inputs</b> puts them on the Wi-Fi, Bluetooth or Shortcuts button, and lets
-      you rename or hide each one. For TVs with HDMI ports that let other apps show them; boxes and sticks have none.
-      <br><br>
-      <img src="docs/hdmi-5.2.jpg" alt="The HDMI menu on the home screen, with the first input named Nintendo Switch" width="560"> <img src="docs/phone-inputs-5.2.jpg" alt="Naming and hiding HDMI inputs on the phone page" width="155">
-    </td>
-  </tr>
-  <tr>
-    <td valign="top">
-      <h3>🎨 Make it yours</h3>
-      Press Menu on any app to <b>move</b> it, <b>hide</b> it, <b>rename</b> it or give it your own <b>icon</b>.
-      Apps you only need now and then go in <b>Shortcuts</b>, behind the 🔗 button.
-    </td>
-    <td valign="top"><img src="docs/app-menu-5.2.jpg" alt="An app's menu, right against the app: App Info, Move, Hide, Rename and more below"></td>
-  </tr>
-  <tr>
-    <td valign="top">
-      <h3>🎏 Koi pond screensaver</h3>
-      The pond follows the real sky where you are: sun, sunset, mist, rain and night.
-    </td>
-    <td valign="top"><img src="docs/pond-5.2.jpg" alt="The koi pond screensaver on a rainy night"></td>
-  </tr>
-  <tr>
-    <td valign="top">
-      <h3>🌏 Eleven languages</h3>
-      English, 繁體中文, 简体中文, Français, 日本語, 한국어, Deutsch, Español, Português (Brasil), Italiano and Русский,
-      whatever the TV is set to.
-    </td>
-    <td valign="top"><img src="docs/language-5.2.jpg" alt="The Language menu"></td>
-  </tr>
-</table>
+### 💻 Full setup, no computer
 
-**Also:** 🎵 Now Playing in the top bar (a long title slides once so you can read it all), and the remote's rewind / fast-forward skip songs from the home screen · 📶 Wi-Fi, Ethernet and Bluetooth status at a glance · 🏠 Home always opens
-Glass Pro Launcher on the dock's first app, on Fire OS 6 too · 🆕 shows what's new after each update, and what you skipped · ⬆️ updates itself from GitHub ·
-🛡️ falls back to a safe look if a setting ever crashes it
+Works from **Android 7 to the latest Android TV, Google TV and Fire TV**. Set up permissions and run ADB commands right from the TV or your phone:
+
+- **Direct connection:** uses port 5555. A local VPN runs only during setup, so nothing leaves the TV.
+- **Pairing code:** 6 digits from Wireless debugging (Android 11+), over encrypted TLS with no VPN.
+- **Green light:** once **Settings › ADB Shell** turns green 🟢, you're all set.
+- **Home button:** on Android 13 and later an update can switch it off. A TV set up with a pairing code repairs itself, or offers **Fix now**.
+
+If setup ever fails, you can still give permissions [from a computer](#get-it).
+
+<p align="center"><img src="docs/settings-5.2.jpg" alt="Settings menu with a green dot next to ADB Shell" width="640"></p>
+
+### 🪶 Only 976 KB
+
+Smaller than most photos on your phone: quick to download, and it leaves the TV's storage for your apps. Open source, no trackers, no ads.
+
+### ✨ Clean, like Apple TV
+
+Big glassy tiles, a quiet dock and a clock. No sponsored rows, no ads. Press down for every app in a tidy grid.
+
+<p align="center"><img src="docs/home-5.2.jpg" alt="The home screen: a big clock, round buttons and a glass dock" width="368"> <img src="docs/all-apps-5.2.jpg" alt="Every app in a grid under the dock" width="368"></p>
+
+### 🎬 Your own video behind your apps
+
+Send a photo or a short video (up to 4K) from your phone and it becomes the background. Every video is test-played on your TV first, so only ones it plays smoothly are used.
+
+Leave the remote alone and the dock fades away, leaving just the clock and your video. Any button brings it back.
+
+<p align="center"><img src="docs/live-background-5.2.gif" alt="A video as the background: the dock and buttons fade away, leaving the clock" width="640"></p>
+
+### 🪟 Real glass
+
+- **Frosted** blurs your video live, **Clear** lets it shine through, and **Basic** keeps it simple.
+- **Compact** puts the time in a small glass pill, on the left or the right. It bursts into buttons when you reach it, and grows to show the song while music plays.
+- Menus and the focus frame bounce as you move.
+
+Basic, Frosted and Clear, top to bottom: a bright rim catches the light, a soft shadow adds depth, and the edges bend what's behind them. Set **Effects** to Quality to see it all.
+
+<p align="center"><img src="docs/glass-5.2.jpg" alt="The dock in basic, frosted and clear glass" width="640"></p>
+
+<p align="center"><img src="docs/glass-menus-5.2.jpg" alt="An app menu and the network status in frosted glass" width="640"></p>
+
+### 📱 Set it up from your phone
+
+Scan the **QR** button on the TV. On your phone you can:
+
+- change the background, glass, dock and icons
+- reorder your apps by dragging them, in and out of the dock
+- set up permissions, with a direct connection or a pairing code
+- name your HDMI inputs, and hide the ones you don't use
+- back up your setup and restore it on another TV
+
+It all stays on your home network.
+
+<p align="center"><img src="docs/phone-background-5.2.jpg" alt="Choosing a background on the phone page" width="160"> <img src="docs/phone-reorder-5.2.jpg" alt="Dragging apps into order on the phone page" width="160"> <img src="docs/phone-setup-5.2.jpg" alt="Direct connection and Pairing code on the phone page" width="160"> <img src="docs/phone-inputs-5.2.jpg" alt="Naming and hiding HDMI inputs on the phone page" width="160"></p>
+
+### 📦 Install and update apps from your phone
+
+- **Push APK:** pick an .apk, .apks or .xapk on your phone and the TV installs it. No Downloader, no USB.
+- **GitHub Subscriptions:** link an app to its GitHub page and it stays up to date, even apps that can't update themselves.
+
+<p align="center"><img src="docs/phone-more-5.2.jpg" alt="Push APK and GitHub Subscriptions on the phone page" width="320"></p>
+
+### 🎮 Your HDMI inputs, on the home screen
+
+Switch to a console or a box plugged into your TV right from the home screen. **Back** or **Home** brings you straight back.
+
+On the phone page, **More › HDMI Inputs** puts them on the Wi-Fi, Bluetooth or Shortcuts button, and lets you rename or hide each one.
+
+For TVs with HDMI ports that let other apps show them; boxes and sticks have none.
+
+<p align="center"><img src="docs/hdmi-5.2.jpg" alt="The HDMI menu on the home screen, with the first input named Nintendo Switch" width="640"></p>
+
+### 🎨 Make it yours
+
+Press Menu on any app to **move** it, **hide** it, **rename** it or give it your own **icon**. Apps you only need now and then go in **Shortcuts**, behind the 🔗 button.
+
+<p align="center"><img src="docs/app-menu-5.2.jpg" alt="An app's menu, right against the app: App Info, Move, Hide, Rename and more below" width="640"></p>
+
+### 🎏 Koi pond screensaver
+
+The pond follows the real sky where you are: sun, sunset, mist, rain and night.
+
+<p align="center"><img src="docs/pond-5.2.jpg" alt="The koi pond screensaver on a rainy night" width="640"></p>
+
+### 🌏 Twenty languages
+
+English, 繁體中文, 简体中文, Bahasa Indonesia, Čeština, Deutsch, Español, Français, Italiano, Nederlands, Polski, Português (Brasil), Tiếng Việt, Türkçe, Русский, Українська, हिन्दी, ไทย, 日本語 and 한국어, whatever the TV is set to.
+
+<p align="center"><img src="docs/language-5.2.jpg" alt="The Language menu" width="640"></p>
+
+### And also
+
+- 🎵 **Now Playing** in the top bar. A long title slides once so you can read it all, and the remote's rewind / fast-forward skip songs from the home screen.
+- 📶 **Wi-Fi, Ethernet and Bluetooth** status at a glance.
+- 🏠 **Home** always opens Glass Pro Launcher on the dock's first app, on Fire OS 6 too.
+- 🆕 **What's new** after each update, and what you skipped.
+- ⬆️ **Updates itself** from GitHub.
+- 🛡️ **A safe look** to fall back to if a setting ever crashes it.
 
 ## 🔐 First launch: what Glass Pro Launcher asks for
 
@@ -240,7 +227,7 @@ adb -s 192.168.1.50:5555 shell appops set com.glassprolauncher REQUEST_INSTALL_P
 | Write secure settings | Switches the Home button service back on if Android stops it |
 | Location | Shows your Wi-Fi network's name |
 | Photos and media | Change Icon reads pictures from Downloads |
-| Install apps | Settings › Update installs new versions of Glass Pro Launcher |
+| Install apps | Settings › Updates installs new versions of Glass Pro Launcher |
 | Usage access (Fire OS 6 only) | Brings Glass Pro Launcher back after Home: Fire OS 6 never runs the Home button service |
 | Draw over other apps (Fire OS 6 only) | Covers Amazon's home for the moment after Home, until Glass Pro Launcher is back |
 | Dump system state (Fire OS 6 only) | Reads when the remote was last used, to start the koi pond after the idle time |
@@ -345,7 +332,7 @@ Glass Pro Launcher stands on other people's open-source work. Please go give the
   adb client, the user-space TCP stack and the VPN technique behind ADB without a computer. Also the recommended
   way to debloat a Fire TV.
 - **[CleanYourTV](https://github.com/Gathin23/cleanyourtv)** by Gathin23: the inspiration for the debloat list.
-- **Outfit** font, SIL Open Font License ([licence](GP-Launcher/launcher/app/src/main/assets/fonts/OFL.txt)).
+- **Outfit** font (the clock's digits), SIL Open Font License ([licence](GP-Launcher/launcher/app/src/main/assets/fonts/OFL.txt)).
 - Icons based on Google's **Material Icons**, Apache License 2.0.
 - Built by Kenneth together with **[Claude Code](https://claude.com/claude-code)** by Anthropic, which wrote and
   tested much of the code, the translations and this README on a real Fire TV.

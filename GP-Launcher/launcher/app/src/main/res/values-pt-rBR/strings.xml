@@ -104,19 +104,19 @@
     <string name="adb_output_empty">"(sem saída)"</string>
     <string name="notice_adb_setup_start">"Configurando o Glass Pro Launcher · na TV, marque Sempre permitir e depois OK"</string>
     <string name="notice_adb_setup_done">"✓  O Glass Pro Launcher está configurado: botão Início, Tocando agora e permissões"</string>
-    <string name="notice_adb_pair_need_11">"A depuração sem fio requer Android 11+"</string>
+    <string name="notice_adb_pair_need_11">"A depuração por Wi-Fi requer Android 11+"</string>
     <string name="notice_adb_pair_code">"Digite o código de pareamento de 6 dígitos"</string>
     <string name="notice_adb_pair_finding">"Procurando porta de pareamento sem fio…"</string>
-    <string name="notice_adb_pair_no_port">"Porta não encontrada. Abra «Parear dispositivo com código» na TV."</string>
+    <string name="notice_adb_pair_no_port">"Porta não encontrada. Abra \"Parear o dispositivo com um código de pareamento\" na TV."</string>
     <string name="notice_adb_pair_failed">"Falha no pareamento: %1$s"</string>
     <string name="notice_adb_pair_wrong_code">"Código incorreto ou expirado. Confira o código na TV e tente novamente"</string>
     <string name="notice_adb_pair_connecting">"Pareado! Conectando para conceder permissões…"</string>
-    <string name="notice_adb_pair_no_connect_port">"Pareado, mas a porta de conexão não foi encontrada. Mantenha a depuração sem fio ativada."</string>
+    <string name="notice_adb_pair_no_connect_port">"Pareado, mas a porta de conexão não foi encontrada. Mantenha a depuração por Wi-Fi ativada."</string>
     <string name="notice_adb_pair_auth_failed">"Conectado, mas a autorização falhou"</string>
     <string name="notice_adb_pair_error">"Erro de ADB sem fio: %1$s"</string>
     <string name="notice_adb_setup_failed">"A configuração não terminou · Configurações › ADB Shell para tentar de novo"</string>
     <string name="home_off_title">"Reativar o botão Início"</string>
-    <string name="home_off_text">"Depois de uma atualização instalada por arquivo, o Android retira algumas permissões do app. Por isso o botão Início não abre mais o Glass Pro Launcher. Seus apps e configurações não mudaram.\n\nO Glass Pro Launcher resolve isso em alguns segundos:\n- Ele ativa a depuração sem fio e a desativa ao terminar.\n- Se o Android perguntar se você permite nesta rede, marque **Sempre permitir** e escolha **Permitir**."</string>
+    <string name="home_off_text">"Depois de uma atualização instalada por arquivo, o Android retira algumas permissões do app. Por isso o botão Início não abre mais o Glass Pro Launcher. Seus apps e configurações não mudaram.\n\nO Glass Pro Launcher resolve isso em alguns segundos:\n- Ele ativa a depuração por Wi-Fi e a desativa ao terminar.\n- Se o Android perguntar se você permite nesta rede, marque **Sempre permitir** e escolha **Permitir**."</string>
     <string name="home_off_now">"Resolver agora"</string>
     <string name="home_off_later">"Agora não"</string>
     <string name="notice_home_off">"A atualização desativou o botão Início · configure as permissões de novo em Configurações › ADB Shell"</string>
@@ -155,7 +155,7 @@
     <string name="notice_updates_off">"✓  A verificação automática está desligada"</string>
     <string name="notice_updated_to">"✓  Atualizado para o Glass Pro Launcher %s"</string>
     <string name="notice_update_checking">"Procurando atualizações…"</string>
-    <string name="notice_update_available">"Glass Pro Launcher %s disponível · Configurações › Atualizar"</string>
+    <string name="notice_update_available">"Glass Pro Launcher %s disponível · Configurações › Atualizações"</string>
     <string name="notice_update_check_failed">"Não foi possível procurar atualizações · a TV está on-line?"</string>
     <string name="notice_update_latest">"✓  Glass Pro Launcher %s é a versão mais recente"</string>
     <string name="notice_update_downloading">"Baixando o Glass Pro Launcher %s…"</string>
@@ -182,8 +182,8 @@
     <string name="gh_update_to">"Atualizar %1$s para %2$s"</string>
     <string name="gh_update_detail">"Do GitHub · %s"</string>
     <plurals name="gh_caption">
-        <item quantity="one">"• Assinaturas do GitHub: %d aplicativo"</item>
-        <item quantity="other">"• Assinaturas do GitHub: %d aplicativos"</item>
+        <item quantity="one">"• Assinaturas do GitHub: %d app"</item>
+        <item quantity="other">"• Assinaturas do GitHub: %d apps"</item>
     </plurals>
     <string name="notice_gh_available">"%1$s %2$s está disponível · Configurações"</string>
     <string name="notice_gh_downloading">"Baixando %1$s %2$s…"</string>

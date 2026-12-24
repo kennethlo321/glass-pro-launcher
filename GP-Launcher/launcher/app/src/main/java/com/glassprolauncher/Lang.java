@@ -11,19 +11,31 @@ import java.util.Locale;
  */
 final class Lang {
 
-    /** Language tag (matches a res/values-* folder) and its name in that language. English first: the default. */
+    /**
+     * Language tag (matches a res/values-* folder) and its name in that language, in the order the lists show them:
+     * English (the default) and Chinese first, then by name, A to Z, then the other scripts.
+     */
     static final String[][] LANGUAGES = {
             {"en", "English"},
             {"zh-TW", "繁體中文"},
             {"zh-CN", "简体中文"},
-            {"fr", "Français"},
-            {"ja", "日本語"},
-            {"ko", "한국어"},
+            {"id", "Bahasa Indonesia"},
+            {"cs", "Čeština"},
             {"de", "Deutsch"},
             {"es", "Español"},
-            {"pt-BR", "Português (Brasil)"},
+            {"fr", "Français"},
             {"it", "Italiano"},
+            {"nl", "Nederlands"},
+            {"pl", "Polski"},
+            {"pt-BR", "Português (Brasil)"},
+            {"vi", "Tiếng Việt"},
+            {"tr", "Türkçe"},
             {"ru", "Русский"},
+            {"uk", "Українська"},
+            {"hi", "हिन्दी"},
+            {"th", "ไทย"},
+            {"ja", "日本語"},
+            {"ko", "한국어"},
     };
 
     private static final String PREFS = "settings", KEY = "language", DEFAULT = "en";

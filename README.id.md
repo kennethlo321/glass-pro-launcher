@@ -1,0 +1,205 @@
+<div align="center">
+
+<img src="docs/banner.png" alt="Ikon Glass Pro Launcher" width="360">
+
+# Glass Pro Launcher
+
+### Nuansa Apple TV di Android TV / Fire TV Anda.
+
+Layar utama yang tenang dan minimalis bergaya Apple TV, untuk Fire TV dan Android TV.
+Tanpa iklan, tanpa keruwetan, tanpa komputer.
+
+[English](README.md) · [繁體中文](README.zh-TW.md) · [简体中文](README.zh-CN.md) · **Bahasa Indonesia** · [Čeština](README.cs.md) · [Deutsch](README.de.md) · [Español](README.es.md) · [Français](README.fr.md) · [Italiano](README.it.md) · [Nederlands](README.nl.md) · [Polski](README.pl.md) · [Português (Brasil)](README.pt-BR.md) · [Tiếng Việt](README.vi.md) · [Türkçe](README.tr.md) · [Русский](README.ru.md) · [Українська](README.uk.md) · [हिन्दी](README.hi.md) · [ไทย](README.th.md) · [日本語](README.ja.md) · [한국어](README.ko.md)
+
+<br>
+
+https://github.com/user-attachments/assets/b48f2536-5b4a-4bda-ad3d-6344dcc808ce
+
+</div>
+
+## Keunggulan
+
+### 💻 Penyiapan lengkap tanpa komputer
+
+Berfungsi di **Android 7 hingga Android TV, Google TV, dan Fire TV terbaru**. Siapkan izin dan jalankan perintah ADB langsung dari TV atau ponsel:
+
+- **Koneksi langsung:** memakai port 5555. VPN lokal hanya aktif selama penyiapan, jadi tidak ada data yang keluar dari TV.
+- **Kode penyambungan:** 6 digit dari Proses debug nirkabel (Android 11+), lewat TLS terenkripsi tanpa VPN.
+- **Lampu hijau:** begitu **Setelan › ADB Shell** menyala hijau 🟢, semuanya siap.
+- **Tombol Beranda:** di Android 13 dan yang lebih baru, pembaruan bisa mematikannya. TV yang disiapkan dengan kode penyambungan memperbaikinya sendiri, atau menawarkan **Perbaiki sekarang**.
+
+Jika penyiapan gagal, Anda tetap bisa [memberikan izin dari komputer](README.md#get-it).
+
+<p align="center"><img src="docs/settings-5.2.jpg" alt="Menu Setelan dengan titik hijau di samping ADB Shell" width="640"></p>
+
+### 🪶 Hanya 976 KB
+
+Lebih kecil daripada kebanyakan foto di ponsel Anda: cepat diunduh, dan penyimpanan TV tetap lega untuk aplikasi Anda. Open source, tanpa pelacak, tanpa iklan.
+
+### ✨ Bersih, seperti Apple TV
+
+Ubin kaca besar, Dock yang tenang, dan jam. Tanpa baris sponsor, tanpa iklan. Tekan bawah untuk melihat semua aplikasi dalam kisi yang rapi.
+
+<p align="center"><img src="docs/home-5.2.jpg" alt="Layar utama: jam besar, tombol bulat, dan Dock kaca" width="368"> <img src="docs/all-apps-5.2.jpg" alt="Semua aplikasi dalam kisi di bawah Dock" width="368"></p>
+
+### 🎬 Video Anda sendiri di belakang aplikasi
+
+Kirim foto atau video pendek (hingga 4K) dari ponsel dan jadikan latar belakang. Setiap video dicoba dulu di TV Anda, jadi hanya yang diputar dengan lancar yang dipakai.
+
+Biarkan remote sebentar dan Dock akan memudar, menyisakan jam dan video Anda; tekan tombol apa saja untuk memunculkannya lagi.
+
+<p align="center"><img src="docs/live-background-5.2.gif" alt="Video sebagai latar: Dock dan tombol memudar, menyisakan jam" width="640"></p>
+
+### 🪟 Kaca sungguhan
+
+- **Buram** memburamkan video Anda secara langsung, **Bening** membiarkannya tembus, dan **Dasar** tampil sederhana.
+- **Ringkas** menempatkan waktu dalam kapsul kaca kecil, di kiri atau kanan. Kapsul itu membuka tombol saat Anda mendekatinya, dan memanjang untuk menampilkan lagu saat musik diputar.
+- Menu dan bingkai fokus memantul saat Anda bergerak.
+
+Dasar, Buram, dan Bening, dari atas ke bawah: tepi terang menangkap cahaya, bayangan lembut memberi kedalaman, dan pinggirnya membiaskan apa yang ada di belakangnya. Atur **Efek** ke Kualitas untuk melihat semuanya.
+
+<p align="center"><img src="docs/glass-5.2.jpg" alt="Dock dalam kaca dasar, buram, dan bening" width="640"></p>
+
+<p align="center"><img src="docs/glass-menus-5.2.jpg" alt="Menu aplikasi dan status jaringan dalam kaca buram" width="640"></p>
+
+### 📱 Atur dari ponsel
+
+Pindai tombol **QR** di TV. Di ponsel, Anda bisa:
+
+- mengubah latar belakang, kaca, Dock, dan ikon
+- mengurutkan aplikasi dengan menyeretnya, masuk atau keluar dari Dock
+- menyiapkan izin, dengan koneksi langsung atau kode penyambungan
+- memberi nama input HDMI dan menyembunyikan yang tidak dipakai
+- mencadangkan setelan dan memulihkannya di TV lain
+
+Semuanya tetap di jaringan rumah Anda.
+
+<p align="center"><img src="docs/phone-background-5.2.jpg" alt="Memilih latar belakang di halaman ponsel" width="160"> <img src="docs/phone-reorder-5.2.jpg" alt="Menyeret aplikasi untuk mengurutkannya di halaman ponsel" width="160"> <img src="docs/phone-setup-5.2.jpg" alt="Koneksi langsung dan Kode penyambungan di halaman ponsel" width="160"> <img src="docs/phone-inputs-5.2.jpg" alt="Memberi nama dan menyembunyikan input HDMI di halaman ponsel" width="160"></p>
+
+### 📦 Instal dan perbarui aplikasi dari ponsel
+
+- **Kirim APK**: pilih file .apk, .apks, atau .xapk di ponsel dan TV akan menginstalnya. Tanpa Downloader, tanpa USB.
+- **Langganan GitHub**: hubungkan aplikasi ke halaman GitHub-nya dan aplikasi itu selalu terbaru, bahkan yang tidak bisa memperbarui diri.
+
+<p align="center"><img src="docs/phone-more-5.2.jpg" alt="Kirim APK dan Langganan GitHub di halaman ponsel" width="320"></p>
+
+### 🎮 Input HDMI di layar utama
+
+Beralih ke konsol atau perangkat yang terhubung ke TV langsung dari layar utama; **Kembali** atau **Beranda** membawa Anda kembali.
+
+Di halaman ponsel, **Lainnya › Input HDMI** menempatkannya di tombol Wi-Fi, Bluetooth, atau Pintasan, dan Anda bisa mengganti nama atau menyembunyikan tiap input.
+
+Untuk TV dengan port HDMI yang mengizinkan aplikasi lain menampilkannya; TV box dan stick tidak memilikinya.
+
+<p align="center"><img src="docs/hdmi-5.2.jpg" alt="Menu HDMI di layar utama, input pertama bernama Nintendo Switch" width="640"></p>
+
+### 🎨 Sesuaikan selera Anda
+
+Tekan Menu pada aplikasi mana pun untuk **memindahkan**, **menyembunyikan**, **mengganti nama**, atau memberinya **ikon** sendiri. Aplikasi yang jarang dipakai bisa masuk ke **Pintasan**, di balik tombol 🔗.
+
+<p align="center"><img src="docs/app-menu-5.2.jpg" alt="Menu aplikasi tepat di sampingnya: info, pindahkan, sembunyikan, ganti nama, dan lainnya" width="640"></p>
+
+### 🎏 Screensaver kolam koi
+
+Kolam mengikuti langit sungguhan di tempat Anda: cerah, senja, kabut, hujan, dan malam.
+
+<p align="center"><img src="docs/pond-5.2.jpg" alt="Screensaver kolam koi pada malam hujan" width="640"></p>
+
+### 🌏 Dua puluh bahasa
+
+English, 繁體中文, 简体中文, Bahasa Indonesia, Čeština, Deutsch, Español, Français, Italiano, Nederlands, Polski, Português (Brasil), Tiếng Việt, Türkçe, Русский, Українська, हिन्दी, ไทย, 日本語, 한국어, apa pun bahasa TV Anda.
+
+<p align="center"><img src="docs/language-5.2.jpg" alt="Menu Bahasa" width="640"></p>
+
+### Juga
+
+- 🎵 **Sedang Diputar** di bilah atas (judul panjang bergeser sekali agar terbaca penuh), dan tombol mundur / maju cepat di remote mengganti lagu dari layar utama.
+- 📶 Status **Wi-Fi, Ethernet, dan Bluetooth** sekilas pandang.
+- 🏠 **Tombol Beranda** selalu membuka Glass Pro Launcher di aplikasi pertama Dock, juga di Fire OS 6.
+- 🆕 Menampilkan **yang baru** setelah tiap pembaruan, termasuk yang Anda lewati.
+- ⬆️ **Memperbarui diri** dari GitHub.
+- 🛡️ Kembali ke **tampilan aman** jika ada setelan yang membuatnya macet.
+
+## 🔐 Pertama kali dibuka: yang diminta Glass Pro Launcher
+
+Terima kasih telah mendukung Glass Pro Launcher! Selesaikan penyiapan ini dan tombol Beranda akan kembali ke sini. Tidak perlu komputer.
+
+### Langkah 1: Aktifkan Opsi developer (Developer options)
+
+Tekan Beranda di remote untuk keluar, lalu buka setelan TV:
+
+- Fire TV: Settings › My Fire TV (Device & Software di sebagian TV) › About. Tekan OK 7 kali pada nama perangkat
+- Google TV / Android TV: Setelan › Sistem › Tentang. Tekan OK 7 kali pada "Versi OS Android TV" (Android TV OS build)
+
+### Langkah 2: Pilih satu cara di Opsi developer
+
+**Koneksi langsung (Fire TV, atau Android TV dengan port 5555 terbuka)**
+
+- Aktifkan "Debugging ADB" (ADB debugging) atau "Debugging jaringan"
+- Buka lagi Glass Pro Launcher dan pilih "Koneksi langsung"
+- Permintaan koneksi (VPN): tekan OK. Hanya dipakai sekali untuk menjangkau ADB milik TV sendiri. Tidak ada yang melewati server, dan koneksi tertutup sendiri setelah selesai
+- "Izinkan debugging USB?" (Allow USB debugging?): centang "Selalu izinkan" (Always allow), lalu tekan OK
+
+**Kode penyambungan (Google TV, atau TV dengan "Sambungkan perangkat dengan kode penyambungan")**
+
+- Aktifkan "Proses debug nirkabel" (Wireless debugging)
+- Buka lagi Glass Pro Launcher dan pilih "Kode penyambungan"
+- Pindai kode QR dengan ponsel, buka tab "Lainnya", tekan "Bantuan" di bawah "Kode penyambungan", lalu ikuti langkahnya
+
+Bingung pilih yang mana? Buka "Proses debug nirkabel": jika ada "Sambungkan perangkat dengan kode penyambungan" (Pair device with pairing code), pilih Kode penyambungan. Jika tidak ada, pilih Koneksi langsung.
+
+### Izin yang diaktifkan
+
+- Layanan aksesibilitas: Beranda kembali ke Glass Pro Launcher, dan waktu tanpa aktivitas memunculkan kolam koi
+- Akses notifikasi: Sedang Diputar menampilkan lagu dan mengontrol pemutaran
+- `WRITE_SECURE_SETTINGS`: menjaga layanan tombol Beranda tetap aktif
+- `ACCESS_FINE_LOCATION`: membaca nama Wi-Fi (lokasi Anda tidak pernah dibaca)
+- `READ_EXTERNAL_STORAGE` / `READ_MEDIA_IMAGES` (Android 13+): memilih foto di Ubah Ikon
+- `REQUEST_INSTALL_PACKAGES`: menginstal pembaruan langsung dari aplikasi
+- `ACCESS_RESTRICTED_SETTINGS` (Android 13+): menjaga layanan tombol Beranda tetap aktif untuk instalasi sideload
+- `BLUETOOTH_CONNECT` (Android 12+): menunjukkan apakah Bluetooth aktif
+- `GET_USAGE_STATS`, `SYSTEM_ALERT_WINDOW`, `DUMP` (khusus Fire OS 6): pengganti layanan tombol Beranda dan mendeteksi waktu tanpa aktivitas
+
+### Lampu hijau ADB Shell
+
+Setelah siap, Setelan › ADB Shell menampilkan lampu hijau. Lampu menjadi merah jika akses aksesibilitas atau notifikasi dimatikan, setelah pembaruan OS besar (Fire OS / Google TV), atau setelah instal ulang. Pulihkan lewat Setelan › ADB Shell › Siapkan izin lagi, atau sambungkan ulang dengan kode di halaman ponsel.
+
+## Cara memasang
+
+1. **Di TV:** aktifkan Opsi developer seperti pada Langkah 1 di atas, lalu nyalakan **Debugging ADB** dan **Instal aplikasi yang tidak dikenal** untuk Downloader.
+2. **Instal APK.** Ambil **Downloader** dari Appstore dan masukkan kode **7175518**, atau alamat ini:
+
+   ```
+   https://github.com/kennethlo321/glass-pro-launcher/releases/latest/download/GlassProLauncher.apk
+   ```
+
+3. **Buka Glass Pro Launcher** lalu pilih **Koneksi langsung** atau **Kode penyambungan**, seperti di atas. Selesai: tekan Beranda.
+
+Versi berikutnya diinstal dari **Setelan › Pembaruan** di TV. Pembaruan diinstal satu per satu, dan layar utama memberi tahu jika ada yang masih diinstal. Untuk membangun sendiri atau memberikan izin dari komputer, lihat [versi bahasa Inggris](README.md#get-it).
+
+## ☕ Dukung Glass Pro Launcher
+
+Glass Pro Launcher gratis, tanpa iklan dan tanpa pelacakan, dan saya membuatnya di waktu luang. Jika Anda menyukainya, secangkir kopi membantu saya terus menyempurnakannya. Terima kasih!
+
+<a href="https://buymeacoffee.com/kennethlo1w"><img src="https://cdn.buymeacoffee.com/buttons/v2/default-yellow.png" alt="Buy Me a Coffee" height="50"></a>
+
+## Coba juga: BV Pro
+
+<a href="https://github.com/kennethlo321/bv-pro"><img src="https://raw.githubusercontent.com/kennethlo321/bv-pro/master/icon.png" alt="BV Pro" width="120"></a>
+
+[BV Pro](https://github.com/kennethlo321/bv-pro) adalah klien bilibili untuk Android TV dari pembuat yang sama, dengan gaya kaca yang sama, pemutaran lebih stabil, dan pemeriksaan pembaruan harian.
+
+## Kredit
+
+Glass Pro Launcher dibangun di atas proyek open source berikut (detail di [versi bahasa Inggris](README.md#credits-and-licences)):
+[Glass TV](https://github.com/R4maa/glass-tv-launcher) (R4maa),
+[Fire TV Glass](https://github.com/ivantrj/firetv-glass-launcher) (ivantrj),
+[nagomi](https://github.com/msk1039/nagomi) (kolam koi, hanya untuk penggunaan nonkomersial),
+[Stickman](https://github.com/MohamedNofal/stickman) (adb tanpa komputer).
+
+Dibuat oleh Kenneth bersama **[Claude Code](https://claude.com/claude-code)** dari Anthropic.
+
+<div align="center">
+<br>
+<sub>Tidak berafiliasi dengan Apple, Amazon, atau Google. Apple TV, Fire TV, Google TV, dan Android TV adalah merek dagang pemiliknya masing-masing.</sub>
+</div>

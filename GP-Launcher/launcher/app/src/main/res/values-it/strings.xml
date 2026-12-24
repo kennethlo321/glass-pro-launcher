@@ -30,7 +30,7 @@
     <string name="notice_removed_settings">"✓  %s rimossa dalle Scorciatoie"</string>
 
     <!-- Move -->
-    <string name="move_hint">"Sposti %1$s   ·   %2$sFrecce: sposta   ·   OK: posiziona   ·   Indietro: annulla"</string>
+    <string name="move_hint">"Spostamento di %1$s   ·   %2$sFrecce: sposta   ·   OK: posiziona   ·   Indietro: annulla"</string>
     <string name="move_hint_down">"Giù: nella griglia   ·   "</string>
     <string name="move_hint_up">"Su: nel dock   ·   "</string>
     <string name="move_hint_app">"l\'app"</string>
@@ -107,7 +107,7 @@
     <string name="notice_adb_pair_need_11">"Il debug wireless richiede Android 11+"</string>
     <string name="notice_adb_pair_code">"Inserisci il codice di accoppiamento a 6 cifre"</string>
     <string name="notice_adb_pair_finding">"Ricerca porta di accoppiamento wireless…"</string>
-    <string name="notice_adb_pair_no_port">"Porta non trovata. Apri «Accoppia dispositivo con codice» sulla TV."</string>
+    <string name="notice_adb_pair_no_port">"Porta non trovata. Apri «Accoppia dispositivo con codice di accoppiamento» sulla TV."</string>
     <string name="notice_adb_pair_failed">"Accoppiamento non riuscito: %1$s"</string>
     <string name="notice_adb_pair_wrong_code">"Codice errato o scaduto. Controlla il codice sulla TV e riprova"</string>
     <string name="notice_adb_pair_connecting">"Accoppiato! Connessione per concedere i permessi…"</string>
@@ -121,7 +121,7 @@
     <string name="home_off_later">"Non ora"</string>
     <string name="notice_home_off">"L'aggiornamento ha disattivato il tasto Home · configura di nuovo i permessi in Impostazioni › ADB Shell"</string>
     <string name="notice_adb_pair_again">"La TV ha dimenticato l'accoppiamento · scansiona il codice QR con il telefono e accoppia di nuovo"</string>
-    <string name="notice_adb_port_closed">"Porta 5555 non raggiungibile · attiva il debug ADB / di rete o usa un codice di associazione"</string>
+    <string name="notice_adb_port_closed">"Porta 5555 non raggiungibile · attiva il debug ADB / di rete o usa un codice di accoppiamento"</string>
     <string name="notice_adb_prompt_again">"La richiesta Consenti della TV è stata chiusa · Glass Pro Launcher la ripropone"</string>
     <string name="adb_prompt_closed_title">"La richiesta Consenti è stata chiusa"</string>
     <string name="adb_prompt_closed_message">"La TV mostra \"Consentire il debug USB?\" una sola volta, finché il debug ADB non si riavvia.\n\n1. In Opzioni sviluppatore, disattiva il debug ADB e riattivalo.\n2. Di nuovo in Glass Pro Launcher: Impostazioni › ADB Shell › Configura di nuovo i permessi.\n3. Quando la TV lo chiede, spunta Consenti sempre e premi OK (non Indietro)."</string>
@@ -155,7 +155,7 @@
     <string name="notice_updates_off">"✓  I controlli automatici sono disattivati"</string>
     <string name="notice_updated_to">"✓  Aggiornato a Glass Pro Launcher %s"</string>
     <string name="notice_update_checking">"Ricerca aggiornamenti…"</string>
-    <string name="notice_update_available">"Glass Pro Launcher %s è disponibile · Impostazioni › Aggiorna"</string>
+    <string name="notice_update_available">"Glass Pro Launcher %s è disponibile · Impostazioni › Aggiornamenti"</string>
     <string name="notice_update_check_failed">"Impossibile cercare aggiornamenti · la TV è online?"</string>
     <string name="notice_update_latest">"✓  Glass Pro Launcher %s è l\'ultima versione"</string>
     <string name="notice_update_downloading">"Download di Glass Pro Launcher %s…"</string>
@@ -182,8 +182,8 @@
     <string name="gh_update_to">"Aggiorna %1$s a %2$s"</string>
     <string name="gh_update_detail">"Da GitHub · %s"</string>
     <plurals name="gh_caption">
-        <item quantity="one">"• Abbonamenti GitHub: %d applicazione"</item>
-        <item quantity="other">"• Abbonamenti GitHub: %d applicazioni"</item>
+        <item quantity="one">"• Abbonamenti GitHub: %d app"</item>
+        <item quantity="other">"• Abbonamenti GitHub: %d app"</item>
     </plurals>
     <string name="notice_gh_available">"%1$s %2$s è disponibile · Impostazioni"</string>
     <string name="notice_gh_downloading">"Download di %1$s %2$s…"</string>

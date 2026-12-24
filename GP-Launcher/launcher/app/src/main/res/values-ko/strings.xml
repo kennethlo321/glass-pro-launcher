@@ -3,7 +3,7 @@
     <string name="music">"음악"</string>
 
     <string name="net_offline">"오프라인"</string>
-    <string name="net_ethernet">"유선 LAN"</string>
+    <string name="net_ethernet">"이더넷"</string>
     <string name="net_wifi">"Wi-Fi"</string>
     <string name="net_connected">"연결됨"</string>
     <string name="net_signal">"신호 %1$d%%"</string>
@@ -28,7 +28,7 @@
 
     <string name="move_hint">"%1$s 이동 중   ·   %2$s화살표: 이동   ·   OK: 놓기   ·   뒤로: 취소"</string>
     <string name="move_hint_down">"아래: 그리드로   ·   "</string>
-    <string name="move_hint_up">"위: 독으로   ·   "</string>
+    <string name="move_hint_up">"위: Dock으로   ·   "</string>
     <string name="move_hint_app">"앱"</string>
     <string name="notice_move_cancelled">"✕  이동 취소됨 · 순서 변경 없음"</string>
     <string name="notice_placed">"✓  %1$s 배치됨%2$s"</string>
@@ -95,7 +95,7 @@
     <string name="adb_close">"닫기"</string>
     <string name="adb_output_empty">"(출력 없음)"</string>
     <string name="notice_adb_setup_start">"Glass Pro Launcher 설정 중 · TV에서 항상 허용을 체크하고 확인"</string>
-    <string name="notice_adb_setup_done">"✓  Glass Pro Launcher 설정 완료: Home 버튼, 재생 중, 권한"</string>
+    <string name="notice_adb_setup_done">"✓  Glass Pro Launcher 설정 완료: 홈 버튼, 재생 중, 권한"</string>
     <string name="notice_adb_pair_need_11">"무선 디버깅은 Android 11 이상이 필요합니다"</string>
     <string name="notice_adb_pair_code">"6자리 페어링 코드를 입력하세요"</string>
     <string name="notice_adb_pair_finding">"무선 디버깅 페어링 포트 찾는 중…"</string>
@@ -107,11 +107,11 @@
     <string name="notice_adb_pair_auth_failed">"연결되었지만 인증에 실패했습니다"</string>
     <string name="notice_adb_pair_error">"무선 ADB 오류: %1$s"</string>
     <string name="notice_adb_setup_failed">"설정을 마치지 못함 · 설정 › ADB Shell에서 다시 시도"</string>
-    <string name="home_off_title">"Home 버튼 다시 켜기"</string>
-    <string name="home_off_text">"파일로 업데이트를 설치하면 Android가 앱의 일부 권한을 회수합니다. 그래서 지금은 Home 버튼을 눌러도 Glass Pro Launcher로 돌아오지 않습니다. 앱과 설정은 그대로입니다.\n\n몇 초면 해결됩니다:\n- 무선 디버깅을 잠시 켜고, 끝나면 자동으로 끕니다.\n- 이 네트워크에서 허용할지 Android가 물으면 **항상 허용**을 선택한 다음 **허용**을 누르세요."</string>
+    <string name="home_off_title">"홈 버튼 다시 켜기"</string>
+    <string name="home_off_text">"파일로 업데이트를 설치하면 Android가 앱의 일부 권한을 회수합니다. 그래서 지금은 홈 버튼을 눌러도 Glass Pro Launcher로 돌아오지 않습니다. 앱과 설정은 그대로입니다.\n\n몇 초면 해결됩니다:\n- 무선 디버깅을 잠시 켜고, 끝나면 자동으로 끕니다.\n- 이 네트워크에서 허용할지 Android가 물으면 **항상 허용**을 선택한 다음 **허용**을 누르세요."</string>
     <string name="home_off_now">"지금 해결"</string>
     <string name="home_off_later">"나중에"</string>
-    <string name="notice_home_off">"업데이트 후 Home 버튼이 꺼졌습니다 · 설정 › ADB Shell에서 권한을 다시 설정하세요"</string>
+    <string name="notice_home_off">"업데이트 후 홈 버튼이 꺼졌습니다 · 설정 › ADB Shell에서 권한을 다시 설정하세요"</string>
     <string name="notice_adb_pair_again">"TV에서 페어링이 해제되었습니다 · 휴대폰으로 QR 코드를 스캔해 다시 페어링하세요"</string>
     <string name="notice_adb_port_closed">"포트 5555에 연결할 수 없음 · ADB / 네트워크 디버깅을 켜거나 페어링 코드를 사용하세요"</string>
     <string name="notice_adb_prompt_again">"TV의 허용 창이 닫혔습니다 · Glass Pro Launcher가 다시 요청하는 중"</string>
@@ -141,7 +141,7 @@
     <string name="gh_notes_loading">"릴리스 노트를 불러오는 중…"</string>
     <string name="gh_notes_install">"업데이트"</string>
     <string name="gh_notes_later">"나중에"</string>
-    <string name="gh_notes_none">"이 릴리스에는 노트가 없습니다."</string>
+    <string name="gh_notes_none">"이 릴리스에는 릴리스 노트가 없습니다."</string>
     <string name="gh_notes_failed">"릴리스 노트를 불러올 수 없습니다. 연결을 확인하세요."</string>
     <string name="notice_updates_daily">"✓  Glass Pro Launcher가 매일 새 버전을 확인합니다"</string>
     <string name="notice_updates_off">"✓  자동 확인을 껐습니다"</string>

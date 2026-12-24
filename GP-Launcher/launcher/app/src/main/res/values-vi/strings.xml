@@ -1,0 +1,197 @@
+<resources>
+    <string name="music">"Nhạc"</string>
+
+    <!-- Top bar -->
+    <string name="net_offline">"Ngoại tuyến"</string>
+    <string name="net_ethernet">"Ethernet"</string>
+    <string name="net_wifi">"Wi-Fi"</string>
+    <string name="net_connected">"Đã kết nối"</string>
+    <string name="net_signal">"Tín hiệu %1$d%%"</string>
+    <string name="media_nothing">"Không phát gì"</string>
+    <string name="media_paused">"Đã tạm dừng"</string>
+    <string name="notice_cant_open_app">"Không mở được ứng dụng đó"</string>
+    <string name="notice_cant_open">"Không mở được mục này ở đây"</string>
+
+    <!-- Glass's own tiles -->
+    <string name="tile_original_home">"Màn hình chính hệ thống"</string>
+    <string name="notice_original_home_missing">"TV này không có màn hình chính nào khác"</string>
+
+    <!-- A tile's menu -->
+    <string name="menu_app_info">"Thông tin ứng dụng"</string>
+    <string name="menu_move">"Di chuyển"</string>
+    <string name="menu_hide">"Ẩn"</string>
+    <string name="menu_rename">"Đổi tên"</string>
+    <string name="menu_change_icon">"Đổi biểu tượng  ›"</string>
+    <string name="menu_add_settings">"Thêm vào Lối tắt"</string>
+    <string name="menu_remove_settings">"Xóa khỏi Lối tắt"</string>
+    <string name="notice_hidden">"✓  Đã ẩn %s · hiện lại trong Cài đặt › Ứng dụng đã ẩn"</string>
+    <string name="notice_added_settings">"✓  Đã thêm %s vào Lối tắt"</string>
+    <string name="notice_removed_settings">"✓  Đã xóa %s khỏi Lối tắt"</string>
+
+    <!-- Move -->
+    <string name="move_hint">"Đang di chuyển %1$s   ·   %2$sMũi tên: di chuyển   ·   OK: đặt   ·   Quay lại: hủy"</string>
+    <string name="move_hint_down">"Xuống: vào lưới   ·   "</string>
+    <string name="move_hint_up">"Lên: vào dock   ·   "</string>
+    <string name="move_hint_app">"ứng dụng"</string>
+    <string name="notice_move_cancelled">"✕  Đã hủy di chuyển · thứ tự không đổi"</string>
+    <string name="notice_placed">"✓  Đã đặt %1$s%2$s"</string>
+    <string name="notice_placed_no_app">"✓  Đã đặt%s"</string>
+    <string name="placed_order_saved">" · đã lưu thứ tự"</string>
+    <string name="placed_moved_to_grid">" · đã chuyển %s vào lưới"</string>
+
+    <!-- Rename -->
+    <string name="rename_title">"Đổi tên %s"</string>
+    <string name="rename_save">"Lưu"</string>
+    <string name="rename_original">"Tên gốc"</string>
+    <string name="rename_cancel">"Hủy"</string>
+    <string name="notice_name_back">"✓  Đã khôi phục tên gốc"</string>
+    <string name="notice_renamed">"✓  Đã đổi tên thành %s"</string>
+
+    <!-- Change Icon -->
+    <string name="icon_caption">"Biểu tượng cho %s · từ thư mục Download"</string>
+    <string name="icon_original">"Biểu tượng gốc"</string>
+    <string name="icon_none">"Không có ảnh trong thư mục Download"</string>
+    <string name="icon_none_detail">"PNG, JPG hoặc WebP; ảnh rộng sẽ lấp đầy ô"</string>
+    <string name="notice_storage_needed">"Glass Pro Launcher cần quyền bộ nhớ để đọc ảnh trong thư mục Download"</string>
+    <string name="notice_icon_failed">"Không dùng được %s làm biểu tượng"</string>
+    <string name="notice_new_icon">"✓  Biểu tượng mới cho %s"</string>
+    <string name="notice_icon_back">"✓  Đã khôi phục biểu tượng gốc cho %s"</string>
+
+    <!-- Settings menu -->
+    <string name="menu_system_settings">"Cài đặt hệ thống"</string>
+    <string name="shortcuts_empty">"Chưa có lối tắt"</string>
+    <string name="shortcuts_empty_detail">"Trên một ô: Menu › Thêm vào Lối tắt"</string>
+    <string name="bluetooth_on">"Bluetooth đang bật"</string>
+    <string name="bluetooth_off">"Bluetooth đang tắt"</string>
+    <string name="bluetooth_none">"Không có thiết bị đã ghép nối"</string>
+    <string name="menu_screensaver">"Trình bảo vệ màn hình  ›"</string>
+    <string name="menu_hidden_apps">"Ứng dụng đã ẩn  ›"</string>
+    <string name="menu_language">"Ngôn ngữ  ›"</string>
+    <string name="screensaver_caption">"Trình bảo vệ màn hình"</string>
+    <string name="screensaver_off">"Tắt"</string>
+    <string name="screensaver_idle">"Hồ cá koi sau %d phút không dùng"</string>
+    <string name="screensaver_after">"Sau %d phút"</string>
+    <string name="screensaver_preview">"▶  Xem thử ngay"</string>
+    <string name="notice_screensaver_off">"✓  Đã tắt trình bảo vệ màn hình"</string>
+    <string name="screensaver_early">"Hồ cá koi trước trình bảo vệ màn hình của TV (%d phút)"</string>
+    <string name="screensaver_tv_first">"Trình bảo vệ màn hình của TV bắt đầu sau %d phút, nên hồ cá koi sẽ hiện ngay trước đó. Hãy tắt trình của TV để dùng thời gian bạn chọn."</string>
+    <string name="hdmi_inputs">"Cổng vào HDMI"</string>
+    <string name="hdmi_hint">"%s  ·  Nhấn Quay lại để trở về"</string>
+    <string name="hdmi_no_signal">"%s  ·  Không có tín hiệu. Bật thiết bị hoặc nhấn Quay lại."</string>
+    <string name="notice_hdmi_failed">"Không hiển thị được %s"</string>
+    <string name="hdmi_unsupported">"TV này không cho ứng dụng khác hiển thị cổng vào HDMI."</string>
+    <string name="hidden_none">"Không ẩn gì"</string>
+    <string name="hidden_some">"Hiện các ứng dụng bạn đã ẩn"</string>
+    <string name="hidden_caption">"Ứng dụng đã ẩn · nhấn OK để hiện lại"</string>
+    <string name="hidden_empty">"Không ẩn gì  ·  OK để quay lại"</string>
+    <string name="language_caption">"Ngôn ngữ"</string>
+    <string name="page_previous">"‹  Trang trước"</string>
+    <string name="page_next">"Trang sau  ›"</string>
+    <!-- ADB Shell -->
+    <string name="menu_adb">"ADB Shell  %1$s  ›"</string>
+    <string name="menu_adb_detail">"Chạy lệnh mà không cần máy tính"</string>
+    <string name="menu_adb_detail_missing">"Chưa đủ quyền — nhấn vào đây để thử lại, hoặc ghép nối qua trang trên điện thoại (mã QR)"</string>
+    <string name="adb_caption">"ADB Shell"</string>
+    <string name="adb_setup_again">"Thiết lập lại quyền"</string>
+    <string name="adb_setup_again_detail">"Cấp mọi quyền mà Glass Pro Launcher cần"</string>
+    <string name="adb_run_command">"Chạy lệnh"</string>
+    <string name="adb_command_title">"Chạy lệnh"</string>
+    <string name="adb_command_hint">"vd. pm list packages"</string>
+    <string name="adb_run">"Chạy"</string>
+    <string name="adb_run_another">"Lệnh khác"</string>
+    <string name="adb_close">"Đóng"</string>
+    <string name="adb_output_empty">"(không có kết quả)"</string>
+    <string name="notice_adb_setup_start">"Đang thiết lập Glass Pro Launcher · trên TV, đánh dấu Luôn cho phép rồi chọn OK"</string>
+    <string name="notice_adb_setup_done">"✓  Đã thiết lập Glass Pro Launcher: nút Home, Đang phát và các quyền"</string>
+    <string name="notice_adb_pair_need_11">"Gỡ lỗi qua Wi-Fi cần Android 11+"</string>
+    <string name="notice_adb_pair_code">"Nhập mã ghép nối 6 chữ số"</string>
+    <string name="notice_adb_pair_finding">"Đang tìm cổng ghép nối của Gỡ lỗi qua Wi-Fi…"</string>
+    <string name="notice_adb_pair_no_port">"Không tìm thấy cổng ghép nối. Hãy mở Ghép nối thiết bị bằng mã ghép nối trên TV."</string>
+    <string name="notice_adb_pair_failed">"Ghép nối không thành công: %1$s"</string>
+    <string name="notice_adb_pair_wrong_code">"Mã sai hoặc đã hết hạn. Kiểm tra mã trên TV rồi thử lại"</string>
+    <string name="notice_adb_pair_connecting">"Đã ghép nối! Đang kết nối để cấp quyền…"</string>
+    <string name="notice_adb_pair_no_connect_port">"Đã ghép nối nhưng không tìm thấy cổng kết nối. Hãy để Gỡ lỗi qua Wi-Fi luôn bật."</string>
+    <string name="notice_adb_pair_auth_failed">"Đã kết nối nhưng ủy quyền không thành công"</string>
+    <string name="notice_adb_pair_error">"Lỗi ADB qua Wi-Fi: %1$s"</string>
+    <string name="notice_adb_setup_failed">"Chưa thiết lập xong · thử lại trong Cài đặt › ADB Shell"</string>
+    <string name="home_off_title">"Bật lại nút Home"</string>
+    <string name="home_off_text">"Sau khi cập nhật từ một tệp, Android thu hồi một số quyền của ứng dụng. Vì vậy nút Home không còn mở Glass Pro Launcher. Ứng dụng và cài đặt của bạn không thay đổi.\n\nGlass Pro Launcher có thể khắc phục trong vài giây:\n- Bật Gỡ lỗi qua Wi-Fi, rồi tắt khi xong.\n- Nếu Android hỏi có cho phép trên mạng này không, hãy đánh dấu **Luôn cho phép**, rồi chọn **Cho phép**."</string>
+    <string name="home_off_now">"Khắc phục ngay"</string>
+    <string name="home_off_later">"Để sau"</string>
+    <string name="notice_home_off">"Bản cập nhật đã tắt nút Home · thiết lập lại quyền trong Cài đặt › ADB Shell"</string>
+    <string name="notice_adb_pair_again">"TV đã quên ghép nối · quét mã QR bằng điện thoại rồi ghép nối lại"</string>
+    <string name="notice_adb_port_closed">"Không kết nối được cổng 5555 · bật gỡ lỗi ADB / mạng, hoặc dùng mã ghép nối"</string>
+    <string name="notice_adb_prompt_again">"Lời nhắc trên TV đã bị đóng · Glass Pro Launcher đang hỏi lại"</string>
+    <string name="adb_prompt_closed_title">"Lời nhắc cho phép đã bị đóng"</string>
+    <string name="adb_prompt_closed_message">"TV chỉ hiện \"Cho phép gỡ lỗi qua USB?\" một lần, cho đến khi gỡ lỗi ADB khởi động lại.\n\n1. Trong Tùy chọn cho nhà phát triển, tắt gỡ lỗi ADB rồi bật lại.\n2. Quay lại Glass Pro Launcher: Cài đặt › ADB Shell › Thiết lập lại quyền.\n3. Khi TV hỏi, đánh dấu Luôn cho phép rồi nhấn OK (không phải Quay lại)."</string>
+    <string name="adb_open_developer_options">"Tùy chọn cho nhà phát triển"</string>
+    <string name="notice_adb_vpn_denied">"Glass Pro Launcher cần bạn chấp nhận yêu cầu VPN để dùng ADB"</string>
+    <string name="notice_adb_busy">"ADB đang bận · hãy thử lại sau giây lát"</string>
+    <string name="notice_adb_running">"Đang chạy · lần đầu, hãy đánh dấu Luôn cho phép trên TV"</string>
+    <string name="notice_adb_failed">"Không chạy được: %s"</string>
+    <!-- Updates (Settings › Updates) -->
+    <string name="menu_update_to">"Cập nhật lên Glass Pro Launcher %s"</string>
+    <string name="menu_update_to_detail">"Cài đặt bản cập nhật"</string>
+    <string name="menu_updates">"Cập nhật  ›"</string>
+    <string name="updates_daily_detail">"Kiểm tra phiên bản mới hằng ngày"</string>
+    <string name="updates_off_detail">"Tắt · chỉ kiểm tra khi bạn yêu cầu"</string>
+    <string name="updates_caption">"• Glass Pro Launcher %s"</string>
+    <string name="updates_daily">"Kiểm tra hằng ngày"</string>
+    <string name="updates_off">"Tắt"</string>
+    <string name="updates_check_now">"Kiểm tra ngay"</string>
+    <string name="whats_new_title">"Có gì mới trong Glass Pro Launcher %s"</string>
+    <string name="whats_new_skipped">"Các bản cập nhật bạn đã bỏ qua"</string>
+    <string name="whats_new_older">"Các bản cập nhật trước có trên GitHub."</string>
+    <string name="whats_new_ok">"OK"</string>
+    <string name="whats_new_never">"Không hiện lại"</string>
+    <string name="notice_whats_new_off">"Nội dung mới sẽ không hiện nữa. Bật lại từ điện thoại (Thêm)."</string>
+    <string name="gh_notes_loading">"Đang tải ghi chú phát hành…"</string>
+    <string name="gh_notes_install">"Cập nhật"</string>
+    <string name="gh_notes_later">"Để sau"</string>
+    <string name="gh_notes_none">"Bản phát hành này không có ghi chú."</string>
+    <string name="gh_notes_failed">"Không tải được ghi chú phát hành. Hãy kiểm tra kết nối."</string>
+    <string name="notice_updates_daily">"✓  Glass Pro Launcher kiểm tra phiên bản mới hằng ngày"</string>
+    <string name="notice_updates_off">"✓  Đã tắt tự động kiểm tra"</string>
+    <string name="notice_updated_to">"✓  Đã cập nhật lên Glass Pro Launcher %s"</string>
+    <string name="notice_update_checking">"Đang kiểm tra bản cập nhật…"</string>
+    <string name="notice_update_available">"Đã có Glass Pro Launcher %s · Cài đặt › Cập nhật"</string>
+    <string name="notice_update_check_failed">"Không kiểm tra được bản cập nhật · TV có kết nối mạng không?"</string>
+    <string name="notice_update_latest">"✓  Glass Pro Launcher %s là bản mới nhất"</string>
+    <string name="notice_update_downloading">"Đang tải Glass Pro Launcher %s…"</string>
+    <string name="notice_update_downloading_percent">"Đang tải Glass Pro Launcher %1$s · %2$d%%"</string>
+    <string name="notice_update_download_failed">"Tải xuống không thành công · mở Cài đặt để thử lại"</string>
+    <string name="update_failed_cancelled">"Đã hủy cập nhật"</string>
+    <string name="update_failed_key">"Bản cập nhật này được ký bằng khóa khác nên không thể cài đè lên Glass Pro Launcher này"</string>
+    <string name="update_failed_space">"Không đủ dung lượng cho bản cập nhật"</string>
+    <string name="update_failed">"Bản cập nhật chưa được cài đặt"</string>
+
+    <!-- Advanced Settings: the QR pill's panel -->
+    <string name="qr_caption">"Cài đặt nâng cao trên điện thoại"</string>
+    <string name="qr_scan">"Quét bằng camera điện thoại"</string>
+    <string name="qr_starting">"Đang khởi động…"</string>
+    <string name="qr_offline">"Hãy kết nối TV với Wi-Fi hoặc Ethernet trước"</string>
+    <string name="qr_failed">"Không khởi động được. Hãy thử lại"</string>
+    <string name="qr_phone_connected">"✓  Đã kết nối điện thoại"</string>
+    <string name="qr_same_wifi">"Điện thoại và TV phải dùng cùng một mạng"</string>
+    <string name="qr_disconnect">"Ngắt kết nối điện thoại"</string>
+    <string name="qr_done">"Xong"</string>
+    <string name="notice_safe_mode">"✓  Đã đặt lại nền sau nhiều lần gặp sự cố"</string>
+    <string name="notice_tier_lowered">"Đã giảm hiệu ứng để chạy mượt"</string>
+    <string name="notice_web_guessing">"Đã đóng trang trên điện thoại vì sai khóa quá nhiều lần"</string>
+    <string name="gh_update_to">"Cập nhật %1$s lên %2$s"</string>
+    <string name="gh_update_detail">"Từ GitHub · %s"</string>
+    <plurals name="gh_caption">
+        <item quantity="other">"• Đăng ký GitHub: %d ứng dụng"</item>
+    </plurals>
+    <string name="notice_gh_available">"Đã có %1$s %2$s · Cài đặt"</string>
+    <string name="notice_gh_downloading">"Đang tải %1$s %2$s…"</string>
+    <string name="notice_gh_downloading_percent">"Đang tải %1$s %2$s · %3$d%%"</string>
+    <string name="notice_installing">"Đang cài đặt %1$s %2$s…"</string>
+    <string name="menu_update_waits">"Đang chờ cài đặt %s"</string>
+    <string name="notice_gh_installed">"✓  Đã cập nhật %1$s lên %2$s"</string>
+    <string name="gh_failed_cancelled">"%s: đã hủy cập nhật"</string>
+    <string name="gh_failed_key">"%s: bản này do người khác ký nên không thể thay thế ứng dụng đã cài"</string>
+    <string name="gh_failed_older">"%s: TV đã có phiên bản này hoặc mới hơn"</string>
+    <string name="gh_failed_space">"%s: không đủ dung lượng cho bản cập nhật"</string>
+    <string name="gh_failed">"%s: bản cập nhật chưa được cài đặt"</string>
+</resources>

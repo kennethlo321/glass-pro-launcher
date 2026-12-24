@@ -315,7 +315,7 @@ public class HomeActivity extends Activity {
         timePillContent = findViewById(R.id.timePillContent);
         islandArt = findViewById(R.id.islandArt);
         islandTitle = findViewById(R.id.islandTitle);
-        islandTitle.setTypeface(Fonts.outfit(this, 500));
+        islandTitle.setTypeface(Fonts.system(500));
         islandBars = findViewById(R.id.islandBars);
         islandArt.setOutlineProvider(new ViewOutlineProvider() {
             @Override public void getOutline(View v, Outline o) {
@@ -336,7 +336,7 @@ public class HomeActivity extends Activity {
             }
         });
         mediaArt.setClipToOutline(true);
-        mediaText.setTypeface(Fonts.outfit(this, 400));
+        mediaText.setTypeface(Fonts.system(400));
         nowPlaying = new NowPlayingController(this, main, pills[PILL_MEDIA], mediaText, mediaArt, mediaPaused,
                 mediaCap, density, new NowPlayingController.Host() {
                     @Override public void showMediaPill(boolean show) { HomeActivity.this.showMediaPill(show); }
@@ -372,7 +372,7 @@ public class HomeActivity extends Activity {
 
         clock.setTypeface(Fonts.outfit(this, 120));
         date = findViewById(R.id.date);
-        date.setTypeface(Fonts.outfit(this, 300));
+        date.setTypeface(Fonts.system(300));
         // Weekday and date in Glass's language and that language's order ("Tuesday, 2 December", "12月2日 星期二")
         String datePattern = android.text.format.DateFormat.getBestDateTimePattern(Locale.getDefault(), "EEEEdMMMM");
         // Chinese and Japanese run the weekday straight on ("12月2日星期三"): a space, as 繁體中文 has
@@ -380,7 +380,7 @@ public class HomeActivity extends Activity {
         datePattern = datePattern.replaceAll("([^\\sE,])(E+)$", "$1 $2");
         date.setFormat12Hour(datePattern);
         date.setFormat24Hour(datePattern);
-        dockTitle.setTypeface(Fonts.outfit(this, 250));
+        dockTitle.setTypeface(Fonts.system(300));
 
         glowDrawable = new GradientDrawable();
         glowDrawable.setGradientType(GradientDrawable.RADIAL_GRADIENT);
@@ -601,6 +601,10 @@ public class HomeActivity extends Activity {
      */
     private static final long WHATS_NEW_AFTER_MS = 3000, WHATS_NEW_RETRY_MS = 2000;
     private java.util.function.Predicate<KeyEvent> welcomePickerKey;
+    /** The first language picker shows this many rows and half of the next; fewer where the screen is less tall. */
+    private static final int PICKER_ROWS = 5;
+    /** The picker's title, line under it and edges, and the room around it. */
+    private static final int PICKER_CHROME_DP = 180;
     private boolean welcomeDialogOpen;
     /** From the first start until the welcome is over: between its screens no key gets through to the home screen behind. */
     private boolean welcoming;
@@ -630,9 +634,7 @@ public class HomeActivity extends Activity {
 
         android.widget.LinearLayout card = new android.widget.LinearLayout(this);
         card.setOrientation(android.widget.LinearLayout.VERTICAL);
-        card.setGravity(android.view.Gravity.CENTER_HORIZONTAL);
-        card.setClipChildren(false);
-        card.setClipToPadding(false);
+        card.setGravity(android.view.Gravity.CENTER_HORIZONTAL); // clips the scrolling languages to their own space
         int padH = (int) dp(36), padV = (int) dp(28);
         card.setPadding(padH, padV, padH, padV);
         if (inputsMenu != null && inputsMenu.getBackground() != null && inputsMenu.getBackground().getConstantState() != null) {
@@ -679,6 +681,15 @@ public class HomeActivity extends Activity {
         greetings.put("pt-BR", "Escolha seu idioma");
         greetings.put("it", "Scegli la lingua");
         greetings.put("ru", "Выберите язык");
+        greetings.put("id", "Pilih bahasa Anda");
+        greetings.put("cs", "Vyberte svůj jazyk");
+        greetings.put("nl", "Kies je taal");
+        greetings.put("pl", "Wybierz język");
+        greetings.put("vi", "Chọn ngôn ngữ của bạn");
+        greetings.put("tr", "Dilinizi seçin");
+        greetings.put("uk", "Виберіть мову");
+        greetings.put("hi", "अपनी भाषा चुनें");
+        greetings.put("th", "เลือกภาษาของคุณ");
 
         final int count = Lang.LANGUAGES.length;
         final android.widget.TextView[] pillsArr = new android.widget.TextView[count];
@@ -692,6 +703,14 @@ public class HomeActivity extends Activity {
         bgFocus.setColor(android.graphics.Color.argb(245, 255, 255, 255));
 
         int pillW = (int) dp(244), pillH = (int) dp(44), gapX = (int) dp(14), gapY = (int) dp(10);
+        // The rows scroll, with half of the next one showing so it's clear there are more: as in the menus
+        final int listPad = (int) dp(4), rowStep = pillH + gapY; // listPad: room for the picked one, drawn larger
+        final android.widget.LinearLayout list = new android.widget.LinearLayout(this);
+        list.setOrientation(android.widget.LinearLayout.VERTICAL);
+        list.setGravity(android.view.Gravity.CENTER_HORIZONTAL);
+        list.setClipChildren(false);
+        list.setClipToPadding(false);
+        list.setPadding(0, listPad, 0, listPad);
 
         for (int i = 0; i < count; i += 2) {
             android.widget.LinearLayout row = new android.widget.LinearLayout(this);
@@ -711,7 +730,7 @@ public class HomeActivity extends Activity {
                 if (col == 1) pLp.leftMargin = gapX;
 
                 if (idx >= count) {
-                    // Invisible spacer keeps odd last row (Русский) strictly left-aligned under column 1
+                    // Invisible spacer keeps an odd last row strictly left-aligned under column 1
                     android.view.View spacer = new android.view.View(this);
                     row.addView(spacer, pLp);
                     continue;
@@ -729,11 +748,27 @@ public class HomeActivity extends Activity {
                 pillsArr[idx] = pill;
                 row.addView(pill, pLp);
             }
-            card.addView(row, rowLp);
+            list.addView(row, rowLp);
         }
+        final int rows = (count + 1) / 2;
+        int room = (int) dp(getResources().getConfiguration().screenHeightDp - PICKER_CHROME_DP) - pillH / 2;
+        int whole = Math.max(2, Math.min(PICKER_ROWS, room / rowStep));
+        final int listH = 2 * listPad + (rows > whole ? whole * rowStep + pillH / 2 - listPad : rows * rowStep - gapY);
+        final android.widget.ScrollView langScroll = new android.widget.ScrollView(this);
+        langScroll.setFocusable(false);
+        langScroll.setVerticalScrollBarEnabled(false);
+        langScroll.setOverScrollMode(View.OVER_SCROLL_NEVER);
+        langScroll.addView(list, new ViewGroup.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
+        card.addView(langScroll, new android.widget.LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, listH));
 
         final int[] sel = {-1};
         final Runnable renderSel = () -> {
+            if (sel[0] >= 0) { // the picked row whole, and half of the one before or after it
+                int top = listPad + sel[0] / 2 * rowStep, peek = gapY + pillH / 2;
+                int from = langScroll.getScrollY();
+                int to = Math.max(top + pillH + peek - listH, Math.min(top - peek, from));
+                langScroll.smoothScrollTo(0, Math.max(0, Math.min(to, 2 * listPad + rows * rowStep - gapY - listH)));
+            }
             for (int i = 0; i < count; i++) {
                 android.widget.TextView p = pillsArr[i];
                 if (i == sel[0]) {
@@ -1947,11 +1982,11 @@ public class HomeActivity extends Activity {
                 continue;
             }
             TextView row = (TextView) inflater.inflate(R.layout.item_input, inputsMenu, false);
-            row.setTypeface(Fonts.outfit(this, item.action == null ? 300 : 400));
+            row.setTypeface(Fonts.system(item.action == null ? 300 : 400));
             if (names) row.setGravity(Gravity.CENTER); // a short name in the middle of the box, not at its left with a gap after it
             if (look.clear() || look.frost()) row.setShadowLayer(dp(4), 0, dp(1), 0xB3000000); // see-through or light frosted menu: keep the words readable
             if (item.title) {
-                row.setTypeface(Fonts.outfit(this, 500));
+                row.setTypeface(Fonts.system(500));
                 row.setTextSize(22);
             } else if (item.paragraph) {
                 row.setTextSize(15);
@@ -1965,7 +2000,7 @@ public class HomeActivity extends Activity {
                 }
             }
             if (item.caption) {
-                row.setTypeface(Fonts.outfit(this, 500));
+                row.setTypeface(Fonts.system(500));
                 row.setTextSize(17);
                 row.getLayoutParams().height = (int) dp(30);
             } else if (item.option) {
@@ -2042,7 +2077,7 @@ public class HomeActivity extends Activity {
                         more.setText("↓");
                         more.setTextSize(18);
                         more.setTextColor(0xCCFFFFFF);
-                        more.setTypeface(Fonts.outfit(this, 500));
+                        more.setTypeface(Fonts.system(500));
                         more.setGravity(Gravity.CENTER_HORIZONTAL);
                         more.setPadding(0, 0, 0, Math.max(0, textBottom - (int) dp(6)));
                         box.addView(more, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
@@ -3585,7 +3620,7 @@ public class HomeActivity extends Activity {
             return;
         }
         moveHint.setText(text);
-        moveHint.setTypeface(Fonts.outfit(this, style == HINT_NOTICE ? 500 : 400));
+        moveHint.setTypeface(Fonts.system(style == HINT_NOTICE ? 500 : 400));
         moveHint.setTextSize(style == HINT_NOTICE ? 20 : 17);
         if (style == HINT_CAPTION) {
             moveHint.setBackground(null);

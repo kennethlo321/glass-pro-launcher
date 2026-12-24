@@ -1,0 +1,197 @@
+<resources>
+    <string name="music">"เพลง"</string>
+
+    <!-- Top bar -->
+    <string name="net_offline">"ออฟไลน์"</string>
+    <string name="net_ethernet">"อีเทอร์เน็ต"</string>
+    <string name="net_wifi">"Wi-Fi"</string>
+    <string name="net_connected">"เชื่อมต่อแล้ว"</string>
+    <string name="net_signal">"สัญญาณ %1$d%%"</string>
+    <string name="media_nothing">"ไม่มีอะไรเล่นอยู่"</string>
+    <string name="media_paused">"หยุดชั่วคราว"</string>
+    <string name="notice_cant_open_app">"เปิดแอปนั้นไม่ได้"</string>
+    <string name="notice_cant_open">"เปิดที่นี่ไม่ได้"</string>
+
+    <!-- Glass's own tiles -->
+    <string name="tile_original_home">"หน้าหลักของระบบ"</string>
+    <string name="notice_original_home_missing">"ทีวีเครื่องนี้ไม่มีหน้าหลักอื่น"</string>
+
+    <!-- A tile's menu -->
+    <string name="menu_app_info">"ข้อมูลแอป"</string>
+    <string name="menu_move">"ย้าย"</string>
+    <string name="menu_hide">"ซ่อน"</string>
+    <string name="menu_rename">"เปลี่ยนชื่อ"</string>
+    <string name="menu_change_icon">"เปลี่ยนไอคอน  ›"</string>
+    <string name="menu_add_settings">"เพิ่มในทางลัด"</string>
+    <string name="menu_remove_settings">"นำออกจากทางลัด"</string>
+    <string name="notice_hidden">"✓  ซ่อน %s แล้ว · แสดงอีกครั้งที่ การตั้งค่า › แอปที่ซ่อน"</string>
+    <string name="notice_added_settings">"✓  เพิ่ม %s ในทางลัดแล้ว"</string>
+    <string name="notice_removed_settings">"✓  นำ %s ออกจากทางลัดแล้ว"</string>
+
+    <!-- Move -->
+    <string name="move_hint">"กำลังย้าย %1$s   ·   %2$sลูกศร: ย้าย   ·   OK: วาง   ·   กลับ: ยกเลิก"</string>
+    <string name="move_hint_down">"ลง: ไปที่ตารางแอป   ·   "</string>
+    <string name="move_hint_up">"ขึ้น: ไปที่ด็อก   ·   "</string>
+    <string name="move_hint_app">"แอป"</string>
+    <string name="notice_move_cancelled">"✕  ยกเลิกการย้ายแล้ว · ลำดับเหมือนเดิม"</string>
+    <string name="notice_placed">"✓  วาง %1$s แล้ว%2$s"</string>
+    <string name="notice_placed_no_app">"✓  วางแล้ว%s"</string>
+    <string name="placed_order_saved">" · บันทึกลำดับแล้ว"</string>
+    <string name="placed_moved_to_grid">" · ย้าย %s ไปที่ตารางแอปแล้ว"</string>
+
+    <!-- Rename -->
+    <string name="rename_title">"เปลี่ยนชื่อ %s"</string>
+    <string name="rename_save">"บันทึก"</string>
+    <string name="rename_original">"ชื่อเดิม"</string>
+    <string name="rename_cancel">"ยกเลิก"</string>
+    <string name="notice_name_back">"✓  กลับเป็นชื่อเดิมแล้ว"</string>
+    <string name="notice_renamed">"✓  เปลี่ยนชื่อเป็น %s แล้ว"</string>
+
+    <!-- Change Icon -->
+    <string name="icon_caption">"ไอคอนของ %s · จากโฟลเดอร์ Download"</string>
+    <string name="icon_original">"ไอคอนเดิม"</string>
+    <string name="icon_none">"ไม่มีรูปในโฟลเดอร์ Download"</string>
+    <string name="icon_none_detail">"PNG, JPG หรือ WebP; รูปกว้างจะเต็มช่อง"</string>
+    <string name="notice_storage_needed">"Glass Pro Launcher ต้องได้รับสิทธิ์พื้นที่เก็บข้อมูลเพื่ออ่านรูปในโฟลเดอร์ Download"</string>
+    <string name="notice_icon_failed">"ใช้ %s เป็นไอคอนไม่ได้"</string>
+    <string name="notice_new_icon">"✓  ไอคอนใหม่ของ %s"</string>
+    <string name="notice_icon_back">"✓  กลับเป็นไอคอนเดิมของ %s แล้ว"</string>
+
+    <!-- Settings menu -->
+    <string name="menu_system_settings">"การตั้งค่าระบบ"</string>
+    <string name="shortcuts_empty">"ยังไม่มีทางลัด"</string>
+    <string name="shortcuts_empty_detail">"ที่ช่องแอป: เมนู › เพิ่มในทางลัด"</string>
+    <string name="bluetooth_on">"บลูทูธเปิดอยู่"</string>
+    <string name="bluetooth_off">"บลูทูธปิดอยู่"</string>
+    <string name="bluetooth_none">"ไม่มีอุปกรณ์ที่จับคู่ไว้"</string>
+    <string name="menu_screensaver">"โปรแกรมพักหน้าจอ  ›"</string>
+    <string name="menu_hidden_apps">"แอปที่ซ่อน  ›"</string>
+    <string name="menu_language">"ภาษา  ›"</string>
+    <string name="screensaver_caption">"โปรแกรมพักหน้าจอ"</string>
+    <string name="screensaver_off">"ปิด"</string>
+    <string name="screensaver_idle">"บ่อปลาคาร์ปเมื่อไม่ได้ใช้งาน %d นาที"</string>
+    <string name="screensaver_after">"หลังจาก %d นาที"</string>
+    <string name="screensaver_preview">"▶  ดูตัวอย่างตอนนี้"</string>
+    <string name="notice_screensaver_off">"✓  ปิดโปรแกรมพักหน้าจอแล้ว"</string>
+    <string name="screensaver_early">"บ่อปลาคาร์ปก่อนโปรแกรมพักหน้าจอของทีวี (%d นาที)"</string>
+    <string name="screensaver_tv_first">"โปรแกรมพักหน้าจอของทีวีเริ่มหลังจาก %d นาที บ่อปลาคาร์ปจึงเริ่มก่อนเล็กน้อย หากต้องการใช้เวลาของคุณเอง ให้ปิดของทีวี"</string>
+    <string name="hdmi_inputs">"ช่องสัญญาณ HDMI"</string>
+    <string name="hdmi_hint">"%s  ·  กดกลับเพื่อย้อนกลับ"</string>
+    <string name="hdmi_no_signal">"%s  ·  ไม่มีสัญญาณ เปิดอุปกรณ์ หรือกดกลับเพื่อย้อนกลับ"</string>
+    <string name="notice_hdmi_failed">"แสดง %s ไม่ได้"</string>
+    <string name="hdmi_unsupported">"ทีวีเครื่องนี้ไม่ให้แอปอื่นแสดงช่องสัญญาณ HDMI"</string>
+    <string name="hidden_none">"ไม่มีแอปที่ซ่อน"</string>
+    <string name="hidden_some">"แสดงแอปที่คุณซ่อนไว้"</string>
+    <string name="hidden_caption">"แอปที่ซ่อน · กด OK เพื่อแสดงอีกครั้ง"</string>
+    <string name="hidden_empty">"ไม่มีแอปที่ซ่อน  ·  กด OK เพื่อกลับ"</string>
+    <string name="language_caption">"ภาษา"</string>
+    <string name="page_previous">"‹  หน้าก่อนหน้า"</string>
+    <string name="page_next">"หน้าถัดไป  ›"</string>
+    <!-- ADB Shell -->
+    <string name="menu_adb">"ADB Shell  %1$s  ›"</string>
+    <string name="menu_adb_detail">"เรียกใช้คำสั่งโดยไม่ต้องใช้คอมพิวเตอร์"</string>
+    <string name="menu_adb_detail_missing">"สิทธิ์ยังไม่ครบ — กดที่นี่เพื่อลองใหม่ หรือจับคู่ผ่านหน้าบนโทรศัพท์ (คิวอาร์โค้ด)"</string>
+    <string name="adb_caption">"ADB Shell"</string>
+    <string name="adb_setup_again">"ตั้งค่าสิทธิ์อีกครั้ง"</string>
+    <string name="adb_setup_again_detail">"ให้สิทธิ์ทั้งหมดที่ Glass Pro Launcher ต้องใช้"</string>
+    <string name="adb_run_command">"เรียกใช้คำสั่ง"</string>
+    <string name="adb_command_title">"เรียกใช้คำสั่ง"</string>
+    <string name="adb_command_hint">"เช่น pm list packages"</string>
+    <string name="adb_run">"เรียกใช้"</string>
+    <string name="adb_run_another">"คำสั่งอื่น"</string>
+    <string name="adb_close">"ปิด"</string>
+    <string name="adb_output_empty">"(ไม่มีผลลัพธ์)"</string>
+    <string name="notice_adb_setup_start">"กำลังตั้งค่า Glass Pro Launcher · บนทีวี ให้เลือกอนุญาตเสมอ แล้วกด OK"</string>
+    <string name="notice_adb_setup_done">"✓  ตั้งค่า Glass Pro Launcher แล้ว: ปุ่มหน้าแรก กำลังเล่น และสิทธิ์ต่างๆ"</string>
+    <string name="notice_adb_pair_need_11">"การแก้ไขข้อบกพร่องผ่าน Wi-Fi ต้องใช้ Android 11+"</string>
+    <string name="notice_adb_pair_code">"ป้อนรหัสการจับคู่ 6 หลัก"</string>
+    <string name="notice_adb_pair_finding">"กำลังค้นหาพอร์ตจับคู่ของการแก้ไขข้อบกพร่องผ่าน Wi-Fi…"</string>
+    <string name="notice_adb_pair_no_port">"ไม่พบพอร์ตจับคู่ เปิดจับคู่อุปกรณ์ด้วยรหัสการจับคู่บนทีวี"</string>
+    <string name="notice_adb_pair_failed">"จับคู่ไม่สำเร็จ: %1$s"</string>
+    <string name="notice_adb_pair_wrong_code">"รหัสไม่ถูกต้องหรือหมดอายุ ตรวจสอบรหัสบนทีวีแล้วลองใหม่"</string>
+    <string name="notice_adb_pair_connecting">"จับคู่แล้ว! กำลังเชื่อมต่อเพื่อให้สิทธิ์…"</string>
+    <string name="notice_adb_pair_no_connect_port">"จับคู่แล้ว แต่ไม่พบพอร์ตเชื่อมต่อ โปรดเปิดการแก้ไขข้อบกพร่องผ่าน Wi-Fi ไว้"</string>
+    <string name="notice_adb_pair_auth_failed">"เชื่อมต่อแล้ว แต่การให้สิทธิ์ไม่สำเร็จ"</string>
+    <string name="notice_adb_pair_error">"ข้อผิดพลาด ADB แบบไร้สาย: %1$s"</string>
+    <string name="notice_adb_setup_failed">"การตั้งค่ายังไม่เสร็จ · ลองใหม่ที่ การตั้งค่า › ADB Shell"</string>
+    <string name="home_off_title">"เปิดปุ่มหน้าแรกอีกครั้ง"</string>
+    <string name="home_off_text">"หลังอัปเดตจากไฟล์ Android จะเพิกถอนสิทธิ์บางอย่างของแอป ปุ่มหน้าแรกจึงไม่เปิด Glass Pro Launcher อีกต่อไป แอปและการตั้งค่าของคุณไม่เปลี่ยนแปลง\n\nGlass Pro Launcher แก้ไขได้ในไม่กี่วินาที:\n- เปิดการแก้ไขข้อบกพร่องผ่าน Wi-Fi แล้วปิดเมื่อเสร็จ\n- หาก Android ถามว่าจะอนุญาตบนเครือข่ายนี้หรือไม่ ให้เลือก **อนุญาตเสมอ** แล้วเลือก **อนุญาต**"</string>
+    <string name="home_off_now">"แก้ไขตอนนี้"</string>
+    <string name="home_off_later">"ไว้ทีหลัง"</string>
+    <string name="notice_home_off">"การอัปเดตทำให้ปุ่มหน้าแรกปิดไป · ตั้งค่าสิทธิ์อีกครั้งที่ การตั้งค่า › ADB Shell"</string>
+    <string name="notice_adb_pair_again">"ทีวีลืมการจับคู่แล้ว · สแกนคิวอาร์โค้ดด้วยโทรศัพท์แล้วจับคู่ใหม่"</string>
+    <string name="notice_adb_port_closed">"เข้าถึงพอร์ต 5555 ไม่ได้ · เปิดการแก้ไขข้อบกพร่อง ADB / เครือข่าย หรือใช้รหัสการจับคู่"</string>
+    <string name="notice_adb_prompt_again">"ข้อความขออนุญาตบนทีวีถูกปิด · Glass Pro Launcher กำลังถามอีกครั้ง"</string>
+    <string name="adb_prompt_closed_title">"ข้อความขออนุญาตถูกปิด"</string>
+    <string name="adb_prompt_closed_message">"ทีวีจะแสดง \"อนุญาตให้แก้ไขข้อบกพร่อง USB หรือไม่\" เพียงครั้งเดียว จนกว่าการแก้ไขข้อบกพร่อง ADB จะเริ่มใหม่\n\n1. ในตัวเลือกสำหรับนักพัฒนาแอป ปิดการแก้ไขข้อบกพร่อง ADB แล้วเปิดใหม่\n2. กลับมาที่ Glass Pro Launcher: การตั้งค่า › ADB Shell › ตั้งค่าสิทธิ์อีกครั้ง\n3. เมื่อทีวีถาม ให้เลือกอนุญาตเสมอ แล้วกด OK (ไม่ใช่กลับ)"</string>
+    <string name="adb_open_developer_options">"ตัวเลือกสำหรับนักพัฒนาแอป"</string>
+    <string name="notice_adb_vpn_denied">"ต้องยอมรับคำขอ VPN เพื่อให้ Glass Pro Launcher ใช้ ADB ได้"</string>
+    <string name="notice_adb_busy">"ADB ไม่ว่าง · ลองใหม่ในอีกสักครู่"</string>
+    <string name="notice_adb_running">"กำลังเรียกใช้ · ครั้งแรกให้เลือกอนุญาตเสมอบนทีวี"</string>
+    <string name="notice_adb_failed">"ไม่ได้เรียกใช้: %s"</string>
+    <!-- Updates (Settings › Updates) -->
+    <string name="menu_update_to">"อัปเดตเป็น Glass Pro Launcher %s"</string>
+    <string name="menu_update_to_detail">"ติดตั้งการอัปเดต"</string>
+    <string name="menu_updates">"การอัปเดต  ›"</string>
+    <string name="updates_daily_detail">"ตรวจหาเวอร์ชันใหม่ทุกวัน"</string>
+    <string name="updates_off_detail">"ปิด · ตรวจเมื่อคุณสั่งเท่านั้น"</string>
+    <string name="updates_caption">"• Glass Pro Launcher %s"</string>
+    <string name="updates_daily">"ตรวจทุกวัน"</string>
+    <string name="updates_off">"ปิด"</string>
+    <string name="updates_check_now">"ตรวจตอนนี้"</string>
+    <string name="whats_new_title">"มีอะไรใหม่ใน Glass Pro Launcher %s"</string>
+    <string name="whats_new_skipped">"การอัปเดตที่คุณข้ามไป"</string>
+    <string name="whats_new_older">"การอัปเดตก่อนหน้าอยู่บน GitHub"</string>
+    <string name="whats_new_ok">"ตกลง"</string>
+    <string name="whats_new_never">"ไม่ต้องแสดงอีก"</string>
+    <string name="notice_whats_new_off">"จะไม่แสดงมีอะไรใหม่อีก เปิดใหม่ได้จากโทรศัพท์ (เพิ่มเติม)"</string>
+    <string name="gh_notes_loading">"กำลังโหลดบันทึกประจำรุ่น…"</string>
+    <string name="gh_notes_install">"อัปเดต"</string>
+    <string name="gh_notes_later">"ไว้ทีหลัง"</string>
+    <string name="gh_notes_none">"รุ่นนี้ไม่มีบันทึก"</string>
+    <string name="gh_notes_failed">"โหลดบันทึกประจำรุ่นไม่ได้ ตรวจสอบการเชื่อมต่อ"</string>
+    <string name="notice_updates_daily">"✓  Glass Pro Launcher จะตรวจหาเวอร์ชันใหม่ทุกวัน"</string>
+    <string name="notice_updates_off">"✓  ปิดการตรวจอัตโนมัติแล้ว"</string>
+    <string name="notice_updated_to">"✓  อัปเดตเป็น Glass Pro Launcher %s แล้ว"</string>
+    <string name="notice_update_checking">"กำลังตรวจหาการอัปเดต…"</string>
+    <string name="notice_update_available">"มี Glass Pro Launcher %s แล้ว · การตั้งค่า › การอัปเดต"</string>
+    <string name="notice_update_check_failed">"ตรวจหาการอัปเดตไม่ได้ · ทีวีออนไลน์อยู่หรือไม่"</string>
+    <string name="notice_update_latest">"✓  Glass Pro Launcher %s เป็นเวอร์ชันล่าสุด"</string>
+    <string name="notice_update_downloading">"กำลังดาวน์โหลด Glass Pro Launcher %s…"</string>
+    <string name="notice_update_downloading_percent">"กำลังดาวน์โหลด Glass Pro Launcher %1$s · %2$d%%"</string>
+    <string name="notice_update_download_failed">"ดาวน์โหลดไม่สำเร็จ · เปิดการตั้งค่าเพื่อลองใหม่"</string>
+    <string name="update_failed_cancelled">"ยกเลิกการอัปเดตแล้ว"</string>
+    <string name="update_failed_key">"การอัปเดตนี้ลงนามด้วยคีย์อื่น จึงติดตั้งทับ Glass Pro Launcher นี้ไม่ได้"</string>
+    <string name="update_failed_space">"พื้นที่ไม่พอสำหรับการอัปเดต"</string>
+    <string name="update_failed">"การอัปเดตไม่ได้ติดตั้ง"</string>
+
+    <!-- Advanced Settings: the QR pill's panel -->
+    <string name="qr_caption">"การตั้งค่าขั้นสูงบนโทรศัพท์"</string>
+    <string name="qr_scan">"สแกนด้วยกล้องโทรศัพท์"</string>
+    <string name="qr_starting">"กำลังเริ่ม…"</string>
+    <string name="qr_offline">"เชื่อมต่อทีวีกับ Wi-Fi หรืออีเทอร์เน็ตก่อน"</string>
+    <string name="qr_failed">"เริ่มไม่ได้ ลองอีกครั้ง"</string>
+    <string name="qr_phone_connected">"✓  เชื่อมต่อโทรศัพท์แล้ว"</string>
+    <string name="qr_same_wifi">"โทรศัพท์และทีวีต้องอยู่ในเครือข่ายเดียวกัน"</string>
+    <string name="qr_disconnect">"ยกเลิกการเชื่อมต่อโทรศัพท์"</string>
+    <string name="qr_done">"เสร็จสิ้น"</string>
+    <string name="notice_safe_mode">"✓  รีเซ็ตพื้นหลังแล้วหลังแอปขัดข้องหลายครั้ง"</string>
+    <string name="notice_tier_lowered">"ลดเอฟเฟกต์เพื่อให้ลื่นไหล"</string>
+    <string name="notice_web_guessing">"ปิดหน้าบนโทรศัพท์แล้วเพราะใส่คีย์ผิดหลายครั้ง"</string>
+    <string name="gh_update_to">"อัปเดต %1$s เป็น %2$s"</string>
+    <string name="gh_update_detail">"จาก GitHub · %s"</string>
+    <plurals name="gh_caption">
+        <item quantity="other">"• การติดตาม GitHub: %d แอป"</item>
+    </plurals>
+    <string name="notice_gh_available">"มี %1$s %2$s แล้ว · การตั้งค่า"</string>
+    <string name="notice_gh_downloading">"กำลังดาวน์โหลด %1$s %2$s…"</string>
+    <string name="notice_gh_downloading_percent">"กำลังดาวน์โหลด %1$s %2$s · %3$d%%"</string>
+    <string name="notice_installing">"กำลังติดตั้ง %1$s %2$s…"</string>
+    <string name="menu_update_waits">"กำลังรอติดตั้ง %s"</string>
+    <string name="notice_gh_installed">"✓  อัปเดต %1$s เป็น %2$s แล้ว"</string>
+    <string name="gh_failed_cancelled">"%s: ยกเลิกการอัปเดตแล้ว"</string>
+    <string name="gh_failed_key">"%s: รุ่นนี้ลงนามโดยผู้อื่น จึงแทนที่แอปที่ติดตั้งไว้ไม่ได้"</string>
+    <string name="gh_failed_older">"%s: ทีวีมีเวอร์ชันนี้หรือใหม่กว่าอยู่แล้ว"</string>
+    <string name="gh_failed_space">"%s: พื้นที่ไม่พอสำหรับการอัปเดต"</string>
+    <string name="gh_failed">"%s: การอัปเดตไม่ได้ติดตั้ง"</string>
+</resources>

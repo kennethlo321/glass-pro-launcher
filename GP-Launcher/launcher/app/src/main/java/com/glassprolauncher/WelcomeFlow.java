@@ -95,6 +95,15 @@ final class WelcomeFlow {
             case "pt-BR": return "Conexão direta";
             case "it": return "Connessione diretta";
             case "ru": return "Прямое подключение";
+            case "id": return "Koneksi langsung";
+            case "cs": return "Přímé připojení";
+            case "nl": return "Directe verbinding";
+            case "pl": return "Połączenie bezpośrednie";
+            case "vi": return "Kết nối trực tiếp";
+            case "tr": return "Doğrudan bağlantı";
+            case "uk": return "Пряме з’єднання";
+            case "hi": return "सीधा कनेक्शन";
+            case "th": return "เชื่อมต่อโดยตรง";
             default: return "Direct connection";
         }
     }
@@ -103,7 +112,7 @@ final class WelcomeFlow {
         switch (Lang.get(ctx)) {
             case "zh-TW": return "配對碼連線";
             case "zh-CN": return "配对码连接";
-            case "ja": return "ペアリングコード接続";
+            case "ja": return "ペア設定コード接続";
             case "ko": return "페어링 코드 연결";
             case "fr": return "Connexion par code";
             case "de": return "Kopplungscode-Verbindung";
@@ -111,6 +120,15 @@ final class WelcomeFlow {
             case "pt-BR": return "Conexão por código";
             case "it": return "Connessione con codice";
             case "ru": return "Подключение по коду";
+            case "id": return "Kode penyambungan";
+            case "cs": return "Párovací kód";
+            case "nl": return "Koppelingscode";
+            case "pl": return "Kod parowania";
+            case "vi": return "Mã ghép nối";
+            case "tr": return "Eşleme kodu";
+            case "uk": return "Код підключення";
+            case "hi": return "जोड़ने का कोड";
+            case "th": return "รหัสการจับคู่";
             default: return "Pairing code";
         }
     }
@@ -140,11 +158,11 @@ final class WelcomeFlow {
                 + "**配對碼連線（Google TV，或支援配對碼的 Android TV）**\n"
                 + "- 開啟「無線偵錯」\n"
                 + "- 重新打開 Glass Pro Launcher，選「配對碼連線」\n"
-                + "- 用手機掃描 QR Code，進入「更多」分頁，在「配對碼連線」按「幫助」，照著步驟完成\n\n"
+                + "- 用手機掃描 QR Code，進入「更多」分頁，在「配對碼連線」按「說明」，照著步驟完成\n\n"
                 + "不確定選哪一種？打開「無線偵錯」，如果有「使用配對碼配對裝置」這個選項，就選配對碼連線；沒有，就選直接連線。\n\n"
                 + "## 將會開啟的權限\n"
                 + "- 無障礙服務：按主頁鍵回到 Glass Pro Launcher，並偵測閒置時間以顯示錦鯉池\n"
-                + "- 通知存取：「播放中」顯示歌曲資訊並控制播放\n"
+                + "- 通知存取：「正在播放」顯示歌曲資訊並控制播放\n"
                 + "- WRITE_SECURE_SETTINGS：讓主頁鍵服務保持開啟\n"
                 + "- ACCESS_FINE_LOCATION：讀取 Wi-Fi 名稱（不會讀取你的位置）\n"
                 + "- READ_EXTERNAL_STORAGE：「更換圖示」時選擇照片\n"
@@ -162,7 +180,7 @@ final class WelcomeFlow {
                 + "- Fire TV：设置 › 我的 Fire TV（My Fire TV，部分电视为 Device & Software）› 关于（About），在设备名称上连按确定 7 下\n"
                 + "- Google TV / Android TV：设置 › 系统 › 关于，在“Android TV 操作系统版本”上连按确定 7 下\n\n"
                 + "## 第 2 步：在“开发者选项”选择一种方式\n"
-                + "**直接连接（Fire TV，或已开放 port 5555 的 Android TV）**\n"
+                + "**直接连接（Fire TV，或已开放端口 5555 的 Android TV）**\n"
                 + "- 开启“ADB 调试”（ADB debugging）或“网络调试”\n"
                 + "- 重新打开 Glass Pro Launcher，选“直接连接”\n"
                 + "- 出现连接请求（VPN）：按“确定”。仅使用一次，用来连接电视本身的 ADB，不经过任何服务器，完成后自动关闭\n"
@@ -170,7 +188,7 @@ final class WelcomeFlow {
                 + "**配对码连接（Google TV，或支持配对码的 Android TV）**\n"
                 + "- 开启“无线调试”\n"
                 + "- 重新打开 Glass Pro Launcher，选“配对码连接”\n"
-                + "- 用手机扫描 QR Code，进入“更多”标签页，在“配对码连接”按“帮助”，照着步骤完成\n\n"
+                + "- 用手机扫描二维码，进入“更多”标签页，在“配对码连接”按“帮助”，照着步骤完成\n\n"
                 + "不确定选哪一种？打开“无线调试”，如果有“使用配对码配对设备”这个选项，就选配对码连接；没有，就选直接连接。\n\n"
                 + "## 将会开启的权限\n"
                 + "- 无障碍服务：按主页键回到 Glass Pro Launcher，并检测闲置时间以显示锦鲤池\n"
@@ -197,11 +215,11 @@ final class WelcomeFlow {
                 + "- Glass Pro Launcher をもう一度開き、「直接接続」を選ぶ\n"
                 + "- 接続リクエスト（VPN）：「OK」を押す。テレビ本体の ADB に接続するために一度だけ使い、外部サーバーは経由せず、完了すると自動で閉じます\n"
                 + "- 「USB デバッグを許可しますか？」（Allow USB debugging?）：「常に許可」（Always allow）にチェックを入れ、「OK」を押す\n\n"
-                + "**ペアリングコード接続（Google TV、または「ペア設定コードによるデバイスのペア設定」があるテレビ）**\n"
+                + "**ペア設定コード接続（Google TV、または「ペア設定コードによるデバイスのペア設定」があるテレビ）**\n"
                 + "- 「ワイヤレス デバッグ」をオンにする\n"
-                + "- Glass Pro Launcher をもう一度開き、「ペアリングコード接続」を選ぶ\n"
-                + "- スマホで QR コードを読み取り、「その他」タブの「ペアリングコード接続」にある「ヘルプ」を押して、手順どおりに進める\n\n"
-                + "どちらか分からないときは「ワイヤレス デバッグ」を開き、「ペア設定コードによるデバイスのペア設定」があればペアリングコード接続、なければ直接接続を選んでください。\n\n"
+                + "- Glass Pro Launcher をもう一度開き、「ペア設定コード接続」を選ぶ\n"
+                + "- スマホで QR コードを読み取り、「その他」タブの「ペア設定コード接続」にある「ヘルプ」を押して、手順どおりに進める\n\n"
+                + "どちらか分からないときは「ワイヤレス デバッグ」を開き、「ペア設定コードによるデバイスのペア設定」があればペア設定コード接続、なければ直接接続を選んでください。\n\n"
                 + "## 有効にする権限\n"
                 + "- ユーザー補助サービス：ホームボタンで戻る・鯉の池の待機時間検知\n"
                 + "- 通知へのアクセス：「再生中」の曲情報表示と操作\n"
@@ -213,7 +231,7 @@ final class WelcomeFlow {
                 + "- BLUETOOTH_CONNECT（Android 12+）：Bluetooth の状態表示\n"
                 + "- GET_USAGE_STATS / SYSTEM_ALERT_WINDOW / DUMP（Fire OS 6 のみ）：ホームボタンサービスの代替\n\n"
                 + "## ADB Shell の緑のランプ\n"
-                + "設定完了後は設定 › ADB Shell が緑色になります。サービスをオフにした場合、大型システム更新後、または再インストール後は赤くなります。設定 › ADB Shell から再設定するか、スマホ画面のペアリングコードで再接続してください。";
+                + "設定完了後は設定 › ADB Shell が緑色になります。サービスをオフにした場合、大型システム更新後、または再インストール後は赤くなります。設定 › ADB Shell から再設定するか、スマホ画面のペア設定コードで再接続してください。";
 
             case "ko": return
                 "Glass Pro Launcher를 사용해 주셔서 감사합니다! 이 설정을 마치면 홈 버튼으로 이곳에 돌아올 수 있습니다. 컴퓨터는 필요 없습니다.\n\n"
@@ -263,7 +281,7 @@ final class WelcomeFlow {
                 + "- Scannez le QR code avec votre téléphone, ouvrez l'onglet « Plus », appuyez sur « Aide » sous « Connexion par code » et suivez les étapes\n\n"
                 + "Vous hésitez ? Ouvrez « Débogage sans fil » : si vous voyez « Associer l'appareil avec un code d'association », choisissez Connexion par code. Sinon, choisissez Connexion directe.\n\n"
                 + "## Autorisations activées\n"
-                + "- Accessibilité : redirige Accueil et détecte l'inactivité (bassin de koïs)\n"
+                + "- Accessibilité : redirige Accueil et détecte l'inactivité (étang aux koïs)\n"
                 + "- Accès aux notifications : contrôle et infos « En lecture »\n"
                 + "- WRITE_SECURE_SETTINGS : garde le bouton Accueil actif\n"
                 + "- ACCESS_FINE_LOCATION : lit le nom du Wi-Fi (jamais votre position)\n"
@@ -273,7 +291,7 @@ final class WelcomeFlow {
                 + "- BLUETOOTH_CONNECT (Android 12+) : état du bouton Bluetooth\n"
                 + "- GET_USAGE_STATS, SYSTEM_ALERT_WINDOW, DUMP (Fire OS 6 uniquement) : remplace le service Accueil\n\n"
                 + "## Voyant vert ADB Shell\n"
-                + "Une fois prêt, Réglages › ADB Shell affiche un voyant vert. Il passe au rouge après désactivation, mise à jour majeure ou réinstallation ; relancez la configuration depuis Réglages › ADB Shell ou reconnectez-vous par code sur la page téléphone.";
+                + "Une fois prêt, Paramètres › ADB Shell affiche un voyant vert. Il passe au rouge après désactivation, mise à jour majeure ou réinstallation ; relancez la configuration depuis Paramètres › ADB Shell ou reconnectez-vous par code sur la page téléphone.";
 
             case "de": return
                 "Vielen Dank für deine Unterstützung von Glass Pro Launcher! Nach dieser Einrichtung führt die Home-Taste hierher zurück. Ein Computer ist nicht nötig.\n\n"
@@ -396,9 +414,9 @@ final class WelcomeFlow {
                 + "Al termine, Impostazioni › ADB Shell mostra la spia verde. Diventa rossa dopo disattivazione, aggiornamenti importanti o reinstallazione: riconfigura lì o riconnetti con codice dalla pagina sul telefono.";
 
             case "ru": return
-                "Спасибо за поддержку Glass Pro Launcher! Завершите настройку, и кнопка Home будет возвращать сюда. Компьютер не нужен.\n\n"
+                "Спасибо за поддержку Glass Pro Launcher! Завершите настройку, и кнопка «Домой» будет возвращать сюда. Компьютер не нужен.\n\n"
                 + "## Шаг 1: включите режим разработчика (Developer options)\n"
-                + "Нажмите Home на пульте, чтобы выйти, и откройте настройки ТВ:\n"
+                + "Нажмите «Домой» на пульте, чтобы выйти, и откройте настройки ТВ:\n"
                 + "- Fire TV: Настройки › Мой Fire TV (My Fire TV, на некоторых ТВ — Device & Software) › О системе (About). Нажмите OK 7 раз на имени устройства\n"
                 + "- Google TV / Android TV: Настройки › Система › Об устройстве. Нажмите OK 7 раз на «Сборка ОС Android TV»\n\n"
                 + "## Шаг 2: выберите один способ в разделе «Для разработчиков»\n"
@@ -413,17 +431,287 @@ final class WelcomeFlow {
                 + "- Отсканируйте QR-код телефоном, откройте вкладку «Ещё», нажмите «Справка» в разделе «Подключение по коду» и следуйте шагам\n\n"
                 + "Не знаете, что выбрать? Откройте «Отладка по Wi-Fi»: если там есть «Подключить устройство с помощью кода подключения», выберите подключение по коду. Если нет — прямое подключение.\n\n"
                 + "## Разрешения\n"
-                + "- Спец. возможности: перехват кнопки Home и ожидание для пруда с карпами\n"
+                + "- Спец. возможности: перехват кнопки «Домой» и ожидание для пруда с карпами\n"
                 + "- Доступ к уведомлениям: показ и управление «Сейчас играет»\n"
-                + "- WRITE_SECURE_SETTINGS: поддерживает работу службы кнопки Home\n"
+                + "- WRITE_SECURE_SETTINGS: поддерживает работу службы кнопки «Домой»\n"
                 + "- ACCESS_FINE_LOCATION: читает имя Wi-Fi (местоположение не читается)\n"
-                + "- READ_EXTERNAL_STORAGE: выбор фото при смене иконок\n"
+                + "- READ_EXTERNAL_STORAGE: выбор фото в «Сменить значок»\n"
                 + "- REQUEST_INSTALL_PACKAGES: установка обновлений из приложения\n"
                 + "- ACCESS_RESTRICTED_SETTINGS (Android 13+): сохраняет службу специальных возможностей для APK\n"
                 + "- BLUETOOTH_CONNECT (Android 12+): статус кнопки Bluetooth\n"
-                + "- GET_USAGE_STATS, SYSTEM_ALERT_WINDOW, DUMP (только Fire OS 6): замена службы Home\n\n"
+                + "- GET_USAGE_STATS, SYSTEM_ALERT_WINDOW, DUMP (только Fire OS 6): замена службы кнопки «Домой»\n\n"
                 + "## Зелёный индикатор ADB Shell\n"
                 + "После настройки в Настройки › ADB Shell горит зелёный индикатор. После отключения, крупного обновления или переустановки он станет красным — повторите настройку там или переподключитесь по коду на странице телефона.";
+
+            case "id": return
+                "Terima kasih telah mendukung Glass Pro Launcher! Selesaikan penyiapan ini dan tombol Beranda akan kembali ke sini. Tidak perlu komputer.\n\n"
+                + "## Langkah 1: Aktifkan Opsi developer (Developer options)\n"
+                + "Tekan Beranda di remote untuk keluar, lalu buka setelan TV:\n"
+                + "- Fire TV: Settings › My Fire TV (Device & Software di sebagian TV) › About. Tekan OK 7 kali pada nama perangkat\n"
+                + "- Google TV / Android TV: Setelan › Sistem › Tentang. Tekan OK 7 kali pada \"Versi OS Android TV\" (Android TV OS build)\n\n"
+                + "## Langkah 2: Pilih satu cara di Opsi developer\n"
+                + "**Koneksi langsung (Fire TV, atau Android TV dengan port 5555 terbuka)**\n"
+                + "- Aktifkan \"Debugging ADB\" (ADB debugging) atau \"Debugging jaringan\"\n"
+                + "- Buka lagi Glass Pro Launcher dan pilih \"Koneksi langsung\"\n"
+                + "- Permintaan koneksi (VPN): tekan OK. Hanya dipakai sekali untuk menjangkau ADB milik TV sendiri. Tidak ada yang melewati server, dan koneksi tertutup sendiri setelah selesai\n"
+                + "- \"Izinkan debugging USB?\" (Allow USB debugging?): centang \"Selalu izinkan\" (Always allow), lalu tekan OK\n\n"
+                + "**Kode penyambungan (Google TV, atau TV dengan \"Sambungkan perangkat dengan kode penyambungan\")**\n"
+                + "- Aktifkan \"Proses debug nirkabel\" (Wireless debugging)\n"
+                + "- Buka lagi Glass Pro Launcher dan pilih \"Kode penyambungan\"\n"
+                + "- Pindai kode QR dengan ponsel, buka tab \"Lainnya\", tekan \"Bantuan\" di bawah \"Kode penyambungan\", lalu ikuti langkahnya\n\n"
+                + "Bingung pilih yang mana? Buka \"Proses debug nirkabel\": jika ada \"Sambungkan perangkat dengan kode penyambungan\" (Pair device with pairing code), pilih Kode penyambungan. Jika tidak ada, pilih Koneksi langsung.\n\n"
+                + "## Izin yang diaktifkan\n"
+                + "- Layanan aksesibilitas: Beranda kembali ke Glass Pro Launcher, dan waktu tanpa aktivitas memunculkan kolam koi\n"
+                + "- Akses notifikasi: Sedang Diputar menampilkan lagu dan mengontrol pemutaran\n"
+                + "- WRITE_SECURE_SETTINGS: menjaga layanan tombol Beranda tetap aktif\n"
+                + "- ACCESS_FINE_LOCATION: membaca nama Wi-Fi (lokasi Anda tidak pernah dibaca)\n"
+                + "- READ_EXTERNAL_STORAGE: memilih foto di Ubah Ikon\n"
+                + "- REQUEST_INSTALL_PACKAGES: menginstal pembaruan langsung dari aplikasi\n"
+                + "- ACCESS_RESTRICTED_SETTINGS (Android 13+): menjaga layanan tombol Beranda tetap aktif untuk instalasi sideload\n"
+                + "- BLUETOOTH_CONNECT (Android 12+): menunjukkan apakah Bluetooth aktif\n"
+                + "- GET_USAGE_STATS, SYSTEM_ALERT_WINDOW, DUMP (khusus Fire OS 6): pengganti layanan tombol Beranda dan mendeteksi waktu tanpa aktivitas\n\n"
+                + "## Lampu hijau ADB Shell\n"
+                + "Setelah siap, Setelan › ADB Shell menampilkan lampu hijau. Lampu menjadi merah jika akses aksesibilitas atau notifikasi dimatikan, setelah pembaruan OS besar (Fire OS / Google TV), atau setelah instal ulang. Pulihkan lewat Setelan › ADB Shell › Siapkan izin lagi, atau sambungkan ulang dengan kode di halaman ponsel.";
+
+            case "cs": return
+                "Děkujeme, že podporujete Glass Pro Launcher! Dokončete toto nastavení a tlačítko Domů vás bude vracet sem. Počítač není potřeba.\n\n"
+                + "## Krok 1: Zapněte nabídku Pro vývojáře (Developer options)\n"
+                + "Tlačítkem Domů na ovladači odejděte a otevřete nastavení TV:\n"
+                + "- Fire TV: Settings › My Fire TV (na některých TV Device & Software) › About. Na názvu zařízení stiskněte 7× OK\n"
+                + "- Google TV / Android TV: Nastavení › Systém › O zařízení. Na „Sestavení operačního systému Android TV“ (Android TV OS build) stiskněte 7× OK\n\n"
+                + "## Krok 2: V nabídce Pro vývojáře vyberte jeden způsob\n"
+                + "**Přímé připojení (Fire TV, nebo Android TV s otevřeným portem 5555)**\n"
+                + "- Zapněte „Ladění ADB“ (ADB debugging) nebo „Síťové ladění“\n"
+                + "- Znovu otevřete Glass Pro Launcher a zvolte „Přímé připojení“\n"
+                + "- Žádost o připojení (VPN): stiskněte OK. Použije se jen jednou, k dosažení vlastního ADB v TV. Nic neprochází přes žádný server a po dokončení se samo zavře\n"
+                + "- „Povolit ladění přes USB?“ (Allow USB debugging?): zaškrtněte „Vždy povolit“ (Always allow) a stiskněte OK\n\n"
+                + "**Párovací kód (Google TV, nebo TV s volbou „Párovat zařízení pomocí párovacího kódu“)**\n"
+                + "- Zapněte „Bezdrátové ladění“ (Wireless debugging)\n"
+                + "- Znovu otevřete Glass Pro Launcher a zvolte „Párovací kód“\n"
+                + "- Naskenujte QR kód telefonem, otevřete kartu „Další“, u položky „Párovací kód“ stiskněte „Nápověda“ a postupujte podle kroků\n\n"
+                + "Nevíte, který zvolit? Otevřete „Bezdrátové ladění“: pokud vidíte „Párovat zařízení pomocí párovacího kódu“ (Pair device with pairing code), zvolte Párovací kód. Jinak zvolte Přímé připojení.\n\n"
+                + "## Oprávnění, která se zapnou\n"
+                + "- Služba usnadnění: tlačítko Domů vede do Glass Pro Launcheru a při nečinnosti se ukáže jezírko s koi\n"
+                + "- Přístup k oznámením: Právě hraje ukazuje skladbu a ovládá přehrávání\n"
+                + "- WRITE_SECURE_SETTINGS: udržuje službu tlačítka Domů zapnutou\n"
+                + "- ACCESS_FINE_LOCATION: čte název Wi-Fi (vaše poloha se nikdy nečte)\n"
+                + "- READ_EXTERNAL_STORAGE: výběr fotek ve Změnit ikonu\n"
+                + "- REQUEST_INSTALL_PACKAGES: instaluje aktualizace přímo z aplikace\n"
+                + "- ACCESS_RESTRICTED_SETTINGS (Android 13+): služba tlačítka Domů zůstane zapnutá i při instalaci mimo obchod\n"
+                + "- BLUETOOTH_CONNECT (Android 12+): ukazuje, zda je Bluetooth zapnuté\n"
+                + "- GET_USAGE_STATS, SYSTEM_ALERT_WINDOW, DUMP (jen Fire OS 6): zastupuje službu tlačítka Domů a zjišťuje nečinnost\n\n"
+                + "## Zelené světlo ADB Shell\n"
+                + "Po nastavení ukazuje Nastavení › ADB Shell zelené světlo. Zčervená, když se vypne služba usnadnění nebo přístup k oznámením, po velké aktualizaci systému (Fire OS / Google TV) nebo po přeinstalaci. Obnovíte ho v Nastavení › ADB Shell › Nastavit oprávnění znovu, nebo novým spárováním na stránce v telefonu.";
+
+            case "nl": return
+                "Bedankt voor je steun aan Glass Pro Launcher! Rond dit af en de Home-knop brengt je hier terug. Geen computer nodig.\n\n"
+                + "## Stap 1: Zet Ontwikkelaarsopties aan (Developer options)\n"
+                + "Druk op Home op de afstandsbediening om te vertrekken en open de instellingen van de tv:\n"
+                + "- Fire TV: Instellingen (Settings) › My Fire TV (Device & Software op sommige tv's) › About. Druk 7 keer op OK op de apparaatnaam\n"
+                + "- Google TV / Android TV: Instellingen › Systeem › Over. Druk 7 keer op OK op \"OS-build van Android TV\" (Android TV OS build)\n\n"
+                + "## Stap 2: Kies één manier in Ontwikkelaarsopties\n"
+                + "**Directe verbinding (Fire TV, of een Android TV met poort 5555 open)**\n"
+                + "- Zet \"ADB-foutopsporing\" (ADB debugging) of \"Netwerkfoutopsporing\" aan\n"
+                + "- Open Glass Pro Launcher opnieuw en kies \"Directe verbinding\"\n"
+                + "- Verbindingsverzoek (VPN): druk op OK. Dit wordt maar één keer gebruikt om de eigen ADB van de tv te bereiken. Er gaat niets via een server en het sluit vanzelf als het klaar is\n"
+                + "- \"USB-foutopsporing toestaan?\" (Allow USB debugging?): vink \"Altijd toestaan\" (Always allow) aan en druk op OK\n\n"
+                + "**Koppelingscode (Google TV, of een tv met \"Apparaat koppelen met koppelingscode\")**\n"
+                + "- Zet \"Draadloze foutopsporing\" (Wireless debugging) aan\n"
+                + "- Open Glass Pro Launcher opnieuw en kies \"Koppelingscode\"\n"
+                + "- Scan de QR-code met je telefoon, open het tabblad \"Meer\", druk op \"Hulp\" bij \"Koppelingscode\" en volg de stappen\n\n"
+                + "Weet je niet welke? Open \"Draadloze foutopsporing\": zie je \"Apparaat koppelen met koppelingscode\" (Pair device with pairing code), kies dan Koppelingscode. Kies anders Directe verbinding.\n\n"
+                + "## Rechten die worden aangezet\n"
+                + "- Toegankelijkheidsservice: Home gaat terug naar Glass Pro Launcher en bij inactiviteit verschijnt de koivijver\n"
+                + "- Toegang tot meldingen: Speelt nu toont het nummer en bedient het afspelen\n"
+                + "- WRITE_SECURE_SETTINGS: houdt de service voor de Home-knop aan\n"
+                + "- ACCESS_FINE_LOCATION: leest de naam van de wifi (je locatie wordt nooit gelezen)\n"
+                + "- READ_EXTERNAL_STORAGE: kiest foto's in Pictogram wijzigen\n"
+                + "- REQUEST_INSTALL_PACKAGES: installeert updates direct vanuit de app\n"
+                + "- ACCESS_RESTRICTED_SETTINGS (Android 13+): houdt de service voor de Home-knop aan bij installatie buiten de winkel om\n"
+                + "- BLUETOOTH_CONNECT (Android 12+): toont of bluetooth aan staat\n"
+                + "- GET_USAGE_STATS, SYSTEM_ALERT_WINDOW, DUMP (alleen Fire OS 6): vervangt de service voor de Home-knop en merkt inactiviteit op\n\n"
+                + "## Groen lampje van ADB Shell\n"
+                + "Na het instellen toont Instellingen › ADB Shell een groen lampje. Het wordt rood als toegankelijkheid of toegang tot meldingen wordt uitgezet, na een grote systeemupdate (Fire OS / Google TV) of na opnieuw installeren. Herstel het via Instellingen › ADB Shell › Rechten opnieuw instellen, of koppel opnieuw via de telefoonpagina.";
+
+            case "pl": return
+                "Dziękujemy za wspieranie Glass Pro Launchera! Dokończ tę konfigurację, a przycisk Home będzie wracał tutaj. Komputer nie jest potrzebny.\n\n"
+                + "## Krok 1: Włącz Opcje programisty (Developer options)\n"
+                + "Naciśnij Home na pilocie, aby wyjść, i otwórz ustawienia telewizora:\n"
+                + "- Fire TV: Ustawienia (Settings) › My Fire TV (na niektórych telewizorach Device & Software) › About. Na nazwie urządzenia naciśnij OK 7 razy\n"
+                + "- Google TV / Android TV: Ustawienia › System › Informacje. Na „Kompilacja systemu operacyjnego Android TV” (Android TV OS build) naciśnij OK 7 razy\n\n"
+                + "## Krok 2: Wybierz jeden sposób w Opcjach programisty\n"
+                + "**Połączenie bezpośrednie (Fire TV lub Android TV z otwartym portem 5555)**\n"
+                + "- Włącz „Debugowanie ADB” (ADB debugging) lub „Debugowanie sieciowe”\n"
+                + "- Otwórz ponownie Glass Pro Launcher i wybierz „Połączenie bezpośrednie”\n"
+                + "- Prośba o połączenie (VPN): naciśnij OK. Służy tylko raz, do połączenia z własnym ADB telewizora. Nic nie przechodzi przez żaden serwer, a po zakończeniu samo się zamyka\n"
+                + "- „Zezwalać na debugowanie USB?” (Allow USB debugging?): zaznacz „Zawsze zezwalaj” (Always allow) i naciśnij OK\n\n"
+                + "**Kod parowania (Google TV lub telewizor z opcją „Sparuj urządzenie przy pomocy kodu parowania”)**\n"
+                + "- Włącz „Debugowanie bezprzewodowe” (Wireless debugging)\n"
+                + "- Otwórz ponownie Glass Pro Launcher i wybierz „Kod parowania”\n"
+                + "- Zeskanuj kod QR telefonem, otwórz kartę „Więcej”, naciśnij „Pomoc” przy „Kod parowania” i wykonaj kroki\n\n"
+                + "Nie wiesz, co wybrać? Otwórz „Debugowanie bezprzewodowe”: jeśli widzisz „Sparuj urządzenie przy pomocy kodu parowania” (Pair device with pairing code), wybierz Kod parowania. W przeciwnym razie wybierz Połączenie bezpośrednie.\n\n"
+                + "## Uprawnienia, które zostaną włączone\n"
+                + "- Usługa ułatwień dostępu: Home wraca do Glass Pro Launchera, a przy bezczynności pojawia się staw z koi\n"
+                + "- Dostęp do powiadomień: Teraz odtwarzane pokazuje utwór i steruje odtwarzaniem\n"
+                + "- WRITE_SECURE_SETTINGS: utrzymuje usługę przycisku Home włączoną\n"
+                + "- ACCESS_FINE_LOCATION: odczytuje nazwę Wi-Fi (Twoja lokalizacja nigdy nie jest odczytywana)\n"
+                + "- READ_EXTERNAL_STORAGE: wybór zdjęć w Zmień ikonę\n"
+                + "- REQUEST_INSTALL_PACKAGES: instaluje aktualizacje prosto z aplikacji\n"
+                + "- ACCESS_RESTRICTED_SETTINGS (Android 13+): usługa przycisku Home pozostaje włączona przy instalacji spoza sklepu\n"
+                + "- BLUETOOTH_CONNECT (Android 12+): pokazuje, czy Bluetooth jest włączony\n"
+                + "- GET_USAGE_STATS, SYSTEM_ALERT_WINDOW, DUMP (tylko Fire OS 6): zastępuje usługę przycisku Home i wykrywa bezczynność\n\n"
+                + "## Zielona lampka ADB Shell\n"
+                + "Po konfiguracji Ustawienia › ADB Shell pokazuje zieloną lampkę. Zmienia się na czerwoną po wyłączeniu ułatwień dostępu lub dostępu do powiadomień, po dużej aktualizacji systemu (Fire OS / Google TV) albo po ponownej instalacji. Przywrócisz ją w Ustawienia › ADB Shell › Skonfiguruj uprawnienia ponownie lub parując ponownie na stronie w telefonie.";
+
+            case "vi": return
+                "Cảm ơn bạn đã ủng hộ Glass Pro Launcher! Hoàn tất phần thiết lập này và nút Home sẽ quay về đây. Không cần máy tính.\n\n"
+                + "## Bước 1: Bật Tùy chọn cho nhà phát triển (Developer options)\n"
+                + "Nhấn Home trên điều khiển để thoát, rồi mở cài đặt của TV:\n"
+                + "- Fire TV: Settings › My Fire TV (Device & Software trên một số TV) › About. Nhấn OK 7 lần vào tên thiết bị\n"
+                + "- Google TV / Android TV: Cài đặt › Hệ thống › Giới thiệu. Nhấn OK 7 lần vào \"Bản dựng hệ điều hành Android TV\" (Android TV OS build)\n\n"
+                + "## Bước 2: Chọn một cách trong Tùy chọn cho nhà phát triển\n"
+                + "**Kết nối trực tiếp (Fire TV, hoặc Android TV đã mở cổng 5555)**\n"
+                + "- Bật \"Gỡ lỗi ADB\" (ADB debugging) hoặc \"Gỡ lỗi mạng\"\n"
+                + "- Mở lại Glass Pro Launcher và chọn \"Kết nối trực tiếp\"\n"
+                + "- Yêu cầu kết nối (VPN): nhấn OK. Chỉ dùng một lần để kết nối với ADB của chính TV. Không có gì đi qua máy chủ nào, và kết nối tự đóng khi xong\n"
+                + "- \"Cho phép gỡ lỗi qua USB?\" (Allow USB debugging?): đánh dấu \"Luôn cho phép\" (Always allow), rồi nhấn OK\n\n"
+                + "**Mã ghép nối (Google TV, hoặc TV có \"Ghép nối thiết bị bằng mã ghép nối\")**\n"
+                + "- Bật \"Gỡ lỗi qua Wi-Fi\" (Wireless debugging)\n"
+                + "- Mở lại Glass Pro Launcher và chọn \"Mã ghép nối\"\n"
+                + "- Quét mã QR bằng điện thoại, mở thẻ \"Thêm\", nhấn \"Trợ giúp\" ở mục \"Mã ghép nối\" và làm theo các bước\n\n"
+                + "Không chắc nên chọn cách nào? Mở \"Gỡ lỗi qua Wi-Fi\": nếu thấy \"Ghép nối thiết bị bằng mã ghép nối\" (Pair device with pairing code), hãy chọn Mã ghép nối. Nếu không, hãy chọn Kết nối trực tiếp.\n\n"
+                + "## Các quyền sẽ được bật\n"
+                + "- Dịch vụ hỗ trợ tiếp cận: nút Home quay về Glass Pro Launcher, và hồ cá koi hiện khi không dùng\n"
+                + "- Quyền truy cập thông báo: Đang phát hiện tên bài hát và điều khiển phát\n"
+                + "- WRITE_SECURE_SETTINGS: giữ cho dịch vụ nút Home luôn bật\n"
+                + "- ACCESS_FINE_LOCATION: đọc tên Wi-Fi (không bao giờ đọc vị trí của bạn)\n"
+                + "- READ_EXTERNAL_STORAGE: chọn ảnh trong Đổi biểu tượng\n"
+                + "- REQUEST_INSTALL_PACKAGES: cài bản cập nhật ngay trong ứng dụng\n"
+                + "- ACCESS_RESTRICTED_SETTINGS (Android 13+): giữ dịch vụ nút Home luôn bật khi cài từ ngoài cửa hàng\n"
+                + "- BLUETOOTH_CONNECT (Android 12+): cho biết Bluetooth có đang bật không\n"
+                + "- GET_USAGE_STATS, SYSTEM_ALERT_WINDOW, DUMP (chỉ Fire OS 6): thay cho dịch vụ nút Home và phát hiện thời gian không dùng\n\n"
+                + "## Đèn xanh của ADB Shell\n"
+                + "Khi thiết lập xong, Cài đặt › ADB Shell hiện đèn xanh. Đèn chuyển đỏ nếu quyền hỗ trợ tiếp cận hoặc thông báo bị tắt, sau bản cập nhật hệ điều hành lớn (Fire OS / Google TV), hoặc sau khi cài lại. Khôi phục bằng Cài đặt › ADB Shell › Thiết lập lại quyền, hoặc ghép nối lại trên trang điện thoại.";
+
+            case "tr": return
+                "Glass Pro Launcher'ı desteklediğiniz için teşekkürler! Bu kurulumu bitirin, Ana Ekran tuşu buraya dönsün. Bilgisayar gerekmez.\n\n"
+                + "## 1. adım: Geliştirici seçenekleri'ni açın (Developer options)\n"
+                + "Çıkmak için kumandada Ana Ekran tuşuna basın, sonra TV'nin ayarlarını açın:\n"
+                + "- Fire TV: Ayarlar (Settings) › My Fire TV (bazı TV'lerde Device & Software) › About. Cihaz adının üzerinde 7 kez OK'a basın\n"
+                + "- Google TV / Android TV: Ayarlar › Sistem › Hakkında. \"Android TV OS derlemesi\" (Android TV OS build) üzerinde 7 kez OK'a basın\n\n"
+                + "## 2. adım: Geliştirici seçenekleri'nde bir yol seçin\n"
+                + "**Doğrudan bağlantı (Fire TV veya 5555 bağlantı noktası açık Android TV)**\n"
+                + "- \"ADB hata ayıklaması\" (ADB debugging) veya \"Ağ hata ayıklaması\" seçeneğini açın\n"
+                + "- Glass Pro Launcher'ı yeniden açıp \"Doğrudan bağlantı\"yı seçin\n"
+                + "- Bağlantı isteği (VPN): OK'a basın. TV'nin kendi ADB'sine ulaşmak için yalnızca bir kez kullanılır. Hiçbir şey bir sunucudan geçmez ve bitince kendiliğinden kapanır\n"
+                + "- \"USB hata ayıklamasına izin verilsin mi?\" (Allow USB debugging?): \"Her zaman izin ver\" (Always allow) seçeneğini işaretleyip OK'a basın\n\n"
+                + "**Eşleme kodu (Google TV veya \"Eşleme kodu ile cihaz eşle\" bulunan TV)**\n"
+                + "- \"Kablosuz hata ayıklama\" (Wireless debugging) seçeneğini açın\n"
+                + "- Glass Pro Launcher'ı yeniden açıp \"Eşleme kodu\"nu seçin\n"
+                + "- QR kodunu telefonunuzla tarayın, \"Diğer\" sekmesini açın, \"Eşleme kodu\" altındaki \"Yardım\"a basıp adımları izleyin\n\n"
+                + "Hangisini seçeceğinizden emin değil misiniz? \"Kablosuz hata ayıklama\"yı açın: \"Eşleme kodu ile cihaz eşle\" (Pair device with pairing code) varsa Eşleme kodu'nu, yoksa Doğrudan bağlantı'yı seçin.\n\n"
+                + "## Açılacak izinler\n"
+                + "- Erişilebilirlik hizmeti: Ana Ekran tuşu Glass Pro Launcher'a döner, boşta kalınca koi havuzu görünür\n"
+                + "- Bildirim erişimi: Şimdi Çalıyor şarkıyı gösterir ve oynatmayı yönetir\n"
+                + "- WRITE_SECURE_SETTINGS: Ana Ekran tuşu hizmetini açık tutar\n"
+                + "- ACCESS_FINE_LOCATION: kablosuz ağ adını okur (konumunuz asla okunmaz)\n"
+                + "- READ_EXTERNAL_STORAGE: Simgeyi Değiştir'de fotoğraf seçer\n"
+                + "- REQUEST_INSTALL_PACKAGES: güncellemeleri doğrudan uygulamadan yükler\n"
+                + "- ACCESS_RESTRICTED_SETTINGS (Android 13+): mağaza dışından yüklemede Ana Ekran tuşu hizmetini açık tutar\n"
+                + "- BLUETOOTH_CONNECT (Android 12+): Bluetooth'un açık olup olmadığını gösterir\n"
+                + "- GET_USAGE_STATS, SYSTEM_ALERT_WINDOW, DUMP (yalnızca Fire OS 6): Ana Ekran tuşu hizmetinin yerini tutar ve boşta kalmayı algılar\n\n"
+                + "## ADB Shell yeşil ışığı\n"
+                + "Kurulum bitince Ayarlar › ADB Shell yeşil ışık gösterir. Erişilebilirlik veya bildirim erişimi kapatılırsa, büyük bir sistem güncellemesinden (Fire OS / Google TV) ya da yeniden yüklemeden sonra kırmızıya döner. Ayarlar › ADB Shell › İzinleri yeniden ayarla ile veya telefon sayfasında yeniden eşleyerek düzeltin.";
+
+            case "uk": return
+                "Дякуємо, що підтримуєте Glass Pro Launcher! Завершіть це налаштування, і кнопка «Додому» повертатиме сюди. Комп’ютер не потрібен.\n\n"
+                + "## Крок 1. Увімкніть параметри розробника (Developer options)\n"
+                + "Натисніть «Додому» на пульті, щоб вийти, і відкрийте налаштування ТВ:\n"
+                + "- Fire TV: Settings › My Fire TV (на деяких ТВ Device & Software) › About. На назві пристрою натисніть OK 7 разів\n"
+                + "- Google TV / Android TV: Налаштування › Система › Про пристрій. На «Складання ОС Android TV» (Android TV OS build) натисніть OK 7 разів\n\n"
+                + "## Крок 2. Виберіть один спосіб у параметрах розробника\n"
+                + "**Пряме з’єднання (Fire TV або Android TV з відкритим портом 5555)**\n"
+                + "- Увімкніть «Налагодження ADB» (ADB debugging) або «Мережеве налагодження»\n"
+                + "- Знову відкрийте Glass Pro Launcher і виберіть «Пряме з’єднання»\n"
+                + "- Запит на з’єднання (VPN): натисніть OK. Він потрібен лише раз, щоб дістатися власного ADB телевізора. Нічого не проходить через сервери, а після завершення з’єднання закривається саме\n"
+                + "- «Дозволити налагодження USB?» (Allow USB debugging?): позначте «Завжди дозволяти» (Always allow) і натисніть OK\n\n"
+                + "**Код підключення (Google TV або ТВ із пунктом «Підключати пристрій за допомогою коду підключення»)**\n"
+                + "- Увімкніть «Налагодження через Wi-Fi» (Wireless debugging)\n"
+                + "- Знову відкрийте Glass Pro Launcher і виберіть «Код підключення»\n"
+                + "- Відскануйте QR-код телефоном, відкрийте вкладку «Більше», натисніть «Довідка» біля «Код підключення» і виконайте кроки\n\n"
+                + "Не знаєте, що вибрати? Відкрийте «Налагодження через Wi-Fi»: якщо там є «Підключати пристрій за допомогою коду підключення» (Pair device with pairing code), виберіть «Код підключення». Якщо ні — «Пряме з’єднання».\n\n"
+                + "## Дозволи, які буде ввімкнено\n"
+                + "- Служба доступності: «Додому» повертає до Glass Pro Launcher, а під час бездіяльності з’являється ставок із коі\n"
+                + "- Доступ до сповіщень: «Зараз грає» показує пісню та керує відтворенням\n"
+                + "- WRITE_SECURE_SETTINGS: тримає службу кнопки «Додому» ввімкненою\n"
+                + "- ACCESS_FINE_LOCATION: читає назву Wi-Fi (ваше місцезнаходження ніколи не читається)\n"
+                + "- READ_EXTERNAL_STORAGE: вибір фото в «Змінити значок»\n"
+                + "- REQUEST_INSTALL_PACKAGES: установлює оновлення просто з додатка\n"
+                + "- ACCESS_RESTRICTED_SETTINGS (Android 13+): служба кнопки «Додому» лишається ввімкненою, якщо додаток установлено не з магазину\n"
+                + "- BLUETOOTH_CONNECT (Android 12+): показує, чи ввімкнено Bluetooth\n"
+                + "- GET_USAGE_STATS, SYSTEM_ALERT_WINDOW, DUMP (лише Fire OS 6): замінює службу кнопки «Додому» й визначає бездіяльність\n\n"
+                + "## Зелений індикатор ADB Shell\n"
+                + "Після налаштування Налаштування › ADB Shell показує зелений індикатор. Він стає червоним, якщо вимкнути службу доступності або доступ до сповіщень, після великого оновлення системи (Fire OS / Google TV) або перевстановлення. Відновіть його: Налаштування › ADB Shell › Налаштувати дозволи знову, або підключіться повторно на сторінці в телефоні.";
+
+            case "hi": return
+                "Glass Pro Launcher का साथ देने के लिए धन्यवाद! यह सेटअप पूरा करें, फिर होम बटन आपको यहीं लाएगा। कंप्यूटर की ज़रूरत नहीं।\n\n"
+                + "## चरण 1: डेवलपर के लिए सेटिंग और टूल चालू करें (Developer options)\n"
+                + "बाहर जाने के लिए रिमोट पर होम दबाएं, फिर टीवी की सेटिंग खोलें:\n"
+                + "- Fire TV: Settings › My Fire TV (कुछ टीवी पर Device & Software) › About. डिवाइस के नाम पर 7 बार OK दबाएं\n"
+                + "- Google TV / Android TV: सेटिंग › सिस्टम › संक्षिप्त विवरण (About). \"Android TV के ओएस बिल्ड का वर्शन\" (Android TV OS build) पर 7 बार OK दबाएं\n\n"
+                + "## चरण 2: डेवलपर के लिए सेटिंग और टूल में एक तरीका चुनें\n"
+                + "**सीधा कनेक्शन (Fire TV, या Android TV जिसमें पोर्ट 5555 खुला हो)**\n"
+                + "- \"ADB डीबग करना\" (ADB debugging) या \"नेटवर्क डीबग करना\" चालू करें\n"
+                + "- Glass Pro Launcher फिर से खोलें और \"सीधा कनेक्शन\" चुनें\n"
+                + "- कनेक्शन का अनुरोध (VPN): OK दबाएं। यह सिर्फ़ एक बार, टीवी के अपने ADB तक पहुंचने के लिए इस्तेमाल होता है। कुछ भी किसी सर्वर से नहीं गुज़रता और काम पूरा होने पर यह खुद बंद हो जाता है\n"
+                + "- \"USB डीबगिंग करने दें?\" (Allow USB debugging?): \"हमेशा अनुमति दें\" (Always allow) पर निशान लगाकर OK दबाएं\n\n"
+                + "**जोड़ने का कोड (Google TV, या ऐसा टीवी जिसमें \"जोड़ने का कोड इस्तेमाल करके, डिवाइस जोड़ें\" हो)**\n"
+                + "- \"वॉयरलेस डीबगिंग\" (Wireless debugging) चालू करें\n"
+                + "- Glass Pro Launcher फिर से खोलें और \"जोड़ने का कोड\" चुनें\n"
+                + "- फ़ोन से QR कोड स्कैन करें, \"ज़्यादा\" टैब खोलें, \"जोड़ने का कोड\" के नीचे \"मदद\" दबाएं और चरणों का पालन करें\n\n"
+                + "पता नहीं कौन सा चुनें? \"वॉयरलेस डीबगिंग\" खोलें: अगर \"जोड़ने का कोड इस्तेमाल करके, डिवाइस जोड़ें\" (Pair device with pairing code) दिखे, तो जोड़ने का कोड चुनें। नहीं तो सीधा कनेक्शन चुनें।\n\n"
+                + "## चालू होने वाली अनुमतियां\n"
+                + "- सुलभता सेवा: होम बटन Glass Pro Launcher पर लौटाता है और इस्तेमाल न होने पर मछलियों का तालाब दिखता है\n"
+                + "- सूचनाओं का ऐक्सेस: अभी चल रहा है में गाना दिखता है और प्लेबैक कंट्रोल होता है\n"
+                + "- WRITE_SECURE_SETTINGS: होम बटन की सेवा चालू रखता है\n"
+                + "- ACCESS_FINE_LOCATION: वाई-फ़ाई का नाम पढ़ता है (आपकी जगह कभी नहीं पढ़ी जाती)\n"
+                + "- READ_EXTERNAL_STORAGE: आइकॉन बदलें में फ़ोटो चुनने के लिए\n"
+                + "- REQUEST_INSTALL_PACKAGES: ऐप्लिकेशन से सीधे अपडेट इंस्टॉल करता है\n"
+                + "- ACCESS_RESTRICTED_SETTINGS (Android 13+): स्टोर के बाहर से इंस्टॉल करने पर भी होम बटन की सेवा चालू रखता है\n"
+                + "- BLUETOOTH_CONNECT (Android 12+): बताता है कि ब्लूटूथ चालू है या नहीं\n"
+                + "- GET_USAGE_STATS, SYSTEM_ALERT_WINDOW, DUMP (सिर्फ़ Fire OS 6): होम बटन की सेवा की जगह काम करता है और इस्तेमाल न होने का पता लगाता है\n\n"
+                + "## ADB Shell की हरी बत्ती\n"
+                + "सेटअप के बाद सेटिंग › ADB Shell में हरी बत्ती दिखती है। सुलभता या सूचनाओं का ऐक्सेस बंद करने, बड़े सिस्टम अपडेट (Fire OS / Google TV) या फिर से इंस्टॉल करने पर यह लाल हो जाती है। सेटिंग › ADB Shell › अनुमतियां फिर से सेट करें से या फ़ोन पेज पर दोबारा जोड़कर इसे ठीक करें।";
+
+            case "th": return
+                "ขอบคุณที่สนับสนุน Glass Pro Launcher! ตั้งค่านี้ให้เสร็จ แล้วปุ่มหน้าแรกจะกลับมาที่นี่ ไม่ต้องใช้คอมพิวเตอร์\n\n"
+                + "## ขั้นที่ 1: เปิดตัวเลือกสำหรับนักพัฒนาแอป (Developer options)\n"
+                + "กดปุ่มหน้าแรกบนรีโมตเพื่อออก แล้วเปิดการตั้งค่าของทีวี:\n"
+                + "- Fire TV: Settings › My Fire TV (บางรุ่นเป็น Device & Software) › About กด OK 7 ครั้งที่ชื่ออุปกรณ์\n"
+                + "- Google TV / Android TV: การตั้งค่า › ระบบ › เกี่ยวกับ กด OK 7 ครั้งที่ \"บิลด์ของระบบปฏิบัติการ Android TV\" (Android TV OS build)\n\n"
+                + "## ขั้นที่ 2: เลือกหนึ่งวิธีในตัวเลือกสำหรับนักพัฒนาแอป\n"
+                + "**เชื่อมต่อโดยตรง (Fire TV หรือ Android TV ที่เปิดพอร์ต 5555)**\n"
+                + "- เปิด \"การแก้ไขข้อบกพร่อง ADB\" (ADB debugging) หรือ \"การแก้ไขข้อบกพร่องเครือข่าย\"\n"
+                + "- เปิด Glass Pro Launcher อีกครั้ง แล้วเลือก \"เชื่อมต่อโดยตรง\"\n"
+                + "- คำขอเชื่อมต่อ (VPN): กด OK ใช้เพียงครั้งเดียวเพื่อเข้าถึง ADB ของทีวีเอง ไม่มีข้อมูลผ่านเซิร์ฟเวอร์ใดๆ และจะปิดเองเมื่อเสร็จ\n"
+                + "- \"อนุญาตให้แก้ไขข้อบกพร่อง USB หรือไม่\" (Allow USB debugging?): เลือก \"อนุญาตเสมอ\" (Always allow) แล้วกด OK\n\n"
+                + "**รหัสการจับคู่ (Google TV หรือทีวีที่มี \"จับคู่อุปกรณ์ด้วยรหัสการจับคู่\")**\n"
+                + "- เปิด \"การแก้ไขข้อบกพร่องผ่าน Wi-Fi\" (Wireless debugging)\n"
+                + "- เปิด Glass Pro Launcher อีกครั้ง แล้วเลือก \"รหัสการจับคู่\"\n"
+                + "- สแกนคิวอาร์โค้ดด้วยโทรศัพท์ เปิดแท็บ \"เพิ่มเติม\" กด \"ความช่วยเหลือ\" ใต้ \"รหัสการจับคู่\" แล้วทำตามขั้นตอน\n\n"
+                + "ไม่แน่ใจว่าจะเลือกวิธีไหน เปิด \"การแก้ไขข้อบกพร่องผ่าน Wi-Fi\": หากมี \"จับคู่อุปกรณ์ด้วยรหัสการจับคู่\" (Pair device with pairing code) ให้เลือกรหัสการจับคู่ หากไม่มี ให้เลือกเชื่อมต่อโดยตรง\n\n"
+                + "## สิทธิ์ที่จะเปิด\n"
+                + "- บริการการช่วยเหลือพิเศษ: ปุ่มหน้าแรกกลับไปที่ Glass Pro Launcher และแสดงบ่อปลาคาร์ปเมื่อไม่ได้ใช้งาน\n"
+                + "- การเข้าถึงการแจ้งเตือน: กำลังเล่นจะแสดงเพลงและควบคุมการเล่น\n"
+                + "- WRITE_SECURE_SETTINGS: ทำให้บริการปุ่มหน้าแรกเปิดอยู่เสมอ\n"
+                + "- ACCESS_FINE_LOCATION: อ่านชื่อ Wi-Fi (ไม่อ่านตำแหน่งของคุณ)\n"
+                + "- READ_EXTERNAL_STORAGE: เลือกรูปในเปลี่ยนไอคอน\n"
+                + "- REQUEST_INSTALL_PACKAGES: ติดตั้งการอัปเดตจากในแอปได้เลย\n"
+                + "- ACCESS_RESTRICTED_SETTINGS (Android 13+): ทำให้บริการปุ่มหน้าแรกเปิดอยู่เสมอเมื่อติดตั้งจากนอกสโตร์\n"
+                + "- BLUETOOTH_CONNECT (Android 12+): แสดงว่าบลูทูธเปิดอยู่หรือไม่\n"
+                + "- GET_USAGE_STATS, SYSTEM_ALERT_WINDOW, DUMP (เฉพาะ Fire OS 6): ใช้แทนบริการปุ่มหน้าแรกและตรวจจับช่วงที่ไม่ได้ใช้งาน\n\n"
+                + "## ไฟเขียวของ ADB Shell\n"
+                + "เมื่อตั้งค่าเสร็จ การตั้งค่า › ADB Shell จะแสดงไฟเขียว ไฟจะเป็นสีแดงหากปิดการช่วยเหลือพิเศษหรือการเข้าถึงการแจ้งเตือน หลังอัปเดตระบบครั้งใหญ่ (Fire OS / Google TV) หรือหลังติดตั้งใหม่ แก้ได้ที่ การตั้งค่า › ADB Shell › ตั้งค่าสิทธิ์อีกครั้ง หรือจับคู่ใหม่ในหน้าบนโทรศัพท์";
 
             default: return
                 "Thanks for supporting Glass Pro Launcher! Finish this setup and the Home button comes back here. No computer needed.\n\n"

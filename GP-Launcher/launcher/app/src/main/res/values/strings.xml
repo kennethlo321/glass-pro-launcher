@@ -109,14 +109,14 @@
     <string name="adb_output_empty">"(no output)"</string>
     <string name="notice_adb_setup_start">"Setting up Glass Pro Launcher · on the TV, tick Always allow, then OK"</string>
     <string name="notice_adb_setup_done">"✓  Glass Pro Launcher is set up: Home button, Now Playing and permissions"</string>
-    <string name="notice_adb_pair_need_11">"Wireless Debugging requires Android 11+"</string>
+    <string name="notice_adb_pair_need_11">"Wireless debugging requires Android 11+"</string>
     <string name="notice_adb_pair_code">"Enter the 6-digit pairing code"</string>
-    <string name="notice_adb_pair_finding">"Finding Wireless Debugging pairing port…"</string>
-    <string name="notice_adb_pair_no_port">"Pairing port not found. Open Pair with pairing code on TV."</string>
+    <string name="notice_adb_pair_finding">"Finding Wireless debugging pairing port…"</string>
+    <string name="notice_adb_pair_no_port">"Pairing port not found. Open Pair device with pairing code on TV."</string>
     <string name="notice_adb_pair_failed">"Pair failed: %1$s"</string>
     <string name="notice_adb_pair_wrong_code">"Wrong or expired code. Check the code on the TV and try again"</string>
     <string name="notice_adb_pair_connecting">"Paired! Connecting to grant permissions…"</string>
-    <string name="notice_adb_pair_no_connect_port">"Paired, but connect port not found. Keep Wireless Debugging on."</string>
+    <string name="notice_adb_pair_no_connect_port">"Paired, but connect port not found. Keep Wireless debugging on."</string>
     <string name="notice_adb_pair_auth_failed">"Connected, but authorization failed"</string>
     <string name="notice_adb_pair_error">"Wireless ADB error: %1$s"</string>
     <string name="notice_adb_setup_failed">"Setup didn't finish · Settings › ADB Shell to try again"</string>
@@ -160,7 +160,7 @@
     <string name="notice_updates_off">"✓  Automatic checks are off"</string>
     <string name="notice_updated_to">"✓  Updated to Glass Pro Launcher %s"</string>
     <string name="notice_update_checking">"Checking for updates…"</string>
-    <string name="notice_update_available">"Glass Pro Launcher %s is available · Settings › Update"</string>
+    <string name="notice_update_available">"Glass Pro Launcher %s is available · Settings › Updates"</string>
     <string name="notice_update_check_failed">"Couldn't check for updates · is the TV online?"</string>
     <string name="notice_update_latest">"✓  Glass Pro Launcher %s is the latest"</string>
     <string name="notice_update_downloading">"Downloading Glass Pro Launcher %s…"</string>

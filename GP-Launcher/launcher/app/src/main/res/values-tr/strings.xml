@@ -1,0 +1,198 @@
+<resources>
+    <string name="music">"Müzik"</string>
+
+    <!-- Top bar -->
+    <string name="net_offline">"Çevrimdışı"</string>
+    <string name="net_ethernet">"Ethernet"</string>
+    <string name="net_wifi">"Kablosuz"</string>
+    <string name="net_connected">"Bağlı"</string>
+    <string name="net_signal">"Sinyal %%%1$d"</string>
+    <string name="media_nothing">"Çalan bir şey yok"</string>
+    <string name="media_paused">"Duraklatıldı"</string>
+    <string name="notice_cant_open_app">"Bu uygulama açılamıyor"</string>
+    <string name="notice_cant_open">"Bu burada açılamıyor"</string>
+
+    <!-- Glass's own tiles -->
+    <string name="tile_original_home">"Sistem Ana Ekranı"</string>
+    <string name="notice_original_home_missing">"Bu TV\'de başka ana ekran yok"</string>
+
+    <!-- A tile's menu -->
+    <string name="menu_app_info">"Uygulama Bilgisi"</string>
+    <string name="menu_move">"Taşı"</string>
+    <string name="menu_hide">"Gizle"</string>
+    <string name="menu_rename">"Yeniden Adlandır"</string>
+    <string name="menu_change_icon">"Simgeyi Değiştir  ›"</string>
+    <string name="menu_add_settings">"Kısayollara Ekle"</string>
+    <string name="menu_remove_settings">"Kısayollardan Kaldır"</string>
+    <string name="notice_hidden">"✓  %s gizlendi · Ayarlar › Gizli Uygulamalar ile yeniden gösterilir"</string>
+    <string name="notice_added_settings">"✓  %s Kısayollara eklendi"</string>
+    <string name="notice_removed_settings">"✓  %s Kısayollardan kaldırıldı"</string>
+
+    <!-- Move -->
+    <string name="move_hint">"Taşınıyor: %1$s   ·   %2$sOklar: taşı   ·   OK: yerleştir   ·   Geri: iptal"</string>
+    <string name="move_hint_down">"Aşağı: ızgaraya   ·   "</string>
+    <string name="move_hint_up">"Yukarı: dock\'a   ·   "</string>
+    <string name="move_hint_app">"uygulama"</string>
+    <string name="notice_move_cancelled">"✕  Taşıma iptal edildi · sıra değişmedi"</string>
+    <string name="notice_placed">"✓  %1$s yerleştirildi%2$s"</string>
+    <string name="notice_placed_no_app">"✓  Yerleştirildi%s"</string>
+    <string name="placed_order_saved">" · sıra kaydedildi"</string>
+    <string name="placed_moved_to_grid">" · %s ızgaraya taşındı"</string>
+
+    <!-- Rename -->
+    <string name="rename_title">"Yeniden adlandır: %s"</string>
+    <string name="rename_save">"Kaydet"</string>
+    <string name="rename_original">"Özgün ad"</string>
+    <string name="rename_cancel">"İptal"</string>
+    <string name="notice_name_back">"✓  Özgün ad geri geldi"</string>
+    <string name="notice_renamed">"✓  Yeni ad: %s"</string>
+
+    <!-- Change Icon -->
+    <string name="icon_caption">"%s simgesi · Download klasöründen"</string>
+    <string name="icon_original">"Özgün simge"</string>
+    <string name="icon_none">"Download klasöründe resim yok"</string>
+    <string name="icon_none_detail">"PNG, JPG veya WebP; geniş olanlar kutucuğu doldurur"</string>
+    <string name="notice_storage_needed">"Glass Pro Launcher\'ın Download klasöründeki resimleri okumak için depolama iznine ihtiyacı var"</string>
+    <string name="notice_icon_failed">"%s simge olarak kullanılamadı"</string>
+    <string name="notice_new_icon">"✓  Yeni simge: %s"</string>
+    <string name="notice_icon_back">"✓  Özgün simge geri geldi: %s"</string>
+
+    <!-- Settings menu -->
+    <string name="menu_system_settings">"Sistem Ayarları"</string>
+    <string name="shortcuts_empty">"Henüz kısayol yok"</string>
+    <string name="shortcuts_empty_detail">"Bir kutucukta: Menü › Kısayollara Ekle"</string>
+    <string name="bluetooth_on">"Bluetooth açık"</string>
+    <string name="bluetooth_off">"Bluetooth kapalı"</string>
+    <string name="bluetooth_none">"Eşlenmiş cihaz yok"</string>
+    <string name="menu_screensaver">"Ekran koruyucu  ›"</string>
+    <string name="menu_hidden_apps">"Gizli Uygulamalar  ›"</string>
+    <string name="menu_language">"Dil  ›"</string>
+    <string name="screensaver_caption">"Ekran koruyucu"</string>
+    <string name="screensaver_off">"Kapalı"</string>
+    <string name="screensaver_idle">"%d dakika boşta kalınca koi havuzu"</string>
+    <string name="screensaver_after">"%d dakika sonra"</string>
+    <string name="screensaver_preview">"▶  Şimdi önizle"</string>
+    <string name="notice_screensaver_off">"✓  Ekran koruyucu kapalı"</string>
+    <string name="screensaver_early">"TV\'nin ekran koruyucusundan önce koi havuzu (%d dk)"</string>
+    <string name="screensaver_tv_first">"TV\'nin ekran koruyucusu %d dk sonra başlıyor, bu yüzden koi havuzu hemen öncesinde başlar. Kendi sürenizi kullanmak için TV\'ninkini kapatın."</string>
+    <string name="hdmi_inputs">"HDMI girişleri"</string>
+    <string name="hdmi_hint">"%s  ·  Dönmek için Geri tuşuna basın"</string>
+    <string name="hdmi_no_signal">"%s  ·  Sinyal yok. Cihazı açın veya Geri tuşuna basın."</string>
+    <string name="notice_hdmi_failed">"%s gösterilemedi"</string>
+    <string name="hdmi_unsupported">"Bu TV, diğer uygulamaların HDMI girişlerini göstermesine izin vermiyor."</string>
+    <string name="hidden_none">"Gizli uygulama yok"</string>
+    <string name="hidden_some">"Gizlediğiniz uygulamaları gösterir"</string>
+    <string name="hidden_caption">"Gizli Uygulamalar · OK yeniden gösterir"</string>
+    <string name="hidden_empty">"Gizli uygulama yok  ·  Dönmek için OK"</string>
+    <string name="language_caption">"Dil"</string>
+    <string name="page_previous">"‹  Önceki sayfa"</string>
+    <string name="page_next">"Sonraki sayfa  ›"</string>
+    <!-- ADB Shell -->
+    <string name="menu_adb">"ADB Shell  %1$s  ›"</string>
+    <string name="menu_adb_detail">"Komutları bilgisayarsız çalıştırır"</string>
+    <string name="menu_adb_detail_missing">"İzinler eksik — yeniden denemek için buraya basın veya telefon sayfasından (QR kodu) eşleyin"</string>
+    <string name="adb_caption">"ADB Shell"</string>
+    <string name="adb_setup_again">"İzinleri yeniden ayarla"</string>
+    <string name="adb_setup_again_detail">"Glass Pro Launcher\'ın ihtiyaç duyduğu tüm izinleri verir"</string>
+    <string name="adb_run_command">"Komut çalıştır"</string>
+    <string name="adb_command_title">"Komut çalıştır"</string>
+    <string name="adb_command_hint">"örn. pm list packages"</string>
+    <string name="adb_run">"Çalıştır"</string>
+    <string name="adb_run_another">"Bir tane daha"</string>
+    <string name="adb_close">"Kapat"</string>
+    <string name="adb_output_empty">"(çıktı yok)"</string>
+    <string name="notice_adb_setup_start">"Glass Pro Launcher ayarlanıyor · TV\'de Her zaman izin ver\'i işaretleyip OK\'a basın"</string>
+    <string name="notice_adb_setup_done">"✓  Glass Pro Launcher hazır: Ana Ekran tuşu, Şimdi Çalıyor ve izinler"</string>
+    <string name="notice_adb_pair_need_11">"Kablosuz hata ayıklama için Android 11+ gerekir"</string>
+    <string name="notice_adb_pair_code">"6 haneli eşleme kodunu girin"</string>
+    <string name="notice_adb_pair_finding">"Kablosuz hata ayıklama eşleme bağlantı noktası aranıyor…"</string>
+    <string name="notice_adb_pair_no_port">"Eşleme bağlantı noktası bulunamadı. TV\'de \"Eşleme kodu ile cihaz eşle\" seçeneğini açın."</string>
+    <string name="notice_adb_pair_failed">"Eşleme başarısız: %1$s"</string>
+    <string name="notice_adb_pair_wrong_code">"Kod yanlış veya süresi dolmuş. TV\'deki kodu kontrol edip yeniden deneyin"</string>
+    <string name="notice_adb_pair_connecting">"Eşlendi! İzin vermek için bağlanılıyor…"</string>
+    <string name="notice_adb_pair_no_connect_port">"Eşlendi ama bağlantı noktası bulunamadı. Kablosuz hata ayıklamayı açık tutun."</string>
+    <string name="notice_adb_pair_auth_failed">"Bağlandı ama yetkilendirme başarısız"</string>
+    <string name="notice_adb_pair_error">"Kablosuz ADB hatası: %1$s"</string>
+    <string name="notice_adb_setup_failed">"Kurulum tamamlanmadı · Ayarlar › ADB Shell\'den yeniden deneyin"</string>
+    <string name="home_off_title">"Ana Ekran tuşunu yeniden aç"</string>
+    <string name="home_off_text">"Dosyadan yüklenen bir güncellemeden sonra Android, uygulamanın bazı izinlerini geri alır. Bu yüzden Ana Ekran tuşu artık Glass Pro Launcher\'ı açmıyor. Uygulamalarınız ve ayarlarınız değişmedi.\n\nGlass Pro Launcher bunu birkaç saniyede düzeltebilir:\n- Kablosuz hata ayıklamayı açar, iş bitince yine kapatır.\n- Android bu ağda izin verilip verilmeyeceğini sorarsa **Her zaman izin ver** seçeneğini işaretleyip **İzin ver** seçeneğini seçin."</string>
+    <string name="home_off_now">"Şimdi düzelt"</string>
+    <string name="home_off_later">"Şimdi değil"</string>
+    <string name="notice_home_off">"Güncelleme Ana Ekran tuşunu kapattı · izinleri Ayarlar › ADB Shell\'den yeniden ayarlayın"</string>
+    <string name="notice_adb_pair_again">"TV eşlemeyi unuttu · QR kodunu telefonunuzla tarayıp yeniden eşleyin"</string>
+    <string name="notice_adb_port_closed">"5555 bağlantı noktasına ulaşılamıyor · ADB / ağ hata ayıklamasını açın veya eşleme kodu kullanın"</string>
+    <string name="notice_adb_prompt_again">"TV\'deki izin istemi kapatıldı · Glass Pro Launcher yeniden soruyor"</string>
+    <string name="adb_prompt_closed_title">"İzin istemi kapatıldı"</string>
+    <string name="adb_prompt_closed_message">"TV, \"USB hata ayıklamasına izin verilsin mi?\" sorusunu ADB hata ayıklaması yeniden başlayana kadar yalnızca bir kez gösterir.\n\n1. Geliştirici seçenekleri\'nde ADB hata ayıklamasını kapatıp yeniden açın.\n2. Glass Pro Launcher\'a dönün: Ayarlar › ADB Shell › İzinleri yeniden ayarla.\n3. TV sorduğunda Her zaman izin ver\'i işaretleyip OK\'a basın (Geri\'ye değil)."</string>
+    <string name="adb_open_developer_options">"Geliştirici seçenekleri"</string>
+    <string name="notice_adb_vpn_denied">"Glass Pro Launcher\'ın ADB kullanabilmesi için VPN isteğini kabul etmeniz gerekir"</string>
+    <string name="notice_adb_busy">"ADB meşgul · birazdan yeniden deneyin"</string>
+    <string name="notice_adb_running">"Çalışıyor · ilk seferde TV\'de Her zaman izin ver\'i işaretleyin"</string>
+    <string name="notice_adb_failed">"Çalıştırılamadı: %s"</string>
+    <!-- Updates (Settings › Updates) -->
+    <string name="menu_update_to">"Glass Pro Launcher %s sürümüne güncelle"</string>
+    <string name="menu_update_to_detail">"Güncellemeyi yükler"</string>
+    <string name="menu_updates">"Güncellemeler  ›"</string>
+    <string name="updates_daily_detail">"Yeni sürümleri her gün denetler"</string>
+    <string name="updates_off_detail">"Kapalı · yalnızca siz isteyince denetler"</string>
+    <string name="updates_caption">"• Glass Pro Launcher %s"</string>
+    <string name="updates_daily">"Her gün denetle"</string>
+    <string name="updates_off">"Kapalı"</string>
+    <string name="updates_check_now">"Şimdi denetle"</string>
+    <string name="whats_new_title">"Glass Pro Launcher %s sürümündeki yenilikler"</string>
+    <string name="whats_new_skipped">"Atladığınız güncellemeler"</string>
+    <string name="whats_new_older">"Önceki güncellemeler GitHub\'da."</string>
+    <string name="whats_new_ok">"Tamam"</string>
+    <string name="whats_new_never">"Bir daha gösterme"</string>
+    <string name="notice_whats_new_off">"Yenilikler bir daha gösterilmeyecek. Telefonunuzdan (Diğer) yeniden açabilirsiniz."</string>
+    <string name="gh_notes_loading">"Sürüm notları yükleniyor…"</string>
+    <string name="gh_notes_install">"Güncelle"</string>
+    <string name="gh_notes_later">"Şimdi değil"</string>
+    <string name="gh_notes_none">"Bu sürümün notu yok."</string>
+    <string name="gh_notes_failed">"Sürüm notları yüklenemedi. Bağlantıyı kontrol edin."</string>
+    <string name="notice_updates_daily">"✓  Glass Pro Launcher yeni sürümleri her gün denetler"</string>
+    <string name="notice_updates_off">"✓  Otomatik denetim kapalı"</string>
+    <string name="notice_updated_to">"✓  Glass Pro Launcher %s sürümüne güncellendi"</string>
+    <string name="notice_update_checking">"Güncellemeler denetleniyor…"</string>
+    <string name="notice_update_available">"Glass Pro Launcher %s hazır · Ayarlar › Güncellemeler"</string>
+    <string name="notice_update_check_failed">"Güncellemeler denetlenemedi · TV internete bağlı mı?"</string>
+    <string name="notice_update_latest">"✓  Glass Pro Launcher %s en son sürüm"</string>
+    <string name="notice_update_downloading">"Glass Pro Launcher %s indiriliyor…"</string>
+    <string name="notice_update_downloading_percent">"Glass Pro Launcher %1$s indiriliyor · %%%2$d"</string>
+    <string name="notice_update_download_failed">"İndirme başarısız · yeniden denemek için Ayarlar\'ı açın"</string>
+    <string name="update_failed_cancelled">"Güncelleme iptal edildi"</string>
+    <string name="update_failed_key">"Bu güncelleme farklı bir anahtarla imzalanmış, bu yüzden bu Glass Pro Launcher\'ın üzerine yüklenemez"</string>
+    <string name="update_failed_space">"Güncelleme için yeterli alan yok"</string>
+    <string name="update_failed">"Güncelleme yüklenmedi"</string>
+
+    <!-- Advanced Settings: the QR pill's panel -->
+    <string name="qr_caption">"Telefonunuzda Gelişmiş Ayarlar"</string>
+    <string name="qr_scan">"Telefonunuzun kamerasıyla tarayın"</string>
+    <string name="qr_starting">"Başlatılıyor…"</string>
+    <string name="qr_offline">"Önce TV\'yi kablosuz ağa veya Ethernet\'e bağlayın"</string>
+    <string name="qr_failed">"Başlatılamadı. Yeniden deneyin"</string>
+    <string name="qr_phone_connected">"✓  Telefon bağlandı"</string>
+    <string name="qr_same_wifi">"Telefon ve TV aynı ağda olmalı"</string>
+    <string name="qr_disconnect">"Telefonun bağlantısını kes"</string>
+    <string name="qr_done">"Bitti"</string>
+    <string name="notice_safe_mode">"✓  Tekrarlanan çökmelerden sonra arka plan sıfırlandı"</string>
+    <string name="notice_tier_lowered">"Akıcılık için efektler azaltıldı"</string>
+    <string name="notice_web_guessing">"Çok fazla yanlış anahtar yüzünden telefon sayfası kapatıldı"</string>
+    <string name="gh_update_to">"%1$s uygulamasını %2$s sürümüne güncelle"</string>
+    <string name="gh_update_detail">"GitHub\'dan · %s"</string>
+    <plurals name="gh_caption">
+        <item quantity="one">"• GitHub Abonelikleri: %d uygulama"</item>
+        <item quantity="other">"• GitHub Abonelikleri: %d uygulama"</item>
+    </plurals>
+    <string name="notice_gh_available">"%1$s %2$s hazır · Ayarlar"</string>
+    <string name="notice_gh_downloading">"%1$s %2$s indiriliyor…"</string>
+    <string name="notice_gh_downloading_percent">"%1$s %2$s indiriliyor · %%%3$d"</string>
+    <string name="notice_installing">"%1$s %2$s yükleniyor…"</string>
+    <string name="menu_update_waits">"%s yüklemesi bekleniyor"</string>
+    <string name="notice_gh_installed">"✓  %1$s, %2$s sürümüne güncellendi"</string>
+    <string name="gh_failed_cancelled">"%s: güncelleme iptal edildi"</string>
+    <string name="gh_failed_key">"%s: bu sürümü başkası imzalamış, bu yüzden yüklü uygulamanın yerini alamaz"</string>
+    <string name="gh_failed_older">"%s: TV\'de bu sürüm veya daha yenisi zaten var"</string>
+    <string name="gh_failed_space">"%s: güncelleme için yeterli alan yok"</string>
+    <string name="gh_failed">"%s: güncelleme yüklenmedi"</string>
+</resources>

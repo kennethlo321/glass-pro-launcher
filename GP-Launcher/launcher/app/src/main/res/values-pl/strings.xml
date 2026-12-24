@@ -1,0 +1,200 @@
+<resources>
+    <string name="music">"Muzyka"</string>
+
+    <!-- Top bar -->
+    <string name="net_offline">"Offline"</string>
+    <string name="net_ethernet">"Ethernet"</string>
+    <string name="net_wifi">"Wi-Fi"</string>
+    <string name="net_connected">"Połączono"</string>
+    <string name="net_signal">"Sygnał %1$d%%"</string>
+    <string name="media_nothing">"Nic nie jest odtwarzane"</string>
+    <string name="media_paused">"Wstrzymano"</string>
+    <string name="notice_cant_open_app">"Nie można otworzyć tej aplikacji"</string>
+    <string name="notice_cant_open">"Nie można tego tutaj otworzyć"</string>
+
+    <!-- Glass's own tiles -->
+    <string name="tile_original_home">"Ekran systemowy"</string>
+    <string name="notice_original_home_missing">"Ten telewizor nie ma innego ekranu głównego"</string>
+
+    <!-- A tile's menu -->
+    <string name="menu_app_info">"O aplikacji"</string>
+    <string name="menu_move">"Przenieś"</string>
+    <string name="menu_hide">"Ukryj"</string>
+    <string name="menu_rename">"Zmień nazwę"</string>
+    <string name="menu_change_icon">"Zmień ikonę  ›"</string>
+    <string name="menu_add_settings">"Dodaj do skrótów"</string>
+    <string name="menu_remove_settings">"Usuń ze skrótów"</string>
+    <string name="notice_hidden">"✓  Ukryto: %s · przywrócisz w Ustawienia › Ukryte aplikacje"</string>
+    <string name="notice_added_settings">"✓  Dodano do skrótów: %s"</string>
+    <string name="notice_removed_settings">"✓  Usunięto ze skrótów: %s"</string>
+
+    <!-- Move -->
+    <string name="move_hint">"Przenoszenie: %1$s   ·   %2$sStrzałki: przesuń   ·   OK: umieść   ·   Wstecz: anuluj"</string>
+    <string name="move_hint_down">"W dół: do siatki   ·   "</string>
+    <string name="move_hint_up">"W górę: do docka   ·   "</string>
+    <string name="move_hint_app">"aplikacja"</string>
+    <string name="notice_move_cancelled">"✕  Anulowano przenoszenie · kolejność bez zmian"</string>
+    <string name="notice_placed">"✓  Umieszczono: %1$s%2$s"</string>
+    <string name="notice_placed_no_app">"✓  Umieszczono%s"</string>
+    <string name="placed_order_saved">" · zapisano kolejność"</string>
+    <string name="placed_moved_to_grid">" · %s przeniesiono do siatki"</string>
+
+    <!-- Rename -->
+    <string name="rename_title">"Zmień nazwę: %s"</string>
+    <string name="rename_save">"Zapisz"</string>
+    <string name="rename_original">"Pierwotna nazwa"</string>
+    <string name="rename_cancel">"Anuluj"</string>
+    <string name="notice_name_back">"✓  Przywrócono pierwotną nazwę"</string>
+    <string name="notice_renamed">"✓  Zmieniono nazwę na %s"</string>
+
+    <!-- Change Icon -->
+    <string name="icon_caption">"Ikona dla: %s · z folderu Download"</string>
+    <string name="icon_original">"Pierwotna ikona"</string>
+    <string name="icon_none">"Brak obrazów w folderze Download"</string>
+    <string name="icon_none_detail">"PNG, JPG lub WebP; szerokie wypełniają kafelek"</string>
+    <string name="notice_storage_needed">"Glass Pro Launcher potrzebuje dostępu do pamięci, aby odczytać obrazy z folderu Download"</string>
+    <string name="notice_icon_failed">"Nie można użyć %s jako ikony"</string>
+    <string name="notice_new_icon">"✓  Nowa ikona: %s"</string>
+    <string name="notice_icon_back">"✓  Przywrócono pierwotną ikonę: %s"</string>
+
+    <!-- Settings menu -->
+    <string name="menu_system_settings">"Ustawienia systemu"</string>
+    <string name="shortcuts_empty">"Nie ma jeszcze skrótów"</string>
+    <string name="shortcuts_empty_detail">"Na kafelku: Menu › Dodaj do skrótów"</string>
+    <string name="bluetooth_on">"Bluetooth włączony"</string>
+    <string name="bluetooth_off">"Bluetooth wyłączony"</string>
+    <string name="bluetooth_none">"Brak sparowanych urządzeń"</string>
+    <string name="menu_screensaver">"Wygaszacz ekranu  ›"</string>
+    <string name="menu_hidden_apps">"Ukryte aplikacje  ›"</string>
+    <string name="menu_language">"Język  ›"</string>
+    <string name="screensaver_caption">"Wygaszacz ekranu"</string>
+    <string name="screensaver_off">"Wyłączony"</string>
+    <string name="screensaver_idle">"Staw z karpiami koi po %d min bezczynności"</string>
+    <string name="screensaver_after">"Po %d min"</string>
+    <string name="screensaver_preview">"▶  Podgląd"</string>
+    <string name="notice_screensaver_off">"✓  Wygaszacz ekranu wyłączony"</string>
+    <string name="screensaver_early">"Staw z koi przed wygaszaczem telewizora (%d min)"</string>
+    <string name="screensaver_tv_first">"Wygaszacz telewizora włącza się po %d min, więc staw z koi pojawia się tuż przed nim. Aby używać własnego czasu, wyłącz wygaszacz telewizora."</string>
+    <string name="hdmi_inputs">"Wejścia HDMI"</string>
+    <string name="hdmi_hint">"%s  ·  Naciśnij Wstecz, aby wrócić"</string>
+    <string name="hdmi_no_signal">"%s  ·  Brak sygnału. Włącz urządzenie lub naciśnij Wstecz."</string>
+    <string name="notice_hdmi_failed">"Nie można pokazać: %s"</string>
+    <string name="hdmi_unsupported">"Ten telewizor nie pozwala innym aplikacjom pokazywać wejść HDMI."</string>
+    <string name="hidden_none">"Nic nie ukryto"</string>
+    <string name="hidden_some">"Pokazuje aplikacje, które zostały ukryte"</string>
+    <string name="hidden_caption">"Ukryte aplikacje · OK przywraca"</string>
+    <string name="hidden_empty">"Nic nie ukryto  ·  OK, aby wrócić"</string>
+    <string name="language_caption">"Język"</string>
+    <string name="page_previous">"‹  Poprzednia strona"</string>
+    <string name="page_next">"Następna strona  ›"</string>
+    <!-- ADB Shell -->
+    <string name="menu_adb">"ADB Shell  %1$s  ›"</string>
+    <string name="menu_adb_detail">"Uruchamia polecenia bez komputera"</string>
+    <string name="menu_adb_detail_missing">"Niepełne uprawnienia — naciśnij, aby spróbować ponownie, lub sparuj przez stronę w telefonie (kod QR)"</string>
+    <string name="adb_caption">"ADB Shell"</string>
+    <string name="adb_setup_again">"Skonfiguruj uprawnienia ponownie"</string>
+    <string name="adb_setup_again_detail">"Nadaje wszystkie uprawnienia potrzebne Glass Pro Launcherowi"</string>
+    <string name="adb_run_command">"Uruchom polecenie"</string>
+    <string name="adb_command_title">"Uruchom polecenie"</string>
+    <string name="adb_command_hint">"np. pm list packages"</string>
+    <string name="adb_run">"Uruchom"</string>
+    <string name="adb_run_another">"Kolejne"</string>
+    <string name="adb_close">"Zamknij"</string>
+    <string name="adb_output_empty">"(brak wyniku)"</string>
+    <string name="notice_adb_setup_start">"Konfigurowanie Glass Pro Launchera · na telewizorze zaznacz Zawsze zezwalaj, potem OK"</string>
+    <string name="notice_adb_setup_done">"✓  Glass Pro Launcher gotowy: przycisk Home, Teraz odtwarzane i uprawnienia"</string>
+    <string name="notice_adb_pair_need_11">"Debugowanie bezprzewodowe wymaga Androida 11+"</string>
+    <string name="notice_adb_pair_code">"Wpisz 6-cyfrowy kod parowania"</string>
+    <string name="notice_adb_pair_finding">"Szukanie portu parowania debugowania bezprzewodowego…"</string>
+    <string name="notice_adb_pair_no_port">"Nie znaleziono portu parowania. Otwórz na telewizorze Sparuj urządzenie przy pomocy kodu parowania."</string>
+    <string name="notice_adb_pair_failed">"Parowanie nie powiodło się: %1$s"</string>
+    <string name="notice_adb_pair_wrong_code">"Zły lub nieaktualny kod. Sprawdź kod na telewizorze i spróbuj ponownie"</string>
+    <string name="notice_adb_pair_connecting">"Sparowano! Łączenie w celu nadania uprawnień…"</string>
+    <string name="notice_adb_pair_no_connect_port">"Sparowano, ale nie znaleziono portu połączenia. Pozostaw debugowanie bezprzewodowe włączone."</string>
+    <string name="notice_adb_pair_auth_failed">"Połączono, ale autoryzacja nie powiodła się"</string>
+    <string name="notice_adb_pair_error">"Błąd bezprzewodowego ADB: %1$s"</string>
+    <string name="notice_adb_setup_failed">"Konfiguracja nie została ukończona · spróbuj ponownie w Ustawienia › ADB Shell"</string>
+    <string name="home_off_title">"Włącz ponownie przycisk Home"</string>
+    <string name="home_off_text">"Po aktualizacji zainstalowanej z pliku Android odbiera aplikacji część uprawnień. Dlatego przycisk Home nie otwiera już Glass Pro Launchera. Twoje aplikacje i ustawienia się nie zmieniły.\n\nGlass Pro Launcher naprawi to w kilka sekund:\n- Włączy debugowanie bezprzewodowe, a po zakończeniu je wyłączy.\n- Jeśli Android zapyta, czy zezwolić na nie w tej sieci, zaznacz **Zawsze zezwalaj**, a potem wybierz **Zezwól**."</string>
+    <string name="home_off_now">"Napraw teraz"</string>
+    <string name="home_off_later">"Nie teraz"</string>
+    <string name="notice_home_off">"Aktualizacja wyłączyła przycisk Home · skonfiguruj uprawnienia ponownie w Ustawienia › ADB Shell"</string>
+    <string name="notice_adb_pair_again">"Telewizor zapomniał parowanie · zeskanuj kod QR telefonem i sparuj ponownie"</string>
+    <string name="notice_adb_port_closed">"Brak dostępu do portu 5555 · włącz debugowanie ADB / sieciowe lub użyj kodu parowania"</string>
+    <string name="notice_adb_prompt_again">"Prośba na telewizorze została zamknięta · Glass Pro Launcher pyta ponownie"</string>
+    <string name="adb_prompt_closed_title">"Prośba o zgodę została zamknięta"</string>
+    <string name="adb_prompt_closed_message">"Telewizor pokazuje pytanie \"Zezwalać na debugowanie USB?\" tylko raz, do ponownego uruchomienia debugowania ADB.\n\n1. W Opcjach programisty wyłącz debugowanie ADB i włącz je ponownie.\n2. Wróć do Glass Pro Launchera: Ustawienia › ADB Shell › Skonfiguruj uprawnienia ponownie.\n3. Gdy telewizor zapyta, zaznacz Zawsze zezwalaj i naciśnij OK (nie Wstecz)."</string>
+    <string name="adb_open_developer_options">"Opcje programisty"</string>
+    <string name="notice_adb_vpn_denied">"Aby używać ADB, zaakceptuj prośbę o połączenie VPN od Glass Pro Launchera"</string>
+    <string name="notice_adb_busy">"ADB jest zajęte · spróbuj za chwilę"</string>
+    <string name="notice_adb_running">"W toku · za pierwszym razem zaznacz na telewizorze Zawsze zezwalaj"</string>
+    <string name="notice_adb_failed">"Nie uruchomiono: %s"</string>
+    <!-- Updates (Settings › Updates) -->
+    <string name="menu_update_to">"Zaktualizuj Glass Pro Launcher do %s"</string>
+    <string name="menu_update_to_detail">"Instaluje aktualizację"</string>
+    <string name="menu_updates">"Aktualizacje  ›"</string>
+    <string name="updates_daily_detail">"Codziennie szuka nowych wersji"</string>
+    <string name="updates_off_detail">"Wyłączone · sprawdza tylko na żądanie"</string>
+    <string name="updates_caption">"• Glass Pro Launcher %s"</string>
+    <string name="updates_daily">"Sprawdzaj codziennie"</string>
+    <string name="updates_off">"Wyłączone"</string>
+    <string name="updates_check_now">"Sprawdź teraz"</string>
+    <string name="whats_new_title">"Co nowego w Glass Pro Launcher %s"</string>
+    <string name="whats_new_skipped">"Pominięte aktualizacje"</string>
+    <string name="whats_new_older">"Wcześniejsze aktualizacje są na GitHubie."</string>
+    <string name="whats_new_ok">"OK"</string>
+    <string name="whats_new_never">"Nie pokazuj więcej"</string>
+    <string name="notice_whats_new_off">"Nowości nie będą już pokazywane. Włączysz je ponownie w telefonie (Więcej)."</string>
+    <string name="gh_notes_loading">"Wczytywanie informacji o wydaniu…"</string>
+    <string name="gh_notes_install">"Aktualizuj"</string>
+    <string name="gh_notes_later">"Nie teraz"</string>
+    <string name="gh_notes_none">"To wydanie nie ma opisu."</string>
+    <string name="gh_notes_failed">"Nie można wczytać informacji o wydaniu. Sprawdź połączenie."</string>
+    <string name="notice_updates_daily">"✓  Glass Pro Launcher codziennie szuka nowych wersji"</string>
+    <string name="notice_updates_off">"✓  Automatyczne sprawdzanie jest wyłączone"</string>
+    <string name="notice_updated_to">"✓  Zaktualizowano do Glass Pro Launcher %s"</string>
+    <string name="notice_update_checking">"Szukanie aktualizacji…"</string>
+    <string name="notice_update_available">"Dostępny jest Glass Pro Launcher %s · Ustawienia › Aktualizacje"</string>
+    <string name="notice_update_check_failed">"Nie można sprawdzić aktualizacji · czy telewizor jest online?"</string>
+    <string name="notice_update_latest">"✓  Glass Pro Launcher %s to najnowsza wersja"</string>
+    <string name="notice_update_downloading">"Pobieranie Glass Pro Launcher %s…"</string>
+    <string name="notice_update_downloading_percent">"Pobieranie Glass Pro Launcher %1$s · %2$d%%"</string>
+    <string name="notice_update_download_failed">"Pobieranie nie powiodło się · spróbuj ponownie w Ustawieniach"</string>
+    <string name="update_failed_cancelled">"Anulowano aktualizację"</string>
+    <string name="update_failed_key">"Ta aktualizacja jest podpisana innym kluczem, więc nie można jej zainstalować na tym Glass Pro Launcherze"</string>
+    <string name="update_failed_space">"Za mało miejsca na aktualizację"</string>
+    <string name="update_failed">"Aktualizacja nie została zainstalowana"</string>
+
+    <!-- Advanced Settings: the QR pill's panel -->
+    <string name="qr_caption">"Ustawienia zaawansowane w telefonie"</string>
+    <string name="qr_scan">"Zeskanuj aparatem telefonu"</string>
+    <string name="qr_starting">"Uruchamianie…"</string>
+    <string name="qr_offline">"Najpierw połącz telewizor z Wi-Fi lub Ethernetem"</string>
+    <string name="qr_failed">"Nie można uruchomić. Spróbuj ponownie"</string>
+    <string name="qr_phone_connected">"✓  Telefon połączony"</string>
+    <string name="qr_same_wifi">"Telefon i telewizor muszą być w tej samej sieci"</string>
+    <string name="qr_disconnect">"Odłącz telefon"</string>
+    <string name="qr_done">"Gotowe"</string>
+    <string name="notice_safe_mode">"✓  Przywrócono tło po powtarzających się awariach"</string>
+    <string name="notice_tier_lowered">"Zmniejszono efekty, aby zachować płynność"</string>
+    <string name="notice_web_guessing">"Strona w telefonie zamknięta po zbyt wielu błędnych kluczach"</string>
+    <string name="gh_update_to">"Zaktualizuj %1$s do %2$s"</string>
+    <string name="gh_update_detail">"Z GitHuba · %s"</string>
+    <plurals name="gh_caption">
+        <item quantity="one">"• Subskrypcje GitHub: %d aplikacja"</item>
+        <item quantity="few">"• Subskrypcje GitHub: %d aplikacje"</item>
+        <item quantity="many">"• Subskrypcje GitHub: %d aplikacji"</item>
+        <item quantity="other">"• Subskrypcje GitHub: %d aplikacji"</item>
+    </plurals>
+    <string name="notice_gh_available">"Dostępna aktualizacja %1$s %2$s · Ustawienia"</string>
+    <string name="notice_gh_downloading">"Pobieranie %1$s %2$s…"</string>
+    <string name="notice_gh_downloading_percent">"Pobieranie %1$s %2$s · %3$d%%"</string>
+    <string name="notice_installing">"Instalowanie %1$s %2$s…"</string>
+    <string name="menu_update_waits">"Oczekiwanie na instalację: %s"</string>
+    <string name="notice_gh_installed">"✓  Zaktualizowano %1$s do %2$s"</string>
+    <string name="gh_failed_cancelled">"%s: anulowano aktualizację"</string>
+    <string name="gh_failed_key">"%s: to wydanie podpisał ktoś inny, więc nie może zastąpić zainstalowanej aplikacji"</string>
+    <string name="gh_failed_older">"%s: telewizor ma już tę lub nowszą wersję"</string>
+    <string name="gh_failed_space">"%s: za mało miejsca na aktualizację"</string>
+    <string name="gh_failed">"%s: aktualizacja nie została zainstalowana"</string>
+</resources>
