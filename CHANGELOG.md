@@ -3,6 +3,17 @@
 What changed in each version. From 1.3 this is a personal fork: versions are built and installed here (see
 [RELEASING.md](RELEASING.md)); 1.2.2 and earlier are upstream Glass TV releases.
 
+## 5.2.3 · 2026-12-24
+
+### Fixed
+
+- **HDMI Inputs could disappear from the phone page** on a TV that was slow to open an input the first time. Glass Pro
+  Launcher now waits longer, and if the TV still doesn't answer you can simply try again. If the option went away on your
+  TV, it's back after this update, unless the TV really doesn't allow it.
+- **HDMI inputs could be in the wrong order** when one was renamed in the TV's own settings to a name with a number in it,
+  like "PS5".
+- **A rare crash in Set up permissions again** when Wireless Debugging went off at that very moment.
+
 ## 5.2.2 · 2026-12-23
 
 ### Added

@@ -1176,7 +1176,7 @@
         let r = await onTv('/api/hdmi', { place });
         if (r.id) {
           say(t('hdmi_testing'), 'note');
-          const tried = await outcome('/api/hdmi/result', r.id, 20);
+          const tried = await outcome('/api/hdmi/result', r.id, 25);
           if (!tried || !tried.worked) {
             await load();
             toast(tried && tried.message || t('hdmi_no_answer'), true);

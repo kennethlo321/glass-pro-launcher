@@ -39,6 +39,35 @@ public class HdmiInputsTest {
         assertEquals("1=PlayStation@x/HW9 2=HDMI 2@x/HW10", shown(HdmiInputs.inputs(dir.getRoot(), tv("x/HW10", "HDMI 2", "x/HW9", "PlayStation"))));
     }
 
+    /** The digits in a device's name aren't its port. */
+    @Test public void renamedWithDigits() {
+        assertEquals("1=PS5@x/HW2 2=HDMI 2@x/HW3 3=HDMI 3@x/HW4",
+                shown(HdmiInputs.inputs(dir.getRoot(), tv("x/HW4", "HDMI 3", "x/HW3", "HDMI 2", "x/HW2", "PS5"))));
+        assertEquals("1=HDMI 1@x/HW2 2=Apple TV 4K@x/HW3 3=HDMI 3@x/HW4",
+                shown(HdmiInputs.inputs(dir.getRoot(), tv("x/HW4", "HDMI 3", "x/HW3", "Apple TV 4K", "x/HW2", "HDMI 1"))));
+        assertEquals("1=Switch 2@x/HW2 2=PS1@x/HW3", // 2 and 1: every port has a number, and both are wrong
+                shown(HdmiInputs.inputs(dir.getRoot(), tv("x/HW3", "PS1", "x/HW2", "Switch 2"))));
+        assertEquals("1=HDMI 2.1@x/HW2 2=HDMI 4K@x/HW3",
+                shown(HdmiInputs.inputs(dir.getRoot(), tv("x/HW3", "HDMI 4K", "x/HW2", "HDMI 2.1"))));
+    }
+
+    /** However the TV writes it, and with a port it keeps to itself: the numbers on the back of the TV stay. */
+    @Test public void numbersAsTheTvWritesThem() {
+        assertEquals("1=HDMI1@x/HW9 2=hdmi-2 (ARC)@x/HW3 4=HDMI 4 4K@x/HW5",
+                shown(HdmiInputs.inputs(dir.getRoot(), tv("x/HW5", "HDMI 4 4K", "x/HW3", "hdmi-2 (ARC)", "x/HW9", "HDMI1"))));
+    }
+
+    /** Only a no from the TV itself hides it; up to 5.2.2 a slow TV was kept as works=false. */
+    @Test public void onlyANoCounts() throws Exception {
+        File files = dir.getRoot(), tried = new File(files, HdmiInputs.TRIED);
+        HdmiInputs.setWorks(files, false);
+        assertEquals("true", Store.readProperties(tried).getProperty("refused"));
+        assertFalse(HdmiInputs.works(files));
+        HdmiInputs.setWorks(files, true);
+        assertNull(Store.readProperties(tried).getProperty("refused"));
+        assertTrue(HdmiInputs.works(files));
+    }
+
     @Test public void sameNameForAll() {
         assertEquals("1=HDMI 1@x/HW1 2=HDMI 2@x/HW2", shown(HdmiInputs.inputs(dir.getRoot(), tv("x/HW2", "HDMI", "x/HW1", "HDMI"))));
     }

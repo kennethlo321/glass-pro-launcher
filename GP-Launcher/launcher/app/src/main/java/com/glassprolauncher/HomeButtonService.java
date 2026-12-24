@@ -415,7 +415,7 @@ public class HomeButtonService extends AccessibilityService {
         // A mirrored phone or laptop is driven from that device, with no remote keys or media session
         if (foreground != null && AppLoader.isCastScreen(context, foreground)) return true;
         // So is a console on one of the TV's HDMI ports: in Glass's own screen, or in Fire TV's
-        if (HdmiActivity.playing || FIRE_TV_INPUTS.equals(foreground)) return true;
+        if (HdmiActivity.playing() || FIRE_TV_INPUTS.equals(foreground)) return true;
         AudioManager am = context.getSystemService(AudioManager.class);
         if (am != null && am.isMusicActive()) return true; // films and music both count
         try {

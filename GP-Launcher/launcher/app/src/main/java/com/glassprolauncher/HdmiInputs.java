@@ -98,14 +98,18 @@ final class HdmiInputs {
         File files = context.getFilesDir();
         if (!OFF.equals(place(files))) return true;
         Properties tried = Store.readProperties(new File(files, TRIED));
-        if ("false".equals(tried.getProperty("works")) && Build.FINGERPRINT.equals(tried.getProperty("build"))) return false;
+        if ("true".equals(tried.getProperty("refused")) && Build.FINGERPRINT.equals(tried.getProperty("build"))) return false;
         return !listed(context).isEmpty();
     }
 
-    /** How a try ended (HdmiActivity.test). Home screen's process only. */
+    /**
+     * What the TV said to a try (HdmiActivity.test). Home screen's process only. "refused" is a no from the TV itself:
+     * up to 5.2.2 a TV that was only slow was kept as works=false too, so that alone doesn't count.
+     */
     static void setWorks(File files, boolean works) throws IOException {
         Properties p = new Properties();
         p.setProperty("works", String.valueOf(works));
+        if (!works) p.setProperty("refused", "true");
         p.setProperty("build", String.valueOf(Build.FINGERPRINT));
         Store.writeProperties(new File(files, TRIED), p);
     }
@@ -172,17 +176,19 @@ final class HdmiInputs {
         return out;
     }
 
-    private static final Pattern NUMBER = Pattern.compile("(?<!\\d)[1-9](?!\\d)");
+    /** "HDMI 2", "HDMI2", "HDMI-2 (ARC)"; not the number in "PS5", "Switch 2", "HDMI 2.1" or "HDMI 4K". */
+    private static final Pattern NUMBER = Pattern.compile("HDMI[\\s_-]*([1-9])(?![\\dK]|\\.\\d)", Pattern.CASE_INSENSITIVE);
 
     /**
-     * Port number → input id. The TV lists them in any order (4, 2, 3, 1 on a Fire TV): by the number in their names;
-     * where a name has none (renamed in the TV's settings) or two have the same, by their ids, which count up with the ports.
+     * Port number → input id. The TV lists them in any order (4, 2, 3, 1 on a Fire TV): by the number after
+     * HDMI in their names; where a name has none (renamed in the TV's settings) or two have the same, by their ids, which
+     * count up with the ports.
      */
     private static Map<Integer, String> numbered(Map<String, String> listed) {
         TreeMap<Integer, String> out = new TreeMap<>();
         for (Map.Entry<String, String> e : listed.entrySet()) {
             Matcher m = NUMBER.matcher(e.getValue());
-            if (!m.find() || out.put(Integer.parseInt(m.group()), e.getKey()) != null) {
+            if (!m.find() || out.put(Integer.parseInt(m.group(1)), e.getKey()) != null) {
                 out.clear();
                 break;
             }

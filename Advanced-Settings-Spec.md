@@ -755,7 +755,7 @@ Glass Pro Launcher 係主畫面；佢開唔到，用家連設定都入唔到。�
 
 - **喺邊度開**：手機頁「更多」嘅 HDMI 卡（GitHub 連結卡上面）：不顯示／取代 Wi-Fi／取代藍牙／取代 Shortcuts（取代咗 Shortcuts 時，app 選單唔會再有「加入捷徑」；原本加咗嘅名單留低，轉返就見返）。開咗之後多一格「Manage inputs ›」，入去新頁改名、隱藏（最後一個顯示緊嘅唔畀隱藏）。
 - **點顯示**：`HdmiActivity` 用 `TvView` 喺自己畫面開 HDMI，唔使 ADB／VPN。返回鍵或主頁鍵一下返主畫面；冇晒畫面 10 秒自動返（一開始就冇訊號就等 3 分鐘）。播緊 HDMI 唔會彈錦鯉屏保。
-- **邊啲機有**：`HdmiInputs.offered`：系統要列到 HDMI passthrough 輸入（電視盒／手指冇）。揀咗之後會真係開一次試，試唔到就收起張卡，直到系統更新先再試。
+- **邊啲機有**：`HdmiInputs.offered`：系統要列到 HDMI passthrough 輸入（電視盒／手指冇）。揀咗之後會真係開一次試，電視拒絕先收起張卡，直到系統更新先再試（5.2.3 起：冇答覆唔算拒絕，見下面）。
 - **冇紅綠點**：每部電視報「有冇插嘢」嘅方法唔同，熄咗嘅遊戲機亦似冇插。
 - **選單**：跟 port 號排；闊度跟最長嗰個名，最窄 150dp（Kenneth：「個框畫寛得濟」），Shortcuts 一樣，兩個嘅名都喺框入面置中；設定照舊最窄 220dp；網絡同藍牙嘅狀態框冇最窄，跟字（試過統一 150dp，「Ethernet ●」右邊吉咗一截，Kenneth：「怪怪地」「轉番冇最窄啦」）。
 - **儲存**：`hdmi_tried.properties`（主畫面 process 寫）、`hdmi.properties`（手機頁寫），兩個都唔入備份，因為換咗部電視就唔啱。
@@ -775,3 +775,11 @@ Glass Pro Launcher 係主畫面；佢開唔到，用家連設定都入唔到。�
 - **提示框**（`slideNotice`、`noticeTop`、`noticeSide`）：Dock 淡出時同 compact 時鐘用同一個時間同曲線滑去角落，返嚟一齊返。大時鐘：等按鈕淡走先滑上去佢哋嘅位置，返嚟先落返去再出按鈕（唔會疊住）。時鐘都淡出：「正在安裝」跟住消失，裝完先彈結果。
 - **略過咗嘅更新**：build 時 `packChangelog` 除咗今版全文，仲抽之前 6 個有 Added／Changed 嘅版本嘅粗體標題入 APK；電視由上次嗰版（`lastVersion`）計起最多列 5 版，再多就叫人睇 GitHub。得 Fixed 嘅版本唔列。未睇過彈框又再更新，由最初嗰版計（`whatsNewSince`）。
 - 所以 CHANGELOG 每點嘅粗體標題要單獨睇都明。
+
+### 5.2.3：HDMI 試開唔再誤判（2026-12-24，Gemini code review；Kenneth：「出啦」）
+
+- **試開冇答覆唔算拒絕**：`onConnectionFailed` 或者 `tune` 出錯先記低 `refused`。8 秒冇答覆就叫手機頁再試；電視話「仲開緊」（TUNING）就再等 10 秒，只加一次，而且只限未有任何答覆嗰陣。5.2 至 5.2.2 得 `works=false` 冇 `refused`，當未試過，張卡會返嚟。
+- **編號**：淨係認「HDMI」後面嘅數字；有一個認唔到就成批跟輸入 id 排。唔用「數字要連續」做準則，因為「Switch 2」加「PS1」一樣呃到。
+- **一個 HDMI 畫面**：`singleTop`，再開就喺同一個畫面轉。
+- **`AdbRepair.setUp`**：冇 `WRITE_SECURE_SETTINGS` 又啱啱熄咗無線偵錯，回 `FAILED`，唔再閃退。
+- **測試**：Android 11、14 電視模擬器用假 `TvInputService`（快、慢、一直 TUNING、冇答覆、冇訊號、拒絕），新舊版對比；真電視未試。

@@ -97,12 +97,13 @@ public final class AdbRepair {
     static synchronized int setUp(Context c, String script, String done, BooleanSupplier inFront) {
         try {
             if (!wireless(c)) {
+                if (!maySwitch(c)) return FAILED; // it was on when canSetUp looked, and went off since
                 // Before it's on: should the TV be switched off now, it still goes off later
                 prefs(c).edit().putBoolean(OURS, true).commit();
                 if (!switchOn(c, inFront)) return DECLINED;
             }
             return run(c, script, done, 8000, inFront);
-        } catch (InterruptedException e) {
+        } catch (InterruptedException | SecurityException e) {
             return FAILED;
         } finally {
             switchOffAgain(c);
@@ -179,8 +180,12 @@ public final class AdbRepair {
     /** Wireless Debugging off, if it was only on for setUp. */
     static synchronized void switchOffAgain(Context c) {
         if (!turnedOn(c)) return;
-        if (wireless(c)) Settings.Global.putInt(c.getContentResolver(), WIRELESS, 0);
-        prefs(c).edit().remove(OURS).commit();
+        try {
+            if (wireless(c) && maySwitch(c)) Settings.Global.putInt(c.getContentResolver(), WIRELESS, 0);
+        } catch (SecurityException ignored) {
+        } finally {
+            prefs(c).edit().remove(OURS).commit();
+        }
     }
 
     static boolean turnedOn(Context c) {
@@ -198,6 +203,7 @@ public final class AdbRepair {
     @SuppressWarnings("deprecation")
     private static boolean onWifi(Context c) {
         ConnectivityManager cm = c.getSystemService(ConnectivityManager.class);
+        if (cm == null) return false;
         for (Network n : cm.getAllNetworks()) {
             NetworkCapabilities caps = cm.getNetworkCapabilities(n);
             if (caps != null && caps.hasTransport(NetworkCapabilities.TRANSPORT_WIFI)) return true;
