@@ -22,56 +22,45 @@ https://github.com/user-attachments/assets/b48f2536-5b4a-4bda-ad3d-6344dcc808ce
 <table>
   <tr>
     <td colspan="2" valign="top">
-      <h3>🎬 用你自己的视频做背景</h3>
-      在手机选一张照片或一段短视频（最高 4K），就会变成主界面背景。每段视频都会先在电视试播，只用播得流畅的。放下遥控器一会儿，Dock 会淡出，只留下时钟和你的视频；按任意按钮就回来。
+      <h3>💻 全程设置，不需要电脑</h3>
+      现已完整支持 <b>Android 7 至最新版本（不限 Fire TV、Google TV、Android TV）</b>：同时支持直接连接（port 5555）和 Android 11+ 无线调试 6 位配对码，设置权限和执行 ADB 命令都无需电脑。<b>设置 › ADB Shell</b> 亮绿灯 🟢 即完成。在 Android 13 及以上，更新可能令主页键失效：以配对码设置的电视会自动修复，或提示你立即修复。
       <br><br>
-      <img src="docs/live-background-4.6.gif" alt="视频做背景：Dock 和按钮淡出，只剩时钟" width="640">
+      <sub>直接连接仅在设置期间临时开启本地 VPN，数据不会离开电视；无线调试配对后直接通过加密 TLS 执行，无需 VPN。如果失败，也可以<a href="README.md#get-it">用电脑设置权限</a>。</sub>
+      <br><br>
+      <img src="docs/settings-5.2.jpg" alt="设置菜单，ADB Shell 旁边有绿点" width="560"> <img src="docs/phone-setup-5.2.jpg" alt="手机页上的直接连接和配对码连接" width="174">
+    </td>
+  </tr>
+  <tr>
+    <td colspan="2" valign="top">
+      <h3>🪶 只有 839 KB</h3>
+      比手机里大部分照片还小：下载快，也几乎不占用电视的存储空间。开源，没有追踪，没有广告。
     </td>
   </tr>
   <tr>
     <td width="50%" valign="top">
-      <h3>🪟 真正的玻璃</h3>
-      <b>毛玻璃</b>实时模糊你的视频，<b>透明玻璃</b>让背景透出来。可以保留大时钟，或者用<b>精简模式</b>：时间变成一颗小玻璃胶囊，一移上去就弹出按钮，可放左边或右边，播歌时会伸长显示歌名。菜单和焦点框移动时都会轻轻弹动。
-    </td>
-    <td width="50%" valign="top"><img src="docs/compact-menu-4.6.jpg" alt="视频背景上的毛玻璃和精简模式的设置菜单"></td>
-  </tr>
-  <tr>
-    <td colspan="2" valign="top">
-      <h3>💎 4.6 新玻璃：会反光的玻璃</h3>
-      从上到下是基本、毛玻璃和透明玻璃。边缘会反光，下面有柔和阴影，边缘像真玻璃一样折射背景。把“画面效果”设为“画质”就能看到全部效果。
-      <br><br>
-      <img src="docs/glass-4.6.jpg" alt="彩色图片上的基本、毛玻璃和透明玻璃 Dock" width="640">
-      <br><br>
-      <img src="docs/glass-menus-4.6.jpg" alt="毛玻璃的应用菜单和网络状态" width="640">
-    </td>
-  </tr>
-  <tr>
-    <td valign="top">
       <h3>✨ 像 Apple TV 一样简洁</h3>
       大玻璃图块、安静的 Dock 和时钟。没有推广内容，没有广告。按下，所有应用整齐排列。
     </td>
-    <td valign="top"><img src="docs/all-apps-4.6.jpg" alt="Dock 下面的所有应用"></td>
-  </tr>
-  <tr>
-    <td valign="top">
-      <h3>📦 用手机安装和更新应用</h3>
-      <b>Push APK</b>：在手机上选一个 .apk、.apks 或 .xapk，电视就会安装。不用 Downloader，不用 USB。
-      <br><br>
-      <b>GitHub 订阅</b>：把应用关联到它的 GitHub 页面，就会自动保持最新，连不会自己更新的应用也可以。
-    </td>
-    <td valign="top"><img src="docs/phone-more-4.6.jpg" alt="手机页上的 Push APK 和 GitHub 订阅" width="400"></td>
-  </tr>
-  <tr>
-    <td valign="top">
-      <h3>🎨 随你喜欢</h3>
-      在任何应用上按 Menu，就可以<b>移动</b>、<b>隐藏</b>、<b>改名</b>或换上自己的<b>图标</b>。偶尔才用的应用可放进 🔗 按钮后面的<b>快捷方式</b>。
-    </td>
-    <td valign="top"><img src="docs/app-menu-5.1.jpg" alt="紧贴应用的菜单：应用信息、移动、隐藏、重命名，往下还有更多"></td>
+    <td width="50%" valign="top"><img src="docs/home-5.2.jpg" alt="主屏幕：大时钟、圆形按钮和玻璃 Dock"><br><br><img src="docs/all-apps-5.2.jpg" alt="Dock 下面的所有应用"></td>
   </tr>
   <tr>
     <td colspan="2" valign="top">
-      <h3>🎮 5.2 新功能：HDMI 输入</h3>
-      直接从主屏幕切换到接在电视上的游戏机或机顶盒，按<b>返回键</b>或<b>主页键</b>即可返回。在手机页面的<b>更多 › HDMI 输入</b>，可选择替换 Wi-Fi、蓝牙或快捷方式按钮，并为每个输入改名或隐藏。适用于有 HDMI 接口，且允许其他应用显示输入的电视；电视盒和电视棒没有 HDMI 输入，因此不会出现此选项。
+      <h3>🎬 用你自己的视频做背景</h3>
+      在手机选一张照片或一段短视频（最高 4K），就会变成主界面背景。每段视频都会先在电视试播，只用播得流畅的。放下遥控器一会儿，Dock 会淡出，只留下时钟和你的视频；按任意按钮就回来。
+      <br><br>
+      <img src="docs/live-background-5.2.gif" alt="视频做背景：Dock 和按钮淡出，只剩时钟" width="640">
+    </td>
+  </tr>
+  <tr>
+    <td colspan="2" valign="top">
+      <h3>🪟 真正的玻璃</h3>
+      <b>毛玻璃</b>实时模糊你的视频，<b>透明玻璃</b>让背景透出来。可以保留大时钟，或者用<b>精简模式</b>：时间变成一颗小玻璃胶囊，一移上去就弹出按钮，可放左边或右边，播歌时会伸长显示歌名。菜单和焦点框移动时都会轻轻弹动。
+      <br><br>
+      下图从上到下是基本、毛玻璃和透明玻璃：边缘会反光，下方有柔和阴影，边缘像真玻璃一样折射背景。把“画面效果”设为“画质”就能看到全部效果。
+      <br><br>
+      <img src="docs/glass-5.2.jpg" alt="基本、毛玻璃和透明玻璃的 Dock" width="640">
+      <br><br>
+      <img src="docs/glass-menus-5.2.jpg" alt="毛玻璃的应用菜单和网络状态" width="640">
     </td>
   </tr>
   <tr>
@@ -85,34 +74,49 @@ https://github.com/user-attachments/assets/b48f2536-5b4a-4bda-ad3d-6344dcc808ce
       </ul>
       全部只在你家的网络内进行。
     </td>
-    <td valign="top"><img src="docs/phone-settings-4.6.jpg" alt="手机设置页的显示标签：画面效果" width="400"></td>
+    <td valign="top"><img src="docs/phone-background-5.2.jpg" alt="在手机页选择背景" width="180"> <img src="docs/phone-reorder-5.2.jpg" alt="在手机页拖动应用来排序" width="180"></td>
   </tr>
   <tr>
     <td valign="top">
-      <h3>💻 不需要电脑</h3>
-      现已完整支持 <b>Android 7 至最新版本（不限 Fire TV、Google TV、Android TV）</b>：同时支持直接连接（port 5555）和 Android 11+ 无线调试 6 位配对码，设置权限和执行 ADB 命令都无需电脑。<b>设置 › ADB Shell</b> 亮绿灯 🟢 即完成。在 Android 13 及以上，更新可能令主页键失效：以配对码设置的电视会自动修复，或提示你立即修复。
+      <h3>📦 用手机安装和更新应用</h3>
+      <b>Push APK</b>：在手机上选一个 .apk、.apks 或 .xapk，电视就会安装。不用 Downloader，不用 USB。
       <br><br>
-      <sub>直接连接仅在设置期间临时开启本地 VPN，数据不会离开电视；无线调试配对后直接通过加密 TLS 执行，无需 VPN。如果失败，也可以<a href="README.md#get-it">用电脑设置权限</a>。</sub>
+      <b>GitHub 订阅</b>：把应用关联到它的 GitHub 页面，就会自动保持最新，连不会自己更新的应用也可以。
     </td>
-    <td valign="top"><img src="docs/settings-4.6.jpg" alt="设置菜单，ADB Shell 旁边有绿点"></td>
+    <td valign="top"><img src="docs/phone-more-5.2.jpg" alt="手机页上的 Push APK 和 GitHub 订阅" width="400"></td>
+  </tr>
+  <tr>
+    <td colspan="2" valign="top">
+      <h3>🎮 主屏幕直接切换 HDMI 输入</h3>
+      直接从主屏幕切换到接在电视上的游戏机或机顶盒，按<b>返回键</b>或<b>主页键</b>即可返回。在手机页面的<b>更多 › HDMI 输入</b>，可选择替换 Wi-Fi、蓝牙或快捷方式按钮，并为每个输入改名或隐藏。适用于有 HDMI 接口，且允许其他应用显示输入的电视；电视盒和电视棒没有 HDMI 输入，因此不会出现此选项。
+      <br><br>
+      <img src="docs/hdmi-5.2.jpg" alt="主屏幕的 HDMI 菜单，第一个输入命名为 Nintendo Switch" width="560"> <img src="docs/phone-inputs-5.2.jpg" alt="在手机页为 HDMI 输入改名或隐藏" width="155">
+    </td>
+  </tr>
+  <tr>
+    <td valign="top">
+      <h3>🎨 随你喜欢</h3>
+      在任何应用上按 Menu，就可以<b>移动</b>、<b>隐藏</b>、<b>改名</b>或换上自己的<b>图标</b>。偶尔才用的应用可放进 🔗 按钮后面的<b>快捷方式</b>。
+    </td>
+    <td valign="top"><img src="docs/app-menu-5.2.jpg" alt="紧贴应用的菜单：应用信息、移动、隐藏、重命名，往下还有更多"></td>
   </tr>
   <tr>
     <td valign="top">
       <h3>🎏 锦鲤池屏保</h3>
       锦鲤池跟着你所在地的真实天空变化：晴天、日落、雾、雨和夜晚。
     </td>
-    <td valign="top"><img src="docs/pond-4.6.jpg" alt="夜晚的锦鲤池屏保"></td>
+    <td valign="top"><img src="docs/pond-5.2.jpg" alt="雨夜的锦鲤池屏保"></td>
   </tr>
   <tr>
     <td valign="top">
       <h3>🌏 11 种语言</h3>
       English, 繁體中文, 简体中文, Français, 日本語, 한국어, Deutsch, Español, Português (Brasil), Italiano, Русский，不受电视语言影响。
     </td>
-    <td valign="top"><img src="docs/language-4.6.jpg" alt="语言菜单"></td>
+    <td valign="top"><img src="docs/language-5.2.jpg" alt="语言菜单"></td>
   </tr>
 </table>
 
-**另外：** 🎵 顶栏显示正在播放（太长的歌名会滚动一次显示全部；主画面上遥控器的快退 / 快进可切上一首 / 下一首） · 📶 一眼看到 Wi-Fi、以太网和蓝牙状态 · 🏠 主页键永远回到 Glass Pro Launcher 的 Dock 第一个应用程序，Fire OS 6 也可以 · 🆕 每次更新后显示更新内容，并简要列出之前跳过的更新 · ⬆️ 从 GitHub 自动更新 · 🛡️ 设置出问题时自动改用安全外观 · 🪶 约 839 KB，开源，没有追踪，没有广告
+**另外：** 🎵 顶栏显示正在播放（太长的歌名会滚动一次显示全部；主画面上遥控器的快退 / 快进可切上一首 / 下一首） · 📶 一眼看到 Wi-Fi、以太网和蓝牙状态 · 🏠 主页键永远回到 Glass Pro Launcher 的 Dock 第一个应用程序，Fire OS 6 也可以 · 🆕 每次更新后显示更新内容，并简要列出之前跳过的更新 · ⬆️ 从 GitHub 自动更新 · 🛡️ 设置出问题时自动改用安全外观
 
 ## 🔐 首次启动：Glass Pro Launcher 需要的权限
 

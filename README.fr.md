@@ -22,58 +22,47 @@ https://github.com/user-attachments/assets/b48f2536-5b4a-4bda-ad3d-6344dcc808ce
 <table>
   <tr>
     <td colspan="2" valign="top">
-      <h3>🎬 Votre propre vidéo derrière vos applis</h3>
-      Envoyez une photo ou une courte vidéo (jusqu'en 4K) depuis votre téléphone : elle devient le fond d'écran. Chaque vidéo est d'abord testée sur votre TV, et seules celles qui passent sans saccades sont utilisées. Posez la télécommande : le dock s'efface, il ne reste que l'horloge et votre vidéo. Un appui sur un bouton le fait revenir.
+      <h3>💻 Tout se configure sans ordinateur</h3>
+      Fonctionne d'<b>Android 7 aux derniers Android TV, Google TV et Fire TV</b> : configurez les autorisations et exécutez des commandes ADB depuis la TV ou votre téléphone, via la connexion directe (port 5555) ou un code de couplage Débogage sans fil à 6 chiffres (Android 11+). Dès que <b>Réglages › ADB Shell</b> passe au vert 🟢, tout est prêt. Sous Android 13 et plus, une mise à jour peut désactiver le bouton Accueil : une TV configurée par code se répare toute seule, ou vous propose de le faire tout de suite.
       <br><br>
-      <img src="docs/live-background-4.6.gif" alt="Une vidéo en fond : le dock et les boutons s'effacent, l'horloge reste" width="640">
+      <sub>La connexion directe n'active un VPN local que pendant la configuration (rien ne quitte la TV) ; le débogage sans fil passe directement par TLS chiffré sans VPN. En cas d'échec, <a href="README.md#get-it">donnez les autorisations depuis un ordinateur</a>.</sub>
+      <br><br>
+      <img src="docs/settings-5.2.jpg" alt="Menu Réglages avec un point vert à côté d'ADB Shell" width="560"> <img src="docs/phone-setup-5.2.jpg" alt="Connexion directe et code de couplage sur la page du téléphone" width="174">
+    </td>
+  </tr>
+  <tr>
+    <td colspan="2" valign="top">
+      <h3>🪶 Seulement 839 Ko</h3>
+      Plus légère que la plupart des photos de votre téléphone : vite téléchargée, elle laisse le stockage de la TV à vos applis. Open source, sans pistage ni pubs.
     </td>
   </tr>
   <tr>
     <td width="50%" valign="top">
+      <h3>✨ Épuré, comme Apple TV</h3>
+      De grandes tuiles en verre, un dock discret et une horloge. Ni pubs, ni contenus sponsorisés. Appuyez vers le bas pour voir toutes vos applis bien rangées.
+    </td>
+    <td width="50%" valign="top"><img src="docs/home-5.2.jpg" alt="L'accueil : une grande horloge, des boutons ronds et un dock en verre"><br><br><img src="docs/all-apps-5.2.jpg" alt="Toutes les applis en grille sous le dock"></td>
+  </tr>
+  <tr>
+    <td colspan="2" valign="top">
+      <h3>🎬 Votre propre vidéo derrière vos applis</h3>
+      Envoyez une photo ou une courte vidéo (jusqu'en 4K) depuis votre téléphone : elle devient le fond d'écran. Chaque vidéo est d'abord testée sur votre TV, et seules celles qui passent sans saccades sont utilisées. Posez la télécommande : le dock s'efface, il ne reste que l'horloge et votre vidéo. Un appui sur un bouton le fait revenir.
+      <br><br>
+      <img src="docs/live-background-5.2.gif" alt="Une vidéo en fond : le dock et les boutons s'effacent, l'horloge reste" width="640">
+    </td>
+  </tr>
+  <tr>
+    <td colspan="2" valign="top">
       <h3>🪟 Du vrai verre</h3>
       Le verre <b>dépoli</b> floute votre vidéo en direct ; le verre <b>clair</b> la laisse transparaître. Gardez la grande
       horloge, ou passez en <b>Compact</b> : l'heure tient dans une petite pastille de verre qui s'ouvre en boutons quand
       vous y montez, à gauche ou à droite, et s'allonge pour montrer le morceau en cours. Les menus et le cadre de sélection rebondissent quand vous bougez.
-    </td>
-    <td width="50%" valign="top"><img src="docs/compact-menu-4.6.jpg" alt="Verre dépoli et menu Réglages de l'horloge compacte sur une vidéo"></td>
-  </tr>
-  <tr>
-    <td colspan="2" valign="top">
-      <h3>💎 Nouveau dans 4.6 : un verre qui accroche la lumière</h3>
-      Verre basique, dépoli et clair, de haut en bas. Le bord accroche la lumière, une ombre douce donne du relief, et les bords courbent ce qui est derrière comme du vrai verre. Mettez les effets sur Qualité pour tout voir.
       <br><br>
-      <img src="docs/glass-4.6.jpg" alt="Le dock en verre simple, dépoli et clair sur une image colorée" width="640">
+      Verre basique, dépoli et clair, de haut en bas : le bord accroche la lumière, une ombre douce donne du relief, et les bords courbent ce qui est derrière comme du vrai verre. Mettez les effets sur Qualité pour tout voir.
       <br><br>
-      <img src="docs/glass-menus-4.6.jpg" alt="Un menu d'appli et l'état du réseau en verre dépoli" width="640">
-    </td>
-  </tr>
-  <tr>
-    <td valign="top">
-      <h3>✨ Épuré, comme Apple TV</h3>
-      De grandes tuiles en verre, un dock discret et une horloge. Ni pubs, ni contenus sponsorisés. Appuyez vers le bas pour voir toutes vos applis bien rangées.
-    </td>
-    <td valign="top"><img src="docs/all-apps-4.6.jpg" alt="Toutes les applis sous le dock"></td>
-  </tr>
-  <tr>
-    <td valign="top">
-      <h3>📦 Installer et mettre à jour des applis depuis le téléphone</h3>
-      <b>Push APK</b> : choisissez un .apk, .apks ou .xapk sur votre téléphone et la TV l'installe. Ni Downloader, ni USB.
+      <img src="docs/glass-5.2.jpg" alt="Le dock en verre basique, dépoli et clair" width="640">
       <br><br>
-      <b>Abonnements GitHub</b> : reliez une appli à sa page GitHub et elle reste à jour, même si elle ne sait pas se mettre à jour seule.
-    </td>
-    <td valign="top"><img src="docs/phone-more-4.6.jpg" alt="Push APK et les Abonnements GitHub sur la page téléphone" width="400"></td>
-  </tr>
-  <tr>
-    <td valign="top">
-      <h3>🎨 À votre goût</h3>
-      Appuyez sur Menu sur une appli pour la <b>déplacer</b>, la <b>masquer</b>, la <b>renommer</b> ou lui donner votre propre <b>icône</b>. Les applis dont vous avez rarement besoin vont dans les <b>Raccourcis</b>, derrière le bouton 🔗.
-    </td>
-    <td valign="top"><img src="docs/app-menu-5.1.jpg" alt="Le menu d'une appli, juste contre elle : Infos, Déplacer, Masquer, Renommer, et la suite en dessous"></td>
-  </tr>
-  <tr>
-    <td colspan="2" valign="top">
-      <h3>🎮 Nouveau dans la 5.2 : vos entrées HDMI</h3>
-      Passez à une console ou à un boîtier branché sur la TV directement depuis l'accueil ; <b>Retour</b> ou <b>Accueil</b> vous ramène aussitôt. Sur la page du téléphone, <b>Plus › Entrées HDMI</b> les place sur le bouton Wi-Fi, Bluetooth ou Raccourcis, et permet de renommer ou de masquer chacune. Pour les TV dotées de ports HDMI qui laissent les autres applis les afficher ; les boîtiers et clés n'en ont pas.
+      <img src="docs/glass-menus-5.2.jpg" alt="Un menu d'appli et l'état du réseau en verre dépoli" width="640">
     </td>
   </tr>
   <tr>
@@ -87,34 +76,49 @@ https://github.com/user-attachments/assets/b48f2536-5b4a-4bda-ad3d-6344dcc808ce
       </ul>
       Tout reste sur votre réseau domestique.
     </td>
-    <td valign="top"><img src="docs/phone-settings-4.6.jpg" alt="L'onglet Affichage de la page téléphone : les effets visuels" width="400"></td>
+    <td valign="top"><img src="docs/phone-background-5.2.jpg" alt="Choix du fond sur la page du téléphone" width="180"> <img src="docs/phone-reorder-5.2.jpg" alt="Réorganisation des applis sur la page du téléphone" width="180"></td>
   </tr>
   <tr>
     <td valign="top">
-      <h3>💻 Pas besoin d'ordinateur</h3>
-      Fonctionne d'<b>Android 7 aux derniers Android TV, Google TV et Fire TV</b> : configurez les autorisations et exécutez des commandes ADB depuis la TV ou votre téléphone, via la connexion directe (port 5555) ou un code de couplage Débogage sans fil à 6 chiffres (Android 11+). Dès que <b>Réglages › ADB Shell</b> passe au vert 🟢, tout est prêt. Sous Android 13 et plus, une mise à jour peut désactiver le bouton Accueil : une TV configurée par code se répare toute seule, ou vous propose de le faire tout de suite.
+      <h3>📦 Installer et mettre à jour des applis depuis le téléphone</h3>
+      <b>Push APK</b> : choisissez un .apk, .apks ou .xapk sur votre téléphone et la TV l'installe. Ni Downloader, ni USB.
       <br><br>
-      <sub>La connexion directe n'active un VPN local que pendant la configuration (rien ne quitte la TV) ; le débogage sans fil passe directement par TLS chiffré sans VPN. En cas d'échec, <a href="README.md#get-it">donnez les autorisations depuis un ordinateur</a>.</sub>
+      <b>Abonnements GitHub</b> : reliez une appli à sa page GitHub et elle reste à jour, même si elle ne sait pas se mettre à jour seule.
     </td>
-    <td valign="top"><img src="docs/settings-4.6.jpg" alt="Le menu Réglages avec un point vert à côté de ADB Shell"></td>
+    <td valign="top"><img src="docs/phone-more-5.2.jpg" alt="Push APK et Abonnements GitHub sur la page du téléphone" width="400"></td>
+  </tr>
+  <tr>
+    <td colspan="2" valign="top">
+      <h3>🎮 Vos entrées HDMI sur l'accueil</h3>
+      Passez à une console ou à un boîtier branché sur la TV directement depuis l'accueil ; <b>Retour</b> ou <b>Accueil</b> vous ramène aussitôt. Sur la page du téléphone, <b>Plus › Entrées HDMI</b> les place sur le bouton Wi-Fi, Bluetooth ou Raccourcis, et permet de renommer ou de masquer chacune. Pour les TV dotées de ports HDMI qui laissent les autres applis les afficher ; les boîtiers et clés n'en ont pas.
+      <br><br>
+      <img src="docs/hdmi-5.2.jpg" alt="Le menu HDMI sur l'accueil, la première entrée nommée Nintendo Switch" width="560"> <img src="docs/phone-inputs-5.2.jpg" alt="Renommer ou masquer les entrées HDMI sur la page du téléphone" width="155">
+    </td>
+  </tr>
+  <tr>
+    <td valign="top">
+      <h3>🎨 À votre goût</h3>
+      Appuyez sur Menu sur une appli pour la <b>déplacer</b>, la <b>masquer</b>, la <b>renommer</b> ou lui donner votre propre <b>icône</b>. Les applis dont vous avez rarement besoin vont dans les <b>Raccourcis</b>, derrière le bouton 🔗.
+    </td>
+    <td valign="top"><img src="docs/app-menu-5.2.jpg" alt="Le menu d'une appli, juste à côté d'elle : infos, déplacer, masquer, renommer, et plus"></td>
   </tr>
   <tr>
     <td valign="top">
       <h3>🎏 Un étang de koïs en économiseur</h3>
       L'étang suit le vrai ciel de chez vous : soleil, coucher de soleil, brume, pluie et nuit.
     </td>
-    <td valign="top"><img src="docs/pond-4.6.jpg" alt="L'étang de koïs la nuit"></td>
+    <td valign="top"><img src="docs/pond-5.2.jpg" alt="L'étang de koïs une nuit de pluie"></td>
   </tr>
   <tr>
     <td valign="top">
       <h3>🌏 Onze langues</h3>
       English, 繁體中文, 简体中文, Français, 日本語, 한국어, Deutsch, Español, Português (Brasil), Italiano, Русский, quelle que soit la langue de la TV.
     </td>
-    <td valign="top"><img src="docs/language-4.6.jpg" alt="Le menu Langue"></td>
+    <td valign="top"><img src="docs/language-5.2.jpg" alt="Le menu Langue"></td>
   </tr>
 </table>
 
-**Et aussi :** 🎵 la lecture en cours en haut de l'écran (un titre trop long défile une fois pour être lu en entier), et les touches retour / avance rapide de la télécommande changent de morceau depuis l'accueil · 📶 Wi-Fi, Ethernet et Bluetooth d'un coup d'œil · 🏠 le bouton Accueil ramène toujours à Glass Pro Launcher, sur la première app du dock, même sous Fire OS 6 · 🆕 les nouveautés affichées après chaque mise à jour, avec un résumé des versions manquées · ⬆️ mises à jour depuis GitHub · 🛡️ un affichage sûr si un réglage le fait planter · 🪶 environ 839 Ko, open source, sans pistage ni pubs
+**Et aussi :** 🎵 la lecture en cours en haut de l'écran (un titre trop long défile une fois pour être lu en entier), et les touches retour / avance rapide de la télécommande changent de morceau depuis l'accueil · 📶 Wi-Fi, Ethernet et Bluetooth d'un coup d'œil · 🏠 le bouton Accueil ramène toujours à Glass Pro Launcher, sur la première app du dock, même sous Fire OS 6 · 🆕 les nouveautés affichées après chaque mise à jour, avec un résumé des versions manquées · ⬆️ mises à jour depuis GitHub · 🛡️ un affichage sûr si un réglage le fait planter
 
 ## 🔐 Premier lancement : ce que demande Glass Pro Launcher
 

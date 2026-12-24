@@ -22,56 +22,45 @@ https://github.com/user-attachments/assets/b48f2536-5b4a-4bda-ad3d-6344dcc808ce
 <table>
   <tr>
     <td colspan="2" valign="top">
-      <h3>🎬 自分の動画を背景に</h3>
-      スマホから写真や短い動画（最大 4K）を送ると、ホーム画面の背景になります。動画はまずテレビで試し再生し、なめらかに再生できるものだけを使います。リモコンを置いてしばらくすると Dock が消え、時計と動画だけが残ります。ボタンを押せば戻ります。
+      <h3>💻 設定はすべてパソコン不要</h3>
+      <b>Android 7 から最新の Fire TV・Google TV・Android TV まで完全対応</b>。直接接続（ポート 5555）と Android 11+ のワイヤレスデバッグ 6 桁ペアリングコードの両方で、権限設定も ADB コマンド実行もパソコン不要です。<b>設定 › ADB Shell</b> が緑 🟢 になれば完了。Android 13 以降では更新でホームボタンが効かなくなることがありますが、ペアリングコードで設定したテレビは自動で修復するか、その場で修復を案内します。
       <br><br>
-      <img src="docs/live-background-4.6.gif" alt="動画が背景：Dock とボタンが消えて時計だけになる" width="640">
+      <sub>直接接続は設定中だけローカル VPN を使用（データはテレビ外に出ません）。ワイヤレスデバッグはペアリング後に暗号化 TLS で直接実行され、VPN 不要です。うまくいかない場合は<a href="README.md#get-it">パソコンから権限を設定</a>できます。</sub>
+      <br><br>
+      <img src="docs/settings-5.2.jpg" alt="設定メニュー。ADB Shell の横に緑の点" width="560"> <img src="docs/phone-setup-5.2.jpg" alt="スマホのページの直接接続とペアリングコード" width="174">
+    </td>
+  </tr>
+  <tr>
+    <td colspan="2" valign="top">
+      <h3>🪶 わずか 839 KB</h3>
+      スマホの写真 1 枚より小さいことがほとんど。すぐにダウンロードでき、テレビの容量も圧迫しません。オープンソース、トラッキングなし、広告なし。
     </td>
   </tr>
   <tr>
     <td width="50%" valign="top">
-      <h3>🪟 本物のガラス</h3>
-      <b>すりガラス</b>は動画をリアルタイムでぼかし、<b>クリア</b>ガラスは背景を透かします。大きな時計のままでも、<b>コンパクト</b>にして時刻を小さなガラスのピルにし、上に移動するとボタンが弾けるように出てくる形にもできます（左右どちらにも置け、音楽の再生中は伸びて曲名を表示）。メニューとフォーカス枠は動くたびに軽く弾みます。
-    </td>
-    <td width="50%" valign="top"><img src="docs/compact-menu-4.6.jpg" alt="動画背景の上のすりガラスとコンパクト時計の設定メニュー"></td>
-  </tr>
-  <tr>
-    <td colspan="2" valign="top">
-      <h3>💎 4.6 の新しいガラス：光をとらえるガラス</h3>
-      上からベーシック、すりガラス、クリアガラス。縁が光をとらえ、やわらかな影で奥行きが出て、縁は本物のガラスのように背景を曲げます。画面効果を「画質」にするとすべて見られます。
-      <br><br>
-      <img src="docs/glass-4.6.jpg" alt="カラフルな画像の上のベーシック、すりガラス、クリアガラスの Dock" width="640">
-      <br><br>
-      <img src="docs/glass-menus-4.6.jpg" alt="すりガラスのアプリメニューとネットワークの状態" width="640">
-    </td>
-  </tr>
-  <tr>
-    <td valign="top">
       <h3>✨ Apple TV のようにすっきり</h3>
       大きなガラスのタイル、静かな Dock と時計。広告もおすすめ枠もありません。下を押すと、すべてのアプリが整然と並びます。
     </td>
-    <td valign="top"><img src="docs/all-apps-4.6.jpg" alt="Dock の下にすべてのアプリ"></td>
-  </tr>
-  <tr>
-    <td valign="top">
-      <h3>📦 スマホからアプリをインストール・更新</h3>
-      <b>Push APK</b>：スマホで .apk、.apks、.xapk を選ぶだけでテレビにインストール。Downloader も USB も不要です。
-      <br><br>
-      <b>GitHub サブスクリプション</b>：アプリを GitHub のページに紐づけると、自分で更新できないアプリも常に最新に保たれます。
-    </td>
-    <td valign="top"><img src="docs/phone-more-4.6.jpg" alt="スマホページの Push APK と GitHub サブスクリプション" width="400"></td>
-  </tr>
-  <tr>
-    <td valign="top">
-      <h3>🎨 自分好みに</h3>
-      アプリでメニューを押すと、<b>移動</b>、<b>非表示</b>、<b>名前の変更</b>、自分の<b>アイコン</b>への変更ができます。たまにしか使わないアプリは 🔗 ボタンの<b>ショートカット</b>へ。
-    </td>
-    <td valign="top"><img src="docs/app-menu-5.1.jpg" alt="アプリのすぐそばに開くメニュー：アプリ情報、移動、非表示、名前を変更、下にスクロールで続き"></td>
+    <td width="50%" valign="top"><img src="docs/home-5.2.jpg" alt="ホーム画面：大きな時計、丸いボタン、ガラスの Dock"><br><br><img src="docs/all-apps-5.2.jpg" alt="Dock の下に並ぶすべてのアプリ"></td>
   </tr>
   <tr>
     <td colspan="2" valign="top">
-      <h3>🎮 5.2 の新機能：HDMI 入力</h3>
-      テレビにつないだゲーム機やレコーダーへ、ホーム画面から直接切り替えられます。<b>戻る</b>または<b>ホーム</b>ボタンですぐに戻れます。スマホのページの<b>その他 › HDMI 入力</b>で、Wi-Fi、Bluetooth、ショートカットのどのボタンと置き換えるかを選び、入力ごとに名前の変更や非表示ができます。HDMI 端子があり、他のアプリでの表示を許可しているテレビ向けです。HDMI 入力のないボックス型やスティック型では表示されません。
+      <h3>🎬 自分の動画を背景に</h3>
+      スマホから写真や短い動画（最大 4K）を送ると、ホーム画面の背景になります。動画はまずテレビで試し再生し、なめらかに再生できるものだけを使います。リモコンを置いてしばらくすると Dock が消え、時計と動画だけが残ります。ボタンを押せば戻ります。
+      <br><br>
+      <img src="docs/live-background-5.2.gif" alt="動画が背景：Dock とボタンが消えて時計だけになる" width="640">
+    </td>
+  </tr>
+  <tr>
+    <td colspan="2" valign="top">
+      <h3>🪟 本物のガラス</h3>
+      <b>すりガラス</b>は動画をリアルタイムでぼかし、<b>クリア</b>ガラスは背景を透かします。大きな時計のままでも、<b>コンパクト</b>にして時刻を小さなガラスのピルにし、上に移動するとボタンが弾けるように出てくる形にもできます（左右どちらにも置け、音楽の再生中は伸びて曲名を表示）。メニューとフォーカス枠は動くたびに軽く弾みます。
+      <br><br>
+      下の画像は上からベーシック、すりガラス、クリアガラス。縁が光をとらえ、やわらかな影で奥行きが出て、縁は本物のガラスのように背景を曲げます。画面効果を「画質」にするとすべて見られます。
+      <br><br>
+      <img src="docs/glass-5.2.jpg" alt="ベーシック、すりガラス、クリアガラスの Dock" width="640">
+      <br><br>
+      <img src="docs/glass-menus-5.2.jpg" alt="すりガラスのアプリメニューとネットワークの状態" width="640">
     </td>
   </tr>
   <tr>
@@ -85,34 +74,49 @@ https://github.com/user-attachments/assets/b48f2536-5b4a-4bda-ad3d-6344dcc808ce
       </ul>
       すべて家のネットワーク内で完結します。
     </td>
-    <td valign="top"><img src="docs/phone-settings-4.6.jpg" alt="スマホ設定ページの表示タブ：画面効果" width="400"></td>
+    <td valign="top"><img src="docs/phone-background-5.2.jpg" alt="スマホのページで背景を選ぶ" width="180"> <img src="docs/phone-reorder-5.2.jpg" alt="スマホのページでアプリをドラッグして並べ替え" width="180"></td>
   </tr>
   <tr>
     <td valign="top">
-      <h3>💻 パソコン不要</h3>
-      <b>Android 7 から最新の Fire TV・Google TV・Android TV まで完全対応</b>。直接接続（ポート 5555）と Android 11+ のワイヤレスデバッグ 6 桁ペアリングコードの両方で、権限設定も ADB コマンド実行もパソコン不要です。<b>設定 › ADB Shell</b> が緑 🟢 になれば完了。Android 13 以降では更新でホームボタンが効かなくなることがありますが、ペアリングコードで設定したテレビは自動で修復するか、その場で修復を案内します。
+      <h3>📦 スマホからアプリをインストール・更新</h3>
+      <b>Push APK</b>：スマホで .apk、.apks、.xapk を選ぶだけでテレビにインストール。Downloader も USB も不要です。
       <br><br>
-      <sub>直接接続は設定中だけローカル VPN を使用（データはテレビ外に出ません）。ワイヤレスデバッグはペアリング後に暗号化 TLS で直接実行され、VPN 不要です。うまくいかない場合は<a href="README.md#get-it">パソコンから権限を設定</a>できます。</sub>
+      <b>GitHub サブスクリプション</b>：アプリを GitHub のページに紐づけると、自分で更新できないアプリも常に最新に保たれます。
     </td>
-    <td valign="top"><img src="docs/settings-4.6.jpg" alt="ADB Shell の横に緑の点がある設定メニュー"></td>
+    <td valign="top"><img src="docs/phone-more-5.2.jpg" alt="スマホのページの Push APK と GitHub サブスクリプション" width="400"></td>
+  </tr>
+  <tr>
+    <td colspan="2" valign="top">
+      <h3>🎮 ホーム画面から HDMI 入力へ</h3>
+      テレビにつないだゲーム機やレコーダーへ、ホーム画面から直接切り替えられます。<b>戻る</b>または<b>ホーム</b>ボタンですぐに戻れます。スマホのページの<b>その他 › HDMI 入力</b>で、Wi-Fi、Bluetooth、ショートカットのどのボタンと置き換えるかを選び、入力ごとに名前の変更や非表示ができます。HDMI 端子があり、他のアプリでの表示を許可しているテレビ向けです。HDMI 入力のないボックス型やスティック型では表示されません。
+      <br><br>
+      <img src="docs/hdmi-5.2.jpg" alt="ホーム画面の HDMI メニュー。最初の入力の名前は Nintendo Switch" width="560"> <img src="docs/phone-inputs-5.2.jpg" alt="スマホのページで HDMI 入力の名前を変えたり隠したりする" width="155">
+    </td>
+  </tr>
+  <tr>
+    <td valign="top">
+      <h3>🎨 自分好みに</h3>
+      アプリでメニューを押すと、<b>移動</b>、<b>非表示</b>、<b>名前の変更</b>、自分の<b>アイコン</b>への変更ができます。たまにしか使わないアプリは 🔗 ボタンの<b>ショートカット</b>へ。
+    </td>
+    <td valign="top"><img src="docs/app-menu-5.2.jpg" alt="アプリのすぐそばに開くメニュー：アプリ情報、移動、非表示、名前の変更など"></td>
   </tr>
   <tr>
     <td valign="top">
       <h3>🎏 鯉の池のスクリーンセーバー</h3>
       池はあなたの地域の本当の空に合わせて変わります：晴れ、夕暮れ、霧、雨、夜。
     </td>
-    <td valign="top"><img src="docs/pond-4.6.jpg" alt="夜の鯉の池のスクリーンセーバー"></td>
+    <td valign="top"><img src="docs/pond-5.2.jpg" alt="雨の夜の鯉の池スクリーンセーバー"></td>
   </tr>
   <tr>
     <td valign="top">
       <h3>🌏 11 言語</h3>
       English, 繁體中文, 简体中文, Français, 日本語, 한국어, Deutsch, Español, Português (Brasil), Italiano, Русский。テレビの言語設定に関係なく選べます。
     </td>
-    <td valign="top"><img src="docs/language-4.6.jpg" alt="言語メニュー"></td>
+    <td valign="top"><img src="docs/language-5.2.jpg" alt="言語メニュー"></td>
   </tr>
 </table>
 
-**ほかにも:** 🎵 上部に再生中の曲（長い曲名は一度スクロールして全部表示。ホーム画面ではリモコンの早戻し / 早送りで前後の曲へ） · 📶 Wi-Fi、有線 LAN、Bluetooth の状態をひと目で · 🏠 ホームボタンでいつでも Glass Pro Launcher のドックの先頭アプリに戻る（Fire OS 6 でも） · 🆕 アップデートのたびに更新内容を表示（見逃したアップデートの要点も） · ⬆️ GitHub から自動アップデート · 🛡️ 設定で問題が起きても安全な表示で起動 · 🪶 約 839 KB、オープンソース、トラッキングなし、広告なし
+**ほかにも:** 🎵 上部に再生中の曲（長い曲名は一度スクロールして全部表示。ホーム画面ではリモコンの早戻し / 早送りで前後の曲へ） · 📶 Wi-Fi、有線 LAN、Bluetooth の状態をひと目で · 🏠 ホームボタンでいつでも Glass Pro Launcher のドックの先頭アプリに戻る（Fire OS 6 でも） · 🆕 アップデートのたびに更新内容を表示（見逃したアップデートの要点も） · ⬆️ GitHub から自動アップデート · 🛡️ 設定で問題が起きても安全な表示で起動
 
 ## 🔐 初回起動：Glass Pro Launcher が求める権限
 
