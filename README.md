@@ -133,8 +133,8 @@ https://github.com/user-attachments/assets/b48f2536-5b4a-4bda-ad3d-6344dcc808ce
 </table>
 
 **Also:** 🎵 Now Playing in the top bar (a long title slides once so you can read it all), and the remote's rewind / fast-forward skip songs from the home screen · 📶 Wi-Fi, Ethernet and Bluetooth status at a glance · 🏠 Home always opens
-Glass Pro Launcher on the dock's first app, on Fire OS 6 too · 🆕 shows what's new after each update · ⬆️ updates itself from GitHub ·
-🛡️ falls back to a safe look if a setting ever crashes it · 🪶 about 836 KB, open source, no trackers, no ads
+Glass Pro Launcher on the dock's first app, on Fire OS 6 too · 🆕 shows what's new after each update, and what you skipped · ⬆️ updates itself from GitHub ·
+🛡️ falls back to a safe look if a setting ever crashes it · 🪶 about 839 KB, open source, no trackers, no ads
 
 ## 🔐 First launch: what Glass Pro Launcher asks for
 
@@ -179,7 +179,8 @@ When setup is done, Settings › ADB Shell shows a green light. It turns red if 
 3. **Open Glass Pro Launcher** and choose **Direct connection** or **Pairing code**, as above. Done: press Home.
    If that fails, use the computer commands below.
 
-Later versions install from **Settings › Updates** on the TV. After an update it shows what's new once; a followed
+Later versions install from **Settings › Updates** on the TV. After an update it shows what's new once, with a short list of
+what any updates you skipped brought; a followed
 GitHub app shows its release notes before it updates. Updates install one at a time, and the home screen says when one is
 still installing.
 

@@ -21,8 +21,8 @@ android {
         applicationId 'com.glassprolauncher'
         minSdk 25          // Fire OS 6 is Android 7.1 / API 25; Fire OS 7 is API 28; Fire OS 8 is API 30
         targetSdk 34       // Google Play Protect blocks a first install of anything lower on Android 14 (Google TV)
-        versionCode 40
-        versionName '5.2.1'
+        versionCode 41
+        versionName '5.2.2'
     }
 
     signingConfigs {
@@ -67,8 +67,10 @@ android {
     testOptions { unitTests.returnDefaultValues = true }
 }
 
-// Only the section ReleaseNotes.section() looks for (5.1.0 is listed as 5.1); no section, no build: an APK
-// without it would update the TV and never say what's new.
+// The section ReleaseNotes.section() looks for (5.1.0 is listed as 5.1); no section, no build: an APK
+// without it would update the TV and never say what's new. Under it, for a TV that skipped updates
+// (ReleaseNotes.skipped()): the bold titles of what the versions before it added and changed. One version more than
+// is shown, so the TV can tell there's more.
 def packChangelog = tasks.register("packChangelog") {
     def changelog = rootProject.file("../../CHANGELOG.md")
     def packed = layout.buildDirectory.file("generated/changelog/CHANGELOG.md")
@@ -88,7 +90,30 @@ def packChangelog = tasks.register("packChangelog") {
         if (!section.drop(1).any { it.trim() }) {
             throw new GradleException("CHANGELOG.md has nothing under \"## ${listed[1]}\": write it before building ${version}.")
         }
-        packed.get().asFile.setText(section.join("\n").trim() + "\n", "UTF-8")
+        def text = section.join("\n").trim() + "\n"
+        def older = false, news = false, heading = null, titles = [], versions = 0
+        def pack = {
+            if (titles && versions < 6) {
+                text += "\n" + heading + "\n" + titles.join("\n") + "\n"
+                versions++
+            }
+            titles = []
+        }
+        for (line in changelog.readLines("UTF-8")) {
+            if (line.startsWith("## ")) {
+                pack()
+                if (older) heading = line
+                if (line == section[0]) older = true
+                news = false
+            } else if (heading && line.startsWith("### ")) {
+                news = line.substring(4).trim() in ["Added", "Changed"]
+            } else if (heading && news) {
+                def title = line =~ /^- \*\*(.+?)[.:]?\*\*/
+                if (title.find()) titles << "- " + title.group(1)
+            }
+        }
+        pack()
+        packed.get().asFile.setText(text, "UTF-8")
     }
 }
 preBuild.dependsOn packChangelog

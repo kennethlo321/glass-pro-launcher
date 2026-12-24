@@ -133,6 +133,8 @@
     <string name="updates_off">"オフ"</string>
     <string name="updates_check_now">"今すぐ確認"</string>
     <string name="whats_new_title">"Glass Pro Launcher %s の更新内容"</string>
+    <string name="whats_new_skipped">"見逃したアップデート"</string>
+    <string name="whats_new_older">"それより前の更新内容は GitHub にあります。"</string>
     <string name="whats_new_ok">"OK"</string>
     <string name="whats_new_never">"今後表示しない"</string>
     <string name="notice_whats_new_off">"更新内容は今後表示しません。スマホ（その他）で再びオンにできます。"</string>

@@ -133,6 +133,8 @@
     <string name="updates_off">"关闭"</string>
     <string name="updates_check_now">"立即检查"</string>
     <string name="whats_new_title">"Glass Pro Launcher %s 更新内容"</string>
+    <string name="whats_new_skipped">"之前跳过的更新"</string>
+    <string name="whats_new_older">"更早的更新内容请查看 GitHub。"</string>
     <string name="whats_new_ok">"好"</string>
     <string name="whats_new_never">"不再显示"</string>
     <string name="notice_whats_new_off">"以后不会再显示更新内容。可在手机（更多）重新开启。"</string>

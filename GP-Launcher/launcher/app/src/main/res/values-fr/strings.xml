@@ -133,6 +133,8 @@
     <string name="updates_off">"Désactivé"</string>
     <string name="updates_check_now">"Vérifier maintenant"</string>
     <string name="whats_new_title">"Nouveautés de Glass Pro Launcher %s"</string>
+    <string name="whats_new_skipped">"Mises à jour manquées"</string>
+    <string name="whats_new_older">"Les plus anciennes sont sur GitHub."</string>
     <string name="whats_new_ok">"OK"</string>
     <string name="whats_new_never">"Ne plus afficher"</string>
     <string name="notice_whats_new_off">"Les nouveautés ne s\'afficheront plus. Réactivez-les depuis votre téléphone (Plus)."</string>

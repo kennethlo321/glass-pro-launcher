@@ -29,7 +29,7 @@ cd GP-Launcher\launcher
 - `local.properties` points at the Android SDK (`%LOCALAPPDATA%\Android\Sdk`).
 - The APK lands in `app\build\outputs\apk\debug\app-debug.apk` (about 2.9 MB).
 - For a GitHub release, build `.\gradlew.bat clean assembleRelease` instead: R8 drops unused code and resources, so
-  `app\build\outputs\apk\release\app-release.apk` is about 836 KB. Same key, so it installs over a debug build and back.
+  `app\build\outputs\apk\release\app-release.apk` is about 839 KB. Same key, so it installs over a debug build and back.
   Keep the `clean`: an incremental build rewrites the APK in place and can leave the space of removed files in it
   (a build after the koi pond lost its website files was still 1.66 MB; clean, 1.12 MB).
 
@@ -47,7 +47,8 @@ adb -s 192.168.1.50:5555 install -r GP-Launcher\launcher\app\build\outputs\apk\d
 1. Bump the version in `GP-Launcher/launcher/app/build.gradle`: `versionCode` up by 1, `versionName` following
    [semantic versioning](https://semver.org) (`1.4.0` for new features, `1.3.1` for fixes).
 2. Add a `## <version without a last ".0"> · <YYYY-MM-DD>` section at the top of [CHANGELOG.md](CHANGELOG.md). The build takes
-   that section into the APK for the TV's What's new, and stops if it isn't there.
+   that section into the APK for the TV's What's new, and stops if it isn't there. Start every point with a **bold title**
+   that makes sense by itself: a TV that skipped versions lists just those titles, of what each one added and changed.
 3. Build, install, and commit.
 
 ## Notes

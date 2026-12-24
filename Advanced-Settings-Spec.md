@@ -769,3 +769,9 @@ Glass Pro Launcher 係主畫面；佢開唔到，用家連設定都入唔到。�
 - **結果**：主畫面喺前面同冇選單開住先出提示，唔會搶到其他 app 前面。
 - **targetSdk 34**：Android 14 嘅 Play Protect 會攔全新安裝嘅 33 或以下版本（30 至 33 都試過被攔，34 放行）。連帶要：前景服務類型（adb VPN `systemExempted`、手機頁 `dataSync`）、`READ_MEDIA_IMAGES`（Android 13+）、`RECEIVER_NOT_EXPORTED`。
 - **測試**：Android 7.1、11、14 電視模擬器；Android 15 手機模擬器（Wi-Fi 名、配對碼）。
+
+### 5.2.2：提示框跟時鐘郁、略過咗嘅更新（2026-12-23，Kenneth：「Compact時鐘 fade-out咗dock … 安裝中個框留咗原位」「有啲用家跳過咗某啲版本更新 Miss咗更新內容」）
+
+- **提示框**（`slideNotice`、`noticeTop`、`noticeSide`）：Dock 淡出時同 compact 時鐘用同一個時間同曲線滑去角落，返嚟一齊返。大時鐘：等按鈕淡走先滑上去佢哋嘅位置，返嚟先落返去再出按鈕（唔會疊住）。時鐘都淡出：「正在安裝」跟住消失，裝完先彈結果。
+- **略過咗嘅更新**：build 時 `packChangelog` 除咗今版全文，仲抽之前 6 個有 Added／Changed 嘅版本嘅粗體標題入 APK；電視由上次嗰版（`lastVersion`）計起最多列 5 版，再多就叫人睇 GitHub。得 Fixed 嘅版本唔列。未睇過彈框又再更新，由最初嗰版計（`whatsNewSince`）。
+- 所以 CHANGELOG 每點嘅粗體標題要單獨睇都明。

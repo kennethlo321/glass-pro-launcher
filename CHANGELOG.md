@@ -3,6 +3,19 @@
 What changed in each version. From 1.3 this is a personal fork: versions are built and installed here (see
 [RELEASING.md](RELEASING.md)); 1.2.2 and earlier are upstream Glass TV releases.
 
+## 5.2.2 · 2026-12-23
+
+### Added
+
+- **What's new covers the updates you skipped.** Going straight from 5.0 to 5.2.2, say, you also see what 5.1 and the
+  others brought, one short line each, under this version's own notes.
+
+### Fixed
+
+- **"Installing…" was left behind when the dock faded away.** With the compact clock it now slides into the corner with
+  the time and back again. With the big clock it moves up to where the buttons were, and if your clock fades too, it goes
+  with it and you see the result when it's done.
+
 ## 5.2.1 · 2026-12-23
 
 ### Fixed
@@ -20,8 +33,8 @@ What changed in each version. From 1.3 this is a personal fork: versions are bui
 
 - **One update at a time.** While one is on its way, the others wait, dimmed, in Settings and on the phone page, and come
   back by themselves.
-- **Change Icon on Android 13 and later** may ask once more for access to your photos, because Android has a new permission
-  for them.
+- **Change Icon may ask for your photos once more** on Android 13 and later, because Android has a new permission for
+  them.
 - **Clearer wording in Chinese, Japanese and Korean** for What's new.
 
 ## 5.2 · 2026-12-23
@@ -34,7 +47,7 @@ What changed in each version. From 1.3 this is a personal fork: versions are bui
   which button it replaces: Wi-Fi, Bluetooth or Shortcuts.
 - **Name your inputs.** **Manage inputs ›** on the phone page renames them ("Nintendo Switch" instead of "HDMI 1") and
   hides the ones you don't use.
-- **Only where it works.** TV boxes and sticks have no HDMI inputs, so they don't get the option. The first time you turn
+- **HDMI shows only where it works.** TV boxes and sticks have no HDMI inputs, so they don't get the option. The first time you turn
   it on, the TV opens an input for a moment to check that it allows this; if it doesn't, the option goes away.
 
 ### Changed

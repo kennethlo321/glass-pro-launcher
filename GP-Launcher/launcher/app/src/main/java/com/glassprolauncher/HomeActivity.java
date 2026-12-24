@@ -504,8 +504,10 @@ public class HomeActivity extends Activity {
         String version = Updater.currentVersion(this), last = prefs.getString("lastVersion", null);
         if (!version.equals(last)) { // the first start after an update says so
             prefs.edit().putString("lastVersion", version).apply();
-            if (last != null && ReleaseNotes.showAfterUpdate(this) && ReleaseNotes.whatsNew(this, version) != null) {
-                prefs.edit().putString("whatsNewFor", version).apply(); // shown once the home screen has settled
+            if (last != null && ReleaseNotes.showAfterUpdate(this) && ReleaseNotes.whatsNew(this, version, null) != null) {
+                // Shown once the home screen has settled. Updated again before that: what was still to be shown counts too
+                String since = prefs.getString("whatsNewFor", null) != null ? prefs.getString("whatsNewSince", last) : last;
+                prefs.edit().putString("whatsNewFor", version).putString("whatsNewSince", since).apply();
             } else if (last != null) {
                 main.postDelayed(() -> notice(getString(R.string.notice_updated_to, Updater.shown(version))), 600);
             }
@@ -873,8 +875,8 @@ public class HomeActivity extends Activity {
                 main.postDelayed(this, WHATS_NEW_RETRY_MS);
                 return;
             }
-            prefs.edit().remove("whatsNewFor").apply();
-            String notes = ReleaseNotes.whatsNew(HomeActivity.this, version);
+            String notes = ReleaseNotes.whatsNew(HomeActivity.this, version, prefs.getString("whatsNewSince", null));
+            prefs.edit().remove("whatsNewFor").remove("whatsNewSince").apply();
             if (notes == null) return;
             List<MenuItem> items = new ArrayList<>();
             items.add(MenuItem.title(getString(R.string.whats_new_title, Updater.shown(version))));
@@ -992,7 +994,8 @@ public class HomeActivity extends Activity {
                 showUpdateDot();
                 return;
             }
-            if (inputsMenu.getVisibility() != View.VISIBLE) { // a menu has that place; back once it closes
+            // A menu has that place: back once it closes. Everything has faded away, the clock too: so does this
+            if (inputsMenu.getVisibility() != View.VISIBLE && !(dockAway && fadeClock)) {
                 notice(getString(R.string.notice_installing, item.name, item.version));
                 installingShown = true;
             }
@@ -2990,6 +2993,16 @@ public class HomeActivity extends Activity {
         dockAway = true;
         look.setPanelsHidden(true); // no live blur while nothing frosted shows
         alignBar(true); // compact clock: the time pill slides into the corner
+        if (installingShown && fadeClock) { // an empty screen was asked for; the result still shows
+            main.removeCallbacks(endNotice);
+            noticeShowing = false;
+            installingShown = false;
+            moveHint.animate().cancel();
+            moveHint.animate().alpha(0f).setDuration(700).setInterpolator(ease)
+                    .withEndAction(() -> moveHint.setVisibility(View.GONE)).start();
+        } else {
+            slideNotice(true);
+        }
         hidePeek(); // a Wi-Fi / Bluetooth status peek goes with the focus frame
         nowPlaying.holdMarquee(); // a long song name slides when the buttons are back, not while they fade
         // The top bar as it shows now: its buttons, or folded into the time pill (compact clock), which, like
@@ -3007,9 +3020,18 @@ public class HomeActivity extends Activity {
         dockAway = false;
         look.setPanelsHidden(false);
         alignBar(animate);
-        for (View v : new View[] {band, dockRow, highlight, barFolded ? timePill : pillRow, header}) {
+        slideNotice(animate);
+        if (animate && Installing.current(SystemClock.uptimeMillis()) != null) { // back with the rest, if it had faded
+            main.removeCallbacks(watchInstalls);
+            main.post(watchInstalls);
+        }
+        View bar = barFolded ? timePill : pillRow;
+        boolean barWaits = noticeInBarPlace() && moveHint.getVisibility() == View.VISIBLE; // until the notice is out of the way
+        for (View v : new View[] {band, dockRow, highlight, bar, header}) {
             v.animate().cancel();
-            if (animate) v.animate().alpha(1f).setDuration(250).setInterpolator(ease).start();
+            if (animate && v == bar && barWaits) {
+                v.animate().alpha(1f).setDuration(400).setInterpolator(t -> ease.getInterpolation(Math.max(0f, t * 2f - 1f))).start();
+            } else if (animate) v.animate().alpha(1f).setDuration(250).setInterpolator(ease).start();
             else v.setAlpha(1f);
         }
         updateDockTitle(animate); // the name and the glow come back at their usual strength
@@ -3137,7 +3159,7 @@ public class HomeActivity extends Activity {
         }
         int fromTop = p.topMargin, fromSide = sideMargin(p), toTop = pillTop, toSide = pillSide;
         ValueAnimator a = ValueAnimator.ofFloat(0f, 1f);
-        a.setDuration(dockAway ? 900 : 380); // out slowly with the fade; back briskly with the dock
+        a.setDuration(slideMs());
         a.setInterpolator(ease);
         a.addUpdateListener(v -> {
             float f = (float) v.getAnimatedValue();
@@ -3145,6 +3167,11 @@ public class HomeActivity extends Activity {
         });
         pillSlide = a;
         a.start();
+    }
+
+    /** Out slowly with the dock's fade; back briskly with the dock. */
+    private long slideMs() {
+        return dockAway ? 900 : 380;
     }
 
     private static boolean sideOf(FrameLayout.LayoutParams p) {
@@ -3454,6 +3481,68 @@ public class HomeActivity extends Activity {
         else showBar(null, HINT_CAPTION); // no key-hint captions (removed at the owner's request)
     }
 
+    /** Where a notice hangs from at the top of the screen: under the buttons, on their outer edge. */
+    private int noticeTop() {
+        int under = (int) (dp(96) - pillRow.getHeight() * (1f - pillScale)); // as far under the buttons at any size
+        if (!dockAway) return under;
+        int bar = (int) dp(compact && alignDock ? CORNER_TOP_DP : BAR_TOP_DP);
+        return noticeInBarPlace() ? bar : under + bar - (int) dp(BAR_TOP_DP);
+    }
+
+    /** With the dock away nothing is left up there to hang under, so a notice takes that place; else it's under the time pill. */
+    private boolean noticeInBarPlace() {
+        return !compact || fadeClock;
+    }
+
+    private int noticeSide() {
+        return dockAway && compact && alignDock ? Math.round(dp(CORNER_END_DP)) : barSide();
+    }
+
+    /** How far the buttons' outer edge is from that side of the screen. */
+    private int barSide() {
+        return barLeft() ? pillRow.getLeft() : root.getWidth() - pillRow.getRight();
+    }
+
+    /** The notice on its way to its place with or without the dock, and that place. */
+    private ValueAnimator noticeSlide;
+    private int slideTop, slideSide;
+
+    /** The dock fades away or comes back: a notice on screen goes along with the time pill it hangs under. */
+    private void slideNotice(boolean animate) {
+        if (moveHint.getVisibility() != View.VISIBLE) return;
+        FrameLayout.LayoutParams lp = (FrameLayout.LayoutParams) moveHint.getLayoutParams();
+        if ((lp.gravity & Gravity.VERTICAL_GRAVITY_MASK) != Gravity.TOP) return;
+        boolean left = barLeft();
+        int fromTop = lp.topMargin, fromSide = left ? lp.leftMargin : lp.rightMargin;
+        int toTop = noticeTop(), toSide = noticeSide();
+        if (noticeSlide != null) noticeSlide.cancel();
+        noticeSlide = null;
+        if (fromTop == toTop && fromSide == toSide) return;
+        slideTop = toTop;
+        slideSide = toSide;
+        ValueAnimator a = ValueAnimator.ofFloat(animate ? 0f : 1f, 1f);
+        a.setDuration(slideMs());
+        if (noticeInBarPlace()) { // up once the buttons have faded, down before they are back
+            a.setDuration(dockAway ? 450 : 220);
+            if (dockAway && animate) a.setStartDelay(450);
+        }
+        a.setInterpolator(ease);
+        a.addUpdateListener(v -> {
+            float f = (float) v.getAnimatedValue();
+            int side = Math.round(fromSide + (toSide - fromSide) * f);
+            lp.topMargin = Math.round(fromTop + (toTop - fromTop) * f);
+            lp.leftMargin = left ? side : 0;
+            lp.rightMargin = left ? 0 : side;
+            moveHint.setLayoutParams(lp);
+        });
+        if (!animate) {
+            a.end(); // there at once
+            return;
+        }
+        noticeSlide = a;
+        a.start();
+    }
+
     /** A confirmation on the dark bar, large and for 4 s (system toasts are hard to read at 3 m). */
     private void notice(CharSequence text) {
         notice(text, 4000);
@@ -3518,14 +3607,18 @@ public class HomeActivity extends Activity {
         int gravity = bottom ? Gravity.BOTTOM | Gravity.CENTER_HORIZONTAL
                 : underPill || fromLeft ? Gravity.TOP | Gravity.START : Gravity.TOP | Gravity.END;
         int left = underPill ? Math.round(pillX(pillRow.getLeft() + pills[PILL_MEDIA].getLeft()))
-                : fromLeft ? pillRow.getLeft() : 0;
-        int right = !bottom && !underPill && !fromLeft ? root.getWidth() - pillRow.getRight() : 0;
-        int top = bottom ? 0 : (int) (dp(96) - pillRow.getHeight() * (1f - pillScale));
-        fitBar(root.getWidth() - left - right - (bottom ? 2 * Math.round(dp(BAR_END_DP))
+                : fromLeft ? noticeSide() : 0;
+        int right = !bottom && !underPill && !fromLeft ? noticeSide() : 0;
+        int top = bottom ? 0 : noticeTop();
+        // (as wide in the corner as under the buttons: the same lines wherever it goes)
+        fitBar(root.getWidth() - (bottom || underPill ? left : barSide()) - (bottom ? 2 * Math.round(dp(BAR_END_DP))
                 : compact ? Math.round(dp(BAR_END_DP)) : clockRight() + Math.round(dp(24))));
-        if (lp.gravity != gravity || lp.leftMargin != left || lp.rightMargin != right || lp.topMargin != top) {
+        boolean onItsWay = noticeSlide != null && noticeSlide.isStarted() && lp.gravity == gravity
+                && slideTop == top && slideSide == left + right;
+        if (!onItsWay && (lp.gravity != gravity || lp.leftMargin != left || lp.rightMargin != right || lp.topMargin != top)) {
+            if (noticeSlide != null) noticeSlide.cancel();
             lp.gravity = gravity;
-            lp.topMargin = top; // as far under the buttons at any size
+            lp.topMargin = top;
             lp.leftMargin = left;
             lp.rightMargin = right;
             lp.bottomMargin = bottom ? (int) dp(32) : 0;

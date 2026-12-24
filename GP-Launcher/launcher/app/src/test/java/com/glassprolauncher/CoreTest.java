@@ -532,6 +532,21 @@ public class CoreTest {
         assertNull(ReleaseNotes.section(null, "4.2.0"));
     }
 
+    @Test public void skippedVersionsAreListedNewestFirst() {
+        String log = "## 5.3 · 2027-01-01\n\n### Added\n\n- **New.** Text\n\n## 5.2 · 2026-12-23\n- HDMI\n- Names\n\n## 5.1.1 · 2026-12-22\n- Smaller\n"
+                + "\n## 5.1 · 2026-12-22\n- Home\n\n## 5.0 · 2026-12-20\n- ADB\n\n## 4.7.7 · 2026-12-19\n- Dot\n\n## 4.7.2 · 2026-12-17\n- Pill\n";
+        assertEquals("### 5.2\n- HDMI\n- Names\n### 5.1.1\n- Smaller\n", ReleaseNotes.skipped(log, "5.1.0", "5.3.0", "More"));
+        assertEquals("", ReleaseNotes.skipped(log, "5.2.0", "5.3.0", "More"));
+        assertEquals("", ReleaseNotes.skipped(log, "5.2.1", "5.3.0", "More")); // a version that only fixed things isn't packed
+        assertEquals("", ReleaseNotes.skipped(log, "5.4.0", "5.3.0", "More")); // an older version put back
+        assertEquals("", ReleaseNotes.skipped(log, null, "5.3.0", "More"));
+        String five = ReleaseNotes.skipped(log, "4.7.6", "5.3.0", "More");
+        assertTrue(five.endsWith("### 4.7.7\n- Dot\n"));
+        String six = ReleaseNotes.skipped(log, "4.2.0", "5.3.0", "More"); // one too many: the last is left out
+        assertEquals(five + "\nMore\n", six);
+        assertEquals("**New.** Text", ReleaseNotes.parse(ReleaseNotes.section(log, "5.3.0")).get(2).text);
+    }
+
     @Test
     public void releaseNotesBecomePlainLines() {
         List<ReleaseNotes.Line> lines = ReleaseNotes.parse("## What's Changed\r\n"

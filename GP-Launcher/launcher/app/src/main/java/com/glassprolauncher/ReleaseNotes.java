@@ -68,6 +68,33 @@ final class ReleaseNotes {
         return s.isEmpty() ? null : s;
     }
 
+    /** At most this many skipped versions are listed: with more, the panel points to GitHub. */
+    static final int SKIPPED_MOST = 5;
+
+    /**
+     * What a TV that went from version since straight to version now missed, newest first: a heading with each version
+     * between them and the titles of what it added and changed (packed by build.gradle; versions that only fixed things
+     * aren't there). Then more, if there were too many. "" if nothing was skipped.
+     */
+    static String skipped(String changelog, String since, String now, String more) {
+        if (changelog == null || since == null || now == null) return "";
+        StringBuilder out = new StringBuilder();
+        int versions = 0;
+        boolean listed = false;
+        for (String line : changelog.split("\\r?\\n")) {
+            if (line.startsWith("## ")) {
+                String v = line.substring(3).trim().split("[\\s·]+")[0];
+                listed = Updater.compare(v, since) > 0 && Updater.compare(v, now) < 0;
+                if (!listed) continue;
+                if (++versions > SKIPPED_MOST) return out.append("\n").append(more).append('\n').toString();
+                out.append("### ").append(v).append('\n');
+            } else if (listed && line.startsWith("- ")) {
+                out.append(line).append('\n');
+            }
+        }
+        return out.toString();
+    }
+
     /** Markdown into lines: wrapped lines joined, blank runs squeezed to one, nothing blank at either end. */
     static List<Line> parse(String md) {
         List<Line> lines = new ArrayList<>();
@@ -171,13 +198,23 @@ final class ReleaseNotes {
         }
     }
 
-    /** This version's section of the CHANGELOG.md packed into the APK, or null. */
-    static String whatsNew(Context context, String version) {
+    /**
+     * What's new in this version, from the CHANGELOG.md packed into the APK, or null; then, in short, the versions
+     * skipped since the one the TV had before (null if that isn't known).
+     */
+    static String whatsNew(Context context, String version, String since) {
+        String changelog = packed(context), notes = section(changelog, version);
+        if (notes == null) return null;
+        String skipped = skipped(changelog, since, version, context.getString(R.string.whats_new_older));
+        return skipped.isEmpty() ? notes : notes + "\n\n## " + context.getString(R.string.whats_new_skipped) + "\n" + skipped;
+    }
+
+    private static String packed(Context context) {
         try (InputStream in = context.getAssets().open("CHANGELOG.md")) {
             ByteArrayOutputStream bytes = new ByteArrayOutputStream();
             byte[] buf = new byte[8192];
             for (int n; (n = in.read(buf)) > 0; ) bytes.write(buf, 0, n);
-            return section(bytes.toString("UTF-8"), version);
+            return bytes.toString("UTF-8");
         } catch (Exception e) {
             return null;
         }
