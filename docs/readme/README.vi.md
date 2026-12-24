@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src="docs/banner.png" alt="Biểu tượng Glass Pro Launcher" width="360">
+<img src="../banner.png" alt="Biểu tượng Glass Pro Launcher" width="360">
 
 # Glass Pro Launcher
 
@@ -9,7 +9,7 @@
 Màn hình chính nhẹ nhàng, tối giản theo phong cách Apple TV, dành cho Fire TV và Android TV.
 Không quảng cáo, không rối mắt, không cần máy tính.
 
-[English](README.md) · [繁體中文](README.zh-TW.md) · [简体中文](README.zh-CN.md) · [Bahasa Indonesia](README.id.md) · [Čeština](README.cs.md) · [Deutsch](README.de.md) · [Español](README.es.md) · [Français](README.fr.md) · [Italiano](README.it.md) · [Nederlands](README.nl.md) · [Polski](README.pl.md) · [Português (Brasil)](README.pt-BR.md) · **Tiếng Việt** · [Türkçe](README.tr.md) · [Русский](README.ru.md) · [Українська](README.uk.md) · [हिन्दी](README.hi.md) · [ไทย](README.th.md) · [日本語](README.ja.md) · [한국어](README.ko.md)
+[English](../../README.md) · [繁體中文](README.zh-TW.md) · [简体中文](README.zh-CN.md) · [Bahasa Indonesia](README.id.md) · [Čeština](README.cs.md) · [Deutsch](README.de.md) · [Español](README.es.md) · [Français](README.fr.md) · [Italiano](README.it.md) · [Nederlands](README.nl.md) · [Polski](README.pl.md) · [Português (Brasil)](README.pt-BR.md) · **Tiếng Việt** · [Türkçe](README.tr.md) · [Русский](README.ru.md) · [Українська](README.uk.md) · [हिन्दी](README.hi.md) · [ไทย](README.th.md) · [日本語](README.ja.md) · [한국어](README.ko.md)
 
 <br>
 
@@ -28,9 +28,9 @@ Hoạt động từ **Android 7 đến các bản Android TV, Google TV và Fire
 - **Đèn xanh:** khi **Cài đặt › ADB Shell** chuyển sang màu xanh 🟢 là xong.
 - **Nút Home:** trên Android 13 trở lên, một bản cập nhật có thể tắt nút này. TV đã thiết lập bằng mã ghép nối sẽ tự sửa, hoặc đề nghị **Khắc phục ngay**.
 
-Nếu thiết lập không thành công, bạn vẫn có thể [cấp quyền từ máy tính](README.md#get-it).
+Nếu thiết lập không thành công, bạn vẫn có thể [cấp quyền từ máy tính](../../README.md#get-it).
 
-<p align="center"><img src="docs/settings-5.2.jpg" alt="Menu Cài đặt có chấm xanh cạnh ADB Shell" width="640"></p>
+<p align="center"><img src="../settings-5.2.jpg" alt="Menu Cài đặt có chấm xanh cạnh ADB Shell" width="640"></p>
 
 ### 🪶 Chỉ 976 KB
 
@@ -40,7 +40,7 @@ Nhỏ hơn phần lớn ảnh trong điện thoại của bạn: tải nhanh và
 
 Các ô kính lớn, Dock nhẹ nhàng và đồng hồ. Không có hàng nội dung tài trợ, không quảng cáo. Nhấn xuống để xem mọi ứng dụng trong lưới ngay ngắn.
 
-<p align="center"><img src="docs/home-5.2.jpg" alt="Màn hình chính: đồng hồ lớn, các nút tròn và Dock bằng kính" width="368"> <img src="docs/all-apps-5.2.jpg" alt="Mọi ứng dụng xếp thành lưới dưới Dock" width="368"></p>
+<p align="center"><img src="../home-5.2.jpg" alt="Màn hình chính: đồng hồ lớn, các nút tròn và Dock bằng kính" width="368"> <img src="../all-apps-5.2.jpg" alt="Mọi ứng dụng xếp thành lưới dưới Dock" width="368"></p>
 
 ### 🎬 Video của riêng bạn phía sau ứng dụng
 
@@ -48,7 +48,7 @@ Gửi ảnh hoặc video ngắn (tối đa 4K) từ điện thoại để làm h
 
 Để yên điều khiển và Dock sẽ mờ dần, chỉ còn đồng hồ và video của bạn; nhấn nút bất kỳ để hiện lại.
 
-<p align="center"><img src="docs/live-background-5.2.gif" alt="Video làm hình nền: Dock và các nút mờ dần, chỉ còn đồng hồ" width="640"></p>
+<p align="center"><img src="../live-background-5.2.gif" alt="Video làm hình nền: Dock và các nút mờ dần, chỉ còn đồng hồ" width="640"></p>
 
 ### 🪟 Kính thật
 
@@ -58,9 +58,9 @@ Gửi ảnh hoặc video ngắn (tối đa 4K) từ điện thoại để làm h
 
 Cơ bản, Mờ và Trong, từ trên xuống: viền sáng bắt ánh sáng, bóng mềm tạo chiều sâu và mép kính bẻ cong những gì phía sau. Đặt **Hiệu ứng** thành Chất lượng để thấy tất cả.
 
-<p align="center"><img src="docs/glass-5.2.jpg" alt="Dock với kính cơ bản, mờ và trong" width="640"></p>
+<p align="center"><img src="../glass-5.2.jpg" alt="Dock với kính cơ bản, mờ và trong" width="640"></p>
 
-<p align="center"><img src="docs/glass-menus-5.2.jpg" alt="Menu ứng dụng và trạng thái mạng bằng kính mờ" width="640"></p>
+<p align="center"><img src="../glass-menus-5.2.jpg" alt="Menu ứng dụng và trạng thái mạng bằng kính mờ" width="640"></p>
 
 ### 📱 Thiết lập từ điện thoại
 
@@ -74,14 +74,14 @@ Quét nút **QR** trên TV. Trên điện thoại, bạn có thể:
 
 Tất cả chỉ nằm trong mạng gia đình của bạn.
 
-<p align="center"><img src="docs/phone-background-5.2.jpg" alt="Chọn hình nền trên trang điện thoại" width="160"> <img src="docs/phone-reorder-5.2.jpg" alt="Kéo để sắp xếp ứng dụng trên trang điện thoại" width="160"> <img src="docs/phone-setup-5.2.jpg" alt="Kết nối trực tiếp và Mã ghép nối trên trang điện thoại" width="160"> <img src="docs/phone-inputs-5.2.jpg" alt="Đặt tên và ẩn cổng vào HDMI trên trang điện thoại" width="160"></p>
+<p align="center"><img src="../phone-background-5.2.jpg" alt="Chọn hình nền trên trang điện thoại" width="160"> <img src="../phone-reorder-5.2.jpg" alt="Kéo để sắp xếp ứng dụng trên trang điện thoại" width="160"> <img src="../phone-setup-5.2.jpg" alt="Kết nối trực tiếp và Mã ghép nối trên trang điện thoại" width="160"> <img src="../phone-inputs-5.2.jpg" alt="Đặt tên và ẩn cổng vào HDMI trên trang điện thoại" width="160"></p>
 
 ### 📦 Cài và cập nhật ứng dụng từ điện thoại
 
 - **Gửi APK**: chọn tệp .apk, .apks hoặc .xapk trên điện thoại và TV sẽ cài. Không cần Downloader, không cần USB.
 - **Đăng ký GitHub**: liên kết ứng dụng với trang GitHub của nó để luôn có bản mới, kể cả ứng dụng không tự cập nhật được.
 
-<p align="center"><img src="docs/phone-more-5.2.jpg" alt="Gửi APK và Đăng ký GitHub trên trang điện thoại" width="320"></p>
+<p align="center"><img src="../phone-more-5.2.jpg" alt="Gửi APK và Đăng ký GitHub trên trang điện thoại" width="320"></p>
 
 ### 🎮 Cổng vào HDMI ngay trên màn hình chính
 
@@ -91,25 +91,25 @@ Trên trang điện thoại, **Thêm › Cổng vào HDMI** đặt chúng vào n
 
 Dành cho TV có cổng HDMI cho phép ứng dụng khác hiển thị; TV box và stick không có cổng này.
 
-<p align="center"><img src="docs/hdmi-5.2.jpg" alt="Menu HDMI trên màn hình chính, cổng đầu tiên tên là Nintendo Switch" width="640"></p>
+<p align="center"><img src="../hdmi-5.2.jpg" alt="Menu HDMI trên màn hình chính, cổng đầu tiên tên là Nintendo Switch" width="640"></p>
 
 ### 🎨 Theo ý bạn
 
 Nhấn Menu trên ứng dụng bất kỳ để **di chuyển**, **ẩn**, **đổi tên** hoặc đặt **biểu tượng** riêng. Ứng dụng thỉnh thoảng mới dùng thì để trong **Lối tắt**, sau nút 🔗.
 
-<p align="center"><img src="docs/app-menu-5.2.jpg" alt="Menu của ứng dụng ngay bên cạnh: thông tin, di chuyển, ẩn, đổi tên và nhiều mục khác" width="640"></p>
+<p align="center"><img src="../app-menu-5.2.jpg" alt="Menu của ứng dụng ngay bên cạnh: thông tin, di chuyển, ẩn, đổi tên và nhiều mục khác" width="640"></p>
 
 ### 🎏 Trình bảo vệ màn hình hồ cá koi
 
 Hồ cá theo bầu trời thật nơi bạn ở: nắng, hoàng hôn, sương mù, mưa và đêm.
 
-<p align="center"><img src="docs/pond-5.2.jpg" alt="Hồ cá koi trong đêm mưa" width="640"></p>
+<p align="center"><img src="../pond-5.2.jpg" alt="Hồ cá koi trong đêm mưa" width="640"></p>
 
 ### 🌏 Hai mươi ngôn ngữ
 
 English, 繁體中文, 简体中文, Bahasa Indonesia, Čeština, Deutsch, Español, Français, Italiano, Nederlands, Polski, Português (Brasil), Tiếng Việt, Türkçe, Русский, Українська, हिन्दी, ไทย, 日本語, 한국어, dù TV đang đặt ngôn ngữ nào.
 
-<p align="center"><img src="docs/language-5.2.jpg" alt="Menu Ngôn ngữ" width="640"></p>
+<p align="center"><img src="../language-5.2.jpg" alt="Menu Ngôn ngữ" width="640"></p>
 
 ### Ngoài ra
 
@@ -175,7 +175,7 @@ Khi thiết lập xong, Cài đặt › ADB Shell hiện đèn xanh. Đèn chuy�
 
 3. **Mở Glass Pro Launcher** rồi chọn **Kết nối trực tiếp** hoặc **Mã ghép nối** như ở trên. Xong: nhấn Home.
 
-Các phiên bản sau được cài từ **Cài đặt › Cập nhật** trên TV. Các bản cập nhật được cài lần lượt, và màn hình chính cho biết khi có bản đang cài. Để tự biên dịch hoặc cấp quyền từ máy tính, xem [bản tiếng Anh](README.md#get-it).
+Các phiên bản sau được cài từ **Cài đặt › Cập nhật** trên TV. Các bản cập nhật được cài lần lượt, và màn hình chính cho biết khi có bản đang cài. Để tự biên dịch hoặc cấp quyền từ máy tính, xem [bản tiếng Anh](../../README.md#get-it).
 
 ## ☕ Ủng hộ Glass Pro Launcher
 
@@ -191,7 +191,7 @@ Glass Pro Launcher miễn phí, không quảng cáo, không theo dõi, và tôi 
 
 ## Ghi công
 
-Glass Pro Launcher được xây dựng dựa trên các dự án mã nguồn mở sau (chi tiết trong [bản tiếng Anh](README.md#credits-and-licences)):
+Glass Pro Launcher được xây dựng dựa trên các dự án mã nguồn mở sau (chi tiết trong [bản tiếng Anh](../../README.md#credits-and-licences)):
 [Glass TV](https://github.com/R4maa/glass-tv-launcher) (R4maa),
 [Fire TV Glass](https://github.com/ivantrj/firetv-glass-launcher) (ivantrj),
 [nagomi](https://github.com/msk1039/nagomi) (hồ cá, chỉ dùng cho mục đích phi thương mại),

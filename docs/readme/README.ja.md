@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src="docs/banner.png" alt="Glass Pro Launcher のアイコン" width="360">
+<img src="../banner.png" alt="Glass Pro Launcher のアイコン" width="360">
 
 # Glass Pro Launcher
 
@@ -9,7 +9,7 @@
 Fire TV と Android TV のための、Apple TV 風のシンプルなホーム画面です。
 広告なし、ごちゃごちゃなし、パソコン不要。
 
-[English](README.md) · [繁體中文](README.zh-TW.md) · [简体中文](README.zh-CN.md) · [Bahasa Indonesia](README.id.md) · [Čeština](README.cs.md) · [Deutsch](README.de.md) · [Español](README.es.md) · [Français](README.fr.md) · [Italiano](README.it.md) · [Nederlands](README.nl.md) · [Polski](README.pl.md) · [Português (Brasil)](README.pt-BR.md) · [Tiếng Việt](README.vi.md) · [Türkçe](README.tr.md) · [Русский](README.ru.md) · [Українська](README.uk.md) · [हिन्दी](README.hi.md) · [ไทย](README.th.md) · **日本語** · [한국어](README.ko.md)
+[English](../../README.md) · [繁體中文](README.zh-TW.md) · [简体中文](README.zh-CN.md) · [Bahasa Indonesia](README.id.md) · [Čeština](README.cs.md) · [Deutsch](README.de.md) · [Español](README.es.md) · [Français](README.fr.md) · [Italiano](README.it.md) · [Nederlands](README.nl.md) · [Polski](README.pl.md) · [Português (Brasil)](README.pt-BR.md) · [Tiếng Việt](README.vi.md) · [Türkçe](README.tr.md) · [Русский](README.ru.md) · [Українська](README.uk.md) · [हिन्दी](README.hi.md) · [ไทย](README.th.md) · **日本語** · [한국어](README.ko.md)
 
 <br>
 
@@ -28,9 +28,9 @@ https://github.com/user-attachments/assets/b48f2536-5b4a-4bda-ad3d-6344dcc808ce
 - **緑のランプ：** **設定 › ADB Shell** が緑 🟢 になれば完了です。
 - **ホームボタン：** Android 13 以降では、更新で効かなくなることがあります。ペア設定コードで設定したテレビは自動で修復するか、**今すぐ修復**を表示します。
 
-うまくいかない場合は[パソコンから権限を設定](README.md#get-it)できます。
+うまくいかない場合は[パソコンから権限を設定](../../README.md#get-it)できます。
 
-<p align="center"><img src="docs/settings-5.2.jpg" alt="設定メニュー。ADB Shell の横に緑の点" width="640"></p>
+<p align="center"><img src="../settings-5.2.jpg" alt="設定メニュー。ADB Shell の横に緑の点" width="640"></p>
 
 ### 🪶 わずか 976 KB
 
@@ -40,7 +40,7 @@ https://github.com/user-attachments/assets/b48f2536-5b4a-4bda-ad3d-6344dcc808ce
 
 大きなガラスのタイル、静かな Dock と時計。広告もおすすめ枠もありません。下を押すと、すべてのアプリが整然と並びます。
 
-<p align="center"><img src="docs/home-5.2.jpg" alt="ホーム画面：大きな時計、丸いボタン、ガラスの Dock" width="368"> <img src="docs/all-apps-5.2.jpg" alt="Dock の下に並ぶすべてのアプリ" width="368"></p>
+<p align="center"><img src="../home-5.2.jpg" alt="ホーム画面：大きな時計、丸いボタン、ガラスの Dock" width="368"> <img src="../all-apps-5.2.jpg" alt="Dock の下に並ぶすべてのアプリ" width="368"></p>
 
 ### 🎬 自分の動画を背景に
 
@@ -48,7 +48,7 @@ https://github.com/user-attachments/assets/b48f2536-5b4a-4bda-ad3d-6344dcc808ce
 
 リモコンを置いてしばらくすると Dock が消え、時計と動画だけが残ります。ボタンを押せば戻ります。
 
-<p align="center"><img src="docs/live-background-5.2.gif" alt="動画が背景：Dock とボタンが消えて時計だけになる" width="640"></p>
+<p align="center"><img src="../live-background-5.2.gif" alt="動画が背景：Dock とボタンが消えて時計だけになる" width="640"></p>
 
 ### 🪟 本物のガラス
 
@@ -58,9 +58,9 @@ https://github.com/user-attachments/assets/b48f2536-5b4a-4bda-ad3d-6344dcc808ce
 
 下の画像は上からベーシック、すりガラス、クリアガラス。縁が光をとらえ、やわらかな影で奥行きが出て、縁は本物のガラスのように背景を曲げます。画面効果を「画質」にするとすべて見られます。
 
-<p align="center"><img src="docs/glass-5.2.jpg" alt="ベーシック、すりガラス、クリアガラスの Dock" width="640"></p>
+<p align="center"><img src="../glass-5.2.jpg" alt="ベーシック、すりガラス、クリアガラスの Dock" width="640"></p>
 
-<p align="center"><img src="docs/glass-menus-5.2.jpg" alt="すりガラスのアプリメニューとネットワークの状態" width="640"></p>
+<p align="center"><img src="../glass-menus-5.2.jpg" alt="すりガラスのアプリメニューとネットワークの状態" width="640"></p>
 
 ### 📱 スマホで設定
 
@@ -74,14 +74,14 @@ https://github.com/user-attachments/assets/b48f2536-5b4a-4bda-ad3d-6344dcc808ce
 
 すべて家のネットワーク内で完結します。
 
-<p align="center"><img src="docs/phone-background-5.2.jpg" alt="スマホのページで背景を選ぶ" width="160"> <img src="docs/phone-reorder-5.2.jpg" alt="スマホのページでアプリをドラッグして並べ替え" width="160"> <img src="docs/phone-setup-5.2.jpg" alt="スマホのページの直接接続とペア設定コード" width="160"> <img src="docs/phone-inputs-5.2.jpg" alt="スマホのページで HDMI 入力の名前を変えたり隠したりする" width="160"></p>
+<p align="center"><img src="../phone-background-5.2.jpg" alt="スマホのページで背景を選ぶ" width="160"> <img src="../phone-reorder-5.2.jpg" alt="スマホのページでアプリをドラッグして並べ替え" width="160"> <img src="../phone-setup-5.2.jpg" alt="スマホのページの直接接続とペア設定コード" width="160"> <img src="../phone-inputs-5.2.jpg" alt="スマホのページで HDMI 入力の名前を変えたり隠したりする" width="160"></p>
 
 ### 📦 スマホからアプリをインストール・更新
 
 - **APK を送信**：スマホで .apk、.apks、.xapk を選ぶだけでテレビにインストール。Downloader も USB も不要です。
 - **GitHub 購読**：アプリを GitHub のページに紐づけると、自分で更新できないアプリも常に最新に保たれます。
 
-<p align="center"><img src="docs/phone-more-5.2.jpg" alt="スマホのページの APK を送信と GitHub 購読" width="320"></p>
+<p align="center"><img src="../phone-more-5.2.jpg" alt="スマホのページの APK を送信と GitHub 購読" width="320"></p>
 
 ### 🎮 ホーム画面から HDMI 入力へ
 
@@ -91,25 +91,25 @@ https://github.com/user-attachments/assets/b48f2536-5b4a-4bda-ad3d-6344dcc808ce
 
 HDMI 端子があり、他のアプリでの表示を許可しているテレビ向けです。HDMI 入力のないボックス型やスティック型では表示されません。
 
-<p align="center"><img src="docs/hdmi-5.2.jpg" alt="ホーム画面の HDMI メニュー。最初の入力の名前は Nintendo Switch" width="640"></p>
+<p align="center"><img src="../hdmi-5.2.jpg" alt="ホーム画面の HDMI メニュー。最初の入力の名前は Nintendo Switch" width="640"></p>
 
 ### 🎨 自分好みに
 
 アプリでメニューを押すと、**移動**、**非表示**、**名前の変更**、自分の**アイコン**への変更ができます。たまにしか使わないアプリは 🔗 ボタンの**ショートカット**へ。
 
-<p align="center"><img src="docs/app-menu-5.2.jpg" alt="アプリのすぐそばに開くメニュー：アプリ情報、移動、非表示、名前の変更など" width="640"></p>
+<p align="center"><img src="../app-menu-5.2.jpg" alt="アプリのすぐそばに開くメニュー：アプリ情報、移動、非表示、名前の変更など" width="640"></p>
 
 ### 🎏 鯉の池のスクリーンセーバー
 
 池はあなたの地域の本当の空に合わせて変わります：晴れ、夕暮れ、霧、雨、夜。
 
-<p align="center"><img src="docs/pond-5.2.jpg" alt="雨の夜の鯉の池スクリーンセーバー" width="640"></p>
+<p align="center"><img src="../pond-5.2.jpg" alt="雨の夜の鯉の池スクリーンセーバー" width="640"></p>
 
 ### 🌏 20 言語
 
 English, 繁體中文, 简体中文, Bahasa Indonesia, Čeština, Deutsch, Español, Français, Italiano, Nederlands, Polski, Português (Brasil), Tiếng Việt, Türkçe, Русский, Українська, हिन्दी, ไทย, 日本語, 한국어。テレビの言語設定に関係なく選べます。
 
-<p align="center"><img src="docs/language-5.2.jpg" alt="言語メニュー" width="640"></p>
+<p align="center"><img src="../language-5.2.jpg" alt="言語メニュー" width="640"></p>
 
 ### ほかにも
 
@@ -160,7 +160,7 @@ Glass Pro Launcher を応援していただきありがとうございます！
 
 3. **Glass Pro Launcher を開き**、上の説明に沿って **直接接続** か **ペア設定コード接続** を選びます。これで完了です。ホームボタンを押してください。
 
-新しいバージョンはテレビの **設定 › アップデート** からインストールできます。アップデートは 1 つずつ行われ、インストール中はホーム画面に表示されます。自分でビルドする方法やパソコンから権限を設定する方法は [英語版](README.md#get-it) をご覧ください。
+新しいバージョンはテレビの **設定 › アップデート** からインストールできます。アップデートは 1 つずつ行われ、インストール中はホーム画面に表示されます。自分でビルドする方法やパソコンから権限を設定する方法は [英語版](../../README.md#get-it) をご覧ください。
 
 ## ☕ Glass Pro Launcher を応援する
 
@@ -176,7 +176,7 @@ Glass Pro Launcher は無料で、広告もトラッキングもありません�
 
 ## クレジット
 
-Glass Pro Launcher は次のオープンソースプロジェクトをもとにしています。詳しくは [英語版](README.md#credits-and-licences) をご覧ください。
+Glass Pro Launcher は次のオープンソースプロジェクトをもとにしています。詳しくは [英語版](../../README.md#credits-and-licences) をご覧ください。
 [Glass TV](https://github.com/R4maa/glass-tv-launcher)（R4maa）、
 [Fire TV Glass](https://github.com/ivantrj/firetv-glass-launcher)（ivantrj）、
 [nagomi](https://github.com/msk1039/nagomi)（鯉の池、非商用のみ）、

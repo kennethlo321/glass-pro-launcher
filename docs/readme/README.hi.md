@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src="docs/banner.png" alt="Glass Pro Launcher का आइकॉन" width="360">
+<img src="../banner.png" alt="Glass Pro Launcher का आइकॉन" width="360">
 
 # Glass Pro Launcher
 
@@ -9,7 +9,7 @@
 Fire TV और Android TV के लिए Apple TV की शैली में एक शांत, सादी होम स्क्रीन।
 न विज्ञापन, न भीड़भाड़, न कंप्यूटर की ज़रूरत।
 
-[English](README.md) · [繁體中文](README.zh-TW.md) · [简体中文](README.zh-CN.md) · [Bahasa Indonesia](README.id.md) · [Čeština](README.cs.md) · [Deutsch](README.de.md) · [Español](README.es.md) · [Français](README.fr.md) · [Italiano](README.it.md) · [Nederlands](README.nl.md) · [Polski](README.pl.md) · [Português (Brasil)](README.pt-BR.md) · [Tiếng Việt](README.vi.md) · [Türkçe](README.tr.md) · [Русский](README.ru.md) · [Українська](README.uk.md) · **हिन्दी** · [ไทย](README.th.md) · [日本語](README.ja.md) · [한국어](README.ko.md)
+[English](../../README.md) · [繁體中文](README.zh-TW.md) · [简体中文](README.zh-CN.md) · [Bahasa Indonesia](README.id.md) · [Čeština](README.cs.md) · [Deutsch](README.de.md) · [Español](README.es.md) · [Français](README.fr.md) · [Italiano](README.it.md) · [Nederlands](README.nl.md) · [Polski](README.pl.md) · [Português (Brasil)](README.pt-BR.md) · [Tiếng Việt](README.vi.md) · [Türkçe](README.tr.md) · [Русский](README.ru.md) · [Українська](README.uk.md) · **हिन्दी** · [ไทย](README.th.md) · [日本語](README.ja.md) · [한국어](README.ko.md)
 
 <br>
 
@@ -28,9 +28,9 @@ https://github.com/user-attachments/assets/b48f2536-5b4a-4bda-ad3d-6344dcc808ce
 - **हरी बत्ती:** **सेटिंग › ADB Shell** हरा 🟢 हो जाए तो सब तैयार है।
 - **होम बटन:** Android 13 और उसके बाद के वर्शन पर कोई अपडेट इसे बंद कर सकता है। जोड़ने के कोड से सेट किया गया टीवी इसे खुद ठीक कर लेता है, या **अभी ठीक करें** का विकल्प देता है।
 
-अगर सेटअप काम न करे, तो आप [कंप्यूटर से अनुमतियां दे सकते हैं](README.md#get-it)।
+अगर सेटअप काम न करे, तो आप [कंप्यूटर से अनुमतियां दे सकते हैं](../../README.md#get-it)।
 
-<p align="center"><img src="docs/settings-5.2.jpg" alt="सेटिंग मेन्यू, जिसमें ADB Shell के पास हरा बिंदु है" width="640"></p>
+<p align="center"><img src="../settings-5.2.jpg" alt="सेटिंग मेन्यू, जिसमें ADB Shell के पास हरा बिंदु है" width="640"></p>
 
 ### 🪶 सिर्फ़ 976 KB
 
@@ -40,7 +40,7 @@ https://github.com/user-attachments/assets/b48f2536-5b4a-4bda-ad3d-6344dcc808ce
 
 कांच की बड़ी टाइलें, शांत डॉक और एक घड़ी। न प्रायोजित पंक्तियां, न विज्ञापन। नीचे दबाएं और सभी ऐप्लिकेशन करीने से ग्रिड में देखें।
 
-<p align="center"><img src="docs/home-5.2.jpg" alt="होम स्क्रीन: बड़ी घड़ी, गोल बटन और कांच का डॉक" width="368"> <img src="docs/all-apps-5.2.jpg" alt="डॉक के नीचे ग्रिड में सभी ऐप्लिकेशन" width="368"></p>
+<p align="center"><img src="../home-5.2.jpg" alt="होम स्क्रीन: बड़ी घड़ी, गोल बटन और कांच का डॉक" width="368"> <img src="../all-apps-5.2.jpg" alt="डॉक के नीचे ग्रिड में सभी ऐप्लिकेशन" width="368"></p>
 
 ### 🎬 ऐप्लिकेशन के पीछे आपका अपना वीडियो
 
@@ -48,7 +48,7 @@ https://github.com/user-attachments/assets/b48f2536-5b4a-4bda-ad3d-6344dcc808ce
 
 रिमोट को छोड़ दें तो डॉक धीरे-धीरे गायब हो जाता है और सिर्फ़ घड़ी व आपका वीडियो रह जाता है; कोई भी बटन दबाने पर वह लौट आता है।
 
-<p align="center"><img src="docs/live-background-5.2.gif" alt="बैकग्राउंड में वीडियो: डॉक और बटन गायब होते हैं, घड़ी रह जाती है" width="640"></p>
+<p align="center"><img src="../live-background-5.2.gif" alt="बैकग्राउंड में वीडियो: डॉक और बटन गायब होते हैं, घड़ी रह जाती है" width="640"></p>
 
 ### 🪟 असली कांच
 
@@ -58,9 +58,9 @@ https://github.com/user-attachments/assets/b48f2536-5b4a-4bda-ad3d-6344dcc808ce
 
 ऊपर से नीचे: बुनियादी, धुंधला और साफ़। चमकीला किनारा रोशनी पकड़ता है, हल्की परछाई गहराई देती है और किनारे पीछे की चीज़ों को मोड़ते हैं। सब कुछ देखने के लिए **इफ़ेक्ट** को क्वालिटी पर सेट करें।
 
-<p align="center"><img src="docs/glass-5.2.jpg" alt="बुनियादी, धुंधले और साफ़ कांच में डॉक" width="640"></p>
+<p align="center"><img src="../glass-5.2.jpg" alt="बुनियादी, धुंधले और साफ़ कांच में डॉक" width="640"></p>
 
-<p align="center"><img src="docs/glass-menus-5.2.jpg" alt="धुंधले कांच में ऐप्लिकेशन का मेन्यू और नेटवर्क की स्थिति" width="640"></p>
+<p align="center"><img src="../glass-menus-5.2.jpg" alt="धुंधले कांच में ऐप्लिकेशन का मेन्यू और नेटवर्क की स्थिति" width="640"></p>
 
 ### 📱 अपने फ़ोन से सेट करें
 
@@ -74,14 +74,14 @@ https://github.com/user-attachments/assets/b48f2536-5b4a-4bda-ad3d-6344dcc808ce
 
 सब कुछ आपके घर के नेटवर्क में ही रहता है।
 
-<p align="center"><img src="docs/phone-background-5.2.jpg" alt="फ़ोन वाले पेज पर बैकग्राउंड चुनना" width="160"> <img src="docs/phone-reorder-5.2.jpg" alt="फ़ोन वाले पेज पर ऐप्लिकेशन को खींचकर क्रम में लगाना" width="160"> <img src="docs/phone-setup-5.2.jpg" alt="फ़ोन वाले पेज पर सीधा कनेक्शन और जोड़ने का कोड" width="160"> <img src="docs/phone-inputs-5.2.jpg" alt="फ़ोन वाले पेज पर HDMI इनपुट के नाम रखना और उन्हें छिपाना" width="160"></p>
+<p align="center"><img src="../phone-background-5.2.jpg" alt="फ़ोन वाले पेज पर बैकग्राउंड चुनना" width="160"> <img src="../phone-reorder-5.2.jpg" alt="फ़ोन वाले पेज पर ऐप्लिकेशन को खींचकर क्रम में लगाना" width="160"> <img src="../phone-setup-5.2.jpg" alt="फ़ोन वाले पेज पर सीधा कनेक्शन और जोड़ने का कोड" width="160"> <img src="../phone-inputs-5.2.jpg" alt="फ़ोन वाले पेज पर HDMI इनपुट के नाम रखना और उन्हें छिपाना" width="160"></p>
 
 ### 📦 फ़ोन से ऐप्लिकेशन इंस्टॉल और अपडेट करें
 
 - **APK भेजें**: फ़ोन पर कोई .apk, .apks या .xapk चुनें और टीवी उसे इंस्टॉल कर देगा। न Downloader, न USB।
 - **GitHub सदस्यताएं**: किसी ऐप्लिकेशन को उसके GitHub पेज से जोड़ें और वह हमेशा अप-टू-डेट रहेगा, भले ही वह खुद अपडेट न हो सके।
 
-<p align="center"><img src="docs/phone-more-5.2.jpg" alt="फ़ोन वाले पेज पर APK भेजें और GitHub सदस्यताएं" width="320"></p>
+<p align="center"><img src="../phone-more-5.2.jpg" alt="फ़ोन वाले पेज पर APK भेजें और GitHub सदस्यताएं" width="320"></p>
 
 ### 🎮 होम स्क्रीन पर आपके HDMI इनपुट
 
@@ -91,25 +91,25 @@ https://github.com/user-attachments/assets/b48f2536-5b4a-4bda-ad3d-6344dcc808ce
 
 यह HDMI पोर्ट वाले उन टीवी के लिए है जो दूसरे ऐप्लिकेशन को इन्हें दिखाने देते हैं; टीवी बॉक्स और स्टिक में ये नहीं होते।
 
-<p align="center"><img src="docs/hdmi-5.2.jpg" alt="होम स्क्रीन पर HDMI मेन्यू, जिसमें पहले इनपुट का नाम Nintendo Switch है" width="640"></p>
+<p align="center"><img src="../hdmi-5.2.jpg" alt="होम स्क्रीन पर HDMI मेन्यू, जिसमें पहले इनपुट का नाम Nintendo Switch है" width="640"></p>
 
 ### 🎨 इसे अपना बनाएं
 
 किसी भी ऐप्लिकेशन पर मेन्यू दबाकर उसकी **जगह बदलें**, उसे **छिपाएं**, उसका **नाम बदलें** या उसे अपना **आइकॉन** दें। कभी-कभार काम आने वाले ऐप्लिकेशन 🔗 बटन के पीछे **शॉर्टकट** में रखें।
 
-<p align="center"><img src="docs/app-menu-5.2.jpg" alt="ऐप्लिकेशन के ठीक बगल में उसका मेन्यू: जानकारी, जगह बदलें, छिपाएं, नाम बदलें और बहुत कुछ" width="640"></p>
+<p align="center"><img src="../app-menu-5.2.jpg" alt="ऐप्लिकेशन के ठीक बगल में उसका मेन्यू: जानकारी, जगह बदलें, छिपाएं, नाम बदलें और बहुत कुछ" width="640"></p>
 
 ### 🎏 मछलियों के तालाब वाला स्क्रीन सेवर
 
 तालाब आपके यहां के असली आसमान के साथ चलता है: धूप, सूर्यास्त, धुंध, बारिश और रात।
 
-<p align="center"><img src="docs/pond-5.2.jpg" alt="बारिश की रात में कोई मछलियों का तालाब" width="640"></p>
+<p align="center"><img src="../pond-5.2.jpg" alt="बारिश की रात में कोई मछलियों का तालाब" width="640"></p>
 
 ### 🌏 बीस भाषाएं
 
 English, 繁體中文, 简体中文, Bahasa Indonesia, Čeština, Deutsch, Español, Français, Italiano, Nederlands, Polski, Português (Brasil), Tiếng Việt, Türkçe, Русский, Українська, हिन्दी, ไทย, 日本語, 한국어, टीवी चाहे किसी भी भाषा पर सेट हो।
 
-<p align="center"><img src="docs/language-5.2.jpg" alt="भाषा मेन्यू" width="640"></p>
+<p align="center"><img src="../language-5.2.jpg" alt="भाषा मेन्यू" width="640"></p>
 
 ### और भी
 
@@ -175,7 +175,7 @@ Glass Pro Launcher का साथ देने के लिए धन्य�
 
 3. **Glass Pro Launcher खोलें** और ऊपर बताए अनुसार **सीधा कनेक्शन** या **जोड़ने का कोड** चुनें। हो गया: होम दबाएं।
 
-आगे के वर्शन टीवी पर **सेटिंग › अपडेट** से इंस्टॉल होते हैं। अपडेट एक-एक करके इंस्टॉल होते हैं, और कोई अब भी इंस्टॉल हो रहा हो तो होम स्क्रीन बता देती है। खुद बिल्ड करने या कंप्यूटर से अनुमतियां देने के लिए [अंग्रेज़ी वर्शन](README.md#get-it) देखें।
+आगे के वर्शन टीवी पर **सेटिंग › अपडेट** से इंस्टॉल होते हैं। अपडेट एक-एक करके इंस्टॉल होते हैं, और कोई अब भी इंस्टॉल हो रहा हो तो होम स्क्रीन बता देती है। खुद बिल्ड करने या कंप्यूटर से अनुमतियां देने के लिए [अंग्रेज़ी वर्शन](../../README.md#get-it) देखें।
 
 ## ☕ Glass Pro Launcher का साथ दें
 
@@ -191,7 +191,7 @@ Glass Pro Launcher मुफ़्त है, इसमें न विज्�
 
 ## आभार
 
-Glass Pro Launcher इन ओपन सोर्स प्रोजेक्ट पर बना है (पूरी जानकारी [अंग्रेज़ी वर्शन](README.md#credits-and-licences) में):
+Glass Pro Launcher इन ओपन सोर्स प्रोजेक्ट पर बना है (पूरी जानकारी [अंग्रेज़ी वर्शन](../../README.md#credits-and-licences) में):
 [Glass TV](https://github.com/R4maa/glass-tv-launcher) (R4maa),
 [Fire TV Glass](https://github.com/ivantrj/firetv-glass-launcher) (ivantrj),
 [nagomi](https://github.com/msk1039/nagomi) (तालाब, सिर्फ़ गैर-व्यावसायिक इस्तेमाल के लिए),

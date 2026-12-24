@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src="docs/banner.png" alt="Pictogram van Glass Pro Launcher" width="360">
+<img src="../banner.png" alt="Pictogram van Glass Pro Launcher" width="360">
 
 # Glass Pro Launcher
 
@@ -9,7 +9,7 @@
 Een rustig, minimalistisch startscherm in de stijl van Apple TV, voor Fire TV en Android TV.
 Geen reclame, geen rommel, geen computer nodig.
 
-[English](README.md) · [繁體中文](README.zh-TW.md) · [简体中文](README.zh-CN.md) · [Bahasa Indonesia](README.id.md) · [Čeština](README.cs.md) · [Deutsch](README.de.md) · [Español](README.es.md) · [Français](README.fr.md) · [Italiano](README.it.md) · **Nederlands** · [Polski](README.pl.md) · [Português (Brasil)](README.pt-BR.md) · [Tiếng Việt](README.vi.md) · [Türkçe](README.tr.md) · [Русский](README.ru.md) · [Українська](README.uk.md) · [हिन्दी](README.hi.md) · [ไทย](README.th.md) · [日本語](README.ja.md) · [한국어](README.ko.md)
+[English](../../README.md) · [繁體中文](README.zh-TW.md) · [简体中文](README.zh-CN.md) · [Bahasa Indonesia](README.id.md) · [Čeština](README.cs.md) · [Deutsch](README.de.md) · [Español](README.es.md) · [Français](README.fr.md) · [Italiano](README.it.md) · **Nederlands** · [Polski](README.pl.md) · [Português (Brasil)](README.pt-BR.md) · [Tiếng Việt](README.vi.md) · [Türkçe](README.tr.md) · [Русский](README.ru.md) · [Українська](README.uk.md) · [हिन्दी](README.hi.md) · [ไทย](README.th.md) · [日本語](README.ja.md) · [한국어](README.ko.md)
 
 <br>
 
@@ -28,9 +28,9 @@ Werkt van **Android 7 tot de nieuwste Android TV, Google TV en Fire TV**. Stel r
 - **Groen lampje:** zodra **Instellingen › ADB Shell** groen wordt 🟢, is alles klaar.
 - **Home-knop:** op Android 13 en later kan een update die uitschakelen. Een tv die met een koppelingscode is ingesteld herstelt dat zelf, of biedt **Nu oplossen** aan.
 
-Lukt het instellen niet, dan kun je de [rechten vanaf een computer geven](README.md#get-it).
+Lukt het instellen niet, dan kun je de [rechten vanaf een computer geven](../../README.md#get-it).
 
-<p align="center"><img src="docs/settings-5.2.jpg" alt="Het menu Instellingen met een groene stip naast ADB Shell" width="640"></p>
+<p align="center"><img src="../settings-5.2.jpg" alt="Het menu Instellingen met een groene stip naast ADB Shell" width="640"></p>
 
 ### 🪶 Slechts 976 KB
 
@@ -40,7 +40,7 @@ Kleiner dan de meeste foto's op je telefoon: snel gedownload, en de opslag van d
 
 Grote glazen tegels, een rustig Dock en een klok. Geen gesponsorde rijen, geen reclame. Druk omlaag voor al je apps in een net raster.
 
-<p align="center"><img src="docs/home-5.2.jpg" alt="Het startscherm: een grote klok, ronde knoppen en een glazen Dock" width="368"> <img src="docs/all-apps-5.2.jpg" alt="Alle apps in een raster onder het Dock" width="368"></p>
+<p align="center"><img src="../home-5.2.jpg" alt="Het startscherm: een grote klok, ronde knoppen en een glazen Dock" width="368"> <img src="../all-apps-5.2.jpg" alt="Alle apps in een raster onder het Dock" width="368"></p>
 
 ### 🎬 Je eigen video achter je apps
 
@@ -48,7 +48,7 @@ Stuur een foto of korte video (tot 4K) vanaf je telefoon en het wordt de achterg
 
 Leg de afstandsbediening weg en het Dock vervaagt, tot alleen de klok en je video overblijven; elke knop brengt het terug.
 
-<p align="center"><img src="docs/live-background-5.2.gif" alt="Een video als achtergrond: het Dock en de knoppen vervagen, de klok blijft" width="640"></p>
+<p align="center"><img src="../live-background-5.2.gif" alt="Een video als achtergrond: het Dock en de knoppen vervagen, de klok blijft" width="640"></p>
 
 ### 🪟 Echt glas
 
@@ -58,9 +58,9 @@ Leg de afstandsbediening weg en het Dock vervaagt, tot alleen de klok en je vide
 
 Basis, mat en helder, van boven naar beneden: een lichte rand vangt het licht, een zachte schaduw geeft diepte en de randen buigen wat erachter zit. Zet **Effecten** op Kwaliteit om alles te zien.
 
-<p align="center"><img src="docs/glass-5.2.jpg" alt="Het Dock in basis, mat en helder glas" width="640"></p>
+<p align="center"><img src="../glass-5.2.jpg" alt="Het Dock in basis, mat en helder glas" width="640"></p>
 
-<p align="center"><img src="docs/glass-menus-5.2.jpg" alt="Een app-menu en de netwerkstatus in mat glas" width="640"></p>
+<p align="center"><img src="../glass-menus-5.2.jpg" alt="Een app-menu en de netwerkstatus in mat glas" width="640"></p>
 
 ### 📱 Instellen vanaf je telefoon
 
@@ -74,14 +74,14 @@ Scan de **QR**-knop op de tv. Op je telefoon kun je:
 
 Alles blijft in je thuisnetwerk.
 
-<p align="center"><img src="docs/phone-background-5.2.jpg" alt="Een achtergrond kiezen op de telefoonpagina" width="160"> <img src="docs/phone-reorder-5.2.jpg" alt="Apps op volgorde slepen op de telefoonpagina" width="160"> <img src="docs/phone-setup-5.2.jpg" alt="Directe verbinding en Koppelingscode op de telefoonpagina" width="160"> <img src="docs/phone-inputs-5.2.jpg" alt="HDMI-ingangen een naam geven en verbergen op de telefoonpagina" width="160"></p>
+<p align="center"><img src="../phone-background-5.2.jpg" alt="Een achtergrond kiezen op de telefoonpagina" width="160"> <img src="../phone-reorder-5.2.jpg" alt="Apps op volgorde slepen op de telefoonpagina" width="160"> <img src="../phone-setup-5.2.jpg" alt="Directe verbinding en Koppelingscode op de telefoonpagina" width="160"> <img src="../phone-inputs-5.2.jpg" alt="HDMI-ingangen een naam geven en verbergen op de telefoonpagina" width="160"></p>
 
 ### 📦 Apps installeren en updaten vanaf je telefoon
 
 - **APK sturen**: kies een .apk, .apks of .xapk op je telefoon en de tv installeert het. Geen Downloader, geen USB.
 - **GitHub-abonnementen**: koppel een app aan zijn GitHub-pagina en hij blijft bijgewerkt, ook als hij zichzelf niet kan updaten.
 
-<p align="center"><img src="docs/phone-more-5.2.jpg" alt="APK sturen en GitHub-abonnementen op de telefoonpagina" width="320"></p>
+<p align="center"><img src="../phone-more-5.2.jpg" alt="APK sturen en GitHub-abonnementen op de telefoonpagina" width="320"></p>
 
 ### 🎮 Je HDMI-ingangen op het startscherm
 
@@ -91,25 +91,25 @@ Op de telefoonpagina zet **Meer › HDMI-ingangen** ze achter de knop Wifi, Blue
 
 Voor tv's met HDMI-poorten die andere apps mogen tonen; kastjes en sticks hebben er geen.
 
-<p align="center"><img src="docs/hdmi-5.2.jpg" alt="Het HDMI-menu op het startscherm, de eerste ingang heet Nintendo Switch" width="640"></p>
+<p align="center"><img src="../hdmi-5.2.jpg" alt="Het HDMI-menu op het startscherm, de eerste ingang heet Nintendo Switch" width="640"></p>
 
 ### 🎨 Maak hem van jezelf
 
 Druk op Menu bij een app om die te **verplaatsen**, te **verbergen**, te **hernoemen** of een eigen **pictogram** te geven. Apps die je maar af en toe nodig hebt, zet je in **Snelkoppelingen**, achter de 🔗-knop.
 
-<p align="center"><img src="docs/app-menu-5.2.jpg" alt="Het menu van een app, er vlak naast: info, verplaatsen, verbergen, naam wijzigen en meer" width="640"></p>
+<p align="center"><img src="../app-menu-5.2.jpg" alt="Het menu van een app, er vlak naast: info, verplaatsen, verbergen, naam wijzigen en meer" width="640"></p>
 
 ### 🎏 Koivijver als schermbeveiliging
 
 De vijver volgt de echte lucht bij jou: zon, zonsondergang, mist, regen en nacht.
 
-<p align="center"><img src="docs/pond-5.2.jpg" alt="De koivijver op een regenachtige nacht" width="640"></p>
+<p align="center"><img src="../pond-5.2.jpg" alt="De koivijver op een regenachtige nacht" width="640"></p>
 
 ### 🌏 Twintig talen
 
 English, 繁體中文, 简体中文, Bahasa Indonesia, Čeština, Deutsch, Español, Français, Italiano, Nederlands, Polski, Português (Brasil), Tiếng Việt, Türkçe, Русский, Українська, हिन्दी, ไทย, 日本語, 한국어, hoe de tv ook is ingesteld.
 
-<p align="center"><img src="docs/language-5.2.jpg" alt="Het menu Taal" width="640"></p>
+<p align="center"><img src="../language-5.2.jpg" alt="Het menu Taal" width="640"></p>
 
 ### En verder
 
@@ -175,7 +175,7 @@ Na het instellen toont Instellingen › ADB Shell een groen lampje. Het wordt ro
 
 3. **Open Glass Pro Launcher** en kies **Directe verbinding** of **Koppelingscode**, zoals hierboven. Klaar: druk op Home.
 
-Latere versies installeer je via **Instellingen › Updates** op de tv. Updates worden één voor één geïnstalleerd, en het startscherm laat zien als er nog een bezig is. Zelf bouwen of rechten vanaf een computer geven staat in de [Engelse versie](README.md#get-it).
+Latere versies installeer je via **Instellingen › Updates** op de tv. Updates worden één voor één geïnstalleerd, en het startscherm laat zien als er nog een bezig is. Zelf bouwen of rechten vanaf een computer geven staat in de [Engelse versie](../../README.md#get-it).
 
 ## ☕ Steun Glass Pro Launcher
 
@@ -191,7 +191,7 @@ Glass Pro Launcher is gratis, zonder reclame of tracking, en ik maak het in mijn
 
 ## Met dank aan
 
-Glass Pro Launcher bouwt voort op deze opensourceprojecten (details in de [Engelse versie](README.md#credits-and-licences)):
+Glass Pro Launcher bouwt voort op deze opensourceprojecten (details in de [Engelse versie](../../README.md#credits-and-licences)):
 [Glass TV](https://github.com/R4maa/glass-tv-launcher) (R4maa),
 [Fire TV Glass](https://github.com/ivantrj/firetv-glass-launcher) (ivantrj),
 [nagomi](https://github.com/msk1039/nagomi) (de vijver, alleen voor niet-commercieel gebruik),

@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src="docs/banner.png" alt="Glass Pro Launcher 아이콘" width="360">
+<img src="../banner.png" alt="Glass Pro Launcher 아이콘" width="360">
 
 # Glass Pro Launcher
 
@@ -9,7 +9,7 @@
 Fire TV와 Android TV를 위한 Apple TV 스타일의 깔끔한 홈 화면입니다.
 광고 없이, 복잡함 없이, 컴퓨터도 필요 없습니다.
 
-[English](README.md) · [繁體中文](README.zh-TW.md) · [简体中文](README.zh-CN.md) · [Bahasa Indonesia](README.id.md) · [Čeština](README.cs.md) · [Deutsch](README.de.md) · [Español](README.es.md) · [Français](README.fr.md) · [Italiano](README.it.md) · [Nederlands](README.nl.md) · [Polski](README.pl.md) · [Português (Brasil)](README.pt-BR.md) · [Tiếng Việt](README.vi.md) · [Türkçe](README.tr.md) · [Русский](README.ru.md) · [Українська](README.uk.md) · [हिन्दी](README.hi.md) · [ไทย](README.th.md) · [日本語](README.ja.md) · **한국어**
+[English](../../README.md) · [繁體中文](README.zh-TW.md) · [简体中文](README.zh-CN.md) · [Bahasa Indonesia](README.id.md) · [Čeština](README.cs.md) · [Deutsch](README.de.md) · [Español](README.es.md) · [Français](README.fr.md) · [Italiano](README.it.md) · [Nederlands](README.nl.md) · [Polski](README.pl.md) · [Português (Brasil)](README.pt-BR.md) · [Tiếng Việt](README.vi.md) · [Türkçe](README.tr.md) · [Русский](README.ru.md) · [Українська](README.uk.md) · [हिन्दी](README.hi.md) · [ไทย](README.th.md) · [日本語](README.ja.md) · **한국어**
 
 <br>
 
@@ -28,9 +28,9 @@ https://github.com/user-attachments/assets/b48f2536-5b4a-4bda-ad3d-6344dcc808ce
 - **초록 불:** **설정 › ADB Shell**에 초록 불 🟢이 켜지면 완료입니다.
 - **홈 버튼:** Android 13 이상에서는 업데이트 후 꺼질 수 있습니다. 페어링 코드로 설정한 TV는 자동으로 복구하거나 **지금 해결**을 표시합니다.
 
-설정에 실패하면 [컴퓨터로 권한을 설정](README.md#get-it)할 수 있습니다.
+설정에 실패하면 [컴퓨터로 권한을 설정](../../README.md#get-it)할 수 있습니다.
 
-<p align="center"><img src="docs/settings-5.2.jpg" alt="설정 메뉴, ADB Shell 옆에 초록 점" width="640"></p>
+<p align="center"><img src="../settings-5.2.jpg" alt="설정 메뉴, ADB Shell 옆에 초록 점" width="640"></p>
 
 ### 🪶 단 976 KB
 
@@ -40,7 +40,7 @@ https://github.com/user-attachments/assets/b48f2536-5b4a-4bda-ad3d-6344dcc808ce
 
 큼직한 유리 타일, 조용한 Dock과 시계. 광고도 추천 줄도 없습니다. 아래를 누르면 모든 앱이 깔끔하게 정렬됩니다.
 
-<p align="center"><img src="docs/home-5.2.jpg" alt="홈 화면: 큰 시계, 둥근 버튼, 유리 Dock" width="368"> <img src="docs/all-apps-5.2.jpg" alt="Dock 아래에 정렬된 모든 앱" width="368"></p>
+<p align="center"><img src="../home-5.2.jpg" alt="홈 화면: 큰 시계, 둥근 버튼, 유리 Dock" width="368"> <img src="../all-apps-5.2.jpg" alt="Dock 아래에 정렬된 모든 앱" width="368"></p>
 
 ### 🎬 내 동영상을 배경으로
 
@@ -48,7 +48,7 @@ https://github.com/user-attachments/assets/b48f2536-5b4a-4bda-ad3d-6344dcc808ce
 
 리모컨을 잠시 놓아두면 Dock이 사라지고 시계와 동영상만 남습니다. 아무 버튼이나 누르면 돌아옵니다.
 
-<p align="center"><img src="docs/live-background-5.2.gif" alt="동영상 배경: Dock과 버튼이 사라져 시계만 남음" width="640"></p>
+<p align="center"><img src="../live-background-5.2.gif" alt="동영상 배경: Dock과 버튼이 사라져 시계만 남음" width="640"></p>
 
 ### 🪟 진짜 유리
 
@@ -58,9 +58,9 @@ https://github.com/user-attachments/assets/b48f2536-5b4a-4bda-ad3d-6344dcc808ce
 
 아래 사진은 위에서부터 기본, 반투명, 투명 유리입니다. 테두리가 빛을 받고, 부드러운 그림자로 깊이가 생기며, 가장자리는 진짜 유리처럼 뒤를 굴절시킵니다. 화면 효과를 '품질'로 두면 모두 볼 수 있습니다.
 
-<p align="center"><img src="docs/glass-5.2.jpg" alt="기본, 반투명, 투명 유리 Dock" width="640"></p>
+<p align="center"><img src="../glass-5.2.jpg" alt="기본, 반투명, 투명 유리 Dock" width="640"></p>
 
-<p align="center"><img src="docs/glass-menus-5.2.jpg" alt="반투명 유리의 앱 메뉴와 네트워크 상태" width="640"></p>
+<p align="center"><img src="../glass-menus-5.2.jpg" alt="반투명 유리의 앱 메뉴와 네트워크 상태" width="640"></p>
 
 ### 📱 휴대폰으로 설정
 
@@ -74,14 +74,14 @@ TV의 **QR** 버튼을 휴대폰으로 스캔하면:
 
 모두 집 네트워크 안에서만 이루어집니다.
 
-<p align="center"><img src="docs/phone-background-5.2.jpg" alt="휴대폰 페이지에서 배경 고르기" width="160"> <img src="docs/phone-reorder-5.2.jpg" alt="휴대폰 페이지에서 앱을 끌어 순서 바꾸기" width="160"> <img src="docs/phone-setup-5.2.jpg" alt="휴대폰 페이지의 직접 연결과 페어링 코드" width="160"> <img src="docs/phone-inputs-5.2.jpg" alt="휴대폰 페이지에서 HDMI 입력 이름 바꾸기와 숨기기" width="160"></p>
+<p align="center"><img src="../phone-background-5.2.jpg" alt="휴대폰 페이지에서 배경 고르기" width="160"> <img src="../phone-reorder-5.2.jpg" alt="휴대폰 페이지에서 앱을 끌어 순서 바꾸기" width="160"> <img src="../phone-setup-5.2.jpg" alt="휴대폰 페이지의 직접 연결과 페어링 코드" width="160"> <img src="../phone-inputs-5.2.jpg" alt="휴대폰 페이지에서 HDMI 입력 이름 바꾸기와 숨기기" width="160"></p>
 
 ### 📦 휴대폰으로 앱 설치·업데이트
 
 - **APK 보내기**: 휴대폰에서 .apk, .apks, .xapk 파일을 고르면 TV에 설치됩니다. Downloader도 USB도 필요 없습니다.
 - **GitHub 구독**: 앱을 GitHub 페이지에 연결하면 스스로 업데이트하지 못하는 앱도 늘 최신으로 유지됩니다.
 
-<p align="center"><img src="docs/phone-more-5.2.jpg" alt="휴대폰 페이지의 APK 보내기와 GitHub 구독" width="320"></p>
+<p align="center"><img src="../phone-more-5.2.jpg" alt="휴대폰 페이지의 APK 보내기와 GitHub 구독" width="320"></p>
 
 ### 🎮 홈 화면에서 바로 HDMI 입력으로
 
@@ -91,25 +91,25 @@ TV에 연결한 게임기나 셋톱박스로 홈 화면에서 바로 전환하�
 
 HDMI 단자가 있고 다른 앱의 표시를 허용하는 TV용이며, HDMI 입력이 없는 박스와 스틱에는 나타나지 않습니다.
 
-<p align="center"><img src="docs/hdmi-5.2.jpg" alt="홈 화면의 HDMI 메뉴, 첫 번째 입력 이름은 Nintendo Switch" width="640"></p>
+<p align="center"><img src="../hdmi-5.2.jpg" alt="홈 화면의 HDMI 메뉴, 첫 번째 입력 이름은 Nintendo Switch" width="640"></p>
 
 ### 🎨 내 마음대로
 
 앱에서 메뉴를 누르면 **이동**, **숨기기**, **이름 바꾸기**, 나만의 **아이콘** 지정을 할 수 있습니다. 가끔 쓰는 앱은 🔗 버튼 뒤의 **바로가기**에 넣으세요.
 
-<p align="center"><img src="docs/app-menu-5.2.jpg" alt="앱 바로 옆에 열리는 메뉴: 앱 정보, 이동, 숨기기, 이름 바꾸기 등" width="640"></p>
+<p align="center"><img src="../app-menu-5.2.jpg" alt="앱 바로 옆에 열리는 메뉴: 앱 정보, 이동, 숨기기, 이름 바꾸기 등" width="640"></p>
 
 ### 🎏 잉어 연못 화면 보호기
 
 연못은 사는 곳의 실제 하늘을 따라 바뀝니다: 맑음, 노을, 안개, 비, 밤.
 
-<p align="center"><img src="docs/pond-5.2.jpg" alt="비 오는 밤의 잉어 연못 화면 보호기" width="640"></p>
+<p align="center"><img src="../pond-5.2.jpg" alt="비 오는 밤의 잉어 연못 화면 보호기" width="640"></p>
 
 ### 🌏 20개 언어
 
 English, 繁體中文, 简体中文, Bahasa Indonesia, Čeština, Deutsch, Español, Français, Italiano, Nederlands, Polski, Português (Brasil), Tiếng Việt, Türkçe, Русский, Українська, हिन्दी, ไทย, 日本語, 한국어. TV 언어 설정과 상관없이 고를 수 있습니다.
 
-<p align="center"><img src="docs/language-5.2.jpg" alt="언어 메뉴" width="640"></p>
+<p align="center"><img src="../language-5.2.jpg" alt="언어 메뉴" width="640"></p>
 
 ### 그 밖에
 
@@ -160,7 +160,7 @@ Glass Pro Launcher를 응원해 주셔서 감사합니다!
 
 3. **Glass Pro Launcher를 열고** 위 설명대로 **직접 연결** 또는 **페어링 코드 연결**을 선택하세요. 끝입니다. 홈 버튼을 누르세요.
 
-새 버전은 TV의 **설정 › 업데이트**에서 설치할 수 있습니다. 업데이트는 하나씩 설치되며, 설치 중에는 홈 화면에 표시됩니다. 직접 빌드하거나 컴퓨터로 권한을 설정하는 방법은 [영어 버전](README.md#get-it)을 참고하세요.
+새 버전은 TV의 **설정 › 업데이트**에서 설치할 수 있습니다. 업데이트는 하나씩 설치되며, 설치 중에는 홈 화면에 표시됩니다. 직접 빌드하거나 컴퓨터로 권한을 설정하는 방법은 [영어 버전](../../README.md#get-it)을 참고하세요.
 
 ## ☕ Glass Pro Launcher 후원하기
 
@@ -176,7 +176,7 @@ Glass Pro Launcher는 무료이며 광고도 추적도 없습니다. 제 시간�
 
 ## 크레딧
 
-Glass Pro Launcher는 다음 오픈 소스 프로젝트를 바탕으로 만들었습니다. 자세한 내용은 [영어 버전](README.md#credits-and-licences)을 참고하세요.
+Glass Pro Launcher는 다음 오픈 소스 프로젝트를 바탕으로 만들었습니다. 자세한 내용은 [영어 버전](../../README.md#credits-and-licences)을 참고하세요.
 [Glass TV](https://github.com/R4maa/glass-tv-launcher)(R4maa),
 [Fire TV Glass](https://github.com/ivantrj/firetv-glass-launcher)(ivantrj),
 [nagomi](https://github.com/msk1039/nagomi)(잉어 연못, 비상업적 용도만),

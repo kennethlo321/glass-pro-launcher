@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src="docs/banner.png" alt="Значок Glass Pro Launcher" width="360">
+<img src="../banner.png" alt="Значок Glass Pro Launcher" width="360">
 
 # Glass Pro Launcher
 
@@ -9,7 +9,7 @@
 Спокойный минималистичный главный экран в стиле Apple TV для Fire TV и Android TV.
 Без рекламы, без лишнего, без компьютера.
 
-[English](README.md) · [繁體中文](README.zh-TW.md) · [简体中文](README.zh-CN.md) · [Bahasa Indonesia](README.id.md) · [Čeština](README.cs.md) · [Deutsch](README.de.md) · [Español](README.es.md) · [Français](README.fr.md) · [Italiano](README.it.md) · [Nederlands](README.nl.md) · [Polski](README.pl.md) · [Português (Brasil)](README.pt-BR.md) · [Tiếng Việt](README.vi.md) · [Türkçe](README.tr.md) · **Русский** · [Українська](README.uk.md) · [हिन्दी](README.hi.md) · [ไทย](README.th.md) · [日本語](README.ja.md) · [한국어](README.ko.md)
+[English](../../README.md) · [繁體中文](README.zh-TW.md) · [简体中文](README.zh-CN.md) · [Bahasa Indonesia](README.id.md) · [Čeština](README.cs.md) · [Deutsch](README.de.md) · [Español](README.es.md) · [Français](README.fr.md) · [Italiano](README.it.md) · [Nederlands](README.nl.md) · [Polski](README.pl.md) · [Português (Brasil)](README.pt-BR.md) · [Tiếng Việt](README.vi.md) · [Türkçe](README.tr.md) · **Русский** · [Українська](README.uk.md) · [हिन्दी](README.hi.md) · [ไทย](README.th.md) · [日本語](README.ja.md) · [한국어](README.ko.md)
 
 <br>
 
@@ -28,9 +28,9 @@ https://github.com/user-attachments/assets/b48f2536-5b4a-4bda-ad3d-6344dcc808ce
 - **Зелёный индикатор:** когда **Настройки › ADB Shell** загорится зелёным 🟢, всё готово.
 - **Кнопка «Домой»:** на Android 13 и новее обновление может её отключить. Телевизор, настроенный по коду, исправит это сам или предложит **Исправить**.
 
-Если настройка не удалась, можно [выдать разрешения с компьютера](README.md#get-it).
+Если настройка не удалась, можно [выдать разрешения с компьютера](../../README.md#get-it).
 
-<p align="center"><img src="docs/settings-5.2.jpg" alt="Меню настроек с зелёной точкой рядом с ADB Shell" width="640"></p>
+<p align="center"><img src="../settings-5.2.jpg" alt="Меню настроек с зелёной точкой рядом с ADB Shell" width="640"></p>
 
 ### 🪶 Всего 976 КБ
 
@@ -40,7 +40,7 @@ https://github.com/user-attachments/assets/b48f2536-5b4a-4bda-ad3d-6344dcc808ce
 
 Крупные стеклянные плитки, спокойный док и часы. Никаких спонсорских рядов, никакой рекламы. Нажмите вниз — и все приложения окажутся в аккуратной сетке.
 
-<p align="center"><img src="docs/home-5.2.jpg" alt="Главный экран: большие часы, круглые кнопки и стеклянный док" width="368"> <img src="docs/all-apps-5.2.jpg" alt="Все приложения сеткой под доком" width="368"></p>
+<p align="center"><img src="../home-5.2.jpg" alt="Главный экран: большие часы, круглые кнопки и стеклянный док" width="368"> <img src="../all-apps-5.2.jpg" alt="Все приложения сеткой под доком" width="368"></p>
 
 ### 🎬 Ваше видео за приложениями
 
@@ -48,7 +48,7 @@ https://github.com/user-attachments/assets/b48f2536-5b4a-4bda-ad3d-6344dcc808ce
 
 Отложите пульт — док растворится, останутся только часы и ваше видео; любая кнопка вернёт его.
 
-<p align="center"><img src="docs/live-background-5.2.gif" alt="Видео на фоне: док и кнопки исчезают, остаются часы" width="640"></p>
+<p align="center"><img src="../live-background-5.2.gif" alt="Видео на фоне: док и кнопки исчезают, остаются часы" width="640"></p>
 
 ### 🪟 Настоящее стекло
 
@@ -58,9 +58,9 @@ https://github.com/user-attachments/assets/b48f2536-5b4a-4bda-ad3d-6344dcc808ce
 
 Обычное, матовое и прозрачное, сверху вниз: светлый край ловит свет, мягкая тень добавляет глубину, а края преломляют то, что позади. Выберите в разделе **Эффекты** вариант «Качество», чтобы увидеть всё.
 
-<p align="center"><img src="docs/glass-5.2.jpg" alt="Док из обычного, матового и прозрачного стекла" width="640"></p>
+<p align="center"><img src="../glass-5.2.jpg" alt="Док из обычного, матового и прозрачного стекла" width="640"></p>
 
-<p align="center"><img src="docs/glass-menus-5.2.jpg" alt="Меню приложения и состояние сети в матовом стекле" width="640"></p>
+<p align="center"><img src="../glass-menus-5.2.jpg" alt="Меню приложения и состояние сети в матовом стекле" width="640"></p>
 
 ### 📱 Настройка с телефона
 
@@ -74,14 +74,14 @@ https://github.com/user-attachments/assets/b48f2536-5b4a-4bda-ad3d-6344dcc808ce
 
 Всё остаётся в вашей домашней сети.
 
-<p align="center"><img src="docs/phone-background-5.2.jpg" alt="Выбор фона на странице телефона" width="160"> <img src="docs/phone-reorder-5.2.jpg" alt="Перетаскивание приложений на странице телефона" width="160"> <img src="docs/phone-setup-5.2.jpg" alt="Прямое подключение и подключение по коду на странице телефона" width="160"> <img src="docs/phone-inputs-5.2.jpg" alt="Переименование и скрытие входов HDMI на странице телефона" width="160"></p>
+<p align="center"><img src="../phone-background-5.2.jpg" alt="Выбор фона на странице телефона" width="160"> <img src="../phone-reorder-5.2.jpg" alt="Перетаскивание приложений на странице телефона" width="160"> <img src="../phone-setup-5.2.jpg" alt="Прямое подключение и подключение по коду на странице телефона" width="160"> <img src="../phone-inputs-5.2.jpg" alt="Переименование и скрытие входов HDMI на странице телефона" width="160"></p>
 
 ### 📦 Установка и обновление приложений с телефона
 
 - **Отправить APK**: выберите на телефоне файл .apk, .apks или .xapk, и телевизор его установит. Без Downloader и без USB.
 - **Подписки GitHub**: свяжите приложение с его страницей на GitHub, и оно всегда будет свежим, даже если не умеет обновляться само.
 
-<p align="center"><img src="docs/phone-more-5.2.jpg" alt="Отправка APK и подписки GitHub на странице телефона" width="320"></p>
+<p align="center"><img src="../phone-more-5.2.jpg" alt="Отправка APK и подписки GitHub на странице телефона" width="320"></p>
 
 ### 🎮 Входы HDMI на главном экране
 
@@ -91,25 +91,25 @@ https://github.com/user-attachments/assets/b48f2536-5b4a-4bda-ad3d-6344dcc808ce
 
 Для телевизоров с портами HDMI, которые разрешают другим приложениям их показывать; у приставок и стиков таких портов нет.
 
-<p align="center"><img src="docs/hdmi-5.2.jpg" alt="Меню HDMI на главном экране, первый вход назван Nintendo Switch" width="640"></p>
+<p align="center"><img src="../hdmi-5.2.jpg" alt="Меню HDMI на главном экране, первый вход назван Nintendo Switch" width="640"></p>
 
 ### 🎨 Настройте под себя
 
 Нажмите «Меню» на любом приложении, чтобы **переместить**, **скрыть** или **переименовать** его либо задать свой **значок**. Приложения, которые нужны изредка, живут в **Ярлыках** за кнопкой 🔗.
 
-<p align="center"><img src="docs/app-menu-5.2.jpg" alt="Меню приложения рядом с ним: сведения, переместить, скрыть, переименовать и другое" width="640"></p>
+<p align="center"><img src="../app-menu-5.2.jpg" alt="Меню приложения рядом с ним: сведения, переместить, скрыть, переименовать и другое" width="640"></p>
 
 ### 🎏 Заставка с прудом карпов кои
 
 Пруд повторяет настоящее небо там, где вы живёте: солнце, закат, туман, дождь и ночь.
 
-<p align="center"><img src="docs/pond-5.2.jpg" alt="Пруд с карпами кои дождливой ночью" width="640"></p>
+<p align="center"><img src="../pond-5.2.jpg" alt="Пруд с карпами кои дождливой ночью" width="640"></p>
 
 ### 🌏 Двадцать языков
 
 English, 繁體中文, 简体中文, Bahasa Indonesia, Čeština, Deutsch, Español, Français, Italiano, Nederlands, Polski, Português (Brasil), Tiếng Việt, Türkçe, Русский, Українська, हिन्दी, ไทย, 日本語, 한국어 — на каком бы языке ни работал телевизор.
 
-<p align="center"><img src="docs/language-5.2.jpg" alt="Меню «Язык»" width="640"></p>
+<p align="center"><img src="../language-5.2.jpg" alt="Меню «Язык»" width="640"></p>
 
 ### А ещё
 
@@ -175,7 +175,7 @@ English, 繁體中文, 简体中文, Bahasa Indonesia, Čeština, Deutsch, Espa�
 
 3. **Откройте Glass Pro Launcher** и выберите **Прямое подключение** или **Подключение по коду**, как описано выше. Готово: нажмите «Домой».
 
-Следующие версии устанавливаются в разделе **Настройки › Обновления** на телевизоре. Обновления ставятся по одному, и главный экран сообщает, если какое-то ещё устанавливается. Как собрать приложение самому или выдать разрешения с компьютера, читайте в [английской версии](README.md#get-it).
+Следующие версии устанавливаются в разделе **Настройки › Обновления** на телевизоре. Обновления ставятся по одному, и главный экран сообщает, если какое-то ещё устанавливается. Как собрать приложение самому или выдать разрешения с компьютера, читайте в [английской версии](../../README.md#get-it).
 
 ## ☕ Поддержать Glass Pro Launcher
 
@@ -191,7 +191,7 @@ Glass Pro Launcher бесплатный, без рекламы и слежки, 
 
 ## Благодарности
 
-Glass Pro Launcher основан на этих проектах с открытым кодом (подробности в [английской версии](README.md#credits-and-licences)):
+Glass Pro Launcher основан на этих проектах с открытым кодом (подробности в [английской версии](../../README.md#credits-and-licences)):
 [Glass TV](https://github.com/R4maa/glass-tv-launcher) (R4maa),
 [Fire TV Glass](https://github.com/ivantrj/firetv-glass-launcher) (ivantrj),
 [nagomi](https://github.com/msk1039/nagomi) (пруд, только для некоммерческого использования),

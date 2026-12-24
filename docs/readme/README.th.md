@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src="docs/banner.png" alt="ไอคอน Glass Pro Launcher" width="360">
+<img src="../banner.png" alt="ไอคอน Glass Pro Launcher" width="360">
 
 # Glass Pro Launcher
 
@@ -9,7 +9,7 @@
 หน้าหลักที่สงบและเรียบง่ายสไตล์ Apple TV สำหรับ Fire TV และ Android TV
 ไม่มีโฆษณา ไม่รก ไม่ต้องใช้คอมพิวเตอร์
 
-[English](README.md) · [繁體中文](README.zh-TW.md) · [简体中文](README.zh-CN.md) · [Bahasa Indonesia](README.id.md) · [Čeština](README.cs.md) · [Deutsch](README.de.md) · [Español](README.es.md) · [Français](README.fr.md) · [Italiano](README.it.md) · [Nederlands](README.nl.md) · [Polski](README.pl.md) · [Português (Brasil)](README.pt-BR.md) · [Tiếng Việt](README.vi.md) · [Türkçe](README.tr.md) · [Русский](README.ru.md) · [Українська](README.uk.md) · [हिन्दी](README.hi.md) · **ไทย** · [日本語](README.ja.md) · [한국어](README.ko.md)
+[English](../../README.md) · [繁體中文](README.zh-TW.md) · [简体中文](README.zh-CN.md) · [Bahasa Indonesia](README.id.md) · [Čeština](README.cs.md) · [Deutsch](README.de.md) · [Español](README.es.md) · [Français](README.fr.md) · [Italiano](README.it.md) · [Nederlands](README.nl.md) · [Polski](README.pl.md) · [Português (Brasil)](README.pt-BR.md) · [Tiếng Việt](README.vi.md) · [Türkçe](README.tr.md) · [Русский](README.ru.md) · [Українська](README.uk.md) · [हिन्दी](README.hi.md) · **ไทย** · [日本語](README.ja.md) · [한국어](README.ko.md)
 
 <br>
 
@@ -28,9 +28,9 @@ https://github.com/user-attachments/assets/b48f2536-5b4a-4bda-ad3d-6344dcc808ce
 - **ไฟเขียว:** เมื่อ**การตั้งค่า › ADB Shell** ขึ้นไฟเขียว 🟢 ก็พร้อมใช้งาน
 - **ปุ่มหน้าแรก:** บน Android 13 ขึ้นไป การอัปเดตอาจปิดปุ่มนี้ ทีวีที่ตั้งค่าด้วยรหัสการจับคู่จะแก้ไขเอง หรือแสดงตัวเลือก**แก้ไขตอนนี้**
 
-หากตั้งค่าไม่สำเร็จ คุณยัง[ให้สิทธิ์จากคอมพิวเตอร์](README.md#get-it)ได้
+หากตั้งค่าไม่สำเร็จ คุณยัง[ให้สิทธิ์จากคอมพิวเตอร์](../../README.md#get-it)ได้
 
-<p align="center"><img src="docs/settings-5.2.jpg" alt="เมนูการตั้งค่าที่มีจุดเขียวข้าง ADB Shell" width="640"></p>
+<p align="center"><img src="../settings-5.2.jpg" alt="เมนูการตั้งค่าที่มีจุดเขียวข้าง ADB Shell" width="640"></p>
 
 ### 🪶 แค่ 976 KB
 
@@ -40,7 +40,7 @@ https://github.com/user-attachments/assets/b48f2536-5b4a-4bda-ad3d-6344dcc808ce
 
 ไทล์กระจกขนาดใหญ่ ด็อกที่เรียบง่าย และนาฬิกา ไม่มีแถวสปอนเซอร์ ไม่มีโฆษณา กดลงเพื่อดูแอปทั้งหมดในตารางที่เป็นระเบียบ
 
-<p align="center"><img src="docs/home-5.2.jpg" alt="หน้าหลัก: นาฬิกาขนาดใหญ่ ปุ่มกลม และด็อกกระจก" width="368"> <img src="docs/all-apps-5.2.jpg" alt="แอปทั้งหมดเรียงเป็นตารางใต้ด็อก" width="368"></p>
+<p align="center"><img src="../home-5.2.jpg" alt="หน้าหลัก: นาฬิกาขนาดใหญ่ ปุ่มกลม และด็อกกระจก" width="368"> <img src="../all-apps-5.2.jpg" alt="แอปทั้งหมดเรียงเป็นตารางใต้ด็อก" width="368"></p>
 
 ### 🎬 วิดีโอของคุณเองอยู่หลังแอป
 
@@ -48,7 +48,7 @@ https://github.com/user-attachments/assets/b48f2536-5b4a-4bda-ad3d-6344dcc808ce
 
 วางรีโมตไว้สักครู่ ด็อกจะค่อยๆ จางหาย เหลือแค่นาฬิกากับวิดีโอของคุณ กดปุ่มใดก็ได้เพื่อเรียกกลับมา
 
-<p align="center"><img src="docs/live-background-5.2.gif" alt="วิดีโอเป็นพื้นหลัง: ด็อกและปุ่มจางหาย เหลือแต่นาฬิกา" width="640"></p>
+<p align="center"><img src="../live-background-5.2.gif" alt="วิดีโอเป็นพื้นหลัง: ด็อกและปุ่มจางหาย เหลือแต่นาฬิกา" width="640"></p>
 
 ### 🪟 กระจกสมจริง
 
@@ -58,9 +58,9 @@ https://github.com/user-attachments/assets/b48f2536-5b4a-4bda-ad3d-6344dcc808ce
 
 จากบนลงล่างคือพื้นฐาน ฝ้า และใส: ขอบสว่างรับแสง เงานุ่มๆ เพิ่มมิติ และขอบกระจกหักเหสิ่งที่อยู่ด้านหลัง ตั้ง**เอฟเฟกต์**เป็นคุณภาพเพื่อดูครบทุกอย่าง
 
-<p align="center"><img src="docs/glass-5.2.jpg" alt="ด็อกแบบกระจกพื้นฐาน ฝ้า และใส" width="640"></p>
+<p align="center"><img src="../glass-5.2.jpg" alt="ด็อกแบบกระจกพื้นฐาน ฝ้า และใส" width="640"></p>
 
-<p align="center"><img src="docs/glass-menus-5.2.jpg" alt="เมนูแอปและสถานะเครือข่ายแบบกระจกฝ้า" width="640"></p>
+<p align="center"><img src="../glass-menus-5.2.jpg" alt="เมนูแอปและสถานะเครือข่ายแบบกระจกฝ้า" width="640"></p>
 
 ### 📱 ตั้งค่าจากโทรศัพท์
 
@@ -74,14 +74,14 @@ https://github.com/user-attachments/assets/b48f2536-5b4a-4bda-ad3d-6344dcc808ce
 
 ทุกอย่างอยู่ในเครือข่ายบ้านของคุณเท่านั้น
 
-<p align="center"><img src="docs/phone-background-5.2.jpg" alt="การเลือกพื้นหลังในหน้าบนโทรศัพท์" width="160"> <img src="docs/phone-reorder-5.2.jpg" alt="การลากแอปเพื่อจัดลำดับในหน้าบนโทรศัพท์" width="160"> <img src="docs/phone-setup-5.2.jpg" alt="การเชื่อมต่อโดยตรงและรหัสการจับคู่ในหน้าบนโทรศัพท์" width="160"> <img src="docs/phone-inputs-5.2.jpg" alt="การตั้งชื่อและซ่อนช่องสัญญาณ HDMI ในหน้าบนโทรศัพท์" width="160"></p>
+<p align="center"><img src="../phone-background-5.2.jpg" alt="การเลือกพื้นหลังในหน้าบนโทรศัพท์" width="160"> <img src="../phone-reorder-5.2.jpg" alt="การลากแอปเพื่อจัดลำดับในหน้าบนโทรศัพท์" width="160"> <img src="../phone-setup-5.2.jpg" alt="การเชื่อมต่อโดยตรงและรหัสการจับคู่ในหน้าบนโทรศัพท์" width="160"> <img src="../phone-inputs-5.2.jpg" alt="การตั้งชื่อและซ่อนช่องสัญญาณ HDMI ในหน้าบนโทรศัพท์" width="160"></p>
 
 ### 📦 ติดตั้งและอัปเดตแอปจากโทรศัพท์
 
 - **ส่ง APK**: เลือกไฟล์ .apk, .apks หรือ .xapk บนโทรศัพท์ แล้วทีวีจะติดตั้งให้ ไม่ต้องใช้ Downloader ไม่ต้องใช้ USB
 - **การติดตาม GitHub**: เชื่อมแอปกับหน้า GitHub ของแอปนั้น แล้วแอปจะเป็นเวอร์ชันล่าสุดเสมอ แม้แต่แอปที่อัปเดตตัวเองไม่ได้
 
-<p align="center"><img src="docs/phone-more-5.2.jpg" alt="ส่ง APK และการติดตาม GitHub ในหน้าบนโทรศัพท์" width="320"></p>
+<p align="center"><img src="../phone-more-5.2.jpg" alt="ส่ง APK และการติดตาม GitHub ในหน้าบนโทรศัพท์" width="320"></p>
 
 ### 🎮 ช่องสัญญาณ HDMI บนหน้าหลัก
 
@@ -91,25 +91,25 @@ https://github.com/user-attachments/assets/b48f2536-5b4a-4bda-ad3d-6344dcc808ce
 
 สำหรับทีวีที่มีพอร์ต HDMI และยอมให้แอปอื่นแสดงภาพ ส่วนกล่องและสติ๊กทีวีไม่มีพอร์ตนี้
 
-<p align="center"><img src="docs/hdmi-5.2.jpg" alt="เมนู HDMI บนหน้าหลัก โดยช่องแรกชื่อ Nintendo Switch" width="640"></p>
+<p align="center"><img src="../hdmi-5.2.jpg" alt="เมนู HDMI บนหน้าหลัก โดยช่องแรกชื่อ Nintendo Switch" width="640"></p>
 
 ### 🎨 ปรับให้เป็นของคุณ
 
 กดเมนูที่แอปใดก็ได้เพื่อ**ย้าย** **ซ่อน** **เปลี่ยนชื่อ** หรือใส่**ไอคอน**ของคุณเอง แอปที่ใช้นานๆ ครั้งเก็บไว้ใน**ทางลัด**หลังปุ่ม 🔗
 
-<p align="center"><img src="docs/app-menu-5.2.jpg" alt="เมนูของแอปที่อยู่ข้างแอปพอดี: ข้อมูล ย้าย ซ่อน เปลี่ยนชื่อ และอื่นๆ" width="640"></p>
+<p align="center"><img src="../app-menu-5.2.jpg" alt="เมนูของแอปที่อยู่ข้างแอปพอดี: ข้อมูล ย้าย ซ่อน เปลี่ยนชื่อ และอื่นๆ" width="640"></p>
 
 ### 🎏 โปรแกรมรักษาหน้าจอบ่อปลาคาร์ป
 
 บ่อปลาเปลี่ยนไปตามท้องฟ้าจริงที่คุณอยู่: แดดออก พระอาทิตย์ตก หมอก ฝน และกลางคืน
 
-<p align="center"><img src="docs/pond-5.2.jpg" alt="บ่อปลาคาร์ปในคืนฝนตก" width="640"></p>
+<p align="center"><img src="../pond-5.2.jpg" alt="บ่อปลาคาร์ปในคืนฝนตก" width="640"></p>
 
 ### 🌏 ยี่สิบภาษา
 
 English, 繁體中文, 简体中文, Bahasa Indonesia, Čeština, Deutsch, Español, Français, Italiano, Nederlands, Polski, Português (Brasil), Tiếng Việt, Türkçe, Русский, Українська, हिन्दी, ไทย, 日本語, 한국어 ไม่ว่าทีวีจะตั้งเป็นภาษาใด
 
-<p align="center"><img src="docs/language-5.2.jpg" alt="เมนูภาษา" width="640"></p>
+<p align="center"><img src="../language-5.2.jpg" alt="เมนูภาษา" width="640"></p>
 
 ### และยังมี
 
@@ -175,7 +175,7 @@ English, 繁體中文, 简体中文, Bahasa Indonesia, Čeština, Deutsch, Espa�
 
 3. **เปิด Glass Pro Launcher** แล้วเลือก**เชื่อมต่อโดยตรง**หรือ**รหัสการจับคู่**ตามด้านบน เสร็จแล้ว: กดหน้าแรก
 
-เวอร์ชันถัดไปติดตั้งได้จาก**การตั้งค่า › การอัปเดต**บนทีวี การอัปเดตจะติดตั้งทีละรายการ และหน้าหลักจะบอกเมื่อมีรายการที่ยังติดตั้งอยู่ หากต้องการบิลด์เองหรือให้สิทธิ์จากคอมพิวเตอร์ โปรดดู[ฉบับภาษาอังกฤษ](README.md#get-it)
+เวอร์ชันถัดไปติดตั้งได้จาก**การตั้งค่า › การอัปเดต**บนทีวี การอัปเดตจะติดตั้งทีละรายการ และหน้าหลักจะบอกเมื่อมีรายการที่ยังติดตั้งอยู่ หากต้องการบิลด์เองหรือให้สิทธิ์จากคอมพิวเตอร์ โปรดดู[ฉบับภาษาอังกฤษ](../../README.md#get-it)
 
 ## ☕ สนับสนุน Glass Pro Launcher
 
@@ -191,7 +191,7 @@ Glass Pro Launcher ใช้ฟรี ไม่มีโฆษณา ไม่�
 
 ## เครดิต
 
-Glass Pro Launcher สร้างขึ้นจากโปรเจกต์โอเพนซอร์สเหล่านี้ (รายละเอียดใน[ฉบับภาษาอังกฤษ](README.md#credits-and-licences)):
+Glass Pro Launcher สร้างขึ้นจากโปรเจกต์โอเพนซอร์สเหล่านี้ (รายละเอียดใน[ฉบับภาษาอังกฤษ](../../README.md#credits-and-licences)):
 [Glass TV](https://github.com/R4maa/glass-tv-launcher) (R4maa),
 [Fire TV Glass](https://github.com/ivantrj/firetv-glass-launcher) (ivantrj),
 [nagomi](https://github.com/msk1039/nagomi) (บ่อปลา ใช้ได้เฉพาะที่ไม่ใช่เชิงพาณิชย์),

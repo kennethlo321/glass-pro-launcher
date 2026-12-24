@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src="docs/banner.png" alt="Ícone do Glass Pro Launcher" width="360">
+<img src="../banner.png" alt="Ícone do Glass Pro Launcher" width="360">
 
 # Glass Pro Launcher
 
@@ -9,7 +9,7 @@
 Uma tela inicial calma e minimalista no estilo da Apple TV, para Fire TV e Android TV.
 Sem anúncios, sem bagunça, sem computador.
 
-[English](README.md) · [繁體中文](README.zh-TW.md) · [简体中文](README.zh-CN.md) · [Bahasa Indonesia](README.id.md) · [Čeština](README.cs.md) · [Deutsch](README.de.md) · [Español](README.es.md) · [Français](README.fr.md) · [Italiano](README.it.md) · [Nederlands](README.nl.md) · [Polski](README.pl.md) · **Português (Brasil)** · [Tiếng Việt](README.vi.md) · [Türkçe](README.tr.md) · [Русский](README.ru.md) · [Українська](README.uk.md) · [हिन्दी](README.hi.md) · [ไทย](README.th.md) · [日本語](README.ja.md) · [한국어](README.ko.md)
+[English](../../README.md) · [繁體中文](README.zh-TW.md) · [简体中文](README.zh-CN.md) · [Bahasa Indonesia](README.id.md) · [Čeština](README.cs.md) · [Deutsch](README.de.md) · [Español](README.es.md) · [Français](README.fr.md) · [Italiano](README.it.md) · [Nederlands](README.nl.md) · [Polski](README.pl.md) · **Português (Brasil)** · [Tiếng Việt](README.vi.md) · [Türkçe](README.tr.md) · [Русский](README.ru.md) · [Українська](README.uk.md) · [हिन्दी](README.hi.md) · [ไทย](README.th.md) · [日本語](README.ja.md) · [한국어](README.ko.md)
 
 <br>
 
@@ -28,9 +28,9 @@ Funciona do **Android 7 até as versões mais novas de Android TV, Google TV e F
 - **Luz verde:** quando **Configurações › ADB Shell** ficar verde 🟢, está tudo pronto.
 - **Botão Início:** no Android 13 e posteriores, uma atualização pode desligá-lo. Uma TV configurada por código se conserta sozinha ou oferece **Resolver agora**.
 
-Se a configuração falhar, você ainda pode [dar as permissões por um computador](README.md#get-it).
+Se a configuração falhar, você ainda pode [dar as permissões por um computador](../../README.md#get-it).
 
-<p align="center"><img src="docs/settings-5.2.jpg" alt="Menu Configurações com um ponto verde ao lado do ADB Shell" width="640"></p>
+<p align="center"><img src="../settings-5.2.jpg" alt="Menu Configurações com um ponto verde ao lado do ADB Shell" width="640"></p>
 
 ### 🪶 Só 976 KB
 
@@ -40,7 +40,7 @@ Menor que a maioria das fotos do seu celular: baixa rápido e deixa o armazename
 
 Grandes blocos de vidro, um dock discreto e um relógio. Sem fileiras patrocinadas, sem anúncios. Aperte para baixo e veja todos os apps em uma grade organizada.
 
-<p align="center"><img src="docs/home-5.2.jpg" alt="A tela inicial: um relógio grande, botões redondos e um dock de vidro" width="368"> <img src="docs/all-apps-5.2.jpg" alt="Todos os apps em grade abaixo do dock" width="368"></p>
+<p align="center"><img src="../home-5.2.jpg" alt="A tela inicial: um relógio grande, botões redondos e um dock de vidro" width="368"> <img src="../all-apps-5.2.jpg" alt="Todos os apps em grade abaixo do dock" width="368"></p>
 
 ### 🎬 Seu próprio vídeo atrás dos apps
 
@@ -48,7 +48,7 @@ Envie uma foto ou um vídeo curto (até 4K) pelo celular e ele vira o fundo. Cad
 
 Deixe o controle de lado e o dock some, restando só o relógio e o seu vídeo; qualquer botão traz tudo de volta.
 
-<p align="center"><img src="docs/live-background-5.2.gif" alt="Um vídeo de fundo: o dock e os botões somem e fica o relógio" width="640"></p>
+<p align="center"><img src="../live-background-5.2.gif" alt="Um vídeo de fundo: o dock e os botões somem e fica o relógio" width="640"></p>
 
 ### 🪟 Vidro de verdade
 
@@ -58,9 +58,9 @@ Deixe o controle de lado e o dock some, restando só o relógio e o seu vídeo; 
 
 Básico, fosco e transparente, de cima para baixo: uma borda clara capta a luz, uma sombra suave dá profundidade e as bordas distorcem o que está atrás. Coloque **Efeitos** em Qualidade para ver tudo.
 
-<p align="center"><img src="docs/glass-5.2.jpg" alt="O dock em vidro básico, fosco e transparente" width="640"></p>
+<p align="center"><img src="../glass-5.2.jpg" alt="O dock em vidro básico, fosco e transparente" width="640"></p>
 
-<p align="center"><img src="docs/glass-menus-5.2.jpg" alt="O menu de um app e o status da rede em vidro fosco" width="640"></p>
+<p align="center"><img src="../glass-menus-5.2.jpg" alt="O menu de um app e o status da rede em vidro fosco" width="640"></p>
 
 ### 📱 Configure pelo celular
 
@@ -74,14 +74,14 @@ Escaneie o botão **QR** na TV. No celular, você pode:
 
 Tudo fica na rede da sua casa.
 
-<p align="center"><img src="docs/phone-background-5.2.jpg" alt="Escolhendo um fundo na página do celular" width="160"> <img src="docs/phone-reorder-5.2.jpg" alt="Arrastando apps para ordenar na página do celular" width="160"> <img src="docs/phone-setup-5.2.jpg" alt="Conexão direta e conexão por código na página do celular" width="160"> <img src="docs/phone-inputs-5.2.jpg" alt="Dando nome e ocultando entradas HDMI na página do celular" width="160"></p>
+<p align="center"><img src="../phone-background-5.2.jpg" alt="Escolhendo um fundo na página do celular" width="160"> <img src="../phone-reorder-5.2.jpg" alt="Arrastando apps para ordenar na página do celular" width="160"> <img src="../phone-setup-5.2.jpg" alt="Conexão direta e conexão por código na página do celular" width="160"> <img src="../phone-inputs-5.2.jpg" alt="Dando nome e ocultando entradas HDMI na página do celular" width="160"></p>
 
 ### 📦 Instale e atualize apps pelo celular
 
 - **Enviar APK**: escolha um .apk, .apks ou .xapk no celular e a TV instala. Sem Downloader, sem USB.
 - **Assinaturas do GitHub**: vincule um app à página dele no GitHub e ele fica sempre atualizado, mesmo que não saiba se atualizar sozinho.
 
-<p align="center"><img src="docs/phone-more-5.2.jpg" alt="Enviar APK e Assinaturas do GitHub na página do celular" width="320"></p>
+<p align="center"><img src="../phone-more-5.2.jpg" alt="Enviar APK e Assinaturas do GitHub na página do celular" width="320"></p>
 
 ### 🎮 Suas entradas HDMI na tela inicial
 
@@ -91,25 +91,25 @@ Na página do celular, **Mais › Entradas HDMI** coloca as entradas no botão d
 
 Para TVs com portas HDMI que deixam outros apps mostrá-las; TV boxes e sticks não têm nenhuma.
 
-<p align="center"><img src="docs/hdmi-5.2.jpg" alt="O menu HDMI na tela inicial, com a primeira entrada chamada Nintendo Switch" width="640"></p>
+<p align="center"><img src="../hdmi-5.2.jpg" alt="O menu HDMI na tela inicial, com a primeira entrada chamada Nintendo Switch" width="640"></p>
 
 ### 🎨 Do seu jeito
 
 Aperte Menu em qualquer app para **mover**, **ocultar**, **renomear** ou dar a ele seu próprio **ícone**. Os apps que você usa só de vez em quando ficam em **Atalhos**, atrás do botão 🔗.
 
-<p align="center"><img src="docs/app-menu-5.2.jpg" alt="O menu de um app, bem ao lado dele: informações, mover, ocultar, renomear e mais" width="640"></p>
+<p align="center"><img src="../app-menu-5.2.jpg" alt="O menu de um app, bem ao lado dele: informações, mover, ocultar, renomear e mais" width="640"></p>
 
 ### 🎏 Protetor de tela com lago de carpas
 
 O lago acompanha o céu real de onde você está: sol, pôr do sol, neblina, chuva e noite.
 
-<p align="center"><img src="docs/pond-5.2.jpg" alt="O lago de carpas em uma noite de chuva" width="640"></p>
+<p align="center"><img src="../pond-5.2.jpg" alt="O lago de carpas em uma noite de chuva" width="640"></p>
 
 ### 🌏 Vinte idiomas
 
 English, 繁體中文, 简体中文, Bahasa Indonesia, Čeština, Deutsch, Español, Français, Italiano, Nederlands, Polski, Português (Brasil), Tiếng Việt, Türkçe, Русский, Українська, हिन्दी, ไทย, 日本語, 한국어, seja qual for o idioma da TV.
 
-<p align="center"><img src="docs/language-5.2.jpg" alt="O menu Idioma" width="640"></p>
+<p align="center"><img src="../language-5.2.jpg" alt="O menu Idioma" width="640"></p>
 
 ### E mais
 
@@ -175,7 +175,7 @@ Quando pronto, Configurações › ADB Shell exibirá luz verde. Ela fica vermel
 
 3. **Abra o Glass Pro Launcher** e escolha **Conexão direta** ou **Conexão por código**, como acima. Pronto: aperte Início.
 
-As próximas versões são instaladas em **Configurações › Atualizações** na TV. As atualizações são instaladas uma de cada vez, e a tela inicial avisa quando alguma ainda está em andamento. Para compilar você mesmo ou dar as permissões por um computador, veja a [versão em inglês](README.md#get-it).
+As próximas versões são instaladas em **Configurações › Atualizações** na TV. As atualizações são instaladas uma de cada vez, e a tela inicial avisa quando alguma ainda está em andamento. Para compilar você mesmo ou dar as permissões por um computador, veja a [versão em inglês](../../README.md#get-it).
 
 ## ☕ Apoie o Glass Pro Launcher
 
@@ -191,7 +191,7 @@ O Glass Pro Launcher é gratuito, sem anúncios nem rastreamento, e eu o desenvo
 
 ## Créditos
 
-O Glass Pro Launcher se apoia nestes projetos de código aberto (detalhes na [versão em inglês](README.md#credits-and-licences)):
+O Glass Pro Launcher se apoia nestes projetos de código aberto (detalhes na [versão em inglês](../../README.md#credits-and-licences)):
 [Glass TV](https://github.com/R4maa/glass-tv-launcher) (R4maa),
 [Fire TV Glass](https://github.com/ivantrj/firetv-glass-launcher) (ivantrj),
 [nagomi](https://github.com/msk1039/nagomi) (o lago, apenas para uso não comercial),

@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src="docs/banner.png" alt="Glass Pro Launcher 图标" width="360">
+<img src="../banner.png" alt="Glass Pro Launcher 图标" width="360">
 
 # Glass Pro Launcher
 
@@ -9,7 +9,7 @@
 简洁的 Apple TV 风格电视桌面，适用于 Fire TV 和 Android TV。
 没有广告，没有杂乱，不需要电脑。
 
-[English](README.md) · [繁體中文](README.zh-TW.md) · **简体中文** · [Bahasa Indonesia](README.id.md) · [Čeština](README.cs.md) · [Deutsch](README.de.md) · [Español](README.es.md) · [Français](README.fr.md) · [Italiano](README.it.md) · [Nederlands](README.nl.md) · [Polski](README.pl.md) · [Português (Brasil)](README.pt-BR.md) · [Tiếng Việt](README.vi.md) · [Türkçe](README.tr.md) · [Русский](README.ru.md) · [Українська](README.uk.md) · [हिन्दी](README.hi.md) · [ไทย](README.th.md) · [日本語](README.ja.md) · [한국어](README.ko.md)
+[English](../../README.md) · [繁體中文](README.zh-TW.md) · **简体中文** · [Bahasa Indonesia](README.id.md) · [Čeština](README.cs.md) · [Deutsch](README.de.md) · [Español](README.es.md) · [Français](README.fr.md) · [Italiano](README.it.md) · [Nederlands](README.nl.md) · [Polski](README.pl.md) · [Português (Brasil)](README.pt-BR.md) · [Tiếng Việt](README.vi.md) · [Türkçe](README.tr.md) · [Русский](README.ru.md) · [Українська](README.uk.md) · [हिन्दी](README.hi.md) · [ไทย](README.th.md) · [日本語](README.ja.md) · [한국어](README.ko.md)
 
 <br>
 
@@ -28,9 +28,9 @@ https://github.com/user-attachments/assets/b48f2536-5b4a-4bda-ad3d-6344dcc808ce
 - **绿灯：** **设置 › ADB Shell** 亮绿灯 🟢 就完成了。
 - **主页键：** 在 Android 13 及以上，更新可能让它失效。以配对码设置的电视会自动修复，或显示**立即处理**。
 
-如果设置失败，也可以[用电脑设置权限](README.md#get-it)。
+如果设置失败，也可以[用电脑设置权限](../../README.md#get-it)。
 
-<p align="center"><img src="docs/settings-5.2.jpg" alt="设置菜单，ADB Shell 旁边有绿点" width="640"></p>
+<p align="center"><img src="../settings-5.2.jpg" alt="设置菜单，ADB Shell 旁边有绿点" width="640"></p>
 
 ### 🪶 只有 976 KB
 
@@ -40,7 +40,7 @@ https://github.com/user-attachments/assets/b48f2536-5b4a-4bda-ad3d-6344dcc808ce
 
 大玻璃图块、安静的 Dock 和时钟。没有推广内容，没有广告。按下，所有应用整齐排列。
 
-<p align="center"><img src="docs/home-5.2.jpg" alt="主屏幕：大时钟、圆形按钮和玻璃 Dock" width="368"> <img src="docs/all-apps-5.2.jpg" alt="Dock 下面的所有应用" width="368"></p>
+<p align="center"><img src="../home-5.2.jpg" alt="主屏幕：大时钟、圆形按钮和玻璃 Dock" width="368"> <img src="../all-apps-5.2.jpg" alt="Dock 下面的所有应用" width="368"></p>
 
 ### 🎬 用你自己的视频做背景
 
@@ -48,7 +48,7 @@ https://github.com/user-attachments/assets/b48f2536-5b4a-4bda-ad3d-6344dcc808ce
 
 放下遥控器一会儿，Dock 会淡出，只留下时钟和你的视频；按任意按钮就回来。
 
-<p align="center"><img src="docs/live-background-5.2.gif" alt="视频做背景：Dock 和按钮淡出，只剩时钟" width="640"></p>
+<p align="center"><img src="../live-background-5.2.gif" alt="视频做背景：Dock 和按钮淡出，只剩时钟" width="640"></p>
 
 ### 🪟 真正的玻璃
 
@@ -58,9 +58,9 @@ https://github.com/user-attachments/assets/b48f2536-5b4a-4bda-ad3d-6344dcc808ce
 
 下图从上到下是基本、毛玻璃和透明玻璃：边缘会反光，下方有柔和阴影，边缘像真玻璃一样折射背景。把“画面效果”设为“画质”就能看到全部效果。
 
-<p align="center"><img src="docs/glass-5.2.jpg" alt="基本、毛玻璃和透明玻璃的 Dock" width="640"></p>
+<p align="center"><img src="../glass-5.2.jpg" alt="基本、毛玻璃和透明玻璃的 Dock" width="640"></p>
 
-<p align="center"><img src="docs/glass-menus-5.2.jpg" alt="毛玻璃的应用菜单和网络状态" width="640"></p>
+<p align="center"><img src="../glass-menus-5.2.jpg" alt="毛玻璃的应用菜单和网络状态" width="640"></p>
 
 ### 📱 用手机设置
 
@@ -74,14 +74,14 @@ https://github.com/user-attachments/assets/b48f2536-5b4a-4bda-ad3d-6344dcc808ce
 
 全部只在你家的网络内进行。
 
-<p align="center"><img src="docs/phone-background-5.2.jpg" alt="在手机页选择背景" width="160"> <img src="docs/phone-reorder-5.2.jpg" alt="在手机页拖动应用来排序" width="160"> <img src="docs/phone-setup-5.2.jpg" alt="手机页上的直接连接和配对码连接" width="160"> <img src="docs/phone-inputs-5.2.jpg" alt="在手机页为 HDMI 输入改名或隐藏" width="160"></p>
+<p align="center"><img src="../phone-background-5.2.jpg" alt="在手机页选择背景" width="160"> <img src="../phone-reorder-5.2.jpg" alt="在手机页拖动应用来排序" width="160"> <img src="../phone-setup-5.2.jpg" alt="手机页上的直接连接和配对码连接" width="160"> <img src="../phone-inputs-5.2.jpg" alt="在手机页为 HDMI 输入改名或隐藏" width="160"></p>
 
 ### 📦 用手机安装和更新应用
 
 - **推送 APK**：在手机上选一个 .apk、.apks 或 .xapk，电视就会安装。不用 Downloader，不用 USB。
 - **GitHub 订阅**：把应用关联到它的 GitHub 页面，就会自动保持最新，连不会自己更新的应用也可以。
 
-<p align="center"><img src="docs/phone-more-5.2.jpg" alt="手机页上的推送 APK 和 GitHub 订阅" width="320"></p>
+<p align="center"><img src="../phone-more-5.2.jpg" alt="手机页上的推送 APK 和 GitHub 订阅" width="320"></p>
 
 ### 🎮 主屏幕直接切换 HDMI 输入
 
@@ -91,25 +91,25 @@ https://github.com/user-attachments/assets/b48f2536-5b4a-4bda-ad3d-6344dcc808ce
 
 适用于有 HDMI 接口，且允许其他应用显示输入的电视；电视盒和电视棒没有 HDMI 输入，因此不会出现此选项。
 
-<p align="center"><img src="docs/hdmi-5.2.jpg" alt="主屏幕的 HDMI 菜单，第一个输入命名为 Nintendo Switch" width="640"></p>
+<p align="center"><img src="../hdmi-5.2.jpg" alt="主屏幕的 HDMI 菜单，第一个输入命名为 Nintendo Switch" width="640"></p>
 
 ### 🎨 随你喜欢
 
 在任何应用上按 Menu，就可以**移动**、**隐藏**、**改名**或换上自己的**图标**。偶尔才用的应用可放进 🔗 按钮后面的**快捷方式**。
 
-<p align="center"><img src="docs/app-menu-5.2.jpg" alt="紧贴应用的菜单：应用信息、移动、隐藏、重命名，往下还有更多" width="640"></p>
+<p align="center"><img src="../app-menu-5.2.jpg" alt="紧贴应用的菜单：应用信息、移动、隐藏、重命名，往下还有更多" width="640"></p>
 
 ### 🎏 锦鲤池屏保
 
 锦鲤池跟着你所在地的真实天空变化：晴天、日落、雾、雨和夜晚。
 
-<p align="center"><img src="docs/pond-5.2.jpg" alt="雨夜的锦鲤池屏保" width="640"></p>
+<p align="center"><img src="../pond-5.2.jpg" alt="雨夜的锦鲤池屏保" width="640"></p>
 
 ### 🌏 20 种语言
 
 English, 繁體中文, 简体中文, Bahasa Indonesia, Čeština, Deutsch, Español, Français, Italiano, Nederlands, Polski, Português (Brasil), Tiếng Việt, Türkçe, Русский, Українська, हिन्दी, ไทย, 日本語, 한국어，不受电视语言影响。
 
-<p align="center"><img src="docs/language-5.2.jpg" alt="语言菜单" width="640"></p>
+<p align="center"><img src="../language-5.2.jpg" alt="语言菜单" width="640"></p>
 
 ### 另外
 
@@ -160,7 +160,7 @@ English, 繁體中文, 简体中文, Bahasa Indonesia, Čeština, Deutsch, Espa�
 
 3. **打开 Glass Pro Launcher**，按照上面的说明选**直接连接**或**配对码连接**。完成，按主页键即可。
 
-之后的新版本可在电视上的**设置 › 更新**安装。更新会逐一安装，安装期间主屏幕会显示“正在安装”。自行编译或用电脑设置权限，请看[英文版说明](README.md#get-it)。
+之后的新版本可在电视上的**设置 › 更新**安装。更新会逐一安装，安装期间主屏幕会显示“正在安装”。自行编译或用电脑设置权限，请看[英文版说明](../../README.md#get-it)。
 
 ## ☕ 支持 Glass Pro Launcher
 
@@ -176,7 +176,7 @@ Glass Pro Launcher 完全免费，没有广告，也没有跟踪，是我用自�
 
 ## 鸣谢
 
-Glass Pro Launcher 基于以下开源项目，详情见[英文版](README.md#credits-and-licences)：
+Glass Pro Launcher 基于以下开源项目，详情见[英文版](../../README.md#credits-and-licences)：
 [Glass TV](https://github.com/R4maa/glass-tv-launcher)（R4maa）、
 [Fire TV Glass](https://github.com/ivantrj/firetv-glass-launcher)（ivantrj）、
 [nagomi](https://github.com/msk1039/nagomi)（锦鲤池，仅限非商业用途）、

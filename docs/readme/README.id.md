@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src="docs/banner.png" alt="Ikon Glass Pro Launcher" width="360">
+<img src="../banner.png" alt="Ikon Glass Pro Launcher" width="360">
 
 # Glass Pro Launcher
 
@@ -9,7 +9,7 @@
 Layar utama yang tenang dan minimalis bergaya Apple TV, untuk Fire TV dan Android TV.
 Tanpa iklan, tanpa keruwetan, tanpa komputer.
 
-[English](README.md) · [繁體中文](README.zh-TW.md) · [简体中文](README.zh-CN.md) · **Bahasa Indonesia** · [Čeština](README.cs.md) · [Deutsch](README.de.md) · [Español](README.es.md) · [Français](README.fr.md) · [Italiano](README.it.md) · [Nederlands](README.nl.md) · [Polski](README.pl.md) · [Português (Brasil)](README.pt-BR.md) · [Tiếng Việt](README.vi.md) · [Türkçe](README.tr.md) · [Русский](README.ru.md) · [Українська](README.uk.md) · [हिन्दी](README.hi.md) · [ไทย](README.th.md) · [日本語](README.ja.md) · [한국어](README.ko.md)
+[English](../../README.md) · [繁體中文](README.zh-TW.md) · [简体中文](README.zh-CN.md) · **Bahasa Indonesia** · [Čeština](README.cs.md) · [Deutsch](README.de.md) · [Español](README.es.md) · [Français](README.fr.md) · [Italiano](README.it.md) · [Nederlands](README.nl.md) · [Polski](README.pl.md) · [Português (Brasil)](README.pt-BR.md) · [Tiếng Việt](README.vi.md) · [Türkçe](README.tr.md) · [Русский](README.ru.md) · [Українська](README.uk.md) · [हिन्दी](README.hi.md) · [ไทย](README.th.md) · [日本語](README.ja.md) · [한국어](README.ko.md)
 
 <br>
 
@@ -28,9 +28,9 @@ Berfungsi di **Android 7 hingga Android TV, Google TV, dan Fire TV terbaru**. Si
 - **Lampu hijau:** begitu **Setelan › ADB Shell** menyala hijau 🟢, semuanya siap.
 - **Tombol Beranda:** di Android 13 dan yang lebih baru, pembaruan bisa mematikannya. TV yang disiapkan dengan kode penyambungan memperbaikinya sendiri, atau menawarkan **Perbaiki sekarang**.
 
-Jika penyiapan gagal, Anda tetap bisa [memberikan izin dari komputer](README.md#get-it).
+Jika penyiapan gagal, Anda tetap bisa [memberikan izin dari komputer](../../README.md#get-it).
 
-<p align="center"><img src="docs/settings-5.2.jpg" alt="Menu Setelan dengan titik hijau di samping ADB Shell" width="640"></p>
+<p align="center"><img src="../settings-5.2.jpg" alt="Menu Setelan dengan titik hijau di samping ADB Shell" width="640"></p>
 
 ### 🪶 Hanya 976 KB
 
@@ -40,7 +40,7 @@ Lebih kecil daripada kebanyakan foto di ponsel Anda: cepat diunduh, dan penyimpa
 
 Ubin kaca besar, Dock yang tenang, dan jam. Tanpa baris sponsor, tanpa iklan. Tekan bawah untuk melihat semua aplikasi dalam kisi yang rapi.
 
-<p align="center"><img src="docs/home-5.2.jpg" alt="Layar utama: jam besar, tombol bulat, dan Dock kaca" width="368"> <img src="docs/all-apps-5.2.jpg" alt="Semua aplikasi dalam kisi di bawah Dock" width="368"></p>
+<p align="center"><img src="../home-5.2.jpg" alt="Layar utama: jam besar, tombol bulat, dan Dock kaca" width="368"> <img src="../all-apps-5.2.jpg" alt="Semua aplikasi dalam kisi di bawah Dock" width="368"></p>
 
 ### 🎬 Video Anda sendiri di belakang aplikasi
 
@@ -48,7 +48,7 @@ Kirim foto atau video pendek (hingga 4K) dari ponsel dan jadikan latar belakang.
 
 Biarkan remote sebentar dan Dock akan memudar, menyisakan jam dan video Anda; tekan tombol apa saja untuk memunculkannya lagi.
 
-<p align="center"><img src="docs/live-background-5.2.gif" alt="Video sebagai latar: Dock dan tombol memudar, menyisakan jam" width="640"></p>
+<p align="center"><img src="../live-background-5.2.gif" alt="Video sebagai latar: Dock dan tombol memudar, menyisakan jam" width="640"></p>
 
 ### 🪟 Kaca sungguhan
 
@@ -58,9 +58,9 @@ Biarkan remote sebentar dan Dock akan memudar, menyisakan jam dan video Anda; te
 
 Dasar, Buram, dan Bening, dari atas ke bawah: tepi terang menangkap cahaya, bayangan lembut memberi kedalaman, dan pinggirnya membiaskan apa yang ada di belakangnya. Atur **Efek** ke Kualitas untuk melihat semuanya.
 
-<p align="center"><img src="docs/glass-5.2.jpg" alt="Dock dalam kaca dasar, buram, dan bening" width="640"></p>
+<p align="center"><img src="../glass-5.2.jpg" alt="Dock dalam kaca dasar, buram, dan bening" width="640"></p>
 
-<p align="center"><img src="docs/glass-menus-5.2.jpg" alt="Menu aplikasi dan status jaringan dalam kaca buram" width="640"></p>
+<p align="center"><img src="../glass-menus-5.2.jpg" alt="Menu aplikasi dan status jaringan dalam kaca buram" width="640"></p>
 
 ### 📱 Atur dari ponsel
 
@@ -74,14 +74,14 @@ Pindai tombol **QR** di TV. Di ponsel, Anda bisa:
 
 Semuanya tetap di jaringan rumah Anda.
 
-<p align="center"><img src="docs/phone-background-5.2.jpg" alt="Memilih latar belakang di halaman ponsel" width="160"> <img src="docs/phone-reorder-5.2.jpg" alt="Menyeret aplikasi untuk mengurutkannya di halaman ponsel" width="160"> <img src="docs/phone-setup-5.2.jpg" alt="Koneksi langsung dan Kode penyambungan di halaman ponsel" width="160"> <img src="docs/phone-inputs-5.2.jpg" alt="Memberi nama dan menyembunyikan input HDMI di halaman ponsel" width="160"></p>
+<p align="center"><img src="../phone-background-5.2.jpg" alt="Memilih latar belakang di halaman ponsel" width="160"> <img src="../phone-reorder-5.2.jpg" alt="Menyeret aplikasi untuk mengurutkannya di halaman ponsel" width="160"> <img src="../phone-setup-5.2.jpg" alt="Koneksi langsung dan Kode penyambungan di halaman ponsel" width="160"> <img src="../phone-inputs-5.2.jpg" alt="Memberi nama dan menyembunyikan input HDMI di halaman ponsel" width="160"></p>
 
 ### 📦 Instal dan perbarui aplikasi dari ponsel
 
 - **Kirim APK**: pilih file .apk, .apks, atau .xapk di ponsel dan TV akan menginstalnya. Tanpa Downloader, tanpa USB.
 - **Langganan GitHub**: hubungkan aplikasi ke halaman GitHub-nya dan aplikasi itu selalu terbaru, bahkan yang tidak bisa memperbarui diri.
 
-<p align="center"><img src="docs/phone-more-5.2.jpg" alt="Kirim APK dan Langganan GitHub di halaman ponsel" width="320"></p>
+<p align="center"><img src="../phone-more-5.2.jpg" alt="Kirim APK dan Langganan GitHub di halaman ponsel" width="320"></p>
 
 ### 🎮 Input HDMI di layar utama
 
@@ -91,25 +91,25 @@ Di halaman ponsel, **Lainnya › Input HDMI** menempatkannya di tombol Wi-Fi, Bl
 
 Untuk TV dengan port HDMI yang mengizinkan aplikasi lain menampilkannya; TV box dan stick tidak memilikinya.
 
-<p align="center"><img src="docs/hdmi-5.2.jpg" alt="Menu HDMI di layar utama, input pertama bernama Nintendo Switch" width="640"></p>
+<p align="center"><img src="../hdmi-5.2.jpg" alt="Menu HDMI di layar utama, input pertama bernama Nintendo Switch" width="640"></p>
 
 ### 🎨 Sesuaikan selera Anda
 
 Tekan Menu pada aplikasi mana pun untuk **memindahkan**, **menyembunyikan**, **mengganti nama**, atau memberinya **ikon** sendiri. Aplikasi yang jarang dipakai bisa masuk ke **Pintasan**, di balik tombol 🔗.
 
-<p align="center"><img src="docs/app-menu-5.2.jpg" alt="Menu aplikasi tepat di sampingnya: info, pindahkan, sembunyikan, ganti nama, dan lainnya" width="640"></p>
+<p align="center"><img src="../app-menu-5.2.jpg" alt="Menu aplikasi tepat di sampingnya: info, pindahkan, sembunyikan, ganti nama, dan lainnya" width="640"></p>
 
 ### 🎏 Screensaver kolam koi
 
 Kolam mengikuti langit sungguhan di tempat Anda: cerah, senja, kabut, hujan, dan malam.
 
-<p align="center"><img src="docs/pond-5.2.jpg" alt="Screensaver kolam koi pada malam hujan" width="640"></p>
+<p align="center"><img src="../pond-5.2.jpg" alt="Screensaver kolam koi pada malam hujan" width="640"></p>
 
 ### 🌏 Dua puluh bahasa
 
 English, 繁體中文, 简体中文, Bahasa Indonesia, Čeština, Deutsch, Español, Français, Italiano, Nederlands, Polski, Português (Brasil), Tiếng Việt, Türkçe, Русский, Українська, हिन्दी, ไทย, 日本語, 한국어, apa pun bahasa TV Anda.
 
-<p align="center"><img src="docs/language-5.2.jpg" alt="Menu Bahasa" width="640"></p>
+<p align="center"><img src="../language-5.2.jpg" alt="Menu Bahasa" width="640"></p>
 
 ### Juga
 
@@ -175,7 +175,7 @@ Setelah siap, Setelan › ADB Shell menampilkan lampu hijau. Lampu menjadi merah
 
 3. **Buka Glass Pro Launcher** lalu pilih **Koneksi langsung** atau **Kode penyambungan**, seperti di atas. Selesai: tekan Beranda.
 
-Versi berikutnya diinstal dari **Setelan › Pembaruan** di TV. Pembaruan diinstal satu per satu, dan layar utama memberi tahu jika ada yang masih diinstal. Untuk membangun sendiri atau memberikan izin dari komputer, lihat [versi bahasa Inggris](README.md#get-it).
+Versi berikutnya diinstal dari **Setelan › Pembaruan** di TV. Pembaruan diinstal satu per satu, dan layar utama memberi tahu jika ada yang masih diinstal. Untuk membangun sendiri atau memberikan izin dari komputer, lihat [versi bahasa Inggris](../../README.md#get-it).
 
 ## ☕ Dukung Glass Pro Launcher
 
@@ -191,7 +191,7 @@ Glass Pro Launcher gratis, tanpa iklan dan tanpa pelacakan, dan saya membuatnya 
 
 ## Kredit
 
-Glass Pro Launcher dibangun di atas proyek open source berikut (detail di [versi bahasa Inggris](README.md#credits-and-licences)):
+Glass Pro Launcher dibangun di atas proyek open source berikut (detail di [versi bahasa Inggris](../../README.md#credits-and-licences)):
 [Glass TV](https://github.com/R4maa/glass-tv-launcher) (R4maa),
 [Fire TV Glass](https://github.com/ivantrj/firetv-glass-launcher) (ivantrj),
 [nagomi](https://github.com/msk1039/nagomi) (kolam koi, hanya untuk penggunaan nonkomersial),

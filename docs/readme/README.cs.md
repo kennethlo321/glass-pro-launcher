@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src="docs/banner.png" alt="Ikona Glass Pro Launcher" width="360">
+<img src="../banner.png" alt="Ikona Glass Pro Launcher" width="360">
 
 # Glass Pro Launcher
 
@@ -9,7 +9,7 @@
 Klidná, minimalistická domovská obrazovka ve stylu Apple TV pro Fire TV a Android TV.
 Bez reklam, bez nepořádku, bez počítače.
 
-[English](README.md) · [繁體中文](README.zh-TW.md) · [简体中文](README.zh-CN.md) · [Bahasa Indonesia](README.id.md) · **Čeština** · [Deutsch](README.de.md) · [Español](README.es.md) · [Français](README.fr.md) · [Italiano](README.it.md) · [Nederlands](README.nl.md) · [Polski](README.pl.md) · [Português (Brasil)](README.pt-BR.md) · [Tiếng Việt](README.vi.md) · [Türkçe](README.tr.md) · [Русский](README.ru.md) · [Українська](README.uk.md) · [हिन्दी](README.hi.md) · [ไทย](README.th.md) · [日本語](README.ja.md) · [한국어](README.ko.md)
+[English](../../README.md) · [繁體中文](README.zh-TW.md) · [简体中文](README.zh-CN.md) · [Bahasa Indonesia](README.id.md) · **Čeština** · [Deutsch](README.de.md) · [Español](README.es.md) · [Français](README.fr.md) · [Italiano](README.it.md) · [Nederlands](README.nl.md) · [Polski](README.pl.md) · [Português (Brasil)](README.pt-BR.md) · [Tiếng Việt](README.vi.md) · [Türkçe](README.tr.md) · [Русский](README.ru.md) · [Українська](README.uk.md) · [हिन्दी](README.hi.md) · [ไทย](README.th.md) · [日本語](README.ja.md) · [한국어](README.ko.md)
 
 <br>
 
@@ -28,9 +28,9 @@ Funguje od **Androidu 7 až po nejnovější Android TV, Google TV a Fire TV**. 
 - **Zelené světlo:** jakmile **Nastavení › ADB Shell** svítí zeleně 🟢, je hotovo.
 - **Tlačítko Domů:** na Androidu 13 a novějším ho může aktualizace vypnout. TV nastavená párovacím kódem se opraví sama, nebo nabídne **Opravit teď**.
 
-Kdyby se nastavení nepovedlo, můžete [oprávnění udělit z počítače](README.md#get-it).
+Kdyby se nastavení nepovedlo, můžete [oprávnění udělit z počítače](../../README.md#get-it).
 
-<p align="center"><img src="docs/settings-5.2.jpg" alt="Nabídka Nastavení se zelenou tečkou u ADB Shell" width="640"></p>
+<p align="center"><img src="../settings-5.2.jpg" alt="Nabídka Nastavení se zelenou tečkou u ADB Shell" width="640"></p>
 
 ### 🪶 Jen 976 kB
 
@@ -40,7 +40,7 @@ Menší než většina fotek ve vašem telefonu: rychle se stáhne a úložišt�
 
 Velké skleněné dlaždice, nenápadný Dock a hodiny. Žádné sponzorované řady, žádné reklamy. Stiskem dolů uvidíte všechny aplikace v přehledné mřížce.
 
-<p align="center"><img src="docs/home-5.2.jpg" alt="Domovská obrazovka: velké hodiny, kulatá tlačítka a skleněný Dock" width="368"> <img src="docs/all-apps-5.2.jpg" alt="Všechny aplikace v mřížce pod Dockem" width="368"></p>
+<p align="center"><img src="../home-5.2.jpg" alt="Domovská obrazovka: velké hodiny, kulatá tlačítka a skleněný Dock" width="368"> <img src="../all-apps-5.2.jpg" alt="Všechny aplikace v mřížce pod Dockem" width="368"></p>
 
 ### 🎬 Vaše vlastní video za aplikacemi
 
@@ -48,7 +48,7 @@ Pošlete z telefonu fotku nebo krátké video (až 4K) a stane se pozadím. Kaž
 
 Nechte ovladač chvíli ležet a Dock zmizí, zůstanou jen hodiny a vaše video; libovolné tlačítko ho vrátí.
 
-<p align="center"><img src="docs/live-background-5.2.gif" alt="Video na pozadí: Dock a tlačítka zmizí, zůstanou hodiny" width="640"></p>
+<p align="center"><img src="../live-background-5.2.gif" alt="Video na pozadí: Dock a tlačítka zmizí, zůstanou hodiny" width="640"></p>
 
 ### 🪟 Skutečné sklo
 
@@ -58,9 +58,9 @@ Nechte ovladač chvíli ležet a Dock zmizí, zůstanou jen hodiny a vaše video
 
 Základní, matné a čiré sklo shora dolů: jasný okraj zachytí světlo, jemný stín dodá hloubku a hrany ohýbají to, co je za nimi. Nastavte **Efekty** na Kvalita, ať vidíte všechno.
 
-<p align="center"><img src="docs/glass-5.2.jpg" alt="Dock v základním, matném a čirém skle" width="640"></p>
+<p align="center"><img src="../glass-5.2.jpg" alt="Dock v základním, matném a čirém skle" width="640"></p>
 
-<p align="center"><img src="docs/glass-menus-5.2.jpg" alt="Nabídka aplikace a stav sítě v matném skle" width="640"></p>
+<p align="center"><img src="../glass-menus-5.2.jpg" alt="Nabídka aplikace a stav sítě v matném skle" width="640"></p>
 
 ### 📱 Nastavení z telefonu
 
@@ -74,14 +74,14 @@ Naskenujte tlačítko **QR** na TV. V telefonu pak můžete:
 
 Vše zůstává ve vaší domácí síti.
 
-<p align="center"><img src="docs/phone-background-5.2.jpg" alt="Výběr pozadí na stránce v telefonu" width="160"> <img src="docs/phone-reorder-5.2.jpg" alt="Řazení aplikací tažením na stránce v telefonu" width="160"> <img src="docs/phone-setup-5.2.jpg" alt="Přímé připojení a Párovací kód na stránce v telefonu" width="160"> <img src="docs/phone-inputs-5.2.jpg" alt="Pojmenování a skrývání vstupů HDMI na stránce v telefonu" width="160"></p>
+<p align="center"><img src="../phone-background-5.2.jpg" alt="Výběr pozadí na stránce v telefonu" width="160"> <img src="../phone-reorder-5.2.jpg" alt="Řazení aplikací tažením na stránce v telefonu" width="160"> <img src="../phone-setup-5.2.jpg" alt="Přímé připojení a Párovací kód na stránce v telefonu" width="160"> <img src="../phone-inputs-5.2.jpg" alt="Pojmenování a skrývání vstupů HDMI na stránce v telefonu" width="160"></p>
 
 ### 📦 Instalace a aktualizace aplikací z telefonu
 
 - **Odeslat APK**: vyberte v telefonu soubor .apk, .apks nebo .xapk a TV ho nainstaluje. Bez Downloaderu, bez USB.
 - **Odběry z GitHubu**: propojte aplikaci s její stránkou na GitHubu a zůstane aktuální, i když se sama aktualizovat neumí.
 
-<p align="center"><img src="docs/phone-more-5.2.jpg" alt="Odeslat APK a Odběry z GitHubu na stránce v telefonu" width="320"></p>
+<p align="center"><img src="../phone-more-5.2.jpg" alt="Odeslat APK a Odběry z GitHubu na stránce v telefonu" width="320"></p>
 
 ### 🎮 Vstupy HDMI na domovské obrazovce
 
@@ -91,25 +91,25 @@ Na stránce v telefonu je **Další › Vstupy HDMI** umístí na tlačítko Wi-
 
 Pro TV s porty HDMI, které je dovolí zobrazit jiným aplikacím; boxy a sticky žádné nemají.
 
-<p align="center"><img src="docs/hdmi-5.2.jpg" alt="Nabídka HDMI na domovské obrazovce, první vstup se jmenuje Nintendo Switch" width="640"></p>
+<p align="center"><img src="../hdmi-5.2.jpg" alt="Nabídka HDMI na domovské obrazovce, první vstup se jmenuje Nintendo Switch" width="640"></p>
 
 ### 🎨 Přizpůsobte si ho
 
 Stiskněte Menu na libovolné aplikaci a můžete ji **přesunout**, **skrýt**, **přejmenovat** nebo jí dát vlastní **ikonu**. Aplikace, které potřebujete jen občas, patří do **Zkratek** pod tlačítkem 🔗.
 
-<p align="center"><img src="docs/app-menu-5.2.jpg" alt="Nabídka aplikace hned vedle ní: informace, přesunout, skrýt, přejmenovat a další" width="640"></p>
+<p align="center"><img src="../app-menu-5.2.jpg" alt="Nabídka aplikace hned vedle ní: informace, přesunout, skrýt, přejmenovat a další" width="640"></p>
 
 ### 🎏 Spořič s koi jezírkem
 
 Jezírko sleduje skutečnou oblohu u vás: slunce, západ slunce, mlhu, déšť i noc.
 
-<p align="center"><img src="docs/pond-5.2.jpg" alt="Spořič s koi jezírkem za deštivé noci" width="640"></p>
+<p align="center"><img src="../pond-5.2.jpg" alt="Spořič s koi jezírkem za deštivé noci" width="640"></p>
 
 ### 🌏 Dvacet jazyků
 
 English, 繁體中文, 简体中文, Bahasa Indonesia, Čeština, Deutsch, Español, Français, Italiano, Nederlands, Polski, Português (Brasil), Tiếng Việt, Türkçe, Русский, Українська, हिन्दी, ไทย, 日本語, 한국어, ať je TV nastavená jakkoli.
 
-<p align="center"><img src="docs/language-5.2.jpg" alt="Nabídka Jazyk" width="640"></p>
+<p align="center"><img src="../language-5.2.jpg" alt="Nabídka Jazyk" width="640"></p>
 
 ### A také
 
@@ -175,7 +175,7 @@ Po nastavení ukazuje Nastavení › ADB Shell zelené světlo. Zčervená, kdy�
 
 3. **Otevřete Glass Pro Launcher** a zvolte **Přímé připojení** nebo **Párovací kód**, viz výše. Hotovo: stiskněte Domů.
 
-Další verze se instalují z **Nastavení › Aktualizace** na TV. Aktualizace se instalují jedna po druhé a domovská obrazovka ukáže, když se některá ještě instaluje. Jak si aplikaci sestavit nebo udělit oprávnění z počítače, najdete v [anglické verzi](README.md#get-it).
+Další verze se instalují z **Nastavení › Aktualizace** na TV. Aktualizace se instalují jedna po druhé a domovská obrazovka ukáže, když se některá ještě instaluje. Jak si aplikaci sestavit nebo udělit oprávnění z počítače, najdete v [anglické verzi](../../README.md#get-it).
 
 ## ☕ Podpořte Glass Pro Launcher
 
@@ -191,7 +191,7 @@ Glass Pro Launcher je zdarma, bez reklam a sledování, a vyvíjím ho ve volné
 
 ## Poděkování
 
-Glass Pro Launcher stojí na těchto open source projektech (podrobnosti v [anglické verzi](README.md#credits-and-licences)):
+Glass Pro Launcher stojí na těchto open source projektech (podrobnosti v [anglické verzi](../../README.md#credits-and-licences)):
 [Glass TV](https://github.com/R4maa/glass-tv-launcher) (R4maa),
 [Fire TV Glass](https://github.com/ivantrj/firetv-glass-launcher) (ivantrj),
 [nagomi](https://github.com/msk1039/nagomi) (jezírko, pouze pro nekomerční použití),
