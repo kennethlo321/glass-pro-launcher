@@ -32,7 +32,7 @@ https://github.com/user-attachments/assets/b48f2536-5b4a-4bda-ad3d-6344dcc808ce
 
 <p align="center"><img src="../settings-5.2.jpg" alt="설정 메뉴, ADB Shell 옆에 초록 점" width="640"></p>
 
-### 🪶 단 976 KB
+### 🪶 단 990 KB
 
 휴대폰 사진 한 장보다 작은 경우가 대부분입니다. 금방 내려받고 TV 저장 공간도 거의 차지하지 않습니다. 오픈 소스, 추적 없음, 광고 없음.
 
@@ -73,6 +73,8 @@ TV의 **QR** 버튼을 휴대폰으로 스캔하면:
 - 설정을 백업하고 다른 TV에서 복원
 
 모두 집 네트워크 안에서만 이루어집니다.
+
+**ADB Shell** · *이 휴대폰이 명령을 실행하도록 허용할까요?* 휴대폰이 연결될 때마다 한 번만 묻습니다. 본인의 휴대폰만 허용하세요.
 
 <p align="center"><img src="../phone-background-5.2.jpg" alt="휴대폰 페이지에서 배경 고르기" width="160"> <img src="../phone-reorder-5.2.jpg" alt="휴대폰 페이지에서 앱을 끌어 순서 바꾸기" width="160"> <img src="../phone-setup-5.2.jpg" alt="휴대폰 페이지의 직접 연결과 페어링 코드" width="160"> <img src="../phone-inputs-5.2.jpg" alt="휴대폰 페이지에서 HDMI 입력 이름 바꾸기와 숨기기" width="160"></p>
 
@@ -145,7 +147,7 @@ Glass Pro Launcher를 응원해 주셔서 감사합니다!
 
 **ADB Shell의 초록 불**
 
-설정이 끝나면 설정 › ADB Shell에 초록 불이 켜집니다. 접근성 서비스나 알림 접근을 끄거나, Fire OS 대규모 업데이트 후, 또는 앱을 다시 설치하면 빨간 불로 바뀝니다. 설정 › ADB Shell › "권한 다시 설정"으로 되돌릴 수 있습니다.
+설정 완료 후 설정 › ADB Shell에 초록 불이 표시됩니다. 서비스를 끄거나 큰 OS 업데이트·재설치 후에는 빨간 불이 되며, 설정 › ADB Shell에서 다시 설정하거나 휴대폰 페이지의 페어링 코드로 다시 연결하면 복구됩니다. 노란 불은 권한은 있지만 홈 버튼 서비스가 실행되지 않는다는 뜻입니다. 같은 화면에서 ‘홈 버튼 서비스 다시 시작’을 선택하세요.
 
 ## 설치
 

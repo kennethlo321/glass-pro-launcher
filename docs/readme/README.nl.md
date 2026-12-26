@@ -32,7 +32,7 @@ Lukt het instellen niet, dan kun je de [rechten vanaf een computer geven](../../
 
 <p align="center"><img src="../settings-5.2.jpg" alt="Het menu Instellingen met een groene stip naast ADB Shell" width="640"></p>
 
-### 🪶 Slechts 976 KB
+### 🪶 Slechts 990 KB
 
 Kleiner dan de meeste foto's op je telefoon: snel gedownload, en de opslag van de tv blijft vrij voor je apps. Open source, geen trackers, geen reclame.
 
@@ -73,6 +73,8 @@ Scan de **QR**-knop op de tv. Op je telefoon kun je:
 - een back-up van je instellingen maken en die op een andere tv terugzetten
 
 Alles blijft in je thuisnetwerk.
+
+**ADB Shell** · *Mag deze telefoon opdrachten uitvoeren?* De tv vraagt dit één keer elke keer dat een telefoon verbinding maakt. Sta alleen je eigen telefoon toe.
 
 <p align="center"><img src="../phone-background-5.2.jpg" alt="Een achtergrond kiezen op de telefoonpagina" width="160"> <img src="../phone-reorder-5.2.jpg" alt="Apps op volgorde slepen op de telefoonpagina" width="160"> <img src="../phone-setup-5.2.jpg" alt="Directe verbinding en Koppelingscode op de telefoonpagina" width="160"> <img src="../phone-inputs-5.2.jpg" alt="HDMI-ingangen een naam geven en verbergen op de telefoonpagina" width="160"></p>
 
@@ -162,7 +164,7 @@ Weet je niet welke? Open "Draadloze foutopsporing": zie je "Apparaat koppelen me
 
 ### Groen lampje van ADB Shell
 
-Na het instellen toont Instellingen › ADB Shell een groen lampje. Het wordt rood als toegankelijkheid of toegang tot meldingen wordt uitgezet, na een grote systeemupdate (Fire OS / Google TV) of na opnieuw installeren. Herstel het via Instellingen › ADB Shell › Rechten opnieuw instellen, of koppel opnieuw via de telefoonpagina.
+Na het instellen toont Instellingen › ADB Shell een groen lampje. Het wordt rood als toegankelijkheid of toegang tot meldingen wordt uitgezet, na een grote systeemupdate (Fire OS / Google TV) of na opnieuw installeren. Herstel het via Instellingen › ADB Shell › Rechten opnieuw instellen, of koppel opnieuw via de telefoonpagina. Geel betekent dat de service voor de Home-knop niet draait: kies daar ‘Service voor de Home-knop opnieuw starten’.
 
 ## Installeren
 

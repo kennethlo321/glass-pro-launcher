@@ -776,7 +776,7 @@ Glass Pro Launcher 係主畫面；佢開唔到，用家連設定都入唔到。�
 - **略過咗嘅更新**：build 時 `packChangelog` 除咗今版全文，仲抽之前 6 個有 Added／Changed 嘅版本嘅粗體標題入 APK；電視由上次嗰版（`lastVersion`）計起最多列 5 版，再多就叫人睇 GitHub。得 Fixed 嘅版本唔列。未睇過彈框又再更新，由最初嗰版計（`whatsNewSince`）。
 - 所以 CHANGELOG 每點嘅粗體標題要單獨睇都明。
 
-### 5.2.3：HDMI 試開唔再誤判（2026-12-24，Gemini code review；Kenneth：「出啦」）
+### 5.2.3：HDMI 試開唔再誤判（2026-12-24；Kenneth：「出啦」）
 
 - **試開冇答覆唔算拒絕**：`onConnectionFailed` 或者 `tune` 出錯先記低 `refused`。8 秒冇答覆就叫手機頁再試；電視話「仲開緊」（TUNING）就再等 10 秒，只加一次，而且只限未有任何答覆嗰陣。5.2 至 5.2.2 得 `works=false` 冇 `refused`，當未試過，張卡會返嚟。
 - **編號**：淨係認「HDMI」後面嘅數字；有一個認唔到就成批跟輸入 id 排。唔用「數字要連續」做準則，因為「Switch 2」加「PS1」一樣呃到。
@@ -792,7 +792,7 @@ Glass Pro Launcher 係主畫面；佢開唔到，用家連設定都入唔到。�
 - **README**：單欄，唔用表格（手機會逼埋一邊）。每段淨係得一種方向嘅圖：電視橫圖 640，四張手機圖 160 闊、600 x 946，手機排 2 x 2、電腦一行。
 - **測試**：Android 7、11、14 電視模擬器；真電視未裝過，譯文未經母語人士睇過。
 
-### 5.3 之後，未出版（2026-12-26）
+### 5.4（2026-12-26）
 
 - **錦鯉池做埋電視嘅屏保**（`PondDream`、`TvScreensaver`，Android 14 起）：開咗錦鯉池就設做電視屏保，熄咗還返原本嗰個。用戶喺電視設定揀返第二個，就唔再搶。Android 11 開屏保會喺主進程開，會閃退，所以舊版本由 `ScreensaverActivity` 自己保持屏幕開住。
 - **屏保時間**：可以喺手機頁自訂秒數。電視自己嘅屏保早過揀咗嘅時間，就唔列更長嘅選擇。`/api/state` 嘅 `screensaverChoices` 變成 `[揀嘅分鐘, 實際分鐘]`，另加 `screensaverCustom`、`screensaverCustomMin`、`screensaverCustomMax`。

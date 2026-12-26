@@ -32,7 +32,7 @@ Klappt die Einrichtung nicht, kannst du die [Berechtigungen am Computer erteilen
 
 <p align="center"><img src="../settings-5.2.jpg" alt="Einstellungsmenü mit grünem Punkt neben ADB Shell" width="640"></p>
 
-### 🪶 Nur 976 KB
+### 🪶 Nur 990 KB
 
 Kleiner als die meisten Fotos auf deinem Handy: schnell geladen, und der Speicher des Fernsehers bleibt für deine Apps frei. Open Source, keine Tracker, keine Werbung.
 
@@ -73,6 +73,8 @@ Scanne den **QR**-Code am Fernseher. Auf dem Handy kannst du:
 - deine Einstellungen sichern und auf einem anderen Fernseher wiederherstellen
 
 Alles bleibt in deinem Heimnetz.
+
+**ADB Shell** · *Darf dieses Handy Befehle ausführen?* Der Fernseher fragt bei jeder Verbindung eines Handys einmal nach. Lass nur dein eigenes Handy zu.
 
 <p align="center"><img src="../phone-background-5.2.jpg" alt="Hintergrund auf der Handy-Seite auswählen" width="160"> <img src="../phone-reorder-5.2.jpg" alt="Apps auf der Handy-Seite per Ziehen sortieren" width="160"> <img src="../phone-setup-5.2.jpg" alt="Direktverbindung und Kopplungscode auf der Handy-Seite" width="160"> <img src="../phone-inputs-5.2.jpg" alt="HDMI-Eingänge auf der Handy-Seite benennen und ausblenden" width="160"></p>
 
@@ -162,7 +164,7 @@ Nicht sicher? Öffne „Debugging über WLAN“: Steht dort „Gerät über eine
 
 ### Grünes ADB-Shell-Licht
 
-Nach der Einrichtung leuchtet Einstellungen › ADB Shell grün. Bei Deaktivierung, großem System-Update oder Neuinstallation wird es rot – dort einfach erneut einrichten oder auf der Handy-Seite per Code neu koppeln.
+Nach der Einrichtung leuchtet Einstellungen › ADB Shell grün. Bei Deaktivierung, großem System-Update oder Neuinstallation wird es rot – dort einfach erneut einrichten oder auf der Handy-Seite per Code neu koppeln. Gelb heißt: Der Dienst für die Home-Taste läuft nicht – dort „Dienst für die Home-Taste neu starten“ wählen.
 
 ## Installation
 

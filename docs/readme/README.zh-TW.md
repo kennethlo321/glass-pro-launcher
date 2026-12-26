@@ -32,7 +32,7 @@ https://github.com/user-attachments/assets/b48f2536-5b4a-4bda-ad3d-6344dcc808ce
 
 <p align="center"><img src="../settings-5.2.jpg" alt="設定選單，ADB Shell 旁邊有綠點" width="640"></p>
 
-### 🪶 只有 976 KB
+### 🪶 只有 990 KB
 
 比手機裡大部分的照片還小：下載快，也幾乎不佔用電視的儲存空間。開源，沒有追蹤，沒有廣告。
 
@@ -73,6 +73,8 @@ https://github.com/user-attachments/assets/b48f2536-5b4a-4bda-ad3d-6344dcc808ce
 - 備份設定，並在另一台電視還原
 
 全部只在你家的網路內進行。
+
+**ADB Shell** · *允許這個手機執行指令嗎？* 每次手機連線時，電視只會詢問一次。請只允許自己的手機。
 
 <p align="center"><img src="../phone-background-5.2.jpg" alt="在手機頁選擇背景" width="160"> <img src="../phone-reorder-5.2.jpg" alt="在手機頁拖動應用程式來排序" width="160"> <img src="../phone-setup-5.2.jpg" alt="手機頁上的直接連線和配對碼連線" width="160"> <img src="../phone-inputs-5.2.jpg" alt="在手機頁為 HDMI 輸入改名或隱藏" width="160"></p>
 
@@ -145,7 +147,7 @@ English, 繁體中文, 简体中文, Bahasa Indonesia, Čeština, Deutsch, Espa�
 
 **ADB Shell 綠燈**
 
-設定完成後，設定 › ADB Shell 會顯示綠燈。若關閉了無障礙服務或通知存取、Fire OS 大版本更新，或重新安裝應用程式，就會變成紅燈；到設定 › ADB Shell › 重新設定權限即可恢復。
+設定完成後，設定 › ADB Shell 會顯示綠燈。若關閉了無障礙服務或通知存取、系統大版本更新（Fire OS / Google TV），或重新安裝 App，就會變成紅燈；到設定 › ADB Shell › 重新設定權限，或透過手機頁配對碼重新連線即可恢復。黃燈代表權限正常，但主頁鍵服務未啟動；到同一頁選「重新啟動主頁鍵服務」即可。
 
 ## 安裝
 

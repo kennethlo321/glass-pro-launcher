@@ -32,7 +32,7 @@ Nếu thiết lập không thành công, bạn vẫn có thể [cấp quyền t�
 
 <p align="center"><img src="../settings-5.2.jpg" alt="Menu Cài đặt có chấm xanh cạnh ADB Shell" width="640"></p>
 
-### 🪶 Chỉ 976 KB
+### 🪶 Chỉ 990 KB
 
 Nhỏ hơn phần lớn ảnh trong điện thoại của bạn: tải nhanh và để dành bộ nhớ TV cho ứng dụng. Mã nguồn mở, không theo dõi, không quảng cáo.
 
@@ -73,6 +73,8 @@ Quét nút **QR** trên TV. Trên điện thoại, bạn có thể:
 - sao lưu thiết lập và khôi phục trên TV khác
 
 Tất cả chỉ nằm trong mạng gia đình của bạn.
+
+**ADB Shell** · *Cho phép điện thoại này chạy lệnh không?* TV hỏi một lần mỗi khi có điện thoại kết nối. Chỉ cho phép điện thoại của chính bạn.
 
 <p align="center"><img src="../phone-background-5.2.jpg" alt="Chọn hình nền trên trang điện thoại" width="160"> <img src="../phone-reorder-5.2.jpg" alt="Kéo để sắp xếp ứng dụng trên trang điện thoại" width="160"> <img src="../phone-setup-5.2.jpg" alt="Kết nối trực tiếp và Mã ghép nối trên trang điện thoại" width="160"> <img src="../phone-inputs-5.2.jpg" alt="Đặt tên và ẩn cổng vào HDMI trên trang điện thoại" width="160"></p>
 
@@ -162,7 +164,7 @@ Không chắc nên chọn cách nào? Mở "Gỡ lỗi qua Wi-Fi": nếu thấy 
 
 ### Đèn xanh của ADB Shell
 
-Khi thiết lập xong, Cài đặt › ADB Shell hiện đèn xanh. Đèn chuyển đỏ nếu quyền hỗ trợ tiếp cận hoặc thông báo bị tắt, sau bản cập nhật hệ điều hành lớn (Fire OS / Google TV), hoặc sau khi cài lại. Khôi phục bằng Cài đặt › ADB Shell › Thiết lập lại quyền, hoặc ghép nối lại trên trang điện thoại.
+Khi thiết lập xong, Cài đặt › ADB Shell hiện đèn xanh. Đèn chuyển đỏ nếu quyền hỗ trợ tiếp cận hoặc thông báo bị tắt, sau bản cập nhật hệ điều hành lớn (Fire OS / Google TV), hoặc sau khi cài lại. Khôi phục bằng Cài đặt › ADB Shell › Thiết lập lại quyền, hoặc ghép nối lại trên trang điện thoại. Đèn vàng nghĩa là dịch vụ nút Home không chạy: chọn “Khởi động lại dịch vụ nút Home” tại đó.
 
 ## Cài đặt
 

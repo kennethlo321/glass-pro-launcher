@@ -3,6 +3,38 @@
 What changed in each version. From 1.3 this is a personal fork: versions are built and installed here (see
 [RELEASING.md](RELEASING.md)); 1.2.2 and earlier are upstream Glass TV releases.
 
+## 5.4 · 2026-12-26
+
+### Added
+
+- **The koi pond can be the TV's own screensaver** on Android 14 and later, so nothing else takes over from it and the TV
+  still goes to sleep when it is set to. Turn the pond off and the TV gets its old screensaver back.
+- **Your own time for the koi pond:** set it on the phone page, under Screensaver.
+- **Home comes back by itself after a restart** on TVs that leave the Home button service off. If it ever stops,
+  **Settings › ADB Shell** shows a yellow light and can restart it. It also lists any permission that is still off.
+- **The TV asks before a phone can run commands.** The first ADB command from a phone waits for **Allow** on the TV.
+- **Backups include your GitHub Subscriptions.**
+
+### Changed
+
+- **Rename and ADB Shell use Glass Pro Launcher's own windows** instead of the TV's plain ones.
+- **The Screensaver menu only lists times your TV can do.** If the TV's own screensaver starts sooner, it says so, and how
+  to get more choices.
+- **The welcome only shows what your TV has:** no pairing code before Android 11, as those TVs don't offer one.
+- **The app is 990 KB** (976 KB before).
+
+### Fixed
+
+- **Rename saved as soon as you left the keyboard** on Fire TV, so Original name and Cancel couldn't be reached. Now nothing
+  is saved until you press **Save**.
+- **GitHub Subscriptions offered SmartTube's beta to the stable version**, which then couldn't update. If yours says it's a
+  different app, unsubscribe and subscribe again.
+- **The Wi-Fi button could open the wrong settings page** on Google TV, when TV settings had been left open.
+- **After closing "Allow USB debugging?" by mistake**, the steps to get it back didn't always show.
+- **The first picture of a video filmed upright** lay on its side.
+- **A paused song showed up by itself after the TV started**, when a music app had only loaded its last song.
+- **A power cut while restoring a backup** no longer leaves half of it: the TV goes back to how it was.
+
 ## 5.3 · 2026-12-24
 
 ### Added

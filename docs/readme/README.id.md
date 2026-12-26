@@ -32,7 +32,7 @@ Jika penyiapan gagal, Anda tetap bisa [memberikan izin dari komputer](../../READ
 
 <p align="center"><img src="../settings-5.2.jpg" alt="Menu Setelan dengan titik hijau di samping ADB Shell" width="640"></p>
 
-### 🪶 Hanya 976 KB
+### 🪶 Hanya 990 KB
 
 Lebih kecil daripada kebanyakan foto di ponsel Anda: cepat diunduh, dan penyimpanan TV tetap lega untuk aplikasi Anda. Open source, tanpa pelacak, tanpa iklan.
 
@@ -73,6 +73,8 @@ Pindai tombol **QR** di TV. Di ponsel, Anda bisa:
 - mencadangkan setelan dan memulihkannya di TV lain
 
 Semuanya tetap di jaringan rumah Anda.
+
+**ADB Shell** · *Izinkan ponsel ini menjalankan perintah?* TV bertanya sekali setiap kali ponsel terhubung. Hanya izinkan ponsel Anda sendiri.
 
 <p align="center"><img src="../phone-background-5.2.jpg" alt="Memilih latar belakang di halaman ponsel" width="160"> <img src="../phone-reorder-5.2.jpg" alt="Menyeret aplikasi untuk mengurutkannya di halaman ponsel" width="160"> <img src="../phone-setup-5.2.jpg" alt="Koneksi langsung dan Kode penyambungan di halaman ponsel" width="160"> <img src="../phone-inputs-5.2.jpg" alt="Memberi nama dan menyembunyikan input HDMI di halaman ponsel" width="160"></p>
 
@@ -162,7 +164,7 @@ Bingung pilih yang mana? Buka "Proses debug nirkabel": jika ada "Sambungkan pera
 
 ### Lampu hijau ADB Shell
 
-Setelah siap, Setelan › ADB Shell menampilkan lampu hijau. Lampu menjadi merah jika akses aksesibilitas atau notifikasi dimatikan, setelah pembaruan OS besar (Fire OS / Google TV), atau setelah instal ulang. Pulihkan lewat Setelan › ADB Shell › Siapkan izin lagi, atau sambungkan ulang dengan kode di halaman ponsel.
+Setelah siap, Setelan › ADB Shell menampilkan lampu hijau. Lampu menjadi merah jika akses aksesibilitas atau notifikasi dimatikan, setelah pembaruan OS besar (Fire OS / Google TV), atau setelah instal ulang. Pulihkan lewat Setelan › ADB Shell › Siapkan izin lagi, atau sambungkan ulang dengan kode di halaman ponsel. Kuning berarti layanan tombol Beranda tidak berjalan: pilih “Mulai ulang layanan tombol Beranda” di sana.
 
 ## Cara memasang
 

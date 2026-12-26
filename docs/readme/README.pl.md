@@ -32,7 +32,7 @@ Jeśli konfiguracja się nie uda, możesz [nadać uprawnienia z komputera](../..
 
 <p align="center"><img src="../settings-5.2.jpg" alt="Menu Ustawienia z zieloną kropką obok ADB Shell" width="640"></p>
 
-### 🪶 Tylko 976 KB
+### 🪶 Tylko 990 KB
 
 Mniej niż większość zdjęć w Twoim telefonie: szybko się pobiera i zostawia pamięć telewizora na Twoje aplikacje. Open source, bez śledzenia, bez reklam.
 
@@ -73,6 +73,8 @@ Zeskanuj przycisk **QR** na telewizorze. W telefonie możesz:
 - zrobić kopię ustawień i przywrócić ją na innym telewizorze
 
 Wszystko zostaje w Twojej sieci domowej.
+
+**ADB Shell** · *Zezwolić temu telefonowi na wykonywanie poleceń?* Telewizor pyta raz przy każdym połączeniu telefonu. Zezwalaj na dostęp tylko własnemu telefonowi.
 
 <p align="center"><img src="../phone-background-5.2.jpg" alt="Wybór tła na stronie w telefonie" width="160"> <img src="../phone-reorder-5.2.jpg" alt="Układanie aplikacji przez przeciąganie na stronie w telefonie" width="160"> <img src="../phone-setup-5.2.jpg" alt="Połączenie bezpośrednie i Kod parowania na stronie w telefonie" width="160"> <img src="../phone-inputs-5.2.jpg" alt="Nazywanie i ukrywanie wejść HDMI na stronie w telefonie" width="160"></p>
 
@@ -162,7 +164,7 @@ Nie wiesz, co wybrać? Otwórz „Debugowanie bezprzewodowe”: jeśli widzisz �
 
 ### Zielona lampka ADB Shell
 
-Po konfiguracji Ustawienia › ADB Shell pokazuje zieloną lampkę. Zmienia się na czerwoną po wyłączeniu ułatwień dostępu lub dostępu do powiadomień, po dużej aktualizacji systemu (Fire OS / Google TV) albo po ponownej instalacji. Przywrócisz ją w Ustawienia › ADB Shell › Skonfiguruj uprawnienia ponownie lub parując ponownie na stronie w telefonie.
+Po konfiguracji Ustawienia › ADB Shell pokazuje zieloną lampkę. Zmienia się na czerwoną po wyłączeniu ułatwień dostępu lub dostępu do powiadomień, po dużej aktualizacji systemu (Fire OS / Google TV) albo po ponownej instalacji. Przywrócisz ją w Ustawienia › ADB Shell › Skonfiguruj uprawnienia ponownie lub parując ponownie na stronie w telefonie. Żółta oznacza, że usługa przycisku Home nie działa: wybierz tam „Uruchom ponownie usługę przycisku Home”.
 
 ## Instalacja
 

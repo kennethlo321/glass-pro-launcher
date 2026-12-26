@@ -32,7 +32,7 @@ Se a configuração falhar, você ainda pode [dar as permissões por um computad
 
 <p align="center"><img src="../settings-5.2.jpg" alt="Menu Configurações com um ponto verde ao lado do ADB Shell" width="640"></p>
 
-### 🪶 Só 976 KB
+### 🪶 Só 990 KB
 
 Menor que a maioria das fotos do seu celular: baixa rápido e deixa o armazenamento da TV para os seus apps. Código aberto, sem rastreadores, sem anúncios.
 
@@ -73,6 +73,8 @@ Escaneie o botão **QR** na TV. No celular, você pode:
 - fazer backup das configurações e restaurar em outra TV
 
 Tudo fica na rede da sua casa.
+
+**ADB Shell** · *Permitir que este celular execute comandos?* A TV pergunta uma vez sempre que um celular se conecta. Permita apenas o seu próprio celular.
 
 <p align="center"><img src="../phone-background-5.2.jpg" alt="Escolhendo um fundo na página do celular" width="160"> <img src="../phone-reorder-5.2.jpg" alt="Arrastando apps para ordenar na página do celular" width="160"> <img src="../phone-setup-5.2.jpg" alt="Conexão direta e conexão por código na página do celular" width="160"> <img src="../phone-inputs-5.2.jpg" alt="Dando nome e ocultando entradas HDMI na página do celular" width="160"></p>
 
@@ -162,7 +164,7 @@ Não sabe qual? Abra "Depuração por Wi-Fi": se aparecer "Parear o dispositivo 
 
 ### Luz verde do ADB Shell
 
-Quando pronto, Configurações › ADB Shell exibirá luz verde. Ela fica vermelha após desativação, grande atualização ou reinstalação; reconfigurar lá ou reconectar por código na página do celular resolve.
+Quando pronto, Configurações › ADB Shell exibirá luz verde. Ela fica vermelha após desativação, grande atualização ou reinstalação; reconfigurar lá ou reconectar por código na página do celular resolve. Amarela significa que o serviço do botão Início não está ativo: escolha lá “Reiniciar o serviço do botão Início”.
 
 ## Instalação
 

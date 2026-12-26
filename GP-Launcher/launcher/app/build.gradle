@@ -21,8 +21,8 @@ android {
         applicationId 'com.glassprolauncher'
         minSdk 25          // Fire OS 6 is Android 7.1 / API 25; Fire OS 7 is API 28; Fire OS 8 is API 30
         targetSdk 34       // Google Play Protect blocks a first install of anything lower on Android 14 (Google TV)
-        versionCode 43
-        versionName '5.3.0'
+        versionCode 44
+        versionName '5.4.0'
     }
 
     signingConfigs {

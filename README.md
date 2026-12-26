@@ -39,7 +39,7 @@ If setup ever fails, you can still give permissions [from a computer](#get-it).
 
 <p align="center"><img src="docs/settings-5.2.jpg" alt="Settings menu with a green dot next to ADB Shell" width="640"></p>
 
-### 🪶 Only 976 KB
+### 🪶 Only 990 KB
 
 Smaller than most photos on your phone: quick to download, and it leaves the TV's storage for your apps. Open source, no trackers, no ads.
 
@@ -77,9 +77,11 @@ Scan the **QR** button on the TV. On your phone you can:
 - reorder your apps by dragging them, in and out of the dock
 - set up permissions, with a direct connection or a pairing code
 - name your HDMI inputs, and hide the ones you don't use
-- back up your setup and restore it on another TV
+- back up your setup, GitHub Subscriptions included, and restore it on another TV
 
 It all stays on your home network.
+
+**ADB Shell** · *Allow this phone to run commands?* The TV asks once each time a phone connects. Only allow your own phone.
 
 <p align="center"><img src="docs/phone-background-5.2.jpg" alt="Choosing a background on the phone page" width="160"> <img src="docs/phone-reorder-5.2.jpg" alt="Dragging apps into order on the phone page" width="160"> <img src="docs/phone-setup-5.2.jpg" alt="Direct connection and Pairing code on the phone page" width="160"> <img src="docs/phone-inputs-5.2.jpg" alt="Naming and hiding HDMI inputs on the phone page" width="160"></p>
 
@@ -108,7 +110,8 @@ Press Menu on any app to **move** it, **hide** it, **rename** it or give it your
 
 ### 🎏 Koi pond screensaver
 
-The pond follows the real sky where you are: sun, sunset, mist, rain and night.
+The pond follows the real sky where you are: sun, sunset, mist, rain and night. Pick when it starts, or set your own time
+from your phone. On Android 14 and later it becomes the TV's own screensaver.
 
 <p align="center"><img src="docs/pond-5.2.jpg" alt="The koi pond screensaver on a rainy night" width="640"></p>
 
@@ -152,7 +155,7 @@ Thanks for supporting Glass Pro Launcher!
 
 **ADB Shell's green light**
 
-When setup is done, Settings › ADB Shell shows a green light. It turns red if the accessibility service or notification access is switched off, after a major Fire OS update, or after reinstalling the app; Settings › ADB Shell › **Set up permissions again** brings it back.
+Once set up, Settings › ADB Shell shows a green light. It turns red if accessibility or notification access is switched off, after a major OS update (Fire OS / Google TV), or after reinstalling. Settings › ADB Shell › **Set up permissions again** (or re-pairing on the phone page) brings it back. A yellow light means the Home button service isn't running: choose “Restart the Home button service” there.
 
 ## Get it
 

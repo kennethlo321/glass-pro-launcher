@@ -32,7 +32,7 @@ Si la configuration échoue, vous pouvez toujours [donner les autorisations depu
 
 <p align="center"><img src="../settings-5.2.jpg" alt="Menu Paramètres avec un point vert à côté d'ADB Shell" width="640"></p>
 
-### 🪶 Seulement 976 Ko
+### 🪶 Seulement 990 Ko
 
 Plus légère que la plupart des photos de votre téléphone : vite téléchargée, elle laisse le stockage de la TV à vos apps. Open source, sans pistage ni pubs.
 
@@ -73,6 +73,8 @@ Scannez le bouton **QR** sur la TV. Sur votre téléphone, vous pouvez :
 - sauvegarder vos réglages et les restaurer sur une autre TV
 
 Tout reste sur votre réseau domestique.
+
+**ADB Shell** · *Autoriser ce téléphone à exécuter des commandes ?* La TV le demande une fois à chaque connexion d'un téléphone. N'autorisez que votre propre téléphone.
 
 <p align="center"><img src="../phone-background-5.2.jpg" alt="Choix du fond sur la page du téléphone" width="160"> <img src="../phone-reorder-5.2.jpg" alt="Réorganisation des apps sur la page du téléphone" width="160"> <img src="../phone-setup-5.2.jpg" alt="Connexion directe et code d'association sur la page du téléphone" width="160"> <img src="../phone-inputs-5.2.jpg" alt="Renommer ou masquer les entrées HDMI sur la page du téléphone" width="160"></p>
 
@@ -145,7 +147,7 @@ Merci de soutenir Glass Pro Launcher !
 
 **Le voyant vert d'ADB Shell**
 
-Une fois la configuration terminée, Paramètres › ADB Shell affiche un voyant vert. Il passe au rouge si le service d'accessibilité ou l'accès aux notifications est désactivé, après une mise à jour majeure de Fire OS, ou après une réinstallation de l'app ; Paramètres › ADB Shell › **Refaire les autorisations** le rétablit.
+Une fois prêt, Paramètres › ADB Shell affiche un voyant vert. Il passe au rouge après désactivation, mise à jour majeure ou réinstallation ; relancez la configuration depuis Paramètres › ADB Shell ou reconnectez-vous par code sur la page téléphone. S'il est jaune, le service du bouton Accueil ne fonctionne pas : choisissez « Relancer le service du bouton Accueil » au même endroit.
 
 ## Installation
 

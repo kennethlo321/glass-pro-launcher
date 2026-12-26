@@ -32,7 +32,7 @@ Kurulum başarısız olursa [izinleri bilgisayardan verebilirsiniz](../../README
 
 <p align="center"><img src="../settings-5.2.jpg" alt="ADB Shell'in yanında yeşil nokta olan Ayarlar menüsü" width="640"></p>
 
-### 🪶 Yalnızca 976 KB
+### 🪶 Yalnızca 990 KB
 
 Telefonunuzdaki çoğu fotoğraftan küçük: hızla iner ve TV'nin depolama alanını uygulamalarınıza bırakır. Açık kaynak, izleyici yok, reklam yok.
 
@@ -73,6 +73,8 @@ TV'deki **QR** düğmesini tarayın. Telefonunuzda şunları yapabilirsiniz:
 - ayarlarınızı yedekleme ve başka bir TV'de geri yükleme
 
 Her şey ev ağınızda kalır.
+
+**ADB Shell** · *Bu telefonun komut çalıştırmasına izin verilsin mi?* TV, bir telefon her bağlandığında bir kez sorar. Yalnızca kendi telefonunuza izin verin.
 
 <p align="center"><img src="../phone-background-5.2.jpg" alt="Telefon sayfasında arka plan seçme" width="160"> <img src="../phone-reorder-5.2.jpg" alt="Telefon sayfasında uygulamaları sürükleyerek sıralama" width="160"> <img src="../phone-setup-5.2.jpg" alt="Telefon sayfasında Doğrudan bağlantı ve Eşleme kodu" width="160"> <img src="../phone-inputs-5.2.jpg" alt="Telefon sayfasında HDMI girişlerini adlandırma ve gizleme" width="160"></p>
 
@@ -162,7 +164,7 @@ Hangisini seçeceğinizden emin değil misiniz? "Kablosuz hata ayıklama"yı aç
 
 ### ADB Shell yeşil ışığı
 
-Kurulum bitince Ayarlar › ADB Shell yeşil ışık gösterir. Erişilebilirlik veya bildirim erişimi kapatılırsa, büyük bir sistem güncellemesinden (Fire OS / Google TV) ya da yeniden yüklemeden sonra kırmızıya döner. Ayarlar › ADB Shell › İzinleri yeniden ayarla ile veya telefon sayfasında yeniden eşleyerek düzeltin.
+Kurulum bitince Ayarlar › ADB Shell yeşil ışık gösterir. Erişilebilirlik veya bildirim erişimi kapatılırsa, büyük bir sistem güncellemesinden (Fire OS / Google TV) ya da yeniden yüklemeden sonra kırmızıya döner. Ayarlar › ADB Shell › İzinleri yeniden ayarla ile veya telefon sayfasında yeniden eşleyerek düzeltin. Sarı ışık, Ana Ekran tuşu hizmetinin çalışmadığını gösterir: aynı yerde “Ana Ekran tuşu hizmetini yeniden başlat” seçeneğini seçin.
 
 ## Kurulum
 

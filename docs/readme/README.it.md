@@ -32,7 +32,7 @@ Se la configurazione non riesce, puoi sempre [dare i permessi da un computer](..
 
 <p align="center"><img src="../settings-5.2.jpg" alt="Menu Impostazioni con un punto verde accanto ad ADB Shell" width="640"></p>
 
-### 🪶 Solo 976 KB
+### 🪶 Solo 990 KB
 
 Più piccolo di gran parte delle foto sul tuo telefono: si scarica in un attimo e lascia lo spazio della TV alle tue app. Open source, senza tracciamento né pubblicità.
 
@@ -73,6 +73,8 @@ Scansiona il pulsante **QR** sulla TV. Dal telefono puoi:
 - salvare le impostazioni e ripristinarle su un'altra TV
 
 Tutto resta nella tua rete di casa.
+
+**ADB Shell** · *Consentire a questo telefono di eseguire comandi?* La TV lo chiede una volta a ogni connessione di un telefono. Consenti solo il tuo.
 
 <p align="center"><img src="../phone-background-5.2.jpg" alt="Scelta dello sfondo nella pagina sul telefono" width="160"> <img src="../phone-reorder-5.2.jpg" alt="Riordino delle app trascinandole nella pagina sul telefono" width="160"> <img src="../phone-setup-5.2.jpg" alt="Connessione diretta e connessione con codice nella pagina sul telefono" width="160"> <img src="../phone-inputs-5.2.jpg" alt="Rinominare e nascondere gli ingressi HDMI nella pagina sul telefono" width="160"></p>
 
@@ -162,7 +164,7 @@ Non sai quale? Apri «Debug wireless»: se vedi «Accoppia dispositivo con codic
 
 ### Spia verde ADB Shell
 
-Al termine, Impostazioni › ADB Shell mostra la spia verde. Diventa rossa dopo disattivazione, aggiornamenti importanti o reinstallazione: riconfigura lì o riconnetti con codice dalla pagina sul telefono.
+Al termine, Impostazioni › ADB Shell mostra la spia verde. Diventa rossa dopo disattivazione, aggiornamenti importanti o reinstallazione: riconfigura lì o riconnetti con codice dalla pagina sul telefono. Gialla significa che il servizio del tasto Home non è attivo: scegli lì «Riavvia il servizio del tasto Home».
 
 ## Installazione
 

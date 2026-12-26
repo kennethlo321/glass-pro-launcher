@@ -32,7 +32,7 @@ Kdyby se nastavení nepovedlo, můžete [oprávnění udělit z počítače](../
 
 <p align="center"><img src="../settings-5.2.jpg" alt="Nabídka Nastavení se zelenou tečkou u ADB Shell" width="640"></p>
 
-### 🪶 Jen 976 kB
+### 🪶 Jen 990 kB
 
 Menší než většina fotek ve vašem telefonu: rychle se stáhne a úložiště TV nechá vašim aplikacím. Open source, bez sledování, bez reklam.
 
@@ -73,6 +73,8 @@ Naskenujte tlačítko **QR** na TV. V telefonu pak můžete:
 - zálohovat nastavení a obnovit ho na jiné TV
 
 Vše zůstává ve vaší domácí síti.
+
+**ADB Shell** · *Povolit tomuto telefonu spouštět příkazy?* TV se zeptá jednou při každém připojení telefonu. Povolte jen svůj vlastní telefon.
 
 <p align="center"><img src="../phone-background-5.2.jpg" alt="Výběr pozadí na stránce v telefonu" width="160"> <img src="../phone-reorder-5.2.jpg" alt="Řazení aplikací tažením na stránce v telefonu" width="160"> <img src="../phone-setup-5.2.jpg" alt="Přímé připojení a Párovací kód na stránce v telefonu" width="160"> <img src="../phone-inputs-5.2.jpg" alt="Pojmenování a skrývání vstupů HDMI na stránce v telefonu" width="160"></p>
 
@@ -162,7 +164,7 @@ Nevíte, který zvolit? Otevřete „Bezdrátové ladění“: pokud vidíte „
 
 ### Zelené světlo ADB Shell
 
-Po nastavení ukazuje Nastavení › ADB Shell zelené světlo. Zčervená, když se vypne služba usnadnění nebo přístup k oznámením, po velké aktualizaci systému (Fire OS / Google TV) nebo po přeinstalaci. Obnovíte ho v Nastavení › ADB Shell › Nastavit oprávnění znovu, nebo novým spárováním na stránce v telefonu.
+Po nastavení ukazuje Nastavení › ADB Shell zelené světlo. Zčervená, když se vypne služba usnadnění nebo přístup k oznámením, po velké aktualizaci systému (Fire OS / Google TV) nebo po přeinstalaci. Obnovíte ho v Nastavení › ADB Shell › Nastavit oprávnění znovu, nebo novým spárováním na stránce v telefonu. Žlutá znamená, že služba tlačítka Domů neběží: vyberte tam „Restartovat službu tlačítka Domů“.
 
 ## Instalace
 

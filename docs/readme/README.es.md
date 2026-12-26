@@ -32,7 +32,7 @@ Si la configuración falla, siempre puedes [dar los permisos desde un ordenador]
 
 <p align="center"><img src="../settings-5.2.jpg" alt="Menú Ajustes con un punto verde junto a ADB Shell" width="640"></p>
 
-### 🪶 Solo 976 KB
+### 🪶 Solo 990 KB
 
 Ocupa menos que la mayoría de las fotos de tu móvil: se descarga enseguida y deja el almacenamiento de la TV para tus apps. Código abierto, sin rastreadores ni anuncios.
 
@@ -73,6 +73,8 @@ Escanea el botón **QR** de la TV. En el móvil puedes:
 - guardar una copia de tus ajustes y restaurarla en otra TV
 
 Todo se queda en tu red doméstica.
+
+**ADB Shell** · *¿Permitir que este teléfono ejecute comandos?* La TV pregunta solo una vez cuando se conecta un teléfono. Permite solo el tuyo.
 
 <p align="center"><img src="../phone-background-5.2.jpg" alt="Elegir un fondo en la página del móvil" width="160"> <img src="../phone-reorder-5.2.jpg" alt="Ordenar las apps arrastrándolas en la página del móvil" width="160"> <img src="../phone-setup-5.2.jpg" alt="Conexión directa y conexión por código en la página del móvil" width="160"> <img src="../phone-inputs-5.2.jpg" alt="Poner nombre y ocultar entradas HDMI en la página del móvil" width="160"></p>
 
@@ -162,7 +164,7 @@ Pulsa Inicio en el mando para salir y abre los ajustes del televisor:
 
 ### Luz verde de ADB Shell
 
-Al terminar, Ajustes › ADB Shell mostrará luz verde. Si se desactiva, tras una gran actualización o al reinstalar, se pondrá roja; vuelve a configurar allí o reconecta por código desde la página del móvil.
+Al terminar, Ajustes › ADB Shell mostrará luz verde. Si se desactiva, tras una gran actualización o al reinstalar, se pondrá roja; vuelve a configurar allí o reconecta por código desde la página del móvil. En amarillo, el servicio del botón Inicio no está activo: elige allí «Reiniciar el servicio del botón Inicio».
 
 ## Instalación
 
