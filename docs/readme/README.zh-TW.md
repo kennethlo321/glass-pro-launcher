@@ -32,7 +32,7 @@ https://github.com/user-attachments/assets/b48f2536-5b4a-4bda-ad3d-6344dcc808ce
 
 <p align="center"><img src="../settings-5.2.jpg" alt="設定選單，ADB Shell 旁邊有綠點" width="640"></p>
 
-### 🪶 只有 990 KB
+### 🪶 只有 966 KB
 
 比手機裡大部分的照片還小：下載快，也幾乎不佔用電視的儲存空間。開源，沒有追蹤，沒有廣告。
 

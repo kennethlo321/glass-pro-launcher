@@ -32,7 +32,7 @@ Jika penyiapan gagal, Anda tetap bisa [memberikan izin dari komputer](../../READ
 
 <p align="center"><img src="../settings-5.2.jpg" alt="Menu Setelan dengan titik hijau di samping ADB Shell" width="640"></p>
 
-### 🪶 Hanya 990 KB
+### 🪶 Hanya 966 KB
 
 Lebih kecil daripada kebanyakan foto di ponsel Anda: cepat diunduh, dan penyimpanan TV tetap lega untuk aplikasi Anda. Open source, tanpa pelacak, tanpa iklan.
 

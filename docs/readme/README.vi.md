@@ -32,7 +32,7 @@ Nếu thiết lập không thành công, bạn vẫn có thể [cấp quyền t�
 
 <p align="center"><img src="../settings-5.2.jpg" alt="Menu Cài đặt có chấm xanh cạnh ADB Shell" width="640"></p>
 
-### 🪶 Chỉ 990 KB
+### 🪶 Chỉ 966 KB
 
 Nhỏ hơn phần lớn ảnh trong điện thoại của bạn: tải nhanh và để dành bộ nhớ TV cho ứng dụng. Mã nguồn mở, không theo dõi, không quảng cáo.
 

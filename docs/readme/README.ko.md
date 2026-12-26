@@ -32,7 +32,7 @@ https://github.com/user-attachments/assets/b48f2536-5b4a-4bda-ad3d-6344dcc808ce
 
 <p align="center"><img src="../settings-5.2.jpg" alt="설정 메뉴, ADB Shell 옆에 초록 점" width="640"></p>
 
-### 🪶 단 990 KB
+### 🪶 단 966 KB
 
 휴대폰 사진 한 장보다 작은 경우가 대부분입니다. 금방 내려받고 TV 저장 공간도 거의 차지하지 않습니다. 오픈 소스, 추적 없음, 광고 없음.
 

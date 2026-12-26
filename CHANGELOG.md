@@ -21,7 +21,7 @@ What changed in each version. From 1.3 this is a personal fork: versions are bui
 - **The Screensaver menu only lists times your TV can do.** If the TV's own screensaver starts sooner, it says so, and how
   to get more choices.
 - **The welcome only shows what your TV has:** no pairing code before Android 11, as those TVs don't offer one.
-- **The app is 990 KB** (976 KB before).
+- **The app is 966 KB** (953 KB before).
 
 ### Fixed
 
@@ -48,7 +48,7 @@ What changed in each version. From 1.3 this is a personal fork: versions are bui
 - **The language lists are in order:** English, 繁體中文 and 简体中文 first, then the others by name. The one on a new
   install scrolls, with half of the next row showing.
 - **Text uses the TV's own font**, which covers every language. The clock keeps its Outfit digits.
-- **The app is 976 KB** (839 KB before): the nine languages add more than the smaller font saves.
+- **The app is 953 KB** (820 KB before): the nine languages add more than the smaller font saves.
 
 ### Fixed
 

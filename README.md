@@ -39,7 +39,7 @@ If setup ever fails, you can still give permissions [from a computer](#get-it).
 
 <p align="center"><img src="docs/settings-5.2.jpg" alt="Settings menu with a green dot next to ADB Shell" width="640"></p>
 
-### 🪶 Only 990 KB
+### 🪶 Only 966 KB
 
 Smaller than most photos on your phone: quick to download, and it leaves the TV's storage for your apps. Open source, no trackers, no ads.
 

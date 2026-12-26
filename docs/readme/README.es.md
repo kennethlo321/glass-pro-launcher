@@ -32,7 +32,7 @@ Si la configuración falla, siempre puedes [dar los permisos desde un ordenador]
 
 <p align="center"><img src="../settings-5.2.jpg" alt="Menú Ajustes con un punto verde junto a ADB Shell" width="640"></p>
 
-### 🪶 Solo 990 KB
+### 🪶 Solo 966 KB
 
 Ocupa menos que la mayoría de las fotos de tu móvil: se descarga enseguida y deja el almacenamiento de la TV para tus apps. Código abierto, sin rastreadores ni anuncios.
 

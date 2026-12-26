@@ -32,7 +32,7 @@ Se a configuração falhar, você ainda pode [dar as permissões por um computad
 
 <p align="center"><img src="../settings-5.2.jpg" alt="Menu Configurações com um ponto verde ao lado do ADB Shell" width="640"></p>
 
-### 🪶 Só 990 KB
+### 🪶 Só 966 KB
 
 Menor que a maioria das fotos do seu celular: baixa rápido e deixa o armazenamento da TV para os seus apps. Código aberto, sem rastreadores, sem anúncios.
 

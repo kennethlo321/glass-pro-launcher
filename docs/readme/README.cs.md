@@ -32,7 +32,7 @@ Kdyby se nastavení nepovedlo, můžete [oprávnění udělit z počítače](../
 
 <p align="center"><img src="../settings-5.2.jpg" alt="Nabídka Nastavení se zelenou tečkou u ADB Shell" width="640"></p>
 
-### 🪶 Jen 990 kB
+### 🪶 Jen 966 kB
 
 Menší než většina fotek ve vašem telefonu: rychle se stáhne a úložiště TV nechá vašim aplikacím. Open source, bez sledování, bez reklam.
 

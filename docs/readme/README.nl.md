@@ -32,7 +32,7 @@ Lukt het instellen niet, dan kun je de [rechten vanaf een computer geven](../../
 
 <p align="center"><img src="../settings-5.2.jpg" alt="Het menu Instellingen met een groene stip naast ADB Shell" width="640"></p>
 
-### 🪶 Slechts 990 KB
+### 🪶 Slechts 966 KB
 
 Kleiner dan de meeste foto's op je telefoon: snel gedownload, en de opslag van de tv blijft vrij voor je apps. Open source, geen trackers, geen reclame.
 

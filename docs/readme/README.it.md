@@ -32,7 +32,7 @@ Se la configurazione non riesce, puoi sempre [dare i permessi da un computer](..
 
 <p align="center"><img src="../settings-5.2.jpg" alt="Menu Impostazioni con un punto verde accanto ad ADB Shell" width="640"></p>
 
-### 🪶 Solo 990 KB
+### 🪶 Solo 966 KB
 
 Più piccolo di gran parte delle foto sul tuo telefono: si scarica in un attimo e lascia lo spazio della TV alle tue app. Open source, senza tracciamento né pubblicità.
 

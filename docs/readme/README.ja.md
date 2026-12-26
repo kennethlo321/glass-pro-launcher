@@ -32,7 +32,7 @@ https://github.com/user-attachments/assets/b48f2536-5b4a-4bda-ad3d-6344dcc808ce
 
 <p align="center"><img src="../settings-5.2.jpg" alt="設定メニュー。ADB Shell の横に緑の点" width="640"></p>
 
-### 🪶 わずか 990 KB
+### 🪶 わずか 966 KB
 
 スマホの写真 1 枚より小さいことがほとんど。すぐにダウンロードでき、テレビの容量も圧迫しません。オープンソース、トラッキングなし、広告なし。
 

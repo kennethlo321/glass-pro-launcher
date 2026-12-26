@@ -32,7 +32,7 @@ Si la configuration échoue, vous pouvez toujours [donner les autorisations depu
 
 <p align="center"><img src="../settings-5.2.jpg" alt="Menu Paramètres avec un point vert à côté d'ADB Shell" width="640"></p>
 
-### 🪶 Seulement 990 Ko
+### 🪶 Seulement 966 Ko
 
 Plus légère que la plupart des photos de votre téléphone : vite téléchargée, elle laisse le stockage de la TV à vos apps. Open source, sans pistage ni pubs.
 

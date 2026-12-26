@@ -32,7 +32,7 @@ Jeśli konfiguracja się nie uda, możesz [nadać uprawnienia z komputera](../..
 
 <p align="center"><img src="../settings-5.2.jpg" alt="Menu Ustawienia z zieloną kropką obok ADB Shell" width="640"></p>
 
-### 🪶 Tylko 990 KB
+### 🪶 Tylko 966 KB
 
 Mniej niż większość zdjęć w Twoim telefonie: szybko się pobiera i zostawia pamięć telewizora na Twoje aplikacje. Open source, bez śledzenia, bez reklam.
 

@@ -32,7 +32,7 @@ Kurulum başarısız olursa [izinleri bilgisayardan verebilirsiniz](../../README
 
 <p align="center"><img src="../settings-5.2.jpg" alt="ADB Shell'in yanında yeşil nokta olan Ayarlar menüsü" width="640"></p>
 
-### 🪶 Yalnızca 990 KB
+### 🪶 Yalnızca 966 KB
 
 Telefonunuzdaki çoğu fotoğraftan küçük: hızla iner ve TV'nin depolama alanını uygulamalarınıza bırakır. Açık kaynak, izleyici yok, reklam yok.
 

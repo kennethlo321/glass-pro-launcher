@@ -32,7 +32,7 @@ Klappt die Einrichtung nicht, kannst du die [Berechtigungen am Computer erteilen
 
 <p align="center"><img src="../settings-5.2.jpg" alt="Einstellungsmenü mit grünem Punkt neben ADB Shell" width="640"></p>
 
-### 🪶 Nur 990 KB
+### 🪶 Nur 966 KB
 
 Kleiner als die meisten Fotos auf deinem Handy: schnell geladen, und der Speicher des Fernsehers bleibt für deine Apps frei. Open Source, keine Tracker, keine Werbung.
 
