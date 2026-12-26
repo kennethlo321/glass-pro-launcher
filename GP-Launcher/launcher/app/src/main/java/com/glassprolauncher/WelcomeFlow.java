@@ -136,8 +136,77 @@ final class WelcomeFlow {
     /** The steps for both ways (which one a TV needs, only its own settings tell), then what the permissions are for. */
     static CharSequence body(Context ctx) {
         // Reading pictures has another name from Android 13: the text says this TV's
-        String text = text(Lang.get(ctx)).replace("READ_EXTERNAL_STORAGE", CustomizeMenus.PICTURES.replace("android.permission.", ""));
+        String lang = Lang.get(ctx);
+        String text = (pairs() ? text(lang) : textWithoutPairing(lang, android.os.Build.VERSION.SDK_INT <= 25)).replace("READ_EXTERNAL_STORAGE", CustomizeMenus.PICTURES.replace("android.permission.", ""));
         return ReleaseNotes.render(ctx, ReleaseNotes.parse(text));
+    }
+
+    /** Pairing codes came with Android 11: on older TVs the welcome has the direct connection only. */
+    static boolean pairs() {
+        return android.os.Build.VERSION.SDK_INT >= 30;
+    }
+
+    /**
+     * text without the pairing code: every language has the same parts, of which the fourth and fifth (the pairing code,
+     * and how to choose) go, and the third is about one way instead of two.
+     */
+    static String textWithoutPairing(String lang, boolean fireOs6) {
+        String[] parts = text(lang).split("\n\n");
+        String[] way = withoutPairing(lang);
+        String steps = parts[2].substring(parts[2].indexOf('\n', parts[2].indexOf('\n') + 1)); // after its heading and the way's name
+        return parts[0] + "\n\n" + parts[1] + (fireOs6 ? "\n- " + oneConnection(lang) : "") + "\n\n## " + way[0] + steps + "\n\n" + parts[5] + "\n\n" + parts[6].replace(way[1], way[2]);
+    }
+
+    /** The end of the first step on Fire OS 6: with a computer or an app connected, Glass can't get in. */
+    static String oneConnection(String lang) {
+        switch (lang) {
+            case "zh-TW": return "Fire OS 6 同一時間只允許一個 ADB 連線：請先中斷電腦、手機 App 或 Home Assistant 的 ADB 連線";
+            case "zh-CN": return "Fire OS 6 同一时间只允许一个 ADB 连接：请先断开电脑、手机 App 或 Home Assistant 的 ADB 连接";
+            case "ja": return "Fire OS 6 では ADB 接続は同時に 1 つだけです。パソコン、スマホアプリ、Home Assistant の ADB 接続を先に切断してください";
+            case "ko": return "Fire OS 6은 ADB 연결을 한 번에 하나만 허용합니다. 컴퓨터, 휴대폰 앱, Home Assistant의 ADB 연결을 먼저 끊으세요";
+            case "fr": return "Fire OS 6 n'accepte qu'une seule connexion ADB à la fois : déconnectez d'abord tout ordinateur, application mobile ou Home Assistant qui l'utilise";
+            case "de": return "Fire OS 6 erlaubt nur eine ADB-Verbindung gleichzeitig: Trenne zuerst die ADB-Verbindung von Computer, Handy-App oder Home Assistant";
+            case "es": return "Fire OS 6 solo admite una conexión ADB a la vez: desconecta antes cualquier ordenador, app del móvil o Home Assistant que la use";
+            case "pt-BR": return "O Fire OS 6 aceita só uma conexão ADB por vez: antes, desconecte o computador, o app do celular ou o Home Assistant que a estiver usando";
+            case "it": return "Fire OS 6 accetta una sola connessione ADB alla volta: prima scollega il computer, l'app del telefono o Home Assistant che la usa";
+            case "ru": return "Fire OS 6 допускает только одно подключение ADB одновременно: сначала отключите ADB на компьютере, в приложении на телефоне или в Home Assistant";
+            case "id": return "Fire OS 6 hanya mengizinkan satu koneksi ADB dalam satu waktu: putuskan dulu koneksi ADB dari komputer, aplikasi ponsel, atau Home Assistant";
+            case "cs": return "Fire OS 6 povoluje jen jedno připojení ADB současně: nejprve odpojte ADB z počítače, aplikace v telefonu nebo Home Assistant";
+            case "nl": return "Fire OS 6 staat maar één ADB-verbinding tegelijk toe: verbreek eerst de ADB-verbinding van je computer, telefoonapp of Home Assistant";
+            case "pl": return "Fire OS 6 pozwala tylko na jedno połączenie ADB naraz: najpierw rozłącz ADB z komputera, aplikacji w telefonie lub Home Assistant";
+            case "vi": return "Fire OS 6 chỉ cho phép một kết nối ADB tại một thời điểm: trước tiên hãy ngắt kết nối ADB từ máy tính, ứng dụng điện thoại hoặc Home Assistant";
+            case "tr": return "Fire OS 6 aynı anda yalnızca bir ADB bağlantısına izin verir: önce bilgisayarın, telefon uygulamasının veya Home Assistant'ın ADB bağlantısını kesin";
+            case "uk": return "Fire OS 6 дозволяє лише одне підключення ADB одночасно: спершу від’єднайте ADB на комп’ютері, у застосунку на телефоні або в Home Assistant";
+            case "hi": return "Fire OS 6 एक समय में केवल एक ADB कनेक्शन की अनुमति देता है: पहले कंप्यूटर, फ़ोन ऐप या Home Assistant का ADB कनेक्शन हटाएं";
+            case "th": return "Fire OS 6 อนุญาตการเชื่อมต่อ ADB ได้ครั้งละหนึ่งรายการ: ตัดการเชื่อมต่อ ADB จากคอมพิวเตอร์ แอปบนโทรศัพท์ หรือ Home Assistant ก่อน";
+            default: return "Fire OS 6 allows only one ADB connection at a time: first disconnect any computer, phone app or Home Assistant using it";
+        }
+    }
+
+    /** The second step's heading, then what the last part says about pairing again, and what it says instead. */
+    static String[] withoutPairing(String lang) {
+        switch (lang) {
+            case "zh-TW": return new String[] {"第 2 步：在「開發人員選項」開啟偵錯", "，或透過手機頁配對碼重新連線即可恢復", "即可恢復"};
+            case "zh-CN": return new String[] {"第 2 步：在“开发者选项”开启调试", "，或通过手机页配对码重新连接即可恢复", "即可恢复"};
+            case "ja": return new String[] {"ステップ 2：開発者向けオプションでデバッグをオンにする", "から再設定するか、スマホ画面のペア設定コードで再接続してください", "から再設定してください"};
+            case "ko": return new String[] {"2단계: 개발자 옵션에서 디버깅 켜기", "에서 다시 설정하거나 휴대폰 페이지의 페어링 코드로 다시 연결하면", "에서 다시 설정하면"};
+            case "fr": return new String[] {"Étape 2 : activer le débogage dans ces options", " ou reconnectez-vous par code sur la page téléphone", ""};
+            case "de": return new String[] {"Schritt 2: In den Entwickleroptionen das Debugging einschalten", " oder auf der Handy-Seite per Code neu koppeln", ""};
+            case "es": return new String[] {"Paso 2: activa la depuración en esas opciones", " o reconecta por código desde la página del móvil", ""};
+            case "pt-BR": return new String[] {"Passo 2: ative a depuração nessas opções", " ou reconectar por código na página do celular", ""};
+            case "it": return new String[] {"Passo 2: attiva il debug in quelle opzioni", " o riconnetti con codice dalla pagina sul telefono", ""};
+            case "ru": return new String[] {"Шаг 2: включите отладку в разделе «Для разработчиков»", " или переподключитесь по коду на странице телефона", ""};
+            case "id": return new String[] {"Langkah 2: Nyalakan debugging di Opsi developer", ", atau sambungkan ulang dengan kode di halaman ponsel", ""};
+            case "cs": return new String[] {"Krok 2: V nabídce Pro vývojáře zapněte ladění", ", nebo novým spárováním na stránce v telefonu", ""};
+            case "nl": return new String[] {"Stap 2: Zet foutopsporing aan in Ontwikkelaarsopties", ", of koppel opnieuw via de telefoonpagina", ""};
+            case "pl": return new String[] {"Krok 2: Włącz debugowanie w Opcjach programisty", " lub parując ponownie na stronie w telefonie", ""};
+            case "vi": return new String[] {"Bước 2: Bật gỡ lỗi trong Tùy chọn cho nhà phát triển", ", hoặc ghép nối lại trên trang điện thoại", ""};
+            case "tr": return new String[] {"2. adım: Geliştirici seçenekleri'nde hata ayıklamayı açın", " ile veya telefon sayfasında yeniden eşleyerek düzeltin", " ile düzeltin"};
+            case "uk": return new String[] {"Крок 2. Увімкніть налагодження в параметрах розробника", ", або підключіться повторно на сторінці в телефоні", ""};
+            case "hi": return new String[] {"चरण 2: डेवलपर के लिए सेटिंग और टूल में डीबग चालू करें", " से या फ़ोन पेज पर दोबारा जोड़कर इसे ठीक करें", " से इसे ठीक करें"};
+            case "th": return new String[] {"ขั้นที่ 2: เปิดการแก้ไขข้อบกพร่องในตัวเลือกสำหรับนักพัฒนาแอป", " หรือจับคู่ใหม่ในหน้าบนโทรศัพท์", ""};
+            default: return new String[] {"Step 2: Turn on debugging in Developer options", " (or re-pairing on the phone page)", ""};
+        }
     }
 
     /** Markdown, as ReleaseNotes reads it. */
@@ -171,7 +240,7 @@ final class WelcomeFlow {
                 + "- BLUETOOTH_CONNECT（Android 12+）：藍牙按鈕顯示開關狀態\n"
                 + "- GET_USAGE_STATS、SYSTEM_ALERT_WINDOW、DUMP（僅 Fire OS 6）：Fire OS 6 不支援主頁鍵服務，改用這些權限代替，並偵測閒置時間以顯示錦鯉池\n\n"
                 + "## ADB Shell 綠燈\n"
-                + "設定完成後，設定 › ADB Shell 會顯示綠燈。若關閉了無障礙服務或通知存取、系統大版本更新（Fire OS / Google TV），或重新安裝 App，就會變成紅燈；到設定 › ADB Shell › 重新設定權限，或透過手機頁配對碼重新連線即可恢復。";
+                + "設定完成後，設定 › ADB Shell 會顯示綠燈。若關閉了無障礙服務或通知存取、系統大版本更新（Fire OS / Google TV），或重新安裝 App，就會變成紅燈；到設定 › ADB Shell › 重新設定權限，或透過手機頁配對碼重新連線即可恢復。黃燈代表權限正常，但主頁鍵服務未啟動；到同一頁選「重新啟動主頁鍵服務」即可。";
 
             case "zh-CN": return
                 "感谢你支持 Glass Pro Launcher！完成以下设置，主页键就能回到这里，全程不需要电脑。\n\n"
@@ -201,7 +270,7 @@ final class WelcomeFlow {
                 + "- BLUETOOTH_CONNECT（Android 12+）：蓝牙按钮显示开关状态\n"
                 + "- GET_USAGE_STATS、SYSTEM_ALERT_WINDOW、DUMP（仅 Fire OS 6）：Fire OS 6 不支持主页键服务，改用这些权限代替，并检测闲置时间以显示锦鲤池\n\n"
                 + "## ADB Shell 绿灯\n"
-                + "设置完成后，设置 › ADB Shell 会显示绿灯。若关闭了无障碍服务或通知使用权、系统大版本更新（Fire OS / Google TV），或重新安装 App，就会变成红灯；到设置 › ADB Shell › 重新设置权限，或通过手机页配对码重新连接即可恢复。";
+                + "设置完成后，设置 › ADB Shell 会显示绿灯。若关闭了无障碍服务或通知使用权、系统大版本更新（Fire OS / Google TV），或重新安装 App，就会变成红灯；到设置 › ADB Shell › 重新设置权限，或通过手机页配对码重新连接即可恢复。黄灯代表权限正常，但主页键服务未启动；到同一页选“重新启动主页键服务”即可。";
 
             case "ja": return
                 "Glass Pro Launcher をご利用いただきありがとうございます！この設定を済ませると、ホームボタンでここに戻れます。パソコンは不要です。\n\n"
@@ -231,7 +300,7 @@ final class WelcomeFlow {
                 + "- BLUETOOTH_CONNECT（Android 12+）：Bluetooth の状態表示\n"
                 + "- GET_USAGE_STATS / SYSTEM_ALERT_WINDOW / DUMP（Fire OS 6 のみ）：ホームボタンサービスの代替\n\n"
                 + "## ADB Shell の緑のランプ\n"
-                + "設定完了後は設定 › ADB Shell が緑色になります。サービスをオフにした場合、大型システム更新後、または再インストール後は赤くなります。設定 › ADB Shell から再設定するか、スマホ画面のペア設定コードで再接続してください。";
+                + "設定完了後は設定 › ADB Shell が緑色になります。サービスをオフにした場合、大型システム更新後、または再インストール後は赤くなります。設定 › ADB Shell から再設定するか、スマホ画面のペア設定コードで再接続してください。黄色は、権限は設定済みでもホームボタンのサービスが動いていない状態です。同じ画面で「ホームボタンのサービスを再起動」を選んでください。";
 
             case "ko": return
                 "Glass Pro Launcher를 사용해 주셔서 감사합니다! 이 설정을 마치면 홈 버튼으로 이곳에 돌아올 수 있습니다. 컴퓨터는 필요 없습니다.\n\n"
@@ -261,7 +330,7 @@ final class WelcomeFlow {
                 + "- BLUETOOTH_CONNECT (Android 12+): 블루투스 상태 표시\n"
                 + "- GET_USAGE_STATS / SYSTEM_ALERT_WINDOW / DUMP (Fire OS 6 전용): 홈 버튼 서비스 대체\n\n"
                 + "## ADB Shell 초록 불\n"
-                + "설정 완료 후 설정 › ADB Shell에 초록 불이 표시됩니다. 서비스를 끄거나 큰 OS 업데이트·재설치 후에는 빨간 불이 되며, 설정 › ADB Shell에서 다시 설정하거나 휴대폰 페이지의 페어링 코드로 다시 연결하면 복구됩니다.";
+                + "설정 완료 후 설정 › ADB Shell에 초록 불이 표시됩니다. 서비스를 끄거나 큰 OS 업데이트·재설치 후에는 빨간 불이 되며, 설정 › ADB Shell에서 다시 설정하거나 휴대폰 페이지의 페어링 코드로 다시 연결하면 복구됩니다. 노란 불은 권한은 있지만 홈 버튼 서비스가 실행되지 않는다는 뜻입니다. 같은 화면에서 ‘홈 버튼 서비스 다시 시작’을 선택하세요.";
 
             case "fr": return
                 "Merci de soutenir Glass Pro Launcher ! Terminez cette configuration et le bouton Accueil ramènera ici. Aucun ordinateur nécessaire.\n\n"
@@ -291,7 +360,7 @@ final class WelcomeFlow {
                 + "- BLUETOOTH_CONNECT (Android 12+) : état du bouton Bluetooth\n"
                 + "- GET_USAGE_STATS, SYSTEM_ALERT_WINDOW, DUMP (Fire OS 6 uniquement) : remplace le service Accueil\n\n"
                 + "## Voyant vert ADB Shell\n"
-                + "Une fois prêt, Paramètres › ADB Shell affiche un voyant vert. Il passe au rouge après désactivation, mise à jour majeure ou réinstallation ; relancez la configuration depuis Paramètres › ADB Shell ou reconnectez-vous par code sur la page téléphone.";
+                + "Une fois prêt, Paramètres › ADB Shell affiche un voyant vert. Il passe au rouge après désactivation, mise à jour majeure ou réinstallation ; relancez la configuration depuis Paramètres › ADB Shell ou reconnectez-vous par code sur la page téléphone. S'il est jaune, le service du bouton Accueil ne fonctionne pas : choisissez « Relancer le service du bouton Accueil » au même endroit.";
 
             case "de": return
                 "Vielen Dank für deine Unterstützung von Glass Pro Launcher! Nach dieser Einrichtung führt die Home-Taste hierher zurück. Ein Computer ist nicht nötig.\n\n"
@@ -321,7 +390,7 @@ final class WelcomeFlow {
                 + "- BLUETOOTH_CONNECT (Android 12+): Bluetooth-Status anzeigen\n"
                 + "- GET_USAGE_STATS, SYSTEM_ALERT_WINDOW, DUMP (nur Fire OS 6): Ersatz für Home-Button-Dienst\n\n"
                 + "## Grünes ADB-Shell-Licht\n"
-                + "Nach der Einrichtung leuchtet Einstellungen › ADB Shell grün. Bei Deaktivierung, großem System-Update oder Neuinstallation wird es rot – dort einfach erneut einrichten oder auf der Handy-Seite per Code neu koppeln.";
+                + "Nach der Einrichtung leuchtet Einstellungen › ADB Shell grün. Bei Deaktivierung, großem System-Update oder Neuinstallation wird es rot – dort einfach erneut einrichten oder auf der Handy-Seite per Code neu koppeln. Gelb heißt: Der Dienst für die Home-Taste läuft nicht – dort „Dienst für die Home-Taste neu starten“ wählen.";
 
             case "es": return
                 "¡Gracias por apoyar a Glass Pro Launcher! Termina esta configuración y el botón Inicio volverá aquí. No hace falta ordenador.\n\n"
@@ -351,7 +420,7 @@ final class WelcomeFlow {
                 + "- BLUETOOTH_CONNECT (Android 12+): estado del botón Bluetooth\n"
                 + "- GET_USAGE_STATS, SYSTEM_ALERT_WINDOW, DUMP (solo Fire OS 6): sustituye el servicio de Inicio\n\n"
                 + "## Luz verde de ADB Shell\n"
-                + "Al terminar, Ajustes › ADB Shell mostrará luz verde. Si se desactiva, tras una gran actualización o al reinstalar, se pondrá roja; vuelve a configurar allí o reconecta por código desde la página del móvil.";
+                + "Al terminar, Ajustes › ADB Shell mostrará luz verde. Si se desactiva, tras una gran actualización o al reinstalar, se pondrá roja; vuelve a configurar allí o reconecta por código desde la página del móvil. En amarillo, el servicio del botón Inicio no está activo: elige allí «Reiniciar el servicio del botón Inicio».";
 
             case "pt-BR": return
                 "Obrigado por apoiar o Glass Pro Launcher! Conclua esta configuração e o botão Início voltará para cá. Não precisa de computador.\n\n"
@@ -381,7 +450,7 @@ final class WelcomeFlow {
                 + "- BLUETOOTH_CONNECT (Android 12+): status do botão Bluetooth\n"
                 + "- GET_USAGE_STATS, SYSTEM_ALERT_WINDOW, DUMP (somente Fire OS 6): substitui o serviço Início\n\n"
                 + "## Luz verde do ADB Shell\n"
-                + "Quando pronto, Configurações › ADB Shell exibirá luz verde. Ela fica vermelha após desativação, grande atualização ou reinstalação; reconfigurar lá ou reconectar por código na página do celular resolve.";
+                + "Quando pronto, Configurações › ADB Shell exibirá luz verde. Ela fica vermelha após desativação, grande atualização ou reinstalação; reconfigurar lá ou reconectar por código na página do celular resolve. Amarela significa que o serviço do botão Início não está ativo: escolha lá “Reiniciar o serviço do botão Início”.";
 
             case "it": return
                 "Grazie per supportare Glass Pro Launcher! Completa questa configurazione e il tasto Home tornerà qui. Non serve un computer.\n\n"
@@ -411,7 +480,7 @@ final class WelcomeFlow {
                 + "- BLUETOOTH_CONNECT (Android 12+): stato del pulsante Bluetooth\n"
                 + "- GET_USAGE_STATS, SYSTEM_ALERT_WINDOW, DUMP (solo Fire OS 6): sostituisce il servizio Home\n\n"
                 + "## Spia verde ADB Shell\n"
-                + "Al termine, Impostazioni › ADB Shell mostra la spia verde. Diventa rossa dopo disattivazione, aggiornamenti importanti o reinstallazione: riconfigura lì o riconnetti con codice dalla pagina sul telefono.";
+                + "Al termine, Impostazioni › ADB Shell mostra la spia verde. Diventa rossa dopo disattivazione, aggiornamenti importanti o reinstallazione: riconfigura lì o riconnetti con codice dalla pagina sul telefono. Gialla significa che il servizio del tasto Home non è attivo: scegli lì «Riavvia il servizio del tasto Home».";
 
             case "ru": return
                 "Спасибо за поддержку Glass Pro Launcher! Завершите настройку, и кнопка «Домой» будет возвращать сюда. Компьютер не нужен.\n\n"
@@ -441,7 +510,7 @@ final class WelcomeFlow {
                 + "- BLUETOOTH_CONNECT (Android 12+): статус кнопки Bluetooth\n"
                 + "- GET_USAGE_STATS, SYSTEM_ALERT_WINDOW, DUMP (только Fire OS 6): замена службы кнопки «Домой»\n\n"
                 + "## Зелёный индикатор ADB Shell\n"
-                + "После настройки в Настройки › ADB Shell горит зелёный индикатор. После отключения, крупного обновления или переустановки он станет красным — повторите настройку там или переподключитесь по коду на странице телефона.";
+                + "После настройки в Настройки › ADB Shell горит зелёный индикатор. После отключения, крупного обновления или переустановки он станет красным — повторите настройку там или переподключитесь по коду на странице телефона. Жёлтый означает, что служба кнопки «Домой» не работает: выберите там «Перезапустить службу кнопки „Домой“».";
 
             case "id": return
                 "Terima kasih telah mendukung Glass Pro Launcher! Selesaikan penyiapan ini dan tombol Beranda akan kembali ke sini. Tidak perlu komputer.\n\n"
@@ -471,7 +540,7 @@ final class WelcomeFlow {
                 + "- BLUETOOTH_CONNECT (Android 12+): menunjukkan apakah Bluetooth aktif\n"
                 + "- GET_USAGE_STATS, SYSTEM_ALERT_WINDOW, DUMP (khusus Fire OS 6): pengganti layanan tombol Beranda dan mendeteksi waktu tanpa aktivitas\n\n"
                 + "## Lampu hijau ADB Shell\n"
-                + "Setelah siap, Setelan › ADB Shell menampilkan lampu hijau. Lampu menjadi merah jika akses aksesibilitas atau notifikasi dimatikan, setelah pembaruan OS besar (Fire OS / Google TV), atau setelah instal ulang. Pulihkan lewat Setelan › ADB Shell › Siapkan izin lagi, atau sambungkan ulang dengan kode di halaman ponsel.";
+                + "Setelah siap, Setelan › ADB Shell menampilkan lampu hijau. Lampu menjadi merah jika akses aksesibilitas atau notifikasi dimatikan, setelah pembaruan OS besar (Fire OS / Google TV), atau setelah instal ulang. Pulihkan lewat Setelan › ADB Shell › Siapkan izin lagi, atau sambungkan ulang dengan kode di halaman ponsel. Kuning berarti layanan tombol Beranda tidak berjalan: pilih “Mulai ulang layanan tombol Beranda” di sana.";
 
             case "cs": return
                 "Děkujeme, že podporujete Glass Pro Launcher! Dokončete toto nastavení a tlačítko Domů vás bude vracet sem. Počítač není potřeba.\n\n"
@@ -501,7 +570,7 @@ final class WelcomeFlow {
                 + "- BLUETOOTH_CONNECT (Android 12+): ukazuje, zda je Bluetooth zapnuté\n"
                 + "- GET_USAGE_STATS, SYSTEM_ALERT_WINDOW, DUMP (jen Fire OS 6): zastupuje službu tlačítka Domů a zjišťuje nečinnost\n\n"
                 + "## Zelené světlo ADB Shell\n"
-                + "Po nastavení ukazuje Nastavení › ADB Shell zelené světlo. Zčervená, když se vypne služba usnadnění nebo přístup k oznámením, po velké aktualizaci systému (Fire OS / Google TV) nebo po přeinstalaci. Obnovíte ho v Nastavení › ADB Shell › Nastavit oprávnění znovu, nebo novým spárováním na stránce v telefonu.";
+                + "Po nastavení ukazuje Nastavení › ADB Shell zelené světlo. Zčervená, když se vypne služba usnadnění nebo přístup k oznámením, po velké aktualizaci systému (Fire OS / Google TV) nebo po přeinstalaci. Obnovíte ho v Nastavení › ADB Shell › Nastavit oprávnění znovu, nebo novým spárováním na stránce v telefonu. Žlutá znamená, že služba tlačítka Domů neběží: vyberte tam „Restartovat službu tlačítka Domů“.";
 
             case "nl": return
                 "Bedankt voor je steun aan Glass Pro Launcher! Rond dit af en de Home-knop brengt je hier terug. Geen computer nodig.\n\n"
@@ -531,7 +600,7 @@ final class WelcomeFlow {
                 + "- BLUETOOTH_CONNECT (Android 12+): toont of bluetooth aan staat\n"
                 + "- GET_USAGE_STATS, SYSTEM_ALERT_WINDOW, DUMP (alleen Fire OS 6): vervangt de service voor de Home-knop en merkt inactiviteit op\n\n"
                 + "## Groen lampje van ADB Shell\n"
-                + "Na het instellen toont Instellingen › ADB Shell een groen lampje. Het wordt rood als toegankelijkheid of toegang tot meldingen wordt uitgezet, na een grote systeemupdate (Fire OS / Google TV) of na opnieuw installeren. Herstel het via Instellingen › ADB Shell › Rechten opnieuw instellen, of koppel opnieuw via de telefoonpagina.";
+                + "Na het instellen toont Instellingen › ADB Shell een groen lampje. Het wordt rood als toegankelijkheid of toegang tot meldingen wordt uitgezet, na een grote systeemupdate (Fire OS / Google TV) of na opnieuw installeren. Herstel het via Instellingen › ADB Shell › Rechten opnieuw instellen, of koppel opnieuw via de telefoonpagina. Geel betekent dat de service voor de Home-knop niet draait: kies daar ‘Service voor de Home-knop opnieuw starten’.";
 
             case "pl": return
                 "Dziękujemy za wspieranie Glass Pro Launchera! Dokończ tę konfigurację, a przycisk Home będzie wracał tutaj. Komputer nie jest potrzebny.\n\n"
@@ -561,7 +630,7 @@ final class WelcomeFlow {
                 + "- BLUETOOTH_CONNECT (Android 12+): pokazuje, czy Bluetooth jest włączony\n"
                 + "- GET_USAGE_STATS, SYSTEM_ALERT_WINDOW, DUMP (tylko Fire OS 6): zastępuje usługę przycisku Home i wykrywa bezczynność\n\n"
                 + "## Zielona lampka ADB Shell\n"
-                + "Po konfiguracji Ustawienia › ADB Shell pokazuje zieloną lampkę. Zmienia się na czerwoną po wyłączeniu ułatwień dostępu lub dostępu do powiadomień, po dużej aktualizacji systemu (Fire OS / Google TV) albo po ponownej instalacji. Przywrócisz ją w Ustawienia › ADB Shell › Skonfiguruj uprawnienia ponownie lub parując ponownie na stronie w telefonie.";
+                + "Po konfiguracji Ustawienia › ADB Shell pokazuje zieloną lampkę. Zmienia się na czerwoną po wyłączeniu ułatwień dostępu lub dostępu do powiadomień, po dużej aktualizacji systemu (Fire OS / Google TV) albo po ponownej instalacji. Przywrócisz ją w Ustawienia › ADB Shell › Skonfiguruj uprawnienia ponownie lub parując ponownie na stronie w telefonie. Żółta oznacza, że usługa przycisku Home nie działa: wybierz tam „Uruchom ponownie usługę przycisku Home”.";
 
             case "vi": return
                 "Cảm ơn bạn đã ủng hộ Glass Pro Launcher! Hoàn tất phần thiết lập này và nút Home sẽ quay về đây. Không cần máy tính.\n\n"
@@ -591,7 +660,7 @@ final class WelcomeFlow {
                 + "- BLUETOOTH_CONNECT (Android 12+): cho biết Bluetooth có đang bật không\n"
                 + "- GET_USAGE_STATS, SYSTEM_ALERT_WINDOW, DUMP (chỉ Fire OS 6): thay cho dịch vụ nút Home và phát hiện thời gian không dùng\n\n"
                 + "## Đèn xanh của ADB Shell\n"
-                + "Khi thiết lập xong, Cài đặt › ADB Shell hiện đèn xanh. Đèn chuyển đỏ nếu quyền hỗ trợ tiếp cận hoặc thông báo bị tắt, sau bản cập nhật hệ điều hành lớn (Fire OS / Google TV), hoặc sau khi cài lại. Khôi phục bằng Cài đặt › ADB Shell › Thiết lập lại quyền, hoặc ghép nối lại trên trang điện thoại.";
+                + "Khi thiết lập xong, Cài đặt › ADB Shell hiện đèn xanh. Đèn chuyển đỏ nếu quyền hỗ trợ tiếp cận hoặc thông báo bị tắt, sau bản cập nhật hệ điều hành lớn (Fire OS / Google TV), hoặc sau khi cài lại. Khôi phục bằng Cài đặt › ADB Shell › Thiết lập lại quyền, hoặc ghép nối lại trên trang điện thoại. Đèn vàng nghĩa là dịch vụ nút Home không chạy: chọn “Khởi động lại dịch vụ nút Home” tại đó.";
 
             case "tr": return
                 "Glass Pro Launcher'ı desteklediğiniz için teşekkürler! Bu kurulumu bitirin, Ana Ekran tuşu buraya dönsün. Bilgisayar gerekmez.\n\n"
@@ -621,7 +690,7 @@ final class WelcomeFlow {
                 + "- BLUETOOTH_CONNECT (Android 12+): Bluetooth'un açık olup olmadığını gösterir\n"
                 + "- GET_USAGE_STATS, SYSTEM_ALERT_WINDOW, DUMP (yalnızca Fire OS 6): Ana Ekran tuşu hizmetinin yerini tutar ve boşta kalmayı algılar\n\n"
                 + "## ADB Shell yeşil ışığı\n"
-                + "Kurulum bitince Ayarlar › ADB Shell yeşil ışık gösterir. Erişilebilirlik veya bildirim erişimi kapatılırsa, büyük bir sistem güncellemesinden (Fire OS / Google TV) ya da yeniden yüklemeden sonra kırmızıya döner. Ayarlar › ADB Shell › İzinleri yeniden ayarla ile veya telefon sayfasında yeniden eşleyerek düzeltin.";
+                + "Kurulum bitince Ayarlar › ADB Shell yeşil ışık gösterir. Erişilebilirlik veya bildirim erişimi kapatılırsa, büyük bir sistem güncellemesinden (Fire OS / Google TV) ya da yeniden yüklemeden sonra kırmızıya döner. Ayarlar › ADB Shell › İzinleri yeniden ayarla ile veya telefon sayfasında yeniden eşleyerek düzeltin. Sarı ışık, Ana Ekran tuşu hizmetinin çalışmadığını gösterir: aynı yerde “Ana Ekran tuşu hizmetini yeniden başlat” seçeneğini seçin.";
 
             case "uk": return
                 "Дякуємо, що підтримуєте Glass Pro Launcher! Завершіть це налаштування, і кнопка «Додому» повертатиме сюди. Комп’ютер не потрібен.\n\n"
@@ -651,7 +720,7 @@ final class WelcomeFlow {
                 + "- BLUETOOTH_CONNECT (Android 12+): показує, чи ввімкнено Bluetooth\n"
                 + "- GET_USAGE_STATS, SYSTEM_ALERT_WINDOW, DUMP (лише Fire OS 6): замінює службу кнопки «Додому» й визначає бездіяльність\n\n"
                 + "## Зелений індикатор ADB Shell\n"
-                + "Після налаштування Налаштування › ADB Shell показує зелений індикатор. Він стає червоним, якщо вимкнути службу доступності або доступ до сповіщень, після великого оновлення системи (Fire OS / Google TV) або перевстановлення. Відновіть його: Налаштування › ADB Shell › Налаштувати дозволи знову, або підключіться повторно на сторінці в телефоні.";
+                + "Після налаштування Налаштування › ADB Shell показує зелений індикатор. Він стає червоним, якщо вимкнути службу доступності або доступ до сповіщень, після великого оновлення системи (Fire OS / Google TV) або перевстановлення. Відновіть його: Налаштування › ADB Shell › Налаштувати дозволи знову, або підключіться повторно на сторінці в телефоні. Жовтий означає, що служба кнопки «Додому» не працює: виберіть там «Перезапустити службу кнопки „Додому“».";
 
             case "hi": return
                 "Glass Pro Launcher का साथ देने के लिए धन्यवाद! यह सेटअप पूरा करें, फिर होम बटन आपको यहीं लाएगा। कंप्यूटर की ज़रूरत नहीं।\n\n"
@@ -681,7 +750,7 @@ final class WelcomeFlow {
                 + "- BLUETOOTH_CONNECT (Android 12+): बताता है कि ब्लूटूथ चालू है या नहीं\n"
                 + "- GET_USAGE_STATS, SYSTEM_ALERT_WINDOW, DUMP (सिर्फ़ Fire OS 6): होम बटन की सेवा की जगह काम करता है और इस्तेमाल न होने का पता लगाता है\n\n"
                 + "## ADB Shell की हरी बत्ती\n"
-                + "सेटअप के बाद सेटिंग › ADB Shell में हरी बत्ती दिखती है। सुलभता या सूचनाओं का ऐक्सेस बंद करने, बड़े सिस्टम अपडेट (Fire OS / Google TV) या फिर से इंस्टॉल करने पर यह लाल हो जाती है। सेटिंग › ADB Shell › अनुमतियां फिर से सेट करें से या फ़ोन पेज पर दोबारा जोड़कर इसे ठीक करें।";
+                + "सेटअप के बाद सेटिंग › ADB Shell में हरी बत्ती दिखती है। सुलभता या सूचनाओं का ऐक्सेस बंद करने, बड़े सिस्टम अपडेट (Fire OS / Google TV) या फिर से इंस्टॉल करने पर यह लाल हो जाती है। सेटिंग › ADB Shell › अनुमतियां फिर से सेट करें से या फ़ोन पेज पर दोबारा जोड़कर इसे ठीक करें। पीली बत्ती का मतलब है कि होम बटन सेवा नहीं चल रही: वहीं “होम बटन सेवा फिर से चालू करें” चुनें।";
 
             case "th": return
                 "ขอบคุณที่สนับสนุน Glass Pro Launcher! ตั้งค่านี้ให้เสร็จ แล้วปุ่มหน้าแรกจะกลับมาที่นี่ ไม่ต้องใช้คอมพิวเตอร์\n\n"
@@ -711,7 +780,7 @@ final class WelcomeFlow {
                 + "- BLUETOOTH_CONNECT (Android 12+): แสดงว่าบลูทูธเปิดอยู่หรือไม่\n"
                 + "- GET_USAGE_STATS, SYSTEM_ALERT_WINDOW, DUMP (เฉพาะ Fire OS 6): ใช้แทนบริการปุ่มหน้าแรกและตรวจจับช่วงที่ไม่ได้ใช้งาน\n\n"
                 + "## ไฟเขียวของ ADB Shell\n"
-                + "เมื่อตั้งค่าเสร็จ การตั้งค่า › ADB Shell จะแสดงไฟเขียว ไฟจะเป็นสีแดงหากปิดการช่วยเหลือพิเศษหรือการเข้าถึงการแจ้งเตือน หลังอัปเดตระบบครั้งใหญ่ (Fire OS / Google TV) หรือหลังติดตั้งใหม่ แก้ได้ที่ การตั้งค่า › ADB Shell › ตั้งค่าสิทธิ์อีกครั้ง หรือจับคู่ใหม่ในหน้าบนโทรศัพท์";
+                + "เมื่อตั้งค่าเสร็จ การตั้งค่า › ADB Shell จะแสดงไฟเขียว ไฟจะเป็นสีแดงหากปิดการช่วยเหลือพิเศษหรือการเข้าถึงการแจ้งเตือน หลังอัปเดตระบบครั้งใหญ่ (Fire OS / Google TV) หรือหลังติดตั้งใหม่ แก้ได้ที่ การตั้งค่า › ADB Shell › ตั้งค่าสิทธิ์อีกครั้ง หรือจับคู่ใหม่ในหน้าบนโทรศัพท์ ไฟเหลืองหมายถึงบริการปุ่มหน้าแรกไม่ทำงาน: เลือก “เริ่มบริการปุ่มหน้าแรกใหม่” ที่หน้าเดียวกัน";
 
             default: return
                 "Thanks for supporting Glass Pro Launcher! Finish this setup and the Home button comes back here. No computer needed.\n\n"
@@ -741,7 +810,7 @@ final class WelcomeFlow {
                 + "- BLUETOOTH_CONNECT (Android 12+): shows whether Bluetooth is on\n"
                 + "- GET_USAGE_STATS, SYSTEM_ALERT_WINDOW, DUMP (Fire OS 6 only): stands in for the Home button service and detects idle time\n\n"
                 + "## ADB Shell green light\n"
-                + "Once set up, Settings › ADB Shell shows a green light. It turns red if accessibility or notification access is switched off, after a major OS update (Fire OS / Google TV), or after reinstalling. Settings › ADB Shell › Set up permissions again (or re-pairing on the phone page) brings it back.";
+                + "Once set up, Settings › ADB Shell shows a green light. It turns red if accessibility or notification access is switched off, after a major OS update (Fire OS / Google TV), or after reinstalling. Settings › ADB Shell › Set up permissions again (or re-pairing on the phone page) brings it back. A yellow light means the Home button service isn't running: choose “Restart the Home button service” there.";
         }
     }
 }

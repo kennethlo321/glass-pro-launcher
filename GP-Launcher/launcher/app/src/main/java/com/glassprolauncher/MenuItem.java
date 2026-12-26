@@ -16,6 +16,7 @@ final class MenuItem {
     boolean opensMenu; // leads to another of the same tile's menus: the page stays dark in between
     boolean dim; // can't be chosen for now (its detail says why); focus skips it
     boolean title; // the centred panel's heading, larger
+    android.widget.EditText field; // the centred panel's line to type in; OK opens the keyboard
 
     static MenuItem paragraph(CharSequence text) {
         MenuItem item = new MenuItem(text, null);
@@ -32,6 +33,12 @@ final class MenuItem {
     static MenuItem title(CharSequence text) {
         MenuItem item = new MenuItem(text, null);
         item.title = true;
+        return item;
+    }
+
+    static MenuItem field(android.widget.EditText field) {
+        MenuItem item = new MenuItem("", () -> {}); // so focus can rest on it
+        item.field = field;
         return item;
     }
 

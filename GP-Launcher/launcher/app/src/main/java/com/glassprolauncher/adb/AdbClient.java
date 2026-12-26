@@ -81,6 +81,17 @@ public class AdbClient {
         }
     }
 
+    /** The most output kept of one command, in bytes: more is never shown, and an endless one would fill the memory. */
+    static final int OUTPUT_MAX = 128 * 1024;
+
+    /** A command's output, cut to OUTPUT_MAX and marked when there was more. */
+    static String text(ByteArrayOutputStream out) throws IOException {
+        if (out.size() <= OUTPUT_MAX) return out.toString("UTF-8");
+        String s = new String(out.toByteArray(), 0, OUTPUT_MAX, "UTF-8");
+        while (s.endsWith("\uFFFD")) s = s.substring(0, s.length() - 1); // a character cut in half
+        return s + "\n…";
+    }
+
     /** Runs `shell:<cmd>` and returns its combined output (until adbd closes the stream). */
     public String exec(String cmd, long timeoutMs) throws Exception {
         byte[] open = ("shell:" + cmd + "\0").getBytes("UTF-8");
@@ -97,9 +108,13 @@ public class AdbClient {
             recv(w);
             if (mA1 != local && mCmd != CNXN) continue;
             if (mCmd == OKAY) { remote = mA0; }
-            else if (mCmd == WRTE) { out.write(mData); send(OKAY, local, mA0, null); }
+            else if (mCmd == WRTE) {
+                out.write(mData);
+                if (out.size() > OUTPUT_MAX) { send(CLSE, local, mA0, null); break; }
+                send(OKAY, local, mA0, null);
+            }
             else if (mCmd == CLSE) { if (remote != 0) send(CLSE, local, remote, null); break; }
         }
-        return out.toString("UTF-8");
+        return text(out);
     }
 }

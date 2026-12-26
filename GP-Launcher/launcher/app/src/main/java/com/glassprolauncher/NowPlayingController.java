@@ -60,6 +60,11 @@ final class NowPlayingController {
     private MediaController media;
     /** When what's loaded stopped playing (elapsedRealtime), or 0 while it plays. */
     private long mediaStoppedAt;
+    /** When the home screen came up (elapsedRealtime), and whether anything has been playing on it since. */
+    private long startedAt;
+    private boolean seenPlaying;
+    /** What's loaded was never played: see loadedPaused. */
+    private boolean neverPlayed;
     /** The song Now Playing shows (title · artist), so a new one can be told from an update to the same one. */
     private String mediaSong;
     /** The cover mediaArt shows; null: the music icon. The two change together. */
@@ -106,6 +111,8 @@ final class NowPlayingController {
                 // No notification access yet: the pill just opens the music app
             }
         }
+        startedAt = SystemClock.elapsedRealtime();
+        seenPlaying = false;
         pickMedia();
     }
 
@@ -210,6 +217,15 @@ final class NowPlayingController {
         }
     }
 
+    /**
+     * Paused since a moment (saidAt) when the home screen was already up, with nothing playing on it before: not paused
+     * by anyone. A music app that starts by itself with the TV loads its last song like that (Spotify, on Google TV).
+     * Paused in the app itself, just before coming home, is earlier than startedAt. 0: the player doesn't say when.
+     */
+    static boolean loadedPaused(long saidAt, long startedAt, boolean seenPlaying) {
+        return !seenPlaying && saidAt > startedAt;
+    }
+
     /** The pill goes, and lets go of the last cover (also while another app is in front). */
     private void stepAside() {
         host.showMediaPill(false);
@@ -232,12 +248,18 @@ final class NowPlayingController {
         PlaybackState now = media.getPlaybackState();
         if (mediaActive(now)) {
             mediaStoppedAt = 0;
+            if (now.getState() == PlaybackState.STATE_PLAYING) seenPlaying = true;
         } else {
             long clock = SystemClock.elapsedRealtime();
             if (mediaStoppedAt == 0) {
                 // From when the player says it stopped (it may have stopped before Glass Pro Launcher looked)
                 long said = now != null ? now.getLastPositionUpdateTime() : 0;
                 mediaStoppedAt = said > 0 && said <= clock ? said : clock;
+                neverPlayed = loadedPaused(said, startedAt, seenPlaying);
+            }
+            if (neverPlayed) {
+                stepAside();
+                return;
             }
             long left = mediaStoppedAt + MEDIA_LINGER_MS - clock;
             if (left <= 0) { // stopped a minute ago: gone until it plays again

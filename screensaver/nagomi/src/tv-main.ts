@@ -50,13 +50,19 @@ declare global {
   }
 }
 
+let skyChange = 0; // the switch waiting for the fade: a newer sky replaces it
+
 // Called by ScreensaverActivity when the real sky changes: fade through black, switch, fade back
 window.glassTv = {
   setWeather(id, rain) {
     if (!isPreset(id)) return;
-    if (id === settings.meta().weather && rain === settings.meta().rain) return;
+    window.clearTimeout(skyChange);
+    if (id === settings.meta().weather && rain === settings.meta().rain) {
+      canvas.style.opacity = "1";
+      return;
+    }
     canvas.style.opacity = "0";
-    window.setTimeout(() => {
+    skyChange = window.setTimeout(() => {
       applySky(id, rain);
       renderer.setWeatherPreset(id, true);
       school.setRainIntensity(rain ? 1 : 0);

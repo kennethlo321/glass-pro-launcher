@@ -2,17 +2,22 @@ package com.glassprolauncher.adb;
 
 import android.content.Context;
 import android.util.Base64;
+import java.io.ByteArrayInputStream;
 import java.io.ByteArrayOutputStream;
 import java.io.File;
 import java.io.FileInputStream;
-import java.io.FileOutputStream;
 import java.nio.charset.StandardCharsets;
+import java.security.GeneralSecurityException;
 import java.security.KeyFactory;
 import java.security.KeyPair;
 import java.security.KeyPairGenerator;
 import java.security.PrivateKey;
 import java.security.SecureRandom;
 import java.security.Signature;
+import java.security.cert.CertificateFactory;
+import java.security.cert.X509Certificate;
+import java.security.interfaces.RSAPrivateKey;
+import java.security.interfaces.RSAPublicKey;
 import java.security.spec.PKCS8EncodedKeySpec;
 
 /** Per-device RSA-2048 keypair + self-signed X.509 v3 certificate for Android 11+ ADB Wi-Fi TLS. */
@@ -39,10 +44,9 @@ public final class AdbTlsIdentity {
         File keyFile = new File(dir, KEY_FILE);
         File certFile = new File(dir, CERT_FILE);
         if (keyFile.exists() && certFile.exists()) {
-            byte[] pk8 = readAll(keyFile);
-            String pem = new String(readAll(certFile), StandardCharsets.UTF_8);
-            PrivateKey key = KeyFactory.getInstance("RSA").generatePrivate(new PKCS8EncodedKeySpec(pk8));
-            return new AdbTlsIdentity(key, pem);
+            AdbTlsIdentity saved = parse(readAll(keyFile), new String(readAll(certFile), StandardCharsets.UTF_8));
+            if (saved != null) return saved;
+            // Damaged (the power went while it was written): a new one, which has to be paired again
         }
         if (!dir.exists()) dir.mkdirs();
         KeyPairGenerator kpg = KeyPairGenerator.getInstance("RSA");
@@ -52,12 +56,25 @@ public final class AdbTlsIdentity {
         String pem = "-----BEGIN CERTIFICATE-----\n"
                 + Base64.encodeToString(certDer, Base64.DEFAULT)
                 + "-----END CERTIFICATE-----\n";
-        writeAll(keyFile, kp.getPrivate().getEncoded());
-        writeAll(certFile, pem.getBytes(StandardCharsets.UTF_8));
+        AdbKey.write(keyFile, kp.getPrivate().getEncoded());
+        AdbKey.write(certFile, pem.getBytes(StandardCharsets.UTF_8));
         return new AdbTlsIdentity(kp.getPrivate(), pem);
     }
 
-    private static byte[] buildSelfSignedCert(KeyPair kp) throws Exception {
+    /** The key and its certificate, or null when one of them is damaged or they don't belong together. */
+    static AdbTlsIdentity parse(byte[] pk8, String pem) {
+        try {
+            PrivateKey key = KeyFactory.getInstance("RSA").generatePrivate(new PKCS8EncodedKeySpec(pk8));
+            X509Certificate cert = (X509Certificate) CertificateFactory.getInstance("X.509")
+                    .generateCertificate(new ByteArrayInputStream(pem.getBytes(StandardCharsets.UTF_8)));
+            boolean pair = ((RSAPrivateKey) key).getModulus().equals(((RSAPublicKey) cert.getPublicKey()).getModulus());
+            return pair ? new AdbTlsIdentity(key, pem) : null;
+        } catch (GeneralSecurityException | RuntimeException e) {
+            return null;
+        }
+    }
+
+    static byte[] buildSelfSignedCert(KeyPair kp) throws Exception {
         byte[] oidSha256Rsa = {0x2A, (byte) 0x86, 0x48, (byte) 0x86, (byte) 0xF7, 0x0D, 0x01, 0x01, 0x0B};
         byte[] algId = derSeq(derTlv(0x06, oidSha256Rsa), new byte[]{0x05, 0x00});
         byte[] oidCn = {0x55, 0x04, 0x03};
@@ -109,12 +126,6 @@ public final class AdbTlsIdentity {
             int n;
             while ((n = in.read(buf)) >= 0) out.write(buf, 0, n);
             return out.toByteArray();
-        }
-    }
-
-    private static void writeAll(File f, byte[] data) throws Exception {
-        try (FileOutputStream out = new FileOutputStream(f)) {
-            out.write(data);
         }
     }
 }

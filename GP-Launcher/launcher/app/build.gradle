@@ -61,7 +61,15 @@ android {
     // Taken out at build time, so the changelog is written in one place only.
     sourceSets { main { assets.srcDir layout.buildDirectory.dir("generated/changelog") } }
 
-    lint { abortOnError false; checkReleaseBuilds false }
+    // The phone page's texts go in packed (packTexts below), not as they are written
+    sourceSets { main { assets.srcDir layout.buildDirectory.dir("generated/texts") } }
+    androidResources { ignoreAssetsPattern '!i18n.json:!.svn:!.git:!.ds_store:!*.scc:.*:!CVS:!thumbs.db:!picasa.ini:!*~' }
+
+    // For Kotlin reflection, which nothing here uses (AndroidX brings them along)
+    packaging { resources { excludes += 'kotlin/**' } }
+
+    // Errors stop the build (lintDebug for all of them, assembleRelease for the fatal ones); a false one is noted where it is
+    lint { abortOnError true; checkReleaseBuilds true }
 
     // Plain JUnit on the computer: the tested code is pure Java (Android calls just return defaults)
     testOptions { unitTests.returnDefaultValues = true }
@@ -117,6 +125,24 @@ def packChangelog = tasks.register("packChangelog") {
     }
 }
 preBuild.dependsOn packChangelog
+
+// web/i18n.json has every text's name in all twenty languages. In the APK (web/texts.json) the names are there once and
+// each language is a list in that order, without the spaces: 17 KB less. app.js puts them back together (texts).
+def packTexts = tasks.register("packTexts") {
+    def written = file("src/main/assets/web/i18n.json")
+    def packed = layout.buildDirectory.file("generated/texts/web/texts.json")
+    inputs.file(written)
+    outputs.file(packed)
+    doLast {
+        def all = new groovy.json.JsonSlurper().parse(written, "UTF-8")
+        def names = all.values().collectMany { it.keySet() }.unique()
+        def out = [names: names]
+        all.each { lang, texts -> out[lang] = names.collect { texts[it] } }
+        def json = new groovy.json.JsonGenerator.Options().disableUnicodeEscaping().build()
+        packed.get().asFile.setText(json.toJson(out), "UTF-8")
+    }
+}
+preBuild.dependsOn packTexts
 
 dependencies {
     implementation 'androidx.recyclerview:recyclerview:1.3.2'

@@ -19,6 +19,7 @@ final class SharedState {
 
     final String language;
     final int screensaverMinutes;
+    final int screensaverCustom;
     final boolean updateChecks;
     final boolean whatsNew;
     final String updateVersion;
@@ -27,10 +28,11 @@ final class SharedState {
     final long updateTriedAt;
     final long ghTriedAt;
 
-    private SharedState(String language, int screensaverMinutes, boolean updateChecks, boolean whatsNew,
+    private SharedState(String language, int screensaverMinutes, int screensaverCustom, boolean updateChecks, boolean whatsNew,
             String updateVersion, String updateNotes, long updateCheckedAt, long updateTriedAt, long ghTriedAt) {
         this.language = language;
         this.screensaverMinutes = screensaverMinutes;
+        this.screensaverCustom = screensaverCustom;
         this.updateChecks = updateChecks;
         this.whatsNew = whatsNew;
         this.updateVersion = updateVersion;
@@ -51,6 +53,7 @@ final class SharedState {
             Properties p = new Properties();
             p.setProperty("language", settings.getString("language", "en"));
             p.setProperty("screensaverMinutes", String.valueOf(home.getInt("screensaverMinutes", 10)));
+            p.setProperty("screensaverCustom", String.valueOf(home.getInt("screensaverCustom", 0)));
             p.setProperty("updateChecks", String.valueOf(home.getBoolean("updateChecks", true)));
             p.setProperty("whatsNew", String.valueOf(home.getBoolean("whatsNew", true)));
             String ver = home.getString("updateVersion", null);
@@ -84,6 +87,7 @@ final class SharedState {
         return new SharedState(
                 lang,
                 parseInt(p.getProperty("screensaverMinutes"), 10),
+                parseInt(p.getProperty("screensaverCustom"), 0),
                 parseBool(p.getProperty("updateChecks"), true),
                 parseBool(p.getProperty("whatsNew"), true),
                 ver,
@@ -120,6 +124,6 @@ final class SharedState {
     }
 
     private SharedState() {
-        this("en", 10, true, true, null, "", 0, 0, 0);
+        this("en", 10, 0, true, true, null, "", 0, 0, 0);
     }
 }

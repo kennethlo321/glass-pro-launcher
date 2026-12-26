@@ -593,34 +593,154 @@ public class CoreTest {
     @Test
     public void keeperBringsGlassBackOnlyForTheStockHome() {
         String own = "com.glassprolauncher", amazon = "com.amazon.tv.launcher";
-        java.util.Set<String> none = Collections.emptySet();
+        java.util.Map<String, java.util.Set<String>> none = Collections.emptyMap();
         boolean[] visiting = {false};
         // Amazon's home: back to Glass; its Settings (same package) and other screens are left alone
-        assertEquals(HomeKeeper.OPEN_GLASS, HomeKeeper.decide(amazon, amazon + ".ui.HomeActivity_vNext", own, null, none, visiting));
-        assertEquals(HomeKeeper.NOTHING, HomeKeeper.decide(amazon, amazon + ".settings.MainSettingsActivity", own, null, none, visiting));
-        assertEquals(HomeKeeper.NOTHING, HomeKeeper.decide(amazon, amazon + ".ui.SearchActivity", own, null, none, visiting));
-        assertEquals(HomeKeeper.NOTHING, HomeKeeper.decide("com.netflix.ninja", "com.netflix.ninja.MainActivity", own, null, none, visiting));
-        assertEquals(HomeKeeper.NOTHING, HomeKeeper.decide(null, null, own, null, none, visiting));
+        assertEquals(HomeKeeper.OPEN_GLASS, HomeKeeper.decide(amazon, amazon + ".ui.HomeActivity_vNext", own, none, visiting));
+        assertEquals(HomeKeeper.NOTHING, HomeKeeper.decide(amazon, amazon + ".settings.MainSettingsActivity", own, none, visiting));
+        assertEquals(HomeKeeper.NOTHING, HomeKeeper.decide(amazon, amazon + ".ui.SearchActivity", own, none, visiting));
+        assertEquals(HomeKeeper.NOTHING, HomeKeeper.decide("com.netflix.ninja", "com.netflix.ninja.MainActivity", own, none, visiting));
+        assertEquals(HomeKeeper.NOTHING, HomeKeeper.decide(null, null, own, none, visiting));
 
         // A visit from the System Home tile stays until another app or Fire OS Settings opens
         visiting[0] = true;
-        assertEquals(HomeKeeper.NOTHING, HomeKeeper.decide(amazon, amazon + ".ui.HomeActivity_vNext", own, null, none, visiting));
+        assertEquals(HomeKeeper.NOTHING, HomeKeeper.decide(amazon, amazon + ".ui.HomeActivity_vNext", own, none, visiting));
         assertTrue(visiting[0]);
-        HomeKeeper.decide(own, own + ".HomeActivity", own, null, none, visiting); // Glass itself doesn't end it
+        HomeKeeper.decide(own, own + ".HomeActivity", own, none, visiting); // Glass itself doesn't end it
         assertTrue(visiting[0]);
-        HomeKeeper.decide(HomeButtonService.AMAZON_HOME_STARTER, HomeButtonService.AMAZON_HOME_STARTER + ".HomeStarterActivity", own, null, none, visiting); // trampoline doesn't end it
+        HomeKeeper.decide(HomeButtonService.AMAZON_HOME_STARTER, HomeButtonService.AMAZON_HOME_STARTER + ".HomeStarterActivity", own, none, visiting); // trampoline doesn't end it
         assertTrue(visiting[0]);
-        HomeKeeper.decide("com.netflix.ninja", "com.netflix.ninja.MainActivity", own, null, none, visiting);
+        HomeKeeper.decide("com.netflix.ninja", "com.netflix.ninja.MainActivity", own, none, visiting);
         assertFalse(visiting[0]);
         visiting[0] = true;
-        HomeKeeper.decide(amazon, amazon + ".settings.MainSettingsActivity", own, null, none, visiting);
+        HomeKeeper.decide(amazon, amazon + ".settings.MainSettingsActivity", own, none, visiting);
         assertFalse(visiting[0]);
 
-        // Other TVs: their stock launcher's home screen, matched by class
-        java.util.Set<String> tvHome = Collections.singleton("com.google.android.leanbacklauncher.MainActivity");
-        String tv = "com.google.android.leanbacklauncher";
-        assertEquals(HomeKeeper.OPEN_GLASS, HomeKeeper.decide(tv, tv + ".MainActivity", own, tv, tvHome, visiting));
-        assertEquals(HomeKeeper.NOTHING, HomeKeeper.decide(tv, tv + ".SettingsActivity", own, tv, tvHome, visiting));
+        // Other TVs: their stock home screens, matched by class; a maker can have its own next to Android TV's
+        java.util.Map<String, java.util.Set<String>> tvHome = new java.util.HashMap<>();
+        String tv = "com.google.android.leanbacklauncher", maker = "com.maker.home";
+        tvHome.put(tv, Collections.singleton(tv + ".MainActivity"));
+        tvHome.put(maker, Collections.singleton(maker + ".MainActivity"));
+        assertEquals(HomeKeeper.OPEN_GLASS, HomeKeeper.decide(maker, maker + ".MainActivity", own, tvHome, visiting));
+        assertEquals(HomeKeeper.NOTHING, HomeKeeper.decide(maker, maker + ".SettingsActivity", own, tvHome, visiting));
+        assertEquals(HomeKeeper.OPEN_GLASS, HomeKeeper.decide(tv, tv + ".MainActivity", own, tvHome, visiting));
+        assertEquals(HomeKeeper.NOTHING, HomeKeeper.decide(tv, tv + ".SettingsActivity", own, tvHome, visiting));
+    }
+
+    @Test public void stockHomeOnTopOfGlassIsCoveredAgainButNotForever() {
+        assertTrue(HomeButtonService.shouldRetry(true, false, false, 0)); // came up right after Glass: Glass goes back on top
+        assertFalse(HomeButtonService.shouldRetry(true, true, false, 0)); // the owner opened it with System Home
+        assertFalse(HomeButtonService.shouldRetry(true, false, true, 0)); // Glass is in front after all
+        assertFalse(HomeButtonService.shouldRetry(false, false, false, 0)); // another app, or two Home presses
+        assertTrue(HomeButtonService.shouldRetry(true, false, false, 2));
+        assertFalse(HomeButtonService.shouldRetry(true, false, false, 3)); // a TV that insists: no tug of war
+    }
+
+    @Test public void aRepairPutsTheServiceBackBesideTheOthers() {
+        String me = "com.glassprolauncher/com.glassprolauncher.HomeButtonService";
+        assertEquals(me, HomeButtonService.withService(null, me));
+        assertEquals(me, HomeButtonService.withService("", me));
+        assertEquals("a/b.C:" + me, HomeButtonService.withService("a/b.C", me));
+        assertEquals(me + ":a/b.C", HomeButtonService.withService(me + ":a/b.C", me)); // there already
+    }
+
+    @Test public void theTvStartsTheFirstScreensaverOfAList() {
+        assertEquals("a/b", TvScreensaver.first("a/b"));
+        assertEquals("a/b", TvScreensaver.first("a/b,c/d"));
+        assertEquals("", TvScreensaver.first(""));
+    }
+
+    @Test public void theOwnersOwnScreensaverTime() {
+        assertEquals(600_000, HomeButtonService.pondAfter(10, 45)); // another one chosen: the own time waits
+        assertEquals(3_723_000, HomeButtonService.pondAfter(HomeButtonService.CUSTOM, 3_723)); // 1 h 2 min 3 s
+        assertEquals(0, HomeButtonService.pondAfter(0, 45));
+        assertEquals(0, HomeButtonService.pondAfter(HomeButtonService.CUSTOM, 0));
+        assertFalse(HomeButtonService.isScreensaverChoice(HomeButtonService.CUSTOM));
+        // The TV's own time comes first only when it is sooner; as the TV's screensaver the pond needs no head start
+        assertEquals(600_000, HomeButtonService.tvSaverFirst(3_600_000, 600_000, true));
+        assertEquals(0, HomeButtonService.tvSaverFirst(600_000, 600_000, true));
+        assertEquals(600_000, HomeButtonService.tvSaverFirst(600_000, 600_000, false));
+        assertEquals(0, HomeButtonService.tvSaverFirst(45_000, 600_000, false));
+    }
+
+    @Test public void aBundleUnpacksToNoMoreThanThereIsRoomFor() throws Exception {
+        java.io.ByteArrayOutputStream small = new java.io.ByteArrayOutputStream();
+        try (java.util.zip.ZipOutputStream z = new java.util.zip.ZipOutputStream(small)) {
+            for (String name : new String[] {"a.apk", "b.apk"}) {
+                z.putNextEntry(new java.util.zip.ZipEntry(name));
+                z.write(new byte[600_000]);
+            }
+        }
+        assertTrue(small.size() < 5_000);
+        assertEquals(1_200_000, unpacked(small.toByteArray(), 1_200_000));
+        try {
+            unpacked(small.toByteArray(), 1_000_000); // each fits, both don't
+            fail("no limit");
+        } catch (java.io.IOException e) {
+            assertTrue(e.getMessage().contains("no space"));
+        }
+    }
+
+    private static long unpacked(byte[] bundle, long room) throws java.io.IOException {
+        java.util.zip.ZipInputStream zip = new java.util.zip.ZipInputStream(new java.io.ByteArrayInputStream(bundle));
+        java.io.InputStream in = new ApkPush.Capped(zip, room);
+        byte[] buf = new byte[64 * 1024];
+        long total = 0;
+        while (zip.getNextEntry() != null) for (int n; (n = in.read(buf)) > 0; ) total += n;
+        return total;
+    }
+
+    @Test public void onlyTheTimesTheTvsScreensaverLeaves() {
+        long min = 60_000, ten = 10 * min;
+        assertEquals(java.util.Arrays.asList(0, 2, 5, 10), HomeButtonService.screensaverChoices(ten));
+        assertEquals(java.util.Arrays.asList(0, 2, 5, 10, 15, 30), HomeButtonService.screensaverChoices(0)); // the TV's is off
+        assertEquals(java.util.Arrays.asList(0, 2, 5, 10, 15, 30), HomeButtonService.screensaverChoices(60 * min));
+        assertEquals(java.util.Arrays.asList(0, 2, 5), HomeButtonService.screensaverChoices(7 * min));
+        assertEquals(java.util.Arrays.asList(0, 2), HomeButtonService.screensaverChoices(min)); // never without a pond
+        assertEquals(1, HomeButtonService.screensaverShown(2, min));
+        assertEquals(5, HomeButtonService.screensaverShown(5, 7 * min));
+        assertEquals(30, HomeButtonService.screensaverShown(30, 0));
+        // 30 minutes chosen before: 10 is what happens, so 10 is what is kept, also once the TV's is off
+        assertEquals(10, HomeButtonService.fitMinutes(30, ten));
+        assertEquals(10, HomeButtonService.fitMinutes(HomeButtonService.fitMinutes(30, ten), 0));
+        assertEquals(30, HomeButtonService.fitMinutes(30, 0));
+        assertEquals(5, HomeButtonService.fitMinutes(10, 7 * min));
+        assertEquals(5, HomeButtonService.fitMinutes(5, ten));
+        assertEquals(2, HomeButtonService.fitMinutes(2, min));
+        assertEquals(0, HomeButtonService.fitMinutes(0, ten));
+        int own = HomeButtonService.CUSTOM;
+        assertEquals(own, HomeButtonService.fitMinutes(own, ten));
+        assertEquals(45, HomeButtonService.fitCustom(own, 45, ten));
+        assertEquals(600, HomeButtonService.fitCustom(own, 3_600, ten));
+        assertEquals(3_600, HomeButtonService.fitCustom(own, 3_600, 0));
+        assertEquals(3_600, HomeButtonService.fitCustom(5, 3_600, ten)); // not the one chosen: left alone
+        assertTrue(HomeButtonService.screensaverLimited(ten));
+        assertFalse(HomeButtonService.screensaverLimited(0) || HomeButtonService.screensaverLimited(30 * min));
+    }
+
+    @Test public void thePondHoldsTheScreenWhereItCantBeTheTvsScreensaver() {
+        long ten = 600_000, hour = 3_600_000;
+        assertEquals(ten, TvScreensaver.holdFor(true, true, ten, -1)); // Android 14: the TV's screensaver is the pond too
+        assertEquals(ten, TvScreensaver.holdFor(false, false, ten, -1)); // no other screensaver: the TV goes to sleep
+        assertEquals(0, TvScreensaver.holdFor(false, true, ten, -1)); // another, and the TV never sleeps: held
+        assertEquals(hour, TvScreensaver.holdFor(false, true, ten, hour)); // held until the TV's sleep time
+    }
+
+    @Test public void thePondTakesTheTvsScreensaverAndGivesItBack() {
+        assertEquals(TvScreensaver.TAKE, TvScreensaver.decide(true, true, false, false, false)); // first time
+        assertEquals(TvScreensaver.LEAVE, TvScreensaver.decide(true, true, true, true, false)); // it is already
+        assertEquals(TvScreensaver.LEAVE, TvScreensaver.decide(true, true, false, true, false)); // another chosen since
+        assertEquals(TvScreensaver.TAKE, TvScreensaver.decide(true, true, false, true, true)); // the pond chosen again
+        assertEquals(TvScreensaver.LEAVE, TvScreensaver.decide(true, false, false, false, true)); // the TV's own is off
+        assertEquals(TvScreensaver.GIVE_BACK, TvScreensaver.decide(false, true, true, true, true)); // the pond off
+        assertEquals(TvScreensaver.LEAVE, TvScreensaver.decide(false, true, false, true, true)); // off, and never ours
+    }
+
+    @Test public void aSongLoadedByItselfIsNotShownAsPaused() {
+        assertTrue(NowPlayingController.loadedPaused(77_000, 40_000, false)); // Spotify started with the TV
+        assertFalse(NowPlayingController.loadedPaused(77_000, 40_000, true)); // paused while the home screen showed it
+        assertFalse(NowPlayingController.loadedPaused(39_000, 40_000, false)); // paused in the app, then Home
+        assertFalse(NowPlayingController.loadedPaused(0, 40_000, false)); // a player that doesn't say when
     }
 
     @Test public void homeIsLaidOutFor960By540OnEveryScreen() {
@@ -636,10 +756,11 @@ public class CoreTest {
     @Test public void pondStartsBeforeTheTvsOwnScreensaver() {
         long min = 60_000L;
         assertEquals(0, HomeButtonService.pondDelay(0, 5 * min)); // off stays off
-        assertEquals(10 * min, HomeButtonService.pondDelay(10, 0)); // no TV screensaver: the chosen time
-        assertEquals(10 * min, HomeButtonService.pondDelay(10, 15 * min)); // it comes later: the chosen time
-        assertEquals(5 * min - 5_000, HomeButtonService.pondDelay(10, 5 * min)); // it comes first: just before it
-        assertEquals(30_000, HomeButtonService.pondDelay(10, 20_000)); // never sooner than 30 s
+        assertEquals(10 * min, HomeButtonService.pondDelay(10 * min, 0)); // no TV screensaver: the chosen time
+        assertEquals(10 * min, HomeButtonService.pondDelay(10 * min, 15 * min)); // it comes later: the chosen time
+        assertEquals(5 * min - 5_000, HomeButtonService.pondDelay(10 * min, 5 * min)); // it comes first: just before it
+        assertEquals(30_000, HomeButtonService.pondDelay(10 * min, 20_000)); // never sooner than 30 s
+        assertEquals(20_000, HomeButtonService.pondDelay(20_000, 15_000)); // unless that was chosen
     }
 
     @Test public void powerDumpGivesLastKeyPressAndWakefulness() {
@@ -760,5 +881,20 @@ public class CoreTest {
     @SuppressWarnings("unused")
     private static List<Long> list(Long... v) {
         return Arrays.asList(v);
+    }
+
+    /** A backup's subscriptions: which apps and how, never a file to download. */
+    @Test public void gitHubFromBackup() {
+        List<GitHubApps.Sub> subs = GitHubApps.fromBackup("[{\"pkg\":\"com.a\",\"repo\":\"https://github.com/o/r\",\"beta\":true,\"pattern\":\"x\","
+                + "\"assetUrl\":\"https://evil.example/a.apk\",\"state\":\"ok\",\"verified\":true},"
+                + "{\"pkg\":\"com.a\",\"repo\":\"o/twice\"},{\"pkg\":\"com.b\",\"repo\":\"no\"},{\"pkg\":\"../c\",\"repo\":\"o/r\"},{\"pkg\":\"com.d\",\"repo\":\"o/d\"}]");
+        assertEquals(2, subs.size());
+        GitHubApps.Sub a = subs.get(0);
+        assertEquals("com.a o/r x true", a.pkg + " " + a.repo + " " + a.pattern + " " + a.beta);
+        assertNull(a.assetUrl);
+        assertFalse(a.verified);
+        assertEquals("failed", a.state);
+        assertNull(subs.get(1).beta);
+        for (String bad : new String[] {"", "{}", "[1]", "nonsense"}) assertTrue(GitHubApps.fromBackup(bad).isEmpty());
     }
 }

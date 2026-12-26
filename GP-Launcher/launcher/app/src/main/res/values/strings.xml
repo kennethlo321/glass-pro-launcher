@@ -77,10 +77,10 @@
     <string name="screensaver_off">"Off"</string>
     <string name="screensaver_idle">"Koi pond after %d minutes idle"</string>
     <string name="screensaver_after">"After %d minutes"</string>
+    <string name="screensaver_custom">"Custom"</string>
     <string name="screensaver_preview">"▶  Preview now"</string>
     <string name="notice_screensaver_off">"✓  Screensaver off"</string>
-    <string name="screensaver_early">"Koi pond before the TV's own screensaver (%d min)"</string>
-    <string name="screensaver_tv_first">"The TV's screensaver starts after %d min, so the koi pond starts just before it. Turn the TV's off to use your own time."</string>
+    <string name="screensaver_tv_first">"The TV\'s own screensaver starts after %d min, so longer times aren\'t available. If your TV allows it, turn it off or make it start later to unlock more choices."</string>
     <string name="hdmi_inputs">"HDMI inputs"</string>
     <string name="hdmi_hint">"%s  ·  Press Back to return"</string>
     <string name="hdmi_no_signal">"%s  ·  No signal. Turn on the device, or press Back to return."</string>
@@ -97,6 +97,22 @@
     <string name="menu_adb">"ADB Shell  %1$s  ›"</string>
     <string name="menu_adb_detail">"Runs commands without a computer"</string>
     <string name="menu_adb_detail_missing">"Permissions incomplete — press here to retry, or pair via the phone QR code page"</string>
+    <string name="menu_adb_detail_missing_old">"Permissions incomplete — press here to retry"</string>
+    <string name="menu_adb_detail_stopped">"Permissions are fine, but the Home button service isn\'t running — press here to restart it"</string>
+    <string name="menu_adb_detail_repaired">"The TV didn\'t start the Home button service after the last restart · repaired automatically"</string>
+    <!-- ADB Shell: which of the smaller permissions this TV has not given, one or more of the names after it -->
+    <string name="perm_off">"Not enabled: %1$s"</string>
+    <string name="perm_wifi_name">"Wi-Fi name"</string>
+    <string name="perm_bluetooth">"Bluetooth status"</string>
+    <string name="perm_pictures">"Pictures"</string>
+    <string name="perm_install">"Install apps"</string>
+    <string name="perm_overlay">"Display over other apps"</string>
+    <string name="perm_idle">"Idle time"</string>
+    <string name="adb_restart_service">"Restart the Home button service"</string>
+    <string name="adb_restart_service_detail">"Permissions stay as they are"</string>
+    <string name="notice_home_service_restarting">"Restarting the Home button service…"</string>
+    <string name="notice_home_service_on">"✓  The Home button service is running"</string>
+    <string name="notice_home_service_failed">"The TV won\'t start the Home button service · allow Glass Pro Launcher to start by itself in the TV\'s settings, then restart the TV"</string>
     <string name="adb_caption">"ADB Shell"</string>
     <string name="adb_setup_again">"Set up permissions again"</string>
     <string name="adb_setup_again_detail">"Grants all the permissions Glass Pro Launcher needs"</string>
@@ -107,6 +123,12 @@
     <string name="adb_run_another">"Another"</string>
     <string name="adb_close">"Close"</string>
     <string name="adb_output_empty">"(no output)"</string>
+    <string name="adb_ask_title">"Allow this phone to run commands?"</string>
+    <string name="adb_ask_detail">"The TV asks once each time a phone connects. Only allow your own phone."</string>
+    <string name="adb_ask_allow">"Allow"</string>
+    <string name="adb_ask_deny">"Don\'t allow"</string>
+    <string name="adb_ask_denied">"Not allowed on the TV"</string>
+    <string name="notice_not_saved">"Couldn\'t save. The TV\'s storage may be full."</string>
     <string name="notice_adb_setup_start">"Setting up Glass Pro Launcher · on the TV, tick Always allow, then OK"</string>
     <string name="notice_adb_setup_done">"✓  Glass Pro Launcher is set up: Home button, Now Playing and permissions"</string>
     <string name="notice_adb_pair_need_11">"Wireless debugging requires Android 11+"</string>
@@ -127,6 +149,7 @@
     <string name="notice_home_off">"The update turned the Home button off · set up permissions again in Settings › ADB Shell"</string>
     <string name="notice_adb_pair_again">"The TV forgot the pairing · scan the QR code with your phone and pair again"</string>
     <string name="notice_adb_port_closed">"Can't reach port 5555 · turn on ADB / Network debugging, or use a pairing code"</string>
+    <string name="notice_adb_port_closed_old">"Can't reach port 5555 · turn on ADB / Network debugging"</string>
     <string name="notice_adb_prompt_again">"The TV's Allow prompt was closed · Glass Pro Launcher is asking again"</string>
     <string name="adb_prompt_closed_title">"The Allow prompt was closed"</string>
     <string name="adb_prompt_closed_message">"The TV only shows \"Allow USB debugging?\" once, until ADB debugging restarts.\n\n1. In Developer options, turn ADB debugging off, then on again.\n2. Back in Glass Pro Launcher: Settings › ADB Shell › Set up permissions again.\n3. When the TV asks, tick Always allow and press OK (not Back)."</string>

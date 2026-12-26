@@ -279,6 +279,101 @@ public class WebTest {
         assertFalse(new File(other, "dock.txt").exists());
     }
 
+    private static void put(File dir, String name, String text) throws IOException {
+        File f = new File(dir, name);
+        f.getParentFile().mkdirs();
+        Files.write(f.toPath(), text.getBytes(StandardCharsets.UTF_8));
+    }
+
+    private static String get(File dir, String name) throws IOException {
+        File f = new File(dir, name);
+        return f.isFile() ? new String(Files.readAllBytes(f.toPath()), StandardCharsets.UTF_8) : null;
+    }
+
+    private static void assertAsBefore(File files) throws IOException {
+        assertEquals("mine", get(files, "dock.txt"));
+        assertEquals("my names", get(files, "names.txt"));
+        assertEquals("my icon", get(files, "icons/com.a.png"));
+        assertNull(get(files, "order.txt"));
+        for (String left : new String[] {Backup.SAVING, Backup.PREVIOUS, Backup.DONE}) assertFalse(new File(files, left).exists());
+    }
+
+    @Test public void aRestoreThatFailsLeavesEverythingAsItWas() throws Exception {
+        File files = tmp.newFolder("mine");
+        put(files, "dock.txt", "mine");
+        put(files, "names.txt", "my names");
+        put(files, "icons/com.a.png", "my icon");
+        File staging = new File(tmp.getRoot(), "staging");
+        Backup.Staged staged = Backup.stage(new ByteArrayInputStream(zip(new String[][] {MANIFEST,
+                {"names.txt", "theirs"}, {"order.txt", "theirs"}, {"dock.txt", "theirs"}})), staging);
+        assertTrue(new File(staging, "dock.txt").delete()); // the last one can't be moved in
+        try {
+            Backup.apply(staged, files);
+            fail("restored");
+        } catch (IOException expected) {
+        }
+        assertAsBefore(files);
+        assertFalse(staging.exists());
+    }
+
+    @Test public void aRestoreCutOffByAPowerCutIsUndone() throws Exception {
+        File files = tmp.newFolder("mine");
+        // while the old files were being moved aside: dock.txt still where it was
+        put(files, "dock.txt", "mine");
+        put(files, Backup.SAVING + "/names.txt", "my names");
+        put(files, Backup.SAVING + "/icons/com.a.png", "my icon");
+        Backup.recoverLeft(files); // a moment ago: it may be under way in the other process
+        assertNull(get(files, "names.txt"));
+        Backup.recover(files);
+        assertAsBefore(files);
+        // while the new ones were being moved in
+        for (String name : new String[] {"dock.txt", "names.txt", "icons/com.a.png"}) {
+            put(files, Backup.PREVIOUS + "/" + name, get(files, name));
+            put(files, name, "theirs");
+        }
+        put(files, "order.txt", "theirs");
+        assertTrue(new File(files, Backup.PREVIOUS).setLastModified(System.currentTimeMillis() - 60_000));
+        Backup.recoverLeft(files);
+        assertAsBefore(files);
+        // all in, only the old ones still to delete: the restore stands
+        put(files, Backup.DONE + "/dock.txt", "older");
+        Backup.recover(files);
+        assertAsBefore(files);
+    }
+
+    @Test public void aFileMadeForOneAnswerIsDeleted() throws Exception {
+        File once = tmp.newFile("export.zip"), kept = tmp.newFile("picture.png");
+        Files.write(once.toPath(), new byte[] {1, 2, 3});
+        HttpServer server = new HttpServer(new HttpServer.Handler() {
+            @Override public HttpServer.Response handle(HttpServer.Request r) {
+                return r.path.equals("/once") ? HttpServer.Response.fileOnce("application/zip", once)
+                        : HttpServer.Response.file("image/png", kept);
+            }
+
+            @Override public long maxBody(String method, String path) {
+                return 0;
+            }
+        });
+        server.start(0);
+        int port = server.port();
+        try {
+            HttpURLConnection c = (HttpURLConnection) new URL("http://127.0.0.1:" + port + "/once").openConnection();
+            assertEquals(200, c.getResponseCode());
+            assertEquals(3, c.getContentLength());
+            try (InputStream in = c.getInputStream()) {
+                assertEquals(1, in.read());
+                while (in.read() >= 0) { /* all of it */ }
+            }
+            for (int i = 0; i < 50 && once.exists(); i++) Thread.sleep(20);
+            assertFalse(once.exists());
+            assertEquals(200, ((HttpURLConnection) new URL("http://127.0.0.1:" + port + "/kept").openConnection()).getResponseCode());
+            Thread.sleep(100);
+            assertTrue(kept.exists());
+        } finally {
+            server.stop();
+        }
+    }
+
     @Test public void backupRefusesBadFiles() throws Exception {
         assertNotNull(stageFails(new String[][] {MANIFEST, {"../escape.txt", "x"}}));
         assertNotNull(stageFails(new String[][] {MANIFEST, {"icons/../../x.png", "x"}}));

@@ -9,8 +9,10 @@
     <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
     <!-- Screensaver: city-level location and local weather for the koi pond's sky -->
     <uses-permission android:name="android.permission.INTERNET" />
-    <!-- Android 11 only reveals the Wi-Fi name to apps holding location; granted by install.sh -->
-    <uses-permission android:name="android.permission.ACCESS_FINE_LOCATION" />
+    <!-- Android 11 only reveals the Wi-Fi name to apps holding location; granted by install.sh, never asked for on
+         screen (only then Android 12 wants the coarse one next to it) -->
+    <uses-permission android:name="android.permission.ACCESS_FINE_LOCATION"
+        tools:ignore="CoarseFineLocation" />
     <!-- Optional: lets Glass switch its Home button service back on if Android ever gives up on it
          (see HomeButtonService.ensureRunning); granted over adb by install.sh -->
     <!-- Tile menu › Change icon: pictures in the Downloads folder (asked for the first time it's used) -->
@@ -46,7 +48,8 @@
     <!-- When the remote was last used (dumpsys power), for the koi pond's idle time (HomeKeeper); setup grants it -->
     <uses-permission android:name="android.permission.DUMP" android:maxSdkVersion="25"
         tools:ignore="ProtectedPermissions" />
-    <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED" android:maxSdkVersion="25" />
+    <!-- After a restart: HomeKeeper above, and the Home button service on TVs that left it off (BootReceiver) -->
+    <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED" />
 
     <queries>
         <!-- The TV's own home screen, for the Original Home tile -->
@@ -131,6 +134,20 @@
             android:theme="@style/Theme.Glass"
             android:configChanges="keyboard|keyboardHidden|navigation|orientation|screenLayout|screenSize|smallestScreenSize|uiMode|density|fontScale|locale|layoutDirection" />
 
+        <!-- The same pond as the TV's own screensaver (TvScreensaver), in the same process. Android 14 and newer -->
+        <service
+            android:name=".PondDream"
+            android:enabled="@bool/pond_dream"
+            android:process=":pond"
+            android:exported="true"
+            android:label="@string/app_name"
+            android:permission="android.permission.BIND_DREAM_SERVICE">
+            <intent-filter>
+                <action android:name="android.service.dreams.DreamService" />
+                <category android:name="android.intent.category.DEFAULT" />
+            </intent-filter>
+        </service>
+
         <!-- Notification access lets the Now Playing pill see other apps' media sessions -->
         <service
             android:name=".MediaListener"
@@ -152,12 +169,14 @@
             </intent-filter>
         </receiver>
 
-        <!-- Glass's own adb: a VPN routing one made-up address to the TV's adbd, only while a command runs -->
+        <!-- Glass's own adb: a VPN routing one made-up address to the TV's adbd, only while a command runs. The VPN
+             the owner accepted is what lets it be systemExempted; Lint only knows the exact alarm permissions -->
         <service
             android:name=".adb.AdbVpnService"
             android:exported="false"
             android:foregroundServiceType="systemExempted"
-            android:permission="android.permission.BIND_VPN_SERVICE">
+            android:permission="android.permission.BIND_VPN_SERVICE"
+            tools:ignore="ForegroundServicePermission">
             <intent-filter>
                 <action android:name="android.net.VpnService" />
             </intent-filter>
@@ -180,7 +199,8 @@
         <!-- Fire OS 6: stands in for the Home button service (see the permissions above) -->
         <service android:name=".HomeKeeper" android:exported="false" android:enabled="@bool/fire_os6_keeper" />
 
-        <receiver android:name=".BootReceiver" android:exported="true" android:enabled="@bool/fire_os6_keeper">
+        <!-- After a restart: the keeper above, and on TVs other than Fire TV the Home button service where the TV left it off -->
+        <receiver android:name=".BootReceiver" android:exported="true">
             <intent-filter>
                 <action android:name="android.intent.action.BOOT_COMPLETED" />
             </intent-filter>

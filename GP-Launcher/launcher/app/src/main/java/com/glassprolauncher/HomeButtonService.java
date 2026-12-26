@@ -20,6 +20,8 @@ import android.view.KeyEvent;
 import android.view.accessibility.AccessibilityEvent;
 import android.view.accessibility.AccessibilityNodeInfo;
 
+import java.util.List;
+
 /**
  * Fire OS protects its launcher, so it can't be disabled and stays the system
  * home. This service makes Glass the effective home screen instead:
@@ -29,7 +31,9 @@ import android.view.accessibility.AccessibilityNodeInfo;
  *    the same is done for their stock launcher's home screen, which can't be disabled without adb either;
  *  - if that moment was missed (the service connected just after Amazon's home appeared
  *    at boot, or the screen comes on with Amazon's home still up), Glass opens then;
- *  - when Android gives up on this service (see ensureRunning), Glass switches it back on.
+ *  - when Android gives up on this service, or never starts it after a restart (see ensureRunning),
+ *    Glass switches it back on;
+ *  - on TVs other than Fire TV it looks again a few times after boot, when their home can come up late.
  *  - every key press re-arms the screensaver's idle timer (any app, not just Glass).
  * Event-driven only: it receives window changes and key events, and does
  * nothing in between.
@@ -48,8 +52,35 @@ public class HomeButtonService extends AccessibilityService {
     static boolean isRunning() {
         return running != null;
     }
+
+    /**
+     * Android has the service connected right now: its own list of the services it is running, not the setting
+     * that says which ones are switched on. Any of Glass's processes may ask (isRunning only knows about its own).
+     */
+    static boolean isBound(Context context) {
+        android.view.accessibility.AccessibilityManager am =
+                context.getSystemService(android.view.accessibility.AccessibilityManager.class);
+        if (am == null) return false;
+        for (android.accessibilityservice.AccessibilityServiceInfo info : am.getEnabledAccessibilityServiceList(
+                android.accessibilityservice.AccessibilityServiceInfo.FEEDBACK_ALL_MASK)) {
+            android.content.pm.ResolveInfo ri = info.getResolveInfo();
+            if (ri != null && ri.serviceInfo != null && context.getPackageName().equals(ri.serviceInfo.packageName)
+                    && HomeButtonService.class.getName().equals(ri.serviceInfo.name)) return true;
+        }
+        return false;
+    }
+
     private final Handler handler = new Handler(Looper.getMainLooper());
-    private long lastLaunch;
+    /** One launch per Home press / launcher flash: another this soon after it is left out. */
+    private static final long LAUNCH_GAP = 600L;
+    private long lastLaunch = -LAUNCH_GAP;
+    /** The stock home screen came up on top of Glass this soon after it: tried again, but never in a loop. */
+    private static final int MAX_RETRIES = 3;
+    private static final long RETRY_WINDOW = 10_000L;
+    private int retries;
+    private long firstRetry;
+    /** After boot on TVs other than Fire TV: when to look whether their home screen is what's showing after all. */
+    private static final long[] BOOT_LOOKS = {5_000L, 15_000L, 30_000L};
     /**
      * Some Fire TV sticks open Fire OS's Network page by themselves at boot while Wi-Fi is still
      * connecting, and with Glass taking over from Amazon's home nothing closes it again. Only in the
@@ -114,24 +145,31 @@ public class HomeButtonService extends AccessibilityService {
      * Null if there is none.
      */
     static ComponentName originalHome(Context context) {
+        List<ComponentName> homes = stockHomes(context);
+        return homes.isEmpty() ? null : homes.get(0);
+    }
+
+    /**
+     * Every home screen that came with the TV: some makers have their own next to Google TV's, and either can come up.
+     * Only Amazon's on a Fire TV. Where none came with the TV, the first other one installed.
+     */
+    private static List<ComponentName> stockHomes(Context context) {
         PackageManager pm = context.getPackageManager();
         Intent home = new Intent(Intent.ACTION_MAIN).addCategory(Intent.CATEGORY_HOME);
-        ComponentName best = null;
-        boolean bestIsSystem = false;
+        List<ComponentName> system = new java.util.ArrayList<>();
+        ComponentName installed = null;
         for (android.content.pm.ResolveInfo ri : pm.queryIntentActivities(home, 0)) {
             android.content.pm.ActivityInfo ai = ri.activityInfo;
             if (ai == null || ai.packageName.equals(context.getPackageName())
                     || NOT_A_HOME.contains(ai.packageName) || !ai.exported) continue;
             ComponentName c = new ComponentName(ai.packageName, ai.name);
             if (!isComponentEnabled(pm, c, ai)) continue;
-            if (AMAZON_LAUNCHER.equals(ai.packageName)) return c;
-            boolean system = (ai.applicationInfo.flags & android.content.pm.ApplicationInfo.FLAG_SYSTEM) != 0;
-            if (best == null || (system && !bestIsSystem)) {
-                best = c;
-                bestIsSystem = system;
-            }
+            if (AMAZON_LAUNCHER.equals(ai.packageName)) return java.util.Collections.singletonList(c);
+            if ((ai.applicationInfo.flags & android.content.pm.ApplicationInfo.FLAG_SYSTEM) != 0) system.add(c);
+            else if (installed == null) installed = c;
         }
-        return best;
+        if (system.isEmpty() && installed != null) system.add(installed);
+        return system;
     }
 
     /** Runtime component state wins over the manifest default (Fire OS ships HomeActivity_vNext disabled). */
@@ -160,30 +198,120 @@ public class HomeButtonService extends AccessibilityService {
         }
     }
 
-    /** Idle minutes before the koi screensaver starts; 0 = off. Set in Glass's Settings menu. */
+    /** Settings › Screensaver's times, in minutes; 0 = off. */
+    static final int[] SCREENSAVER_CHOICES = {0, 2, 5, 10, 15, 30};
+    /** Instead of minutes: the owner's own time (customSeconds), set on the phone page. */
+    static final int CUSTOM = -2;
+    /** What that time can be, in seconds: a pond sooner than that leaves no time to use the TV. */
+    static final int CUSTOM_MIN = 10, CUSTOM_MAX = 24 * 60 * 60 - 1;
+
+    /**
+     * The choices that can be had: none longer than the TV's own screensaver takes (tvSaver, ms; 0 = off), as it takes
+     * the screen then. The shortest is always there; a TV that is sooner still cuts it short (screensaverShown).
+     */
+    static List<Integer> screensaverChoices(long tvSaver) {
+        List<Integer> can = new java.util.ArrayList<>();
+        for (int c : SCREENSAVER_CHOICES) {
+            if (tvSaver <= 0 || c <= SCREENSAVER_CHOICES[1] || c * 60_000L <= tvSaver) can.add(c);
+        }
+        return can;
+    }
+
+    /** Longer choices are left out because of the TV's own screensaver. */
+    static boolean screensaverLimited(long tvSaver) {
+        return tvSaver > 0 && tvSaver < SCREENSAVER_CHOICES[SCREENSAVER_CHOICES.length - 1] * 60_000L;
+    }
+
+    /** What a choice comes to on this TV, in minutes. */
+    static int screensaverShown(int choice, long tvSaver) {
+        return tvSaver > 0 && choice * 60_000L > tvSaver ? (int) Math.max(1, Math.round(tvSaver / 60_000.0)) : choice;
+    }
+
+    /** The choice, or the longest there still is when the TV's own screensaver would cut it short. */
+    static int fitMinutes(int minutes, long tvSaver) {
+        if (minutes == CUSTOM) return minutes; // fitCustom
+        int fits = 0;
+        for (int c : screensaverChoices(tvSaver)) if (c <= minutes) fits = c;
+        return fits;
+    }
+
+    /** The owner's own time while it is the one chosen: no longer than the TV's own screensaver takes. */
+    static int fitCustom(int minutes, int customSeconds, long tvSaver) {
+        return minutes != CUSTOM || tvSaver <= 0 ? customSeconds
+                : (int) Math.min(customSeconds, Math.max(CUSTOM_MIN, tvSaver / 1000));
+    }
+
+    /**
+     * A time the TV's own screensaver cuts short is set to what it comes to, for good: the menus show the time that is
+     * kept, and it doesn't jump back to an old choice when the TV's is turned off later. Main process.
+     */
+    static void fitScreensaver(Context context) {
+        int minutes = screensaverMinutes(context), custom = customSeconds(context);
+        long tvSaver = tvScreensaverAfter(context);
+        int fits = fitMinutes(minutes, tvSaver), fitsCustom = fitCustom(minutes, custom, tvSaver);
+        if (fits == minutes && fitsCustom == custom) return;
+        context.getSharedPreferences("home", MODE_PRIVATE).edit()
+                .putInt("screensaverMinutes", fits).putInt("screensaverCustom", fitsCustom).apply();
+        SharedState.sync(context);
+    }
+
+    static boolean isScreensaverChoice(int minutes) {
+        for (int c : SCREENSAVER_CHOICES) if (c == minutes) return true;
+        return false;
+    }
+
+    /** The owner's own time, kept while another one is chosen; 0 = never set. */
+    static int customSeconds(Context context) {
+        return context.getSharedPreferences("home", MODE_PRIVATE).getInt("screensaverCustom", 0);
+    }
+
+    /** The chosen idle time in ms; 0 = off. */
+    static long pondAfter(int minutes, int customSeconds) {
+        return minutes == CUSTOM ? customSeconds * 1000L : Math.max(0, minutes) * 60_000L;
+    }
+
+    static long pondAfter(Context context) {
+        return pondAfter(screensaverMinutes(context), customSeconds(context));
+    }
+
+    /** Idle minutes before the koi screensaver starts; 0 = off, or CUSTOM. Set in Glass's Settings menu. */
     static int screensaverMinutes(Context context) {
         return context.getSharedPreferences("home", MODE_PRIVATE).getInt("screensaverMinutes", 10);
     }
 
     /** How long before the TV's own screensaver the pond starts, when that would come first. */
     static final long AHEAD_OF_TV_SAVER = 5_000;
-    /** The pond never starts sooner than this, whatever the TV's own screensaver is set to. */
+    /** The pond never starts sooner than this because of the TV's own screensaver, only when that was chosen. */
     static final long SOONEST_POND = 30_000;
 
     /**
-     * Idle time before the pond starts, in ms; 0 = off. The chosen minutes, or just before the TV's own
+     * Idle time before the pond starts, in ms; 0 = off. The chosen time (ms), or just before the TV's own
      * screensaver (Fire TV's, Android's dream) when that is on and would start sooner: it takes over the screen
      * and the pond could never show. tvSaverAfter is that screensaver's idle time in ms (0 = off or none).
      */
-    static long pondDelay(int minutes, long tvSaverAfter) {
-        if (minutes <= 0) return 0;
-        long chosen = minutes * 60_000L;
+    static long pondDelay(long chosen, long tvSaverAfter) {
+        if (chosen <= 0) return 0;
         if (tvSaverAfter <= 0 || tvSaverAfter - AHEAD_OF_TV_SAVER >= chosen) return chosen;
-        return Math.max(SOONEST_POND, tvSaverAfter - AHEAD_OF_TV_SAVER);
+        return Math.min(chosen, Math.max(SOONEST_POND, tvSaverAfter - AHEAD_OF_TV_SAVER));
     }
 
     static long pondDelay(Context context) {
-        return pondDelay(screensaverMinutes(context), tvScreensaverAfter(context));
+        fitScreensaver(context);
+        return pondDelay(pondAfter(context), tvScreensaverAfter(context));
+    }
+
+    /**
+     * The TV's own screensaver's idle time (ms) when that is why the pond comes sooner than chosen; else 0. Once the
+     * pond is the TV's screensaver it comes right at that time, not before it.
+     */
+    static long tvSaverFirst(long chosen, long tvSaverAfter, boolean pondIsTvs) {
+        if (chosen <= 0 || tvSaverAfter <= 0) return 0;
+        return pondIsTvs ? tvSaverAfter < chosen ? tvSaverAfter : 0
+                : pondDelay(chosen, tvSaverAfter) < chosen ? tvSaverAfter : 0;
+    }
+
+    static long tvSaverFirst(Context context, long chosen) {
+        return tvSaverFirst(chosen, tvScreensaverAfter(context), TvScreensaver.isPond(context));
     }
 
     /**
@@ -203,14 +331,26 @@ public class HomeButtonService extends AccessibilityService {
         }
     }
 
-    static void setScreensaverMinutes(Context context, int minutes) {
-        context.getSharedPreferences("home", MODE_PRIVATE).edit().putInt("screensaverMinutes", minutes).apply();
+    /** customSeconds: 0 keeps the one set before. */
+    static void setScreensaver(Context context, int minutes, int customSeconds) {
+        android.content.SharedPreferences.Editor home = context.getSharedPreferences("home", MODE_PRIVATE).edit();
+        if (customSeconds > 0) home.putInt("screensaverCustom", Math.max(CUSTOM_MIN, Math.min(CUSTOM_MAX, customSeconds)));
+        home.putInt("screensaverMinutes", minutes).apply();
+        fitScreensaver(context);
         SharedState.sync(context);
+        TvScreensaver.sync(context, true);
         if (running != null) running.armScreensaver();
     }
 
-    /** Set when Glass was just updated and the service hadn't reconnected yet: open Glass once it has. */
+    /** Set when Glass was just updated (or set up) and the service hadn't connected yet: open Glass once it has. */
     private static volatile boolean openAfterUpdate;
+
+    /** Opens Glass now, or as soon as the service is on. */
+    static void openWhenOn() {
+        HomeButtonService service = running;
+        if (service != null) service.openGlass();
+        else openAfterUpdate = true;
+    }
     /** This process was started by an update. */
     private static volatile boolean updated;
 
@@ -252,8 +392,22 @@ public class HomeButtonService extends AccessibilityService {
     private static final long REPAIR_MIN_GAP = 10 * 60_000L;
     private static long lastRepair = -REPAIR_MIN_GAP;
     private static boolean repairQueued;
+    /** The service is out of the list for the second a repair takes: not a moment to end, nor to start another. */
+    private static volatile boolean switchingOn;
+    /** The same, kept on disk: should Glass be killed in that second, its next start still puts the service back. */
+    private static final String SWITCHING_ON = "serviceSwitchingOn";
+
+    static boolean isSwitchingOn() {
+        return switchingOn;
+    }
     /** Set while a repair switches the service back on, so it looks at the screen once connected. */
     private static boolean repaired;
+    /** That repair was Glass's own doing, not asked for in Settings. */
+    private static boolean repairedByItself;
+    /** The restart (Android's count of them) after which the TV left the service off and Glass repaired it. */
+    private static final String REPAIRED_BOOT = "serviceRepairedBoot";
+    /** How long a restart asked for in Settings may take: off, on a second later, and Android binding it. */
+    private static final long RESTART_WAIT = 12_000L;
     /** A service that came back with a restarted Glass is switched off and on this long after (see restarted). */
     private static final long REBIND_WAIT = 3_000L;
 
@@ -283,24 +437,62 @@ public class HomeButtonService extends AccessibilityService {
         Context app = context.getApplicationContext();
         Handler main = new Handler(Looper.getMainLooper());
         main.post(() -> {
-            if (repairQueued || running != null) return;
+            if (repairQueued || switchingOn || running != null) return;
+            if (app.getSharedPreferences("home", MODE_PRIVATE).getBoolean(SWITCHING_ON, false)) {
+                switchOn(app); // killed halfway last time: Android starts it now
+                return;
+            }
             repairQueued = true;
             main.postDelayed(() -> {
                 repairQueued = false;
-                if (running == null) repair(app, main);
+                if (running == null) repairedByItself = repair(app, main, false);
             }, REPAIR_WAIT);
         });
     }
 
-    private static void repair(Context app, Handler main) {
+    /** Off and on again because the owner asked (Settings › ADB Shell, the phone page); done hears if it came up. Main thread. */
+    static void restart(Context context, java.util.function.Consumer<Boolean> done) {
+        Context app = context.getApplicationContext();
+        Handler main = new Handler(Looper.getMainLooper());
+        if (running == null && !switchingOn && !repair(app, main, true)) {
+            done.accept(false);
+            return;
+        }
+        long until = SystemClock.uptimeMillis() + RESTART_WAIT;
+        main.post(new Runnable() {
+            @Override public void run() {
+                if (running != null || SystemClock.uptimeMillis() > until) done.accept(running != null);
+                else main.postDelayed(this, 500);
+            }
+        });
+    }
+
+    /** Not a Fire TV: there, Amazon's home is dealt with as it always was. */
+    static boolean onOtherTv(Context context) {
+        ComponentName home = originalHome(context);
+        return home != null && !AMAZON_LAUNCHER.equals(home.getPackageName());
+    }
+
+    /** The TV left the service off after its last restart, and Glass put it back. */
+    static boolean repairedSinceBoot(Context context) {
+        int boot = bootCount(context);
+        return boot > 0 && context.getSharedPreferences("home", MODE_PRIVATE).getInt(REPAIRED_BOOT, 0) == boot;
+    }
+
+    private static int bootCount(Context context) {
+        return Settings.Global.getInt(context.getContentResolver(), Settings.Global.BOOT_COUNT, 0);
+    }
+
+    /** True if it began switching the service off and on. asked: by the owner, however soon after the last time. */
+    private static boolean repair(Context app, Handler main, boolean asked) {
         if (app.checkSelfPermission(android.Manifest.permission.WRITE_SECURE_SETTINGS)
-                != PackageManager.PERMISSION_GRANTED) return;
+                != PackageManager.PERMISSION_GRANTED) return false;
         long now = SystemClock.elapsedRealtime();
-        if (now - lastRepair < REPAIR_MIN_GAP) return; // a service that keeps crashing isn't looped
+        if (!asked && now - lastRepair < REPAIR_MIN_GAP) return false; // a service that keeps crashing isn't looped
         ContentResolver cr = app.getContentResolver();
         String me = new ComponentName(app, HomeButtonService.class).flattenToString();
         String enabled = Settings.Secure.getString(cr, Settings.Secure.ENABLED_ACCESSIBILITY_SERVICES);
-        if (enabled == null) return;
+        if (enabled == null) return false;
         StringBuilder others = new StringBuilder();
         boolean listed = false;
         for (String s : enabled.split(":")) {
@@ -313,20 +505,43 @@ public class HomeButtonService extends AccessibilityService {
                 others.append(s);
             }
         }
-        if (!listed) return;
+        if (!listed) return false;
         lastRepair = now;
         repaired = true;
+        repairedByItself = false;
+        app.getSharedPreferences("home", MODE_PRIVATE).edit().putBoolean(SWITCHING_ON, true).commit(); // on disk first
+        switchingOn = true;
         try {
             // Off, then on a moment later: taking it out of the list is what clears "crashed"
             Settings.Secure.putString(cr, Settings.Secure.ENABLED_ACCESSIBILITY_SERVICES, others.toString());
-            main.postDelayed(() -> {
-                String back = others.length() == 0 ? me : others + ":" + me;
-                Settings.Secure.putString(cr, Settings.Secure.ENABLED_ACCESSIBILITY_SERVICES, back);
-                Settings.Secure.putInt(cr, Settings.Secure.ACCESSIBILITY_ENABLED, 1);
-            }, 1_000L);
+            main.postDelayed(() -> switchOn(app), 1_000L);
+            return true;
         } catch (SecurityException e) {
+            switchingOn = false;
+            app.getSharedPreferences("home", MODE_PRIVATE).edit().remove(SWITCHING_ON).apply();
             repaired = false;
+            return false;
         }
+    }
+
+    /** The second half of repair: the service goes back into the list, next to whatever is in it by now. */
+    private static void switchOn(Context app) {
+        try {
+            ContentResolver cr = app.getContentResolver();
+            Settings.Secure.putString(cr, Settings.Secure.ENABLED_ACCESSIBILITY_SERVICES,
+                    withService(Settings.Secure.getString(cr, Settings.Secure.ENABLED_ACCESSIBILITY_SERVICES),
+                            new ComponentName(app, HomeButtonService.class).flattenToString()));
+            Settings.Secure.putInt(cr, Settings.Secure.ACCESSIBILITY_ENABLED, 1);
+            app.getSharedPreferences("home", MODE_PRIVATE).edit().remove(SWITCHING_ON).apply();
+        } catch (SecurityException ignored) { // the permission was taken away meanwhile: the next start tries again
+        } finally {
+            switchingOn = false;
+        }
+    }
+
+    static String withService(String enabled, String me) {
+        if (enabled == null || enabled.isEmpty()) return me;
+        return java.util.Arrays.asList(enabled.split(":")).contains(me) ? enabled : enabled + ":" + me;
     }
 
     /** Opens Glass if Amazon's home is what's on screen now. */
@@ -342,9 +557,13 @@ public class HomeButtonService extends AccessibilityService {
     @Override
     protected void onServiceConnected() {
         running = this;
+        TvScreensaver.sync(this, false);
         armScreensaver();
         if (android.os.Build.VERSION.SDK_INT >= 33) handler.postDelayed(() -> AdbRepair.serviceOn(this), AdbRepair.STEADY);
         registerReceiver(screenOn, new android.content.IntentFilter(Intent.ACTION_SCREEN_ON));
+        android.content.IntentFilter dreamFilter = new android.content.IntentFilter(Intent.ACTION_DREAMING_STARTED);
+        dreamFilter.addAction(Intent.ACTION_DREAMING_STOPPED);
+        registerReceiver(dreams, dreamFilter);
         android.content.IntentFilter pkgFilter = new android.content.IntentFilter();
         pkgFilter.addAction(Intent.ACTION_PACKAGE_ADDED);
         pkgFilter.addAction(Intent.ACTION_PACKAGE_REMOVED);
@@ -354,9 +573,15 @@ public class HomeButtonService extends AccessibilityService {
         registerReceiver(packageChanged, pkgFilter);
         // At boot this service and Amazon's home start at the same moment, and when Amazon's home
         // wins there's no later window change to redirect: open Glass now instead
-        if (openAfterUpdate || SystemClock.elapsedRealtime() < BOOT_WINDOW) {
+        boolean booting = SystemClock.elapsedRealtime() < BOOT_WINDOW;
+        if (repaired && repairedByItself && booting && !updated) {
+            getSharedPreferences("home", MODE_PRIVATE).edit().putInt(REPAIRED_BOOT, bootCount(this)).apply();
+        }
+        if (openAfterUpdate || booting) {
             openAfterUpdate = false;
+            repaired = false;
             openGlass();
+            if (booting && onOtherTv(this)) for (long after : BOOT_LOOKS) handler.postDelayed(this::lookAfterBoot, after);
         } else if (repaired) {
             // Back after a repair: no window change announced what's on screen meanwhile. Look now
             // if the TV is on, or at the next screen-on. (Only after a repair: switching the
@@ -370,9 +595,17 @@ public class HomeButtonService extends AccessibilityService {
             }
         } else if (restarted()) {
             handler.postDelayed(() -> {
-                if (restarted()) repair(getApplicationContext(), new Handler(Looper.getMainLooper()));
+                if (restarted()) repair(getApplicationContext(), new Handler(Looper.getMainLooper()), false);
             }, REBIND_WAIT); // by then an update has said that it was one
         }
+        HomeActivity.homeButtonServiceChanged(); // the light in an open Settings menu
+    }
+
+    /** The stock home screen is still what's showing, though Glass was opened at boot: open it again. */
+    private void lookAfterBoot() {
+        if (visitingFireHome || HomeActivity.isInFront()) return;
+        if (fireHomeOnTop) openGlass();
+        else if (foreground == null) glassIfAmazonHome(); // no screen has announced itself: ask what's there
     }
 
     @Override
@@ -382,6 +615,7 @@ public class HomeButtonService extends AccessibilityService {
         AdbRepair.serviceOff(this);
         try {
             unregisterReceiver(screenOn);
+            unregisterReceiver(dreams);
             unregisterReceiver(packageChanged);
         } catch (IllegalArgumentException ignored) {
             // destroyed before it connected
@@ -389,11 +623,34 @@ public class HomeButtonService extends AccessibilityService {
         handler.removeCallbacksAndMessages(null);
     }
 
+    /** Puts the TV to sleep as its own sleep time would; nothing where Android can't (before 9) or the service is off. */
+    static void sleep() {
+        if (running != null && android.os.Build.VERSION.SDK_INT >= 28) running.performGlobalAction(GLOBAL_ACTION_LOCK_SCREEN);
+    }
+
     private void armScreensaver() {
         handler.removeCallbacks(idle);
-        long delay = pondDelay(this);
+        fitScreensaver(this);
+        long chosen = pondAfter(this);
+        long tvSaver = tvScreensaverAfter(this);
+        // The pond is the TV's own screensaver and its time is up first: the TV starts it
+        if (tvSaver > 0 && tvSaver <= chosen && TvScreensaver.isPond(this)) return;
+        long delay = pondDelay(chosen, tvSaver);
         if (delay > 0) handler.postDelayed(idle, delay);
     }
+
+    /**
+     * The TV's own screensaver is on, and one that isn't the pond (PondDream.close) only ends for a Home press Android
+     * gets to see: kept from it, Glass came up behind the screensaver and Home seemed dead.
+     */
+    private boolean dreaming;
+    private boolean homeIsAndroids;
+    private final android.content.BroadcastReceiver dreams = new android.content.BroadcastReceiver() {
+        @Override
+        public void onReceive(Context context, Intent intent) {
+            dreaming = Intent.ACTION_DREAMING_STARTED.equals(intent.getAction());
+        }
+    };
 
     /** Fire TV's own screen for its HDMI ports. */
     private static final String FIRE_TV_INPUTS = "com.amazon.tv.inputpreference.service";
@@ -439,9 +696,18 @@ public class HomeButtonService extends AccessibilityService {
         lastKey = SystemClock.uptimeMillis();
         if (event.getAction() == KeyEvent.ACTION_DOWN) armScreensaver();
         if (event.getKeyCode() != KeyEvent.KEYCODE_HOME) return false;
+        if (event.getAction() == KeyEvent.ACTION_DOWN && event.getRepeatCount() == 0) {
+            homeIsAndroids = dreaming && !TvScreensaver.isPond(this);
+        }
+        if (homeIsAndroids) { // Android only ends the screensaver for it: Glass comes up behind meanwhile
+            visitingFireHome = false;
+            if (event.getAction() == KeyEvent.ACTION_UP && !event.isCanceled()) openGlass();
+            return false;
+        }
         if (event.getAction() == KeyEvent.ACTION_UP && !event.isCanceled()) {
             visitingFireHome = false; // Home always ends a visit to Amazon's home
             openGlass();
+            PondDream.close(this);
         }
         return true; // swallow both down and up so Fire OS never sees Home
     }
@@ -566,42 +832,73 @@ public class HomeButtonService extends AccessibilityService {
 
     /**
      * On TVs other than Fire TV (Google TV, Android TV, a maker's own launcher): the stock home
-     * screen's package and its activity class names (an alias and the activity it points to).
-     * Null on a Fire TV, so Amazon's own handling above stays exactly as it was.
+     * screens (stockHomes), as package and activity class names (an alias and the activity it points to).
+     * Empty on a Fire TV, so Amazon's own handling above stays exactly as it was.
      */
-    private String otherHomePkg;
-    private final java.util.Set<String> otherHomeClasses = new java.util.HashSet<>();
+    private java.util.Map<String, java.util.Set<String>> otherHomes = java.util.Collections.emptyMap();
     private boolean otherHomeKnown;
 
     private void findOtherHome() {
         if (otherHomeKnown) return;
         otherHomeKnown = true;
-        otherHomePkg = null;
-        otherHomeClasses.clear();
-        ComponentName home = originalHome(this);
-        if (home == null || AMAZON_LAUNCHER.equals(home.getPackageName())) return;
-        otherHomePkg = home.getPackageName();
-        otherHomeClasses.add(home.getClassName());
-        try {
-            android.content.pm.ActivityInfo ai = getPackageManager().getActivityInfo(home, 0);
-            if (ai.targetActivity != null) otherHomeClasses.add(ai.targetActivity);
-        } catch (PackageManager.NameNotFoundException ignored) {
+        otherHomes = otherHomes(this);
+    }
+
+    /** See otherHomes; HomeKeeper goes by the same list. */
+    static java.util.Map<String, java.util.Set<String>> otherHomes(Context context) {
+        java.util.Map<String, java.util.Set<String>> homes = new java.util.HashMap<>();
+        for (ComponentName home : stockHomes(context)) {
+            if (AMAZON_LAUNCHER.equals(home.getPackageName())) return java.util.Collections.emptyMap();
+            java.util.Set<String> classes = homes.computeIfAbsent(home.getPackageName(), p -> new java.util.HashSet<>());
+            classes.add(home.getClassName());
+            try {
+                android.content.pm.ActivityInfo ai = context.getPackageManager().getActivityInfo(home, 0);
+                if (ai.targetActivity != null) classes.add(ai.targetActivity);
+            } catch (PackageManager.NameNotFoundException ignored) {
+            }
         }
+        return homes;
+    }
+
+    static boolean isHomeIn(java.util.Map<String, java.util.Set<String>> homes, String pkg, String cls) {
+        java.util.Set<String> classes = homes.get(pkg);
+        return classes != null && (cls == null || classes.contains(cls));
     }
 
     /** The stock launcher's home screen itself (not its settings or search screens), on a TV that isn't a Fire TV. */
     private boolean isOtherHome(CharSequence pkg, CharSequence cls) {
         findOtherHome();
-        return otherHomePkg != null && otherHomePkg.contentEquals(pkg)
-                && (cls == null || otherHomeClasses.contains(cls.toString()));
+        return isHomeIn(otherHomes, pkg.toString(), cls == null ? null : cls.toString());
     }
 
     private void openGlass() {
         long now = SystemClock.uptimeMillis();
-        if (now - lastLaunch < 600) return; // one launch per Home press / launcher flash
+        long wait = lastLaunch + LAUNCH_GAP - now;
+        if (wait > 0) {
+            // Left out, yet it may be the stock home screen that came up over Glass just after it: look in a moment
+            if (fireHomeOnTop) {
+                handler.removeCallbacks(stockHomeAgain);
+                handler.postDelayed(stockHomeAgain, wait + 100);
+            }
+            return;
+        }
         lastLaunch = now;
+        armScreensaver(); // somebody is using the TV, also when Android kept the Home press itself
         startActivity(new Intent(this, HomeActivity.class)
                 .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_REORDER_TO_FRONT));
+    }
+
+    /** The stock home screen was announced right after Glass was opened: if it did end up on top, Glass goes back over it. */
+    private final Runnable stockHomeAgain = () -> {
+        long now = SystemClock.uptimeMillis();
+        if (now - firstRetry > RETRY_WINDOW) retries = 0;
+        if (!shouldRetry(fireHomeOnTop, visitingFireHome, HomeActivity.isInFront(), retries)) return;
+        if (retries++ == 0) firstRetry = now;
+        openGlass();
+    };
+
+    static boolean shouldRetry(boolean stockHomeOnTop, boolean visiting, boolean glassInFront, int retries) {
+        return stockHomeOnTop && !visiting && !glassInFront && retries < MAX_RETRIES;
     }
 
     @Override public void onInterrupt() {}

@@ -227,6 +227,57 @@ final class GitHubApps {
         if (s != null) refreshAndVerify(context, pkg);
     }
 
+    /** What a backup keeps: which apps are followed, and how. What each release holds is asked again. Null: none. */
+    static String forBackup(Context context) {
+        try {
+            JSONArray a = new JSONArray();
+            for (Sub s : load(context)) {
+                JSONObject o = new JSONObject().put("pkg", s.pkg).put("repo", s.repo);
+                Sub.putIf(o, "pattern", s.pattern);
+                if (s.beta != null) o.put("beta", s.beta);
+                a.put(o);
+            }
+            return a.length() == 0 ? null : a.toString();
+        } catch (JSONException e) {
+            return null;
+        }
+    }
+
+    /** The entries of a backup's list: nothing but forBackup's own values is taken from it. */
+    static List<Sub> fromBackup(String json) {
+        List<Sub> out = new ArrayList<>();
+        try {
+            JSONArray a = new JSONArray(json);
+            for (int i = 0; i < a.length() && out.size() < MAX; i++) {
+                Sub from = Sub.from(a.getJSONObject(i)), s = new Sub();
+                s.pkg = from.pkg;
+                s.repo = parseRepo(from.repo);
+                if (s.repo == null || !s.pkg.matches("[A-Za-z0-9_.]{1,200}") || find(out, s.pkg) != null) continue;
+                s.pattern = from.pattern;
+                s.beta = from.beta;
+                s.state = "failed"; // not looked at yet
+                out.add(s);
+            }
+        } catch (JSONException ignored) { // damaged: what could be read
+        }
+        return out;
+    }
+
+    /** Follows a backup's apps next to the ones followed already, which stay as they are. Then looks at them. Blocking. */
+    static void restore(Context context, String json) {
+        boolean added = false;
+        synchronized (lock) {
+            List<Sub> list = load(context);
+            for (Sub s : fromBackup(json)) {
+                if (list.size() >= MAX || find(list, s.pkg) != null) continue;
+                list.add(s);
+                added = true;
+            }
+            if (added) save(context, list);
+        }
+        if (added) checkAll(context);
+    }
+
     static void unfollow(Context context, String pkg) {
         synchronized (lock) {
             List<Sub> list = load(context);
@@ -330,11 +381,13 @@ final class GitHubApps {
             String stable = null; // the newest stable release's version
             for (int i = 0; i < releases.length() && stable == null; i++) {
                 JSONObject rel = releases.getJSONObject(i);
-                if (rel.optBoolean("draft") || rel.optBoolean("prerelease")) continue;
+                if (rel.optBoolean("draft") || rel.optBoolean("prerelease") || !hasApk(rel)) continue; // SmartTube's "notification3"
                 stable = versionOf(rel.optString("tag_name"));
                 if (stable == null) stable = versionOf(rel.optString("name"));
             }
             boolean beta = s.beta != null ? s.beta : wantsBeta(s.pkg, installed, stable);
+            // Another channel has other files: what was wrong with the old one's says nothing about them
+            if (beta != s.betaNow) s.state = "ok";
             s.betaNow = beta;
             s.seenInstalled = installed;
             for (int i = 0; i < releases.length(); i++) {
@@ -373,6 +426,15 @@ final class GitHubApps {
         } finally {
             if (c != null) c.disconnect();
         }
+    }
+
+    private static boolean hasApk(JSONObject release) {
+        JSONArray assets = release.optJSONArray("assets");
+        for (int i = 0; assets != null && i < assets.length(); i++) {
+            JSONObject a = assets.optJSONObject(i);
+            if (a != null && a.optString("name").toLowerCase(Locale.ROOT).endsWith(".apk")) return true;
+        }
+        return false;
     }
 
     /** A wrong app or key found by verify stays until the app is followed again or another file is chosen. */

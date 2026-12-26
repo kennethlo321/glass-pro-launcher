@@ -35,7 +35,8 @@ public final class AdbRepair {
      * STEADY_IN: the last install the Home button service ran in, or OWNER_OFF.
      */
     private static final String PREFS = "adb_repair", OURS = "on_for_setup", TOLD_IN = "told", STEADY_IN = "steady";
-    private static final long OWNER_OFF = -1;
+    /** Not -1: up to 5.3 that was also noted when an update stopped the service, so it says nothing about the owner. */
+    private static final long OWNER_OFF = -2;
     /** The service has been on this long: the update left it alone (when Android takes it off, that's within seconds). */
     static final long STEADY = 10_000L;
     /** How setUp ended. DECLINED: Wireless Debugging didn't come on. NOT_LET_IN: the TV no longer knows the pairing.
@@ -46,9 +47,14 @@ public final class AdbRepair {
     public static boolean needed(Context c) {
         if (Build.VERSION.SDK_INT < 33 || !AdbTlsIdentity.exists(c) || !maySwitch(c)) return false;
         if (prefs(c).getLong(STEADY_IN, 0) == OWNER_OFF) return false;
+        return !switchedOn(c);
+    }
+
+    /** The Home button service is switched on in the TV's settings (whether or not the TV runs it). */
+    private static boolean switchedOn(Context c) {
         String on = Settings.Secure.getString(c.getContentResolver(), Settings.Secure.ENABLED_ACCESSIBILITY_SERVICES);
-        return Settings.Secure.getInt(c.getContentResolver(), Settings.Secure.ACCESSIBILITY_ENABLED, 0) != 1
-                || !AdbShell.listed(on, new ComponentName(c, HomeButtonService.class));
+        return Settings.Secure.getInt(c.getContentResolver(), Settings.Secure.ACCESSIBILITY_ENABLED, 0) == 1
+                && AdbShell.listed(on, new ComponentName(c, HomeButtonService.class));
     }
 
     /** The Home button service has been on for STEADY: from here on, going off is the owner's doing. */
@@ -56,9 +62,12 @@ public final class AdbRepair {
         prefs(c).edit().putLong(STEADY_IN, installed(c)).apply();
     }
 
-    /** The service was taken off while Glass was running (an update or a restart ends the whole process instead). */
+    /**
+     * The service stopped while Glass was running. The owner's doing only when it's switched off in the settings too:
+     * an update can stop it in the old version first, just before the whole process ends.
+     */
     static void serviceOff(Context c) {
-        if (Build.VERSION.SDK_INT >= 33 && prefs(c).getLong(STEADY_IN, 0) == installed(c)) {
+        if (Build.VERSION.SDK_INT >= 33 && !switchedOn(c) && prefs(c).getLong(STEADY_IN, 0) == installed(c)) {
             prefs(c).edit().putLong(STEADY_IN, OWNER_OFF).apply();
         }
     }

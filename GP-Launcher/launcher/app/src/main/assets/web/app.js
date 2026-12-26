@@ -134,12 +134,20 @@
   async function load() {
     S = await api('/api/state');
     if (S.lang && S.lang !== 'en') {
-      dict = (await fetchJson('/i18n.json'))[S.lang] || {};
+      dict = await texts(S.lang);
       document.documentElement.lang = S.lang;
     } else {
       dict = {};
     }
     render();
+  }
+
+  /** One language's texts by name: the file has the names once and each language as a list (packTexts in build.gradle). */
+  async function texts(lang) {
+    const all = await fetchJson('/i18n.json');
+    const out = {};
+    (all[lang] || []).forEach((text, i) => { if (text !== null) out[all.names[i]] = text; });
+    return out;
   }
 
   async function fetchJson(path) {
@@ -195,7 +203,40 @@
     if (history.state && history.state.page) history.back();
   }
 
+  /**
+   * What opens over the page (an app's window, cropping, Help) has a history entry of its own too: the phone's
+   * Back closes it, not the whole page. close: takes it off the screen, and calls closeLayer.
+   */
+  let layer = null, skipPops = 0;
+
+  function pushLayer() {
+    history.pushState(Object.assign({}, history.state, { layer: true }), '');
+  }
+
+  /** One window taking over from another keeps its history entry. */
+  function openLayer(close) {
+    if (!layer) pushLayer();
+    layer = { close };
+  }
+
+  function closeLayer() {
+    if (!layer) return;
+    layer = null;
+    if (history.state && history.state.layer) { skipPops++; history.back(); }
+  }
+
   addEventListener('popstate', () => {
+    if (skipPops > 0) { // closed with its own button
+      skipPops--;
+      if (layer && !(history.state && history.state.layer)) pushLayer(); // the next one opened meanwhile
+      return;
+    }
+    if (layer) {
+      const closing = layer;
+      layer = null;
+      closing.close();
+      return;
+    }
     if (!page) return;
     page = null;
     render();
@@ -479,7 +520,7 @@
     const preview = el('img', { class: 'preview', alt: '' });
     setThumb(preview, app);
     const name = el('input', { type: 'text', value: app.label, maxlength: S.limits.nameMax, autocomplete: 'off' });
-    const close = () => { modal.hidden = true; modal.replaceChildren(); openApp = null; };
+    const close = () => { modal.hidden = true; modal.replaceChildren(); openApp = null; closeLayer(); };
     const pick = el('input', { type: 'file', accept: 'image/*', class: 'hide-input',
       onchange: e => { const f = e.target.files[0]; e.target.value = ''; if (f) cropPicture(f, 'icon', app); } });
     const hidden = el('input', { type: 'checkbox', checked: app.hidden,
@@ -509,6 +550,7 @@
       el('label', { class: 'switch' }, el('span', { text: t('app_hide') }), hidden),
       el('div', { class: 'row', style: 'margin-top:14px' }, el('button', { class: 'btn', text: t('close'), onclick: close }))));
     modal.hidden = false;
+    openLayer(close);
   }
 
   // ---------------------------------------------------------------- cropping (on the phone, so the TV does no picture work)
@@ -605,7 +647,15 @@
         onclick: () => { shape = s; zoom.value = '1'; $('.seg', modal).querySelectorAll('button').forEach((b, i) => b.classList.toggle('on', ['wide', 'square'][i] === s)); frame(); center(); draw(); } }))) : null;
     const progress = el('div', { class: 'progress', hidden: true }, el('div'));
     const useBtn = el('button', { class: 'btn primary', text: t('use') });
-    const close = () => { modal.hidden = true; modal.replaceChildren(); window.removeEventListener('resize', onResize); };
+    let closed = false; // with Back while it is still being sent: another window may be open when that ends
+    const close = () => {
+      if (closed) return;
+      closed = true;
+      modal.hidden = true;
+      modal.replaceChildren();
+      window.removeEventListener('resize', onResize);
+      closeLayer();
+    };
     const onResize = () => { frame(); };
     modal.replaceChildren(
       el('h2', { text: t('crop_title') }), el('p', { text: t('crop_hint') }), shapes || '',
@@ -614,6 +664,7 @@
       progress,
       el('div', { class: 'row', style: 'margin-top:10px' }, el('button', { class: 'btn', text: t('cancel'), onclick: close }), useBtn));
     modal.hidden = false;
+    openLayer(close);
     window.addEventListener('resize', onResize);
     requestAnimationFrame(() => { frame(); center(); draw(); });
     useBtn.onclick = async () => {
@@ -1148,13 +1199,57 @@
     return el('section', { class: 'card' }, el('h2', { text: t('pref_language') }), el('p', { class: 'desc', text: t('lang_desc') }), lang);
   }
 
+  /** The owner's own screensaver time (HomeButtonService.CUSTOM), and whether its boxes were just asked for. */
+  const CUSTOM = -2;
+  let customAsked = false;
+
+  /** "Hour", "Minute", "Second" in the page's language, from the browser itself. */
+  function timeUnit(unit, short) {
+    try { return new Intl.DisplayNames([S.lang], { type: 'dateTimeField', style: 'long' }).of(unit); } catch (e) { return short; }
+  }
+
+  /** "Custom (at least 10 seconds)", or "Custom (10 sec–10 min)" where the TV's own screensaver sets the longest. */
+  function customLabel(p) {
+    const least = t('screensaver_custom_min', { n: p.screensaverCustomMin }), max = p.screensaverCustomMax;
+    if (max >= 24 * 3600 - 1) return least;
+    const time = s => new Intl.NumberFormat(S.lang || 'en', { style: 'unit', unitDisplay: 'short', unit: s % 60 ? 'second' : 'minute' }).format(s % 60 ? s : s / 60);
+    try { return least.replace(/([(（]).*([)）])/, (all, open, close) => open + time(p.screensaverCustomMin) + '–' + time(max) + close); } catch (e) { return least; }
+  }
+
   function screensaverCard(p) {
-    const saver = el('select', { 'aria-label': t('pref_screensaver'), onchange: e => setPref({ screensaver: Number(e.target.value) }) },
-      p.screensaverChoices.map(m => el('option', { value: String(m), selected: m === p.screensaver,
-        text: m === 0 ? t('screensaver_off') : t('screensaver_after', { n: m }) })));
+    const custom = p.screensaver === CUSTOM || customAsked;
+    const saver = el('select', { 'aria-label': t('pref_screensaver'), onchange: e => {
+      const m = Number(e.target.value);
+      customAsked = m === CUSTOM && !p.screensaverCustom;
+      if (customAsked) render(); // nothing set yet: the boxes first
+      else setPref({ screensaver: m });
+    } },
+      p.screensaverChoices.map(([m, shown]) => el('option', { value: String(m), selected: !custom && m === p.screensaver,
+        text: m === 0 ? t('screensaver_off') : t('screensaver_after', { n: shown }) })),
+      el('option', { value: String(CUSTOM), selected: custom,
+        text: custom ? customLabel(p) : t('screensaver_custom') }));
+    const had = p.screensaverCustom, parts = [Math.floor(had / 3600), Math.floor(had / 60) % 60, had % 60];
+    const boxes = [['hour', 'h', 23], ['minute', 'min', 59], ['second', 's', 59]].map(([unit, short, max], i) => {
+      const name = timeUnit(unit, short);
+      const box = el('input', { type: 'text', inputmode: 'numeric', maxlength: '2', value: had ? String(parts[i]) : '', placeholder: '0',
+        'aria-label': name, style: 'width:100%;min-width:0;text-align:center', oninput: () => {
+          box.value = box.value.replace(/\D/g, '');
+          if (Number(box.value) > max) box.value = String(max);
+          save.disabled = !fits();
+        } });
+      return { box, field: el('label', { style: 'flex:1;min-width:0;text-align:center;font-size:13px' }, box, el('span', { class: 'note', text: name })) };
+    });
+    const seconds = () => boxes.reduce((sum, b) => sum * 60 + Number(b.box.value || 0), 0);
+    const fits = () => seconds() >= p.screensaverCustomMin && seconds() <= p.screensaverCustomMax; // the TV's own screensaver comes then
+    const save = el('button', { class: 'btn primary', text: t('save'), disabled: !fits(), onclick: () => {
+      customAsked = false;
+      setPref({ screensaver: CUSTOM, screensaverCustom: seconds() });
+    } });
     return el('section', { class: 'card' },
       el('h2', { text: t('pref_screensaver') }), el('p', { class: 'desc', text: t('screensaver_desc') }),
       saver,
+      custom ? el('div', { style: 'display:flex;gap:10px;margin:10px 0' }, boxes.map(b => b.field)) : null,
+      custom ? el('div', { class: 'row' }, save) : null,
       el('div', { class: 'row', style: 'margin-top:10px' },
         el('button', { class: 'btn', text: '▶ ' + t('screensaver_preview'), onclick: async () => {
           try { await onTv('/api/screensaver/preview'); toast(t('sent_tv')); } catch (err) { toast(errorText(err), true); }
@@ -1232,10 +1327,16 @@
       })));
   }
 
+  /** "Check now" for Glass Pro Launcher's own updates is waiting for the TV: kept when the page redraws. */
+  let checkingUpdates = false;
+
   function updatesCard(p) {
     const u = p.updates;
-    const checkBtn = el('button', { class: 'btn', text: t('updates_check'), onclick: async () => {
+    const checkBtn = el('button', { class: 'btn', id: 'check-updates', disabled: checkingUpdates,
+      text: t(checkingUpdates ? 'updates_checking' : 'updates_check'), onclick: async () => {
+      if (checkingUpdates) return;
       const before = { checked: u.checkedAt, tried: u.triedAt };
+      checkingUpdates = true;
       checkBtn.disabled = true;
       checkBtn.textContent = t('updates_checking');
       try {
@@ -1249,7 +1350,12 @@
           if (now.triedAt !== before.tried && i >= 2) { toast(t('updates_failed'), true); return; }
         }
         toast(t('updates_failed'), true);
-      } catch (err) { toast(errorText(err), true); render(); }
+      } catch (err) { toast(errorText(err), true); }
+      finally {
+        checkingUpdates = false;
+        const btn = $('#check-updates'); // the one on the page now
+        if (btn) { btn.disabled = false; btn.textContent = t('updates_check'); }
+      }
     } });
     return el('section', { class: 'card' },
       el('h2', { text: t('updates_title') }), el('p', { class: 'desc', text: t('updates_desc', { v: S.version }) }),
@@ -1388,12 +1494,14 @@
   }
 
   /** The last command and what it printed: kept when the page redraws. */
-  const adb = { cmd: '', output: null, running: false };
+  const adb = { cmd: '', output: null, running: false, ask: false };
   /** Setting up directly / with a code: why it failed, in the TV's words (a screen there can cover its notice). */
   const setup = { running: false, text: null }, pairing = { running: false, text: null };
+  /** Set up already: the two ways to do it stay away until asked for (an update may need setting up again). */
+  let adbAgain = false;
 
   function adbCard(p) {
-    const out = el('pre', { class: 'console', hidden: adb.output == null && !adb.running }, adb.running ? t('adb_running') : adb.output || '');
+    const out = el('pre', { class: 'console', hidden: adb.output == null && !adb.running }, adb.running ? t(adb.ask ? 'adb_ask_tv' : 'adb_running') : adb.output || '');
     const input = el('input', { type: 'text', class: 'mono', value: adb.cmd, placeholder: t('adb_placeholder'),
       autocapitalize: 'off', autocorrect: 'off', spellcheck: 'false', 'aria-label': t('adb_command'),
       oninput: e => { adb.cmd = e.target.value; syncPrimary(); },
@@ -1413,7 +1521,7 @@
       } catch (err) { state.text = errorText(err); }
       state.running = false;
       paint();
-      if (worked) { toast('✓ ' + t('adb_ready')); load(); } // the card's own status line turns green
+      if (worked) { adbAgain = false; toast('✓ ' + t('adb_ready')); load(); } // the card's own status line turns green
       else if (!line.isConnected && tab === 'more') render(); // the page was redrawn meanwhile
     }
     function paintLine(state, btn, line, started) {
@@ -1423,8 +1531,8 @@
       line.textContent = state.running ? t(started) : state.text || '';
     }
     const setupOut = el('p', { role: 'status', style: 'margin:10px 0 0' });
-    const paintSetup = () => paintLine(setup, setupBtn, setupOut, 'adb_setup_sent');
-    const setupBtn = el('button', { class: 'btn', text: t(p.adbSetUp ? 'adb_setup' : 'adb_setup_first'),
+    const paintSetup = () => paintLine(setup, setupBtn, setupOut, p.adbStopped ? 'adb_restarting' : 'adb_setup_sent');
+    const setupBtn = el('button', { class: 'btn', text: t(p.adbStopped ? 'adb_restart' : p.adbSetUp ? 'adb_setup' : 'adb_setup_first'),
       onclick: () => setUp(setup, '/api/adb/setup', undefined, paintSetup, setupOut) });
     paintSetup();
     const codeIn = el('input', { type: 'text', inputmode: 'numeric', maxlength: '6', placeholder: t('adb_pair_code'), style: 'flex:1;min-width:0' });
@@ -1446,32 +1554,41 @@
     async function run() {
       const cmd = input.value.trim();
       if (!cmd || adb.running) return;
-      adb.cmd = cmd; adb.running = true; adb.output = null;
+      adb.cmd = cmd; adb.running = true; adb.output = null; adb.ask = false;
       runBtn.disabled = true; out.hidden = false; out.textContent = t('adb_running');
       try {
-        const { id } = await onTv('/api/adb/run', { cmd });
+        const { id, ask } = await onTv('/api/adb/run', { cmd });
+        if (ask) { adb.ask = true; out.textContent = t('adb_ask_tv'); } // this phone's first command
         // The first time the TV waits for "Allow USB debugging?", so give it a while
-        const r = await outcome('/api/adb/result', id, 130);
+        const r = await outcome('/api/adb/result', id, ask ? 190 : 130);
         adb.output = r ? r.output : t('adb_timeout');
       } catch (err) { adb.output = err.code === 'busy' ? t('adb_running') : errorText(err); }
       adb.running = false;
       runBtn.disabled = false; out.textContent = adb.output;
       if (!out.isConnected && tab === 'more') render(); // the page was redrawn meanwhile
     }
+    const done = p.adbSetUp && !p.adbStopped && !adbAgain && ![setup, pairing].some(x => x.running || x.text != null);
     return el('section', { class: 'card' },
       el('h2', { text: t('adb_title') }), el('p', { class: 'desc', text: t('adb_desc') }),
-      el('p', { class: p.adbSetUp ? 'good' : 'warn', style: 'margin:0 0 10px', text: p.adbSetUp ? '✓ ' + t('adb_ready') : t('adb_not_ready') }),
-      el('div', { style: 'border-top:1px solid rgba(255,255,255,.10);margin:16px 0 0;padding:16px 0 0' }),
-      el('h3', { style: 'margin-top:0', text: t('adb_setup_title') }),
-      el('div', { class: 'row' }, setupBtn),
-      setupOut,
-      el('p', { class: 'desc', style: 'margin:8px 0 0;line-height:1.6' }, t('adb_setup_hint'), el('button', { type: 'button', text: t('adb_help_btn'), style: 'display:inline-flex;align-items:center;margin-left:8px;padding:2px 10px;border-radius:999px;border:1px solid rgba(255,255,255,.24);background:rgba(255,255,255,.09);color:rgba(255,255,255,.92);font-size:12px;font-weight:500;vertical-align:middle;cursor:pointer', onclick: () => openAdbHelp('port5555') })),
-      el('div', { style: 'border-top:1px solid rgba(255,255,255,.10);margin:16px 0 0;padding:16px 0 0' }),
-      el('h3', { style: 'margin-top:0', text: t('adb_pair_title') }),
-      el('div', { style: 'display:flex;gap:10px;margin:0 0 10px' }, codeIn, portIn),
-      el('div', { class: 'row' }, pairBtn),
-      pairOut,
-      el('p', { class: 'desc', style: 'margin:8px 0 0;line-height:1.6' }, t('adb_pair_hint'), el('button', { type: 'button', text: t('adb_help_btn'), style: 'display:inline-flex;align-items:center;margin-left:8px;padding:2px 10px;border-radius:999px;border:1px solid rgba(255,255,255,.24);background:rgba(255,255,255,.09);color:rgba(255,255,255,.92);font-size:12px;font-weight:500;vertical-align:middle;cursor:pointer', onclick: () => openAdbHelp('pair') })),
+      el('p', { class: p.adbSetUp && !p.adbStopped ? 'good' : 'warn', style: 'margin:0 0 10px', text: p.adbStopped ? t('adb_stopped') : p.adbSetUp ? '✓ ' + t('adb_ready') : t('adb_not_ready') }),
+      p.adbSetUp && !p.adbStopped && p.adbExtrasOff ? el('p', { class: 'desc', style: 'margin:-4px 0 10px', text: p.adbExtrasOff }) : null,
+      // Not running: only the service has to be restarted, whichever way the TV was set up
+      ...(p.adbStopped ? [el('div', { class: 'row' }, setupBtn), setupOut] : done ? [] : [
+        el('div', { style: 'border-top:1px solid rgba(255,255,255,.10);margin:16px 0 0;padding:16px 0 0' }),
+        el('h3', { style: 'margin-top:0', text: t('adb_setup_title') }),
+        el('div', { class: 'row' }, setupBtn),
+        setupOut,
+        el('p', { class: 'desc', style: 'margin:8px 0 0;line-height:1.6' }, t('adb_setup_hint'), el('button', { type: 'button', text: t('adb_help_btn'), style: 'display:inline-flex;align-items:center;margin-left:8px;padding:2px 10px;border-radius:999px;border:1px solid rgba(255,255,255,.24);background:rgba(255,255,255,.09);color:rgba(255,255,255,.92);font-size:12px;font-weight:500;vertical-align:middle;cursor:pointer', onclick: () => openAdbHelp('port5555') })),
+      ]),
+      // All in place: nothing to set up. Something small missing: the button for it, as in the TV's own menu
+      ...(done ? (p.adbExtrasOff ? [el('div', { class: 'row' }, el('button', { class: 'btn', text: t('adb_setup'), onclick: () => { adbAgain = true; render(); } }))] : []) : S.device.sdk < 30 ? [] : [ // pairing codes came with Android 11
+        el('div', { style: 'border-top:1px solid rgba(255,255,255,.10);margin:16px 0 0;padding:16px 0 0' }),
+        el('h3', { style: 'margin-top:0', text: t('adb_pair_title') }),
+        el('div', { style: 'display:flex;gap:10px;margin:0 0 10px' }, codeIn, portIn),
+        el('div', { class: 'row' }, pairBtn),
+        pairOut,
+        el('p', { class: 'desc', style: 'margin:8px 0 0;line-height:1.6' }, t('adb_pair_hint'), el('button', { type: 'button', text: t('adb_help_btn'), style: 'display:inline-flex;align-items:center;margin-left:8px;padding:2px 10px;border-radius:999px;border:1px solid rgba(255,255,255,.24);background:rgba(255,255,255,.09);color:rgba(255,255,255,.92);font-size:12px;font-weight:500;vertical-align:middle;cursor:pointer', onclick: () => openAdbHelp('pair') })),
+      ]),
       el('div', { style: 'border-top:1px solid rgba(255,255,255,.10);margin:16px 0 0;padding:16px 0 0' }),
       el('h3', { style: 'margin-top:0', text: t('adb_command') }),
       el('div', { class: 'cmd-row' }, input, runBtn),
@@ -1490,7 +1607,7 @@
   // ---------------------------------------------------------------- start
 
   async function start() {
-    try { en = (await fetchJson('/i18n.json')).en || {}; } catch (_) {}
+    try { en = await texts('en'); } catch (_) {}
     if (!key) { stop('err_key'); return; }
     try {
       await load();
@@ -2015,14 +2132,14 @@
   }
 
   function openAdbHelp(mode) {
-    const existing = document.getElementById('adb-help-overlay');
-    if (existing) existing.remove();
+    if (document.getElementById('adb-help-overlay')) return;
     const g = adbHelpGuide(mode);
     const prevOverflow = document.body.style.overflow;
     document.body.style.overflow = 'hidden';
     const close = () => {
       overlay.remove();
       document.body.style.overflow = prevOverflow;
+      closeLayer();
     };
     const overlay = el('div', {
       id: 'adb-help-overlay',
@@ -2055,5 +2172,6 @@
       )
     );
     document.body.appendChild(overlay);
+    openLayer(close);
   }
 })();

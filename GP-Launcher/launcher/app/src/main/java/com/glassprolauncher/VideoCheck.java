@@ -234,7 +234,7 @@ final class VideoCheck {
             if (frame == null || dark(frame)) {
                 // The thumbnail maker gave nothing, or black (a Fire TV's does for 10-bit HEVC, as phones
                 // record): decode a frame ourselves, in software
-                Bitmap s = softwareFrame(video, maxWidth, durationUs);
+                Bitmap s = turned(softwareFrame(video, maxWidth, durationUs), r.extractMetadata(MediaMetadataRetriever.METADATA_KEY_VIDEO_ROTATION));
                 if (s != null && (frame == null || !dark(s))) {
                     if (frame != null) frame.recycle();
                     frame = s;
@@ -264,6 +264,16 @@ final class VideoCheck {
             } catch (Exception ignored) {
             }
         }
+    }
+
+    /** A frame as the video is played: a decoder gives it as it was filmed, a phone held upright lying on its side. */
+    private static Bitmap turned(Bitmap b, String rotation) {
+        if (b == null || rotation == null || rotation.isEmpty() || "0".equals(rotation)) return b;
+        android.graphics.Matrix m = new android.graphics.Matrix();
+        m.postRotate(parse(rotation));
+        Bitmap t = Bitmap.createBitmap(b, 0, 0, b.getWidth(), b.getHeight(), m, true);
+        if (t != b) b.recycle();
+        return t;
     }
 
     /** How long decoding a frame ourselves may take, in all decoders (4K in software: about a second a frame). */

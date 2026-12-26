@@ -18,7 +18,8 @@ import android.os.IBinder;
 import android.os.PowerManager;
 import android.os.SystemClock;
 
-import java.util.HashSet;
+import java.util.Collections;
+import java.util.Map;
 import java.util.Set;
 
 /**
@@ -64,8 +65,8 @@ public class HomeKeeper extends Service {
     private static final long BOOT_WINDOW = 3 * 60_000L;
     /** The last screen to come up was the stock home screen (the redirect may have been missed). */
     private boolean stockHomeOnTop;
-    private String otherHomePkg;
-    private final Set<String> otherHomeClasses = new HashSet<>();
+    /** The stock home screens on a TV that isn't a Fire TV (Amazon's is matched by name). */
+    private volatile Map<String, Set<String>> otherHomes = Collections.emptyMap();
 
     /** Wanted here: Android 7.1 (Fire OS 6) with usage access granted. */
     static boolean wanted(Context context) {
@@ -93,8 +94,7 @@ public class HomeKeeper extends Service {
      * visited on purpose (the System Home tile). visiting[0] is read and updated. Mirrors
      * HomeButtonService.onAccessibilityEvent.
      */
-    static int decide(String pkg, String cls, String ownPkg, String otherHomePkg, Set<String> otherHomeClasses,
-                      boolean[] visiting) {
+    static int decide(String pkg, String cls, String ownPkg, Map<String, Set<String>> otherHomes, boolean[] visiting) {
         if (pkg == null || cls == null) return NOTHING;
         if (HomeButtonService.AMAZON_LAUNCHER.equals(pkg)) {
             // Fire OS Settings shares the launcher's package: opening it ends a visit, and is left alone
@@ -105,7 +105,7 @@ public class HomeKeeper extends Service {
             if (cls.contains("HomeActivity")) return visiting[0] ? NOTHING : OPEN_GLASS;
             return NOTHING;
         }
-        if (otherHomePkg != null && otherHomePkg.equals(pkg) && otherHomeClasses.contains(cls)) {
+        if (HomeButtonService.isHomeIn(otherHomes, pkg, cls)) {
             return visiting[0] ? NOTHING : OPEN_GLASS;
         }
         if (!pkg.equals(ownPkg) && !pkg.equals("com.android.systemui")
@@ -122,7 +122,7 @@ public class HomeKeeper extends Service {
         handler = new Handler(thread.getLooper());
         handledUpTo = System.currentTimeMillis() - LOOK_BACK;
         HomeCover.wanted = true;
-        findOtherHome();
+        otherHomes = HomeButtonService.otherHomes(this);
         IntentFilter screenFilter = new IntentFilter(Intent.ACTION_SCREEN_ON);
         screenFilter.addAction(Intent.ACTION_SCREEN_OFF);
         registerReceiver(screen, screenFilter, null, handler);
@@ -130,6 +130,7 @@ public class HomeKeeper extends Service {
         packages.addAction(Intent.ACTION_PACKAGE_REMOVED);
         packages.addDataScheme("package");
         registerReceiver(packagesChanged, packages, null, handler);
+        //noinspection UnspecifiedRegisterReceiverFlag (Android 7.1 only)
         registerReceiver(homeKey, new IntentFilter(Intent.ACTION_CLOSE_SYSTEM_DIALOGS), null, handler);
         handler.post(this::openIfBooting);
         PowerManager pm = getSystemService(PowerManager.class);
@@ -211,7 +212,7 @@ public class HomeKeeper extends Service {
     /** Not the stock home, Glass, Fire OS Settings or one of Android's own boot screens. */
     private boolean isAppOpenedByUser(String pkg) {
         return pkg != null && !pkg.equals(getPackageName()) && !pkg.equals(HomeButtonService.AMAZON_LAUNCHER)
-                && !pkg.equals(otherHomePkg) && !pkg.equals("com.android.systemui")
+                && !otherHomes.containsKey(pkg) && !pkg.equals("com.android.systemui")
                 && !pkg.equals("com.android.tv.settings") && !pkg.equals("com.android.settings");
     }
 
@@ -232,7 +233,7 @@ public class HomeKeeper extends Service {
             events.getNextEvent(e);
             if (e.getEventType() != UsageEvents.Event.MOVE_TO_FOREGROUND || e.getTimeStamp() <= handledUpTo) continue;
             handledUpTo = e.getTimeStamp();
-            last = decide(e.getPackageName(), e.getClassName(), getPackageName(), otherHomePkg, otherHomeClasses, visiting);
+            last = decide(e.getPackageName(), e.getClassName(), getPackageName(), otherHomes, visiting);
             stockHomeOnTop = last == OPEN_GLASS || isStockHome(e.getPackageName(), e.getClassName());
             lastPkg = e.getPackageName();
             foreground = lastPkg;
@@ -252,7 +253,7 @@ public class HomeKeeper extends Service {
     private boolean isStockHome(String pkg, String cls) {
         if (pkg == null || cls == null) return false;
         if (HomeButtonService.AMAZON_LAUNCHER.equals(pkg)) return cls.contains("HomeActivity");
-        return otherHomePkg != null && otherHomePkg.equals(pkg) && otherHomeClasses.contains(cls);
+        return HomeButtonService.isHomeIn(otherHomes, pkg, cls);
     }
 
     /** Brings Glass's own task to the front, or opens Glass when it has none. */
@@ -416,22 +417,7 @@ public class HomeKeeper extends Service {
     private final BroadcastReceiver packagesChanged = new BroadcastReceiver() {
         @Override
         public void onReceive(Context context, Intent intent) {
-            findOtherHome(); // a launcher may have come or gone
+            otherHomes = HomeButtonService.otherHomes(HomeKeeper.this); // a launcher may have come or gone
         }
     };
-
-    /** The stock home screen on a TV that isn't a Fire TV (Amazon's is matched by name). */
-    private void findOtherHome() {
-        otherHomePkg = null;
-        otherHomeClasses.clear();
-        ComponentName home = HomeButtonService.originalHome(this);
-        if (home == null || HomeButtonService.AMAZON_LAUNCHER.equals(home.getPackageName())) return;
-        otherHomePkg = home.getPackageName();
-        otherHomeClasses.add(home.getClassName());
-        try {
-            android.content.pm.ActivityInfo ai = getPackageManager().getActivityInfo(home, 0);
-            if (ai.targetActivity != null) otherHomeClasses.add(ai.targetActivity);
-        } catch (android.content.pm.PackageManager.NameNotFoundException ignored) {
-        }
-    }
 }

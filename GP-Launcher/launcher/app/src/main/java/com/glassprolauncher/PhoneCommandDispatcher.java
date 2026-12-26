@@ -68,6 +68,16 @@ final class PhoneCommandDispatcher {
                 });
                 break;
             }
+            case "ghRestore": { // from a backup
+                String value = intent.getStringExtra("value");
+                if (value == null) break;
+                Context app = context.getApplicationContext();
+                GitHubApps.net.execute(() -> {
+                    GitHubApps.restore(app, value);
+                    main.post(host::showUpdateDot);
+                });
+                break;
+            }
             case "ghCheck":
                 host.checkGitHub();
                 break;
@@ -101,7 +111,10 @@ final class PhoneCommandDispatcher {
                 String id = intent.getStringExtra("id"), cmd = intent.getStringExtra("cmd");
                 if (id == null || cmd == null) break;
                 File out = new File(context.getFilesDir(), WebApi.ADB_RESULT);
-                host.adb().runForPhone(cmd, output -> writeResult(out, () -> new JSONObject().put("id", id).put("output", output)));
+                host.adb().askForPhone(intent.getStringExtra("phone"), cmd, no ->
+                        writeResult(out, () -> new JSONObject().put("id", id).put("allowed", false).put("output", no)), () ->
+                        host.adb().runForPhone(cmd, output ->
+                                writeResult(out, () -> new JSONObject().put("id", id).put("allowed", true).put("output", output))));
                 break;
             }
             default:

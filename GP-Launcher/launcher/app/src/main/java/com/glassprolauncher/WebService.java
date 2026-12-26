@@ -84,6 +84,7 @@ public class WebService extends Service {
 
     /** Removes leftovers of uploads, imports and exports cut off by a killed process or a power cut. */
     private void cleanUp() {
+        com.glassprolauncher.web.Backup.recover(getFilesDir());
         java.io.File[] files = getFilesDir().listFiles();
         if (files != null) {
             for (java.io.File f : files) {
@@ -103,8 +104,15 @@ public class WebService extends Service {
         }
     }
 
-    static void start(Context context) {
-        context.startService(new Intent(context, WebService.class).setAction(ACTION_START));
+    /** False when Android doesn't let it start just now (Glass isn't on the screen). */
+    static boolean start(Context context) {
+        try {
+            context.startService(new Intent(context, WebService.class).setAction(ACTION_START));
+            return true;
+        } catch (RuntimeException e) {
+            android.util.Log.w("WebService", "not started: " + e);
+            return false;
+        }
     }
 
     static void stop(Context context) {
@@ -115,7 +123,10 @@ public class WebService extends Service {
     }
 
     static void releasePhone(Context context) {
-        context.startService(new Intent(context, WebService.class).setAction(ACTION_RELEASE));
+        try {
+            context.startService(new Intent(context, WebService.class).setAction(ACTION_RELEASE));
+        } catch (RuntimeException ignored) { // not allowed from the background: the phone stays until it is idle
+        }
     }
 
     /** Android is about to end the app (AdbShell): the page, if open, comes back with the same key (resume). */

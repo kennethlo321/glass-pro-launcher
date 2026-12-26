@@ -1,20 +1,19 @@
 package com.glassprolauncher;
 
 import android.app.Activity;
-import android.app.AlertDialog;
 import android.content.Intent;
 import android.graphics.Typeface;
 import android.net.VpnService;
 import android.text.InputType;
-import android.view.WindowManager;
+import android.text.SpannableStringBuilder;
+import android.text.Spanned;
+import android.text.style.TypefaceSpan;
 import android.view.inputmethod.EditorInfo;
 import android.widget.EditText;
-import android.widget.FrameLayout;
-import android.widget.ScrollView;
-import android.widget.TextView;
 
 import com.glassprolauncher.adb.AdbVpnService;
 
+import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
 
@@ -30,6 +29,10 @@ final class AdbShell {
         void reloadApps();
         /** An update took the Home button service off, and only the owner can put it back. */
         void homeButtonOff();
+        /** The centred panel, once the home screen is free for it; selectRow: the row focus starts on. */
+        void showPanel(List<MenuItem> items, int selectRow, boolean wide);
+        /** A phone wants to run command: asks in the centred panel. answer hears once, also when nobody answers. */
+        void ask(String command, java.util.function.Consumer<Boolean> answer);
     }
 
     static final int VPN_REQUEST = 43;
@@ -51,10 +54,19 @@ final class AdbShell {
     }
 
     /** The first time Glass opens after being installed: set it up by itself. Asked once; Settings › ADB Shell repeats it. */
+    /** MISSING: not all of setUp's permissions. STOPPED: all there, but the TV isn't running the Home button service. */
+    static final int MISSING = 0, STOPPED = 1, READY = 2;
+
+    /** For the light in Settings and the phone page: what the TV is really doing, not only what is switched on. */
+    static int state(android.content.Context context) {
+        if (!isSetUp(context)) return MISSING;
+        return HomeKeeper.wanted(context) || HomeButtonService.isBound(context) ? READY : STOPPED;
+    }
+
     /**
      * What setUp gives Glass is all in place now, however it got there (this setup, or adb from a
      * computer): the Home button service on (on Fire OS 6, which never binds it, usage access for HomeKeeper
-     * instead), Now Playing access, and the settings permission.
+     * instead), Now Playing access, and the settings permission. Whether the TV runs the service: state.
      */
     static boolean isSetUp(android.content.Context context) {
         String pkg = context.getPackageName();
@@ -67,6 +79,30 @@ final class AdbShell {
                         && android.provider.Settings.Secure.getInt(cr, android.provider.Settings.Secure.ACCESSIBILITY_ENABLED, 0) == 1)
                     || HomeKeeper.wanted(context))
                 && listed(listeners, new android.content.ComponentName(pkg, MediaListener.class.getName()));
+    }
+
+    /**
+     * What setUp gives beyond that and this TV doesn't have: Glass works without, so the light stays green and only
+     * says so. "Not enabled: Wi-Fi name, Pictures" in the context's language; null when nothing is missing.
+     */
+    static String extrasOff(android.content.Context context) {
+        int sdk = android.os.Build.VERSION.SDK_INT;
+        List<String> off = new java.util.ArrayList<>();
+        if (!granted(context, android.Manifest.permission.ACCESS_FINE_LOCATION)) off.add(context.getString(R.string.perm_wifi_name));
+        if (sdk >= 31 && !granted(context, android.Manifest.permission.BLUETOOTH_CONNECT)) off.add(context.getString(R.string.perm_bluetooth));
+        if (!granted(context, CustomizeMenus.PICTURES)) off.add(context.getString(R.string.perm_pictures));
+        if (!Installing.allowed(context)) off.add(context.getString(R.string.perm_install)); // Fire OS always says yes
+        if (sdk <= 25) { // Fire OS 6: see buildSetupScript
+            if (!android.provider.Settings.canDrawOverlays(context)) off.add(context.getString(R.string.perm_overlay));
+            if (!granted(context, android.Manifest.permission.DUMP)) off.add(context.getString(R.string.perm_idle));
+        }
+        if (off.isEmpty()) return null;
+        String lang = context.getResources().getConfiguration().getLocales().get(0).getLanguage();
+        return context.getString(R.string.perm_off, String.join("zh".equals(lang) || "ja".equals(lang) ? "、" : ", ", off));
+    }
+
+    private static boolean granted(android.content.Context context, String permission) {
+        return context.checkSelfPermission(permission) == android.content.pm.PackageManager.PERMISSION_GRANTED;
     }
 
     /**
@@ -120,8 +156,19 @@ final class AdbShell {
 
     /** done hears once how it ended, for the phone page. */
     void setUp(SetupDone done) {
+        if (state(activity) == STOPPED) { // nothing to give: the service has to be switched off and on
+            restartService(done);
+            return;
+        }
         if (AdbRepair.canSetUp(activity)) setUpOverWireless(done);
         else setUpOverPort(false, done);
+    }
+
+    /** Switches the Home button service off and on again. */
+    void restartService(SetupDone done) {
+        host.notice(activity.getString(R.string.notice_home_service_restarting));
+        HomeButtonService.restart(activity, up -> setupEnded(done, up, activity.getString(
+                up ? R.string.notice_home_service_on : R.string.notice_home_service_failed)));
     }
 
     private void setUpOverPort(boolean retried, SetupDone done) {
@@ -135,11 +182,16 @@ final class AdbShell {
                         }
                         boolean ok = error == null && !outputs.isEmpty() && outputs.get(0).contains(SETUP_OK);
                         setupEnded(done, ok, activity.getString(ok ? R.string.notice_adb_setup_done
-                                : AdbVpnService.portClosed(error) ? R.string.notice_adb_port_closed : R.string.notice_adb_setup_failed));
+                                : AdbVpnService.portClosed(error) ? portClosedText() : R.string.notice_adb_setup_failed));
                         if (ok) setUpWorked();
                     });
             if (!started) done.done(false, activity.getString(R.string.notice_adb_busy));
         }, () -> done.done(false, activity.getString(R.string.notice_adb_vpn_denied)));
+    }
+
+    /** Pairing codes came with Android 11: not offered where the TV has none. */
+    private static int portClosedText() {
+        return android.os.Build.VERSION.SDK_INT < 30 ? R.string.notice_adb_port_closed_old : R.string.notice_adb_port_closed;
     }
 
     private String buildSetupScript() {
@@ -191,7 +243,10 @@ final class AdbShell {
     interface SetupDone { void done(boolean ok, String message); }
 
     private void setupEnded(SetupDone done, boolean ok, String message) {
-        activity.runOnUiThread(() -> host.notice(message));
+        activity.runOnUiThread(() -> {
+            if (activity.isFinishing() || activity.isDestroyed()) HomeActivity.sayWhenBack(message);
+            else host.notice(message);
+        });
         done.done(ok, message);
     }
 
@@ -315,19 +370,24 @@ final class AdbShell {
             return;
         }
         done.done(false, activity.getString(R.string.adb_prompt_closed_title)); // what to do is on the TV
-        if (activity.isFinishing() || activity.isDestroyed()) return;
-        AlertDialog dialog = new AlertDialog.Builder(activity, android.R.style.Theme_DeviceDefault_Dialog_Alert)
-                .setTitle(R.string.adb_prompt_closed_title)
-                .setMessage(R.string.adb_prompt_closed_message)
-                .setPositiveButton(R.string.adb_open_developer_options, (d, w) -> openDeveloperOptions())
-                .setNegativeButton(R.string.adb_close, null)
-                .show();
-        // Fire OS centres each line of a dialog's message: numbered steps read better from one edge
-        TextView message = dialog.findViewById(android.R.id.message);
-        if (message != null) {
-            message.setGravity(android.view.Gravity.START);
-            message.setTextAlignment(android.view.View.TEXT_ALIGNMENT_VIEW_START);
-        }
+        promptClosed = true;
+        if (!activity.isFinishing() && !activity.isDestroyed()) showPromptClosed();
+    }
+
+    /** What to do about it hasn't been on the screen yet: the TV's prompt can end the home screen it opens over. */
+    private static boolean promptClosed;
+
+    /** Now, or when the home screen is back (HomeActivity.onResume). */
+    void showPromptClosed() {
+        if (!promptClosed) return;
+        promptClosed = false;
+        List<MenuItem> items = new ArrayList<>();
+        items.add(MenuItem.title(activity.getString(R.string.adb_prompt_closed_title)));
+        items.add(MenuItem.paragraph(activity.getString(R.string.adb_prompt_closed_message)));
+        items.add(MenuItem.divider());
+        items.add(new MenuItem(activity.getString(R.string.adb_open_developer_options), this::openDeveloperOptions));
+        items.add(new MenuItem(activity.getString(R.string.adb_close), () -> {}));
+        host.showPanel(items, 3, true);
     }
 
     private void openDeveloperOptions() {
@@ -340,32 +400,19 @@ final class AdbShell {
 
     /** Settings › ADB Shell › Run a command: type it, see what it printed. */
     void askForCommand() {
-        if (activity.isFinishing() || activity.isDestroyed()) return;
         EditText input = new EditText(activity);
         input.setSingleLine(true);
         input.setHint(R.string.adb_command_hint);
         input.setTypeface(Typeface.MONOSPACE);
         input.setInputType(InputType.TYPE_CLASS_TEXT | InputType.TYPE_TEXT_FLAG_NO_SUGGESTIONS);
         input.setImeOptions(EditorInfo.IME_ACTION_GO);
-        FrameLayout box = new FrameLayout(activity);
-        int pad = Math.round(20 * activity.getResources().getDisplayMetrics().density);
-        box.setPadding(pad, pad / 2, pad, 0);
-        box.addView(input);
-        AlertDialog dialog = new AlertDialog.Builder(activity, android.R.style.Theme_DeviceDefault_Dialog_Alert)
-                .setTitle(R.string.adb_command_title)
-                .setView(box)
-                .setPositiveButton(R.string.adb_run, (d, w) -> runCommand(input.getText().toString()))
-                .setNegativeButton(R.string.rename_cancel, null)
-                .create();
-        input.setOnEditorActionListener((v, actionId, event) -> {
-            if (actionId != EditorInfo.IME_ACTION_GO) return false;
-            dialog.dismiss();
-            runCommand(input.getText().toString());
-            return true;
-        });
-        dialog.getWindow().setSoftInputMode(WindowManager.LayoutParams.SOFT_INPUT_STATE_ALWAYS_VISIBLE);
-        dialog.show();
-        input.requestFocus();
+        List<MenuItem> items = new ArrayList<>();
+        items.add(MenuItem.title(activity.getString(R.string.adb_command_title)));
+        items.add(MenuItem.field(input));
+        items.add(MenuItem.divider());
+        items.add(new MenuItem(activity.getString(R.string.adb_run), () -> runCommand(input.getText().toString())));
+        items.add(new MenuItem(activity.getString(R.string.rename_cancel), () -> {}));
+        host.showPanel(items, 1, false);
     }
 
     private final java.util.concurrent.atomic.AtomicBoolean tlsBusy = new java.util.concurrent.atomic.AtomicBoolean(false);
@@ -378,6 +425,40 @@ final class AdbShell {
         String cmd = command.trim();
         if (cmd.isEmpty()) return;
         runWithTlsFallback(cmd, output -> showOutput(cmd, output), null);
+    }
+
+    /** The phone allowed to run commands (see WebApi.phone), for as long as the home screen's process lives. */
+    private static String allowedPhone;
+
+    /**
+     * A phone's first command: the TV shows it and asks. The page has no encryption, so a command alone doesn't prove
+     * that the owner's phone sent it. yes: allowed, now or before. no: hears what to tell the phone instead.
+     */
+    void askForPhone(String phone, String command, java.util.function.Consumer<String> no, Runnable yes) {
+        if (phone != null && phone.equals(allowedPhone)) {
+            yes.run();
+            return;
+        }
+        if (phone == null || activity.isFinishing() || activity.isDestroyed()) {
+            no.accept(closedMeanwhile());
+            return;
+        }
+        // In front of whatever the TV is showing. Where Android doesn't let it, the question waits for the home screen
+        if (!HomeActivity.isInFront()) {
+            try {
+                activity.startActivity(new Intent(activity, HomeActivity.class)
+                        .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_REORDER_TO_FRONT));
+            } catch (RuntimeException ignored) {
+            }
+        }
+        host.ask(command.trim(), allowed -> {
+            if (allowed) {
+                allowedPhone = phone;
+                yes.run();
+            } else {
+                no.accept(activity.getString(R.string.adb_ask_denied));
+            }
+        });
     }
 
     /**
@@ -396,7 +477,7 @@ final class AdbShell {
     private void runWithTlsFallback(String cmd, java.util.function.Consumer<String> done, Runnable vpnDenied) {
         Runnable runViaVpn = () -> withVpn(() -> {
             boolean started = start(Collections.singletonList(cmd), activity.getString(R.string.notice_adb_running),
-                    (outputs, error) -> done.accept(AdbVpnService.portClosed(error) ? activity.getString(R.string.notice_adb_port_closed)
+                    (outputs, error) -> done.accept(AdbVpnService.portClosed(error) ? activity.getString(portClosedText())
                             : error != null
                             ? activity.getString(R.string.notice_adb_failed, error)
                             : outputs.isEmpty() || outputs.get(0).isEmpty() ? activity.getString(R.string.adb_output_empty)
@@ -444,6 +525,11 @@ final class AdbShell {
                             String trimmed = out == null ? "" : out.trim();
                             tlsOutput = trimmed.isEmpty() ? activity.getString(R.string.adb_output_empty) : trimmed;
                             ranTls = true;
+                        } catch (com.glassprolauncher.adb.AdbTlsClient.CutOff e) {
+                            // It did run: over the VPN it would run a second time
+                            String said = e.output.trim();
+                            tlsOutput = (said.isEmpty() ? "" : said + "\n…\n\n") + activity.getString(R.string.notice_adb_failed, e.getMessage());
+                            ranTls = true;
                         } finally {
                             client.close();
                         }
@@ -475,21 +561,20 @@ final class AdbShell {
     private void showOutput(String cmd, String output) {
         if (activity.isFinishing() || activity.isDestroyed()) return;
         if (output.length() > OUTPUT_MAX_CHARS) output = output.substring(0, OUTPUT_MAX_CHARS) + "\n…";
-        TextView text = new TextView(activity);
-        text.setText(output);
-        text.setTypeface(Typeface.MONOSPACE);
-        text.setTextIsSelectable(false);
-        text.setFocusable(true); // so the remote's Up / Down scroll it
-        int pad = Math.round(20 * activity.getResources().getDisplayMetrics().density);
-        text.setPadding(pad, pad / 2, pad, pad / 2);
-        ScrollView scroll = new ScrollView(activity);
-        scroll.addView(text);
-        new AlertDialog.Builder(activity, android.R.style.Theme_DeviceDefault_Dialog_Alert)
-                .setTitle("$ " + cmd)
-                .setView(scroll)
-                .setPositiveButton(R.string.adb_close, null)
-                .setNeutralButton(R.string.adb_run_another, (d, w) -> askForCommand())
-                .show();
+        List<MenuItem> items = new ArrayList<>();
+        items.add(MenuItem.title("$ " + cmd));
+        items.add(MenuItem.paragraph(mono(output)));
+        items.add(MenuItem.divider());
+        items.add(new MenuItem(activity.getString(R.string.adb_close), () -> {}));
+        items.add(new MenuItem(activity.getString(R.string.adb_run_another), this::askForCommand));
+        host.showPanel(items, 3, true);
+    }
+
+    /** Commands and what they print, in letters of one width. */
+    static SpannableStringBuilder mono(String text) {
+        SpannableStringBuilder s = new SpannableStringBuilder(text);
+        s.setSpan(new TypefaceSpan("monospace"), 0, s.length(), Spanned.SPAN_EXCLUSIVE_EXCLUSIVE);
+        return s;
     }
 
     /** False (and says so on the TV) when another command is still running. */
@@ -612,7 +697,11 @@ final class AdbShell {
 
     private void setUpWorked() {
         HomeKeeper.start(activity);
+        // Already switched on before, yet not running: the script changes nothing about that
+        if (!HomeKeeper.wanted(activity)) HomeButtonService.ensureRunning(activity);
         host.reloadApps();
+        // Android 10 closed Glass's screen behind "Allow USB debugging?": back to it, not left on the TV's own home
+        if (activity.isFinishing() || activity.isDestroyed()) HomeButtonService.openWhenOn();
         // Android 11 may end the app in a few seconds (see buildSetupScript): the phone using the page carries on after it
         if (android.os.Build.VERSION.SDK_INT == 30) WebService.keepPage(activity);
     }

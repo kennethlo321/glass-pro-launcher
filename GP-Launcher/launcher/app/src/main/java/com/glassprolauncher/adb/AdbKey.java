@@ -1,5 +1,5 @@
 // From Stickman by Mohamed Nofal (https://github.com/MohamedNofal/stickman, v1.10.3), MIT licence: see LICENSE-stickman.txt
-// in this folder. Changes for Glass: package name.
+// in this folder. Changes for Glass: package name, a key file that survives a power cut.
 package com.glassprolauncher.adb;
 
 import android.util.Base64;
@@ -7,6 +7,7 @@ import android.util.Base64;
 import java.io.File;
 import java.io.FileInputStream;
 import java.io.FileOutputStream;
+import java.io.IOException;
 import java.math.BigInteger;
 import java.security.KeyPair;
 import java.security.KeyPairGenerator;
@@ -22,15 +23,16 @@ public class AdbKey {
 
     AdbKey(BigInteger n, BigInteger d, BigInteger e) { this.n = n; this.d = d; this.e = e; }
 
-    public static AdbKey loadOrCreate(File dir) throws Exception {
+    public static synchronized AdbKey loadOrCreate(File dir) throws Exception {
         File f = new File(dir, "adbkey.txt");
         if (f.exists()) {
             byte[] b = new byte[(int) f.length()];
             FileInputStream in = new FileInputStream(f);
             int r = 0; while (r < b.length) { int k = in.read(b, r, b.length - r); if (k < 0) break; r += k; }
             in.close();
-            String[] p = new String(b, "UTF-8").trim().split("\n");
-            return new AdbKey(new BigInteger(p[0]), new BigInteger(p[1]), new BigInteger(p[2]));
+            AdbKey saved = parse(new String(b, "UTF-8"));
+            if (saved != null) return saved;
+            // Damaged (the power went while it was written): a new one, which the TV asks about again
         }
         KeyPairGenerator g = KeyPairGenerator.getInstance("RSA");
         g.initialize(2048);
@@ -38,10 +40,31 @@ public class AdbKey {
         RSAPrivateKey pr = (RSAPrivateKey) kp.getPrivate();
         RSAPublicKey pu = (RSAPublicKey) kp.getPublic();
         AdbKey k = new AdbKey(pu.getModulus(), pr.getPrivateExponent(), pu.getPublicExponent());
-        FileOutputStream out = new FileOutputStream(f);
-        out.write((k.n + "\n" + k.d + "\n" + k.e + "\n").getBytes("UTF-8"));
-        out.close();
+        write(f, (k.n + "\n" + k.d + "\n" + k.e + "\n").getBytes("UTF-8"));
         return k;
+    }
+
+    /** The key in a key file's text, or null when it isn't a whole one. */
+    static AdbKey parse(String text) {
+        String[] p = text.split("\n", -1);
+        if (p.length != 4) return null; // three numbers, each with its line's end
+        try {
+            AdbKey k = new AdbKey(new BigInteger(p[0].trim()), new BigInteger(p[1].trim()), new BigInteger(p[2].trim()));
+            return k.n.bitLength() == 2048 && k.d.signum() > 0 && k.e.signum() > 0 ? k : null;
+        } catch (NumberFormatException e) {
+            return null;
+        }
+    }
+
+    /** Whole or not at all: written next to the file, flushed to disk, then renamed over it. */
+    static void write(File f, byte[] data) throws IOException {
+        File tmp = new File(f.getPath() + ".tmp");
+        try (FileOutputStream out = new FileOutputStream(tmp)) {
+            out.write(data);
+            out.getFD().sync();
+        }
+        // Windows, where the tests run, doesn't rename onto a file
+        if (!tmp.renameTo(f) && !(f.delete() && tmp.renameTo(f))) throw new IOException("can't save " + f.getName());
     }
 
     /** PKCS#1 v1.5 type-1 signature over SHA1 DigestInfo || token (token is used as the digest). */

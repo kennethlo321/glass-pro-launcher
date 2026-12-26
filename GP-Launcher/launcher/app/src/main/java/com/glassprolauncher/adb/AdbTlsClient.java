@@ -11,17 +11,14 @@ import java.net.InetSocketAddress;
 import java.net.Socket;
 import java.nio.charset.StandardCharsets;
 import java.security.KeyFactory;
-import java.security.KeyStore;
 import java.security.PrivateKey;
 import java.security.SecureRandom;
 import java.security.Signature;
 import java.security.cert.X509Certificate;
 import java.security.spec.PKCS8EncodedKeySpec;
 import android.util.Base64;
-import java.util.zip.CRC32;
 
 import javax.net.ssl.KeyManager;
-import javax.net.ssl.KeyManagerFactory;
 import javax.net.ssl.SSLContext;
 import javax.net.ssl.SSLSocket;
 import javax.net.ssl.TrustManager;
@@ -47,6 +44,14 @@ public class AdbTlsClient {
     private Socket socket;
     private DataInputStream in;
     private OutputStream out;
+
+    public AdbTlsClient() {}
+
+    /** For tests: already connected. */
+    AdbTlsClient(InputStream in, OutputStream out) {
+        this.in = new DataInputStream(in);
+        this.out = out;
+    }
 
     /** 是否使用 TLS（Android 11+ 无线调试必须；走 STLS 升级流程）。 */
     public boolean tls = false;
@@ -196,78 +201,56 @@ public class AdbTlsClient {
         }};
     }
 
-    /** 通过 sync: 通道推送文件到设备（shell 身份可写 /data/local/tmp）。 */
-    public void push(byte[] content, String remotePath, String mode) throws Exception {
-        writePacket("OPEN", 1, 0, "sync:".getBytes(StandardCharsets.UTF_8));
-        Packet p = readPacket();
-        if (!"OKAY".equals(p.command)) throw new IllegalStateException("sync open failed: " + p.command);
-        long localId = p.arg1, remoteId = p.arg0;
-        writeSyncWrapped(localId, remoteId, "SEND", (remotePath + "," + mode).getBytes(StandardCharsets.UTF_8));
-        int off = 0;
-        byte[] chunk = new byte[Math.min(content.length, 64 * 1024)];
-        while (off < content.length) {
-            int n = Math.min(content.length - off, chunk.length);
-            byte[] send = n == chunk.length ? chunk : new byte[n];
-            System.arraycopy(content, off, send, 0, n);
-            writeSyncWrapped(localId, remoteId, "DATA", send);
-            off += n;
-        }
-        byte[] mtime = new byte[4];
-        putLeInt(mtime, 0, (int) (System.currentTimeMillis() / 1000));
-        writeSyncWrapped(localId, remoteId, "DONE", mtime);
-        String status = readSyncWrapped(localId, remoteId);
-        if (!"OKAY".equals(status)) throw new IllegalStateException("push failed: " + status);
-    }
+    /** The command started and then the connection broke, or it didn't end in time: it must not be run again. */
+    public static final class CutOff extends java.io.IOException {
+        /** What it had said until then. */
+        public final String output;
 
-    private void writeSyncWrapped(long localId, long remoteId, String id, byte[] payload) throws Exception {
-        byte[] msg = new byte[8 + (payload != null ? payload.length : 0)];
-        System.arraycopy(id.getBytes(StandardCharsets.US_ASCII), 0, msg, 0, 4);
-        putLeInt(msg, 4, payload != null ? payload.length : 0);
-        if (payload != null) System.arraycopy(payload, 0, msg, 8, payload.length);
-        writePacket("WRTE", (int) localId, (int) remoteId, msg);
-    }
-
-    private String readSyncWrapped(long localId, long remoteId) throws Exception {
-        while (true) {
-            Packet p = readPacket();
-            if ("CLSE".equals(p.command)) throw new IllegalStateException("sync channel closed");
-            if (!"WRTE".equals(p.command)) continue;
-            writePacket("OKAY", (int) p.arg1, (int) p.arg0, null);
-            byte[] msg = p.data;
-            if (msg == null || msg.length < 8) continue;
-            String id = new String(msg, 0, 4, StandardCharsets.US_ASCII);
-            if ("FAIL".equals(id)) {
-                int ln = leInt(msg, 4);
-                String err = (ln > 0 && msg.length >= 8 + ln) ? new String(msg, 8, ln, StandardCharsets.UTF_8) : "";
-                throw new IllegalStateException("push failed: " + err);
-            }
-            return id;
+        CutOff(String output, java.io.IOException cause) {
+            super(cause instanceof java.net.SocketTimeoutException ? "no end after " + LIMIT_MS / 1000 + " s"
+                    : String.valueOf(cause.getMessage()), cause);
+            this.output = output;
         }
     }
 
-    /** 执行 shell 命令，返回合并输出（连接保持，可复用）。 */
+    /** How long a command may take (the phone page waits 130 s for its answer). */
+    private static final int LIMIT_MS = 100_000;
+    private int nextLocalId = 1;
+
+    /**
+     * Runs a shell command and returns its output, stdout and stderr together. The connection stays open for another.
+     * Text is decoded at the end: a character can be split over two packets.
+     */
     public String shell(String cmd) throws Exception {
-        writePacket("OPEN", 1, 0, ("shell:" + cmd).getBytes(StandardCharsets.UTF_8));
-        long localId = 0, remoteId = 0;
-        StringBuilder sb = new StringBuilder();
-        boolean closed = false;
-        int guard = 0;
-        while (!closed && guard++ < 2000) {
-            Packet p = readPacket();
-            if (p.command.equals("OKAY")) {
-                if (localId == 0) { localId = p.arg1; remoteId = p.arg0; }
-            } else if (p.command.equals("WRTE")) {
-                // 只接收属于当前 shell 流的数据，避免上一条命令残留输出混入
-                if (localId != 0 && p.arg1 == localId && p.data != null) {
-                    sb.append(new String(p.data, StandardCharsets.UTF_8));
+        int local = nextLocalId++;
+        ByteArrayOutputStream text = new ByteArrayOutputStream();
+        boolean started = false;
+        long end = System.nanoTime() / 1_000_000 + LIMIT_MS;
+        writePacket("OPEN", local, 0, ("shell:" + cmd).getBytes(StandardCharsets.UTF_8));
+        try {
+            while (true) {
+                long left = end - System.nanoTime() / 1_000_000;
+                if (left <= 0) throw new java.net.SocketTimeoutException();
+                if (socket != null) socket.setSoTimeout((int) left);
+                Packet p = readPacket();
+                if (p.arg1 != local) continue; // the rest of an earlier command
+                if (p.command.equals("OKAY")) {
+                    started = true;
+                } else if (p.command.equals("WRTE")) {
+                    if (p.data != null) text.write(p.data);
+                    if (text.size() > AdbClient.OUTPUT_MAX) {
+                        writePacket("CLSE", local, p.arg0, null);
+                        return AdbClient.text(text);
+                    }
+                    writePacket("OKAY", local, p.arg0, null);
+                } else if (p.command.equals("CLSE")) {
+                    return AdbClient.text(text);
                 }
-                writePacket("OKAY", p.arg1, p.arg0, null);
-            } else if (p.command.equals("CLSE")) {
-                closed = true;
-                break;
             }
+        } catch (java.io.IOException e) {
+            if (!started) throw e;
+            throw new CutOff(AdbClient.text(text), e);
         }
-        return sb.toString();
     }
 
     public void close() {

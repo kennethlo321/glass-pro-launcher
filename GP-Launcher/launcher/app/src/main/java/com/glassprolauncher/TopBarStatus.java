@@ -287,7 +287,8 @@ final class TopBarStatus {
             } else if (!adapter.isEnabled()) {
                 items.add(new MenuItem(activity.getString(R.string.bluetooth_off), null));
             } else {
-                List<BluetoothDevice> devices = new ArrayList<>(adapter.getBondedDevices());
+                Set<BluetoothDevice> bonded = adapter.getBondedDevices(); // null when Bluetooth doesn't answer
+                List<BluetoothDevice> devices = bonded == null ? new ArrayList<>() : new ArrayList<>(bonded);
                 Set<BluetoothDevice> fallback = null;
                 List<MenuItem> on = new ArrayList<>(), off = new ArrayList<>(); // connected ones first
                 for (BluetoothDevice device : devices) {
@@ -398,15 +399,14 @@ final class TopBarStatus {
         // Android's own Bluetooth page; Fire OS has none and calls it "Controllers and Bluetooth Devices"
         // Google TV (Android 14) opens Remotes & Accessories via a Settings slice
         try {
-            activity.startActivity(new Intent("android.settings.SLICE_SETTINGS")
-                    .putExtra("slice_uri", "content://com.google.android.tv.btservices.settings.sliceprovider/general")
-                    .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK));
+            activity.startActivity(SettingsMenus.page(activity, new Intent("android.settings.SLICE_SETTINGS")
+                    .putExtra("slice_uri", "content://com.google.android.tv.btservices.settings.sliceprovider/general")));
             return;
         } catch (Exception ignored) {}
         for (String action : new String[] {Settings.ACTION_BLUETOOTH_SETTINGS,
                 "android.settings.CONTROLLERS_SETTINGS", "com.amazon.device.settings.action.CONTROLLERS"}) {
             try {
-                activity.startActivity(new Intent(action).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK));
+                activity.startActivity(SettingsMenus.page(activity, new Intent(action)));
                 return;
             } catch (ActivityNotFoundException | SecurityException ignored) {}
         }

@@ -2,16 +2,13 @@ package com.glassprolauncher;
 
 import android.Manifest;
 import android.app.Activity;
-import android.app.AlertDialog;
 import android.content.pm.PackageManager;
 import android.graphics.Bitmap;
 import android.graphics.drawable.BitmapDrawable;
 import android.os.Build;
 import android.text.InputType;
-import android.view.WindowManager;
 import android.view.inputmethod.EditorInfo;
 import android.widget.EditText;
-import android.widget.FrameLayout;
 
 import java.io.File;
 import java.util.ArrayList;
@@ -30,6 +27,8 @@ final class CustomizeMenus {
         void reopenTileMenu();
         void notice(CharSequence text);
         void reloadApps();
+        /** The centred panel; selectRow: the row focus starts on. */
+        void showPanel(List<MenuItem> items, int selectRow);
         /** Runs work off the main thread, then done on the main thread. */
         void background(Runnable work, Runnable done);
     }
@@ -91,35 +90,24 @@ final class CustomizeMenus {
     private void rename(AppInfo app) {
         EditText input = new EditText(activity);
         input.setText(app.label);
-        input.setSelectAllOnFocus(true);
         input.setSingleLine(true);
         input.setInputType(InputType.TYPE_CLASS_TEXT | InputType.TYPE_TEXT_FLAG_CAP_WORDS);
         input.setImeOptions(EditorInfo.IME_ACTION_DONE);
-        FrameLayout box = new FrameLayout(activity);
-        int pad = Math.round(20 * density());
-        box.setPadding(pad, pad / 2, pad, 0);
-        box.addView(input);
-
-        AlertDialog dialog = new AlertDialog.Builder(activity, android.R.style.Theme_DeviceDefault_Dialog_Alert)
-                .setTitle(activity.getString(R.string.rename_title, app.label))
-                .setView(box)
-                .setPositiveButton(R.string.rename_save, (d, w) -> saveName(app, input.getText().toString()))
-                .setNeutralButton(R.string.rename_original, (d, w) -> saveName(app, null))
-                .setNegativeButton(R.string.rename_cancel, null)
-                .create();
-        input.setOnEditorActionListener((v, actionId, event) -> {
-            if (actionId != EditorInfo.IME_ACTION_DONE) return false;
-            saveName(app, input.getText().toString());
-            dialog.dismiss();
-            return true;
-        });
-        dialog.getWindow().setSoftInputMode(WindowManager.LayoutParams.SOFT_INPUT_STATE_ALWAYS_VISIBLE);
-        dialog.show();
-        input.requestFocus();
+        List<MenuItem> items = new ArrayList<>();
+        items.add(MenuItem.title(activity.getString(R.string.rename_title, app.label)));
+        items.add(MenuItem.field(input));
+        items.add(MenuItem.divider());
+        items.add(new MenuItem(activity.getString(R.string.rename_save), () -> saveName(app, input.getText().toString())));
+        items.add(new MenuItem(activity.getString(R.string.rename_original), () -> saveName(app, null)));
+        items.add(new MenuItem(activity.getString(R.string.rename_cancel), () -> {}));
+        host.showPanel(items, 1);
     }
 
     private void saveName(AppInfo app, String name) {
-        Custom.setName(activity, app.packageName, name);
+        if (!Custom.setName(activity, app.packageName, name)) {
+            host.notice(activity.getString(R.string.notice_not_saved));
+            return;
+        }
         host.reloadApps();
         String shown = name == null ? "" : name.trim();
         host.notice(shown.isEmpty() ? activity.getString(R.string.notice_name_back)

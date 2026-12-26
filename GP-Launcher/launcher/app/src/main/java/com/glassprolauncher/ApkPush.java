@@ -74,9 +74,9 @@ final class ApkPush {
 
     /**
      * Streams one upload into a new install session and commits it; the TV then asks to install.
-     * Returns the token the phone asks about. Blocking (it reads the whole upload).
+     * room: the most bytes a bundle may unpack to. Returns the token the phone asks about. Blocking (it reads the whole upload).
      */
-    static String push(Context context, InputStream body, long length, boolean bundle) throws Refused {
+    static String push(Context context, InputStream body, long length, boolean bundle, long room) throws Refused {
         String mine;
         synchronized (ApkPush.class) {
             if (busy()) throw new Refused("busy");
@@ -102,7 +102,7 @@ final class ApkPush {
         }
         watch();
         try (PackageInstaller.Session session = installer.openSession(id)) {
-            int written = bundle ? writeBundle(session, body, mine) : writeApk(session, body, length, mine);
+            int written = bundle ? writeBundle(session, body, mine, room) : writeApk(session, body, length, mine);
             if (written == 0) throw new Refused("apk");
             synchronized (ApkPush.class) {
                 if (!mine.equals(token) || sessionId != id) throw new Refused("failed"); // given up meanwhile
@@ -145,23 +145,48 @@ final class ApkPush {
     }
 
     /** A .apks / .xapk: every .apk in it becomes a split of the same install; the rest (OBB, icons) is skipped. */
-    private static int writeBundle(PackageInstaller.Session session, InputStream body, String mine)
+    private static int writeBundle(PackageInstaller.Session session, InputStream body, String mine, long room)
             throws IOException, Refused {
         int count = 0;
         Set<String> names = new HashSet<>();
         // Closing it frees the unzipper; the request's body ignores close, so the phone still gets its answer
         try (ZipInputStream zip = new ZipInputStream(body)) {
+            InputStream unpacked = new Capped(zip, room);
             for (ZipEntry entry; (entry = zip.getNextEntry()) != null; ) {
                 if (entry.isDirectory() || !entry.getName().toLowerCase(Locale.ROOT).endsWith(".apk")) continue;
                 if (++count > MAX_SPLITS) throw new Refused("apk");
                 String name = splitName(entry.getName(), names);
                 try (OutputStream out = session.openWrite(name, 0, entry.getSize())) {
-                    copy(zip, out, mine);
+                    copy(unpacked, out, mine);
                     session.fsync(out);
                 }
             }
         }
         return count;
+    }
+
+    /** Unpacked bytes, up to a limit: a small bundle can unpack to more than the TV has room for. */
+    static final class Capped extends java.io.FilterInputStream {
+        private long left;
+
+        Capped(InputStream in, long max) {
+            super(in);
+            left = max;
+        }
+
+        @Override public int read() throws IOException {
+            return count(in.read(), 1);
+        }
+
+        @Override public int read(byte[] b, int off, int len) throws IOException {
+            int n = in.read(b, off, len);
+            return count(n, n);
+        }
+
+        private int count(int result, int bytes) throws IOException {
+            if (result >= 0 && (left -= bytes) < 0) throw new IOException("no space for all of it"); // isNoSpace
+            return result;
+        }
     }
 
     /** A split's name inside the session: the file name without folders, made safe and unique. */
@@ -196,7 +221,8 @@ final class ApkPush {
     private static boolean isNoSpace(Throwable e) {
         for (; e != null; e = e.getCause()) {
             String m = e.getMessage();
-            if (m != null && (m.contains("ENOSPC") || m.toLowerCase(Locale.ROOT).contains("no space"))) return true;
+            if (m != null && (m.contains("ENOSPC") || m.toLowerCase(Locale.ROOT).contains("no space")
+                    || m.contains("Failed to allocate"))) return true; // Android, for a size said beforehand
         }
         return false;
     }

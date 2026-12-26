@@ -40,9 +40,12 @@ final class SettingsMenus {
         void updateDotChanged();
         /** The open menu ignores OK for this long. */
         void holdOk(long ms);
+        /** work off the main thread, then done back on it. */
+        void background(Runnable work, Runnable done);
+        /** Nothing else has opened meanwhile, and the home screen still shows. */
+        boolean canOpenMenu();
     }
 
-    private static final int[] SCREENSAVER_MINUTES = {0, 2, 5, 10, 15, 30};
     /** Hidden Apps ignores OK this long after opening, so the press that opened it doesn't bring its first app back. */
     private static final long HIDDEN_OK_DELAY_MS = 500;
 
@@ -59,6 +62,9 @@ final class SettingsMenus {
     /** The main list as last opened, and the update that was on its way then (its rows depend on it). */
     private List<MenuItem> rootItems;
     private String rootBusy;
+    /** ADB Shell's light in it. */
+    private int rootAdb;
+    private String rootExtras;
 
     void open() {
         open(null);
@@ -66,11 +72,13 @@ final class SettingsMenus {
 
     /** The main list is on screen and an update has begun or ended since: its update rows are out of date. */
     boolean outOfDate(List<MenuItem> shown) {
-        return shown == rootItems && !java.util.Objects.equals(rootBusy, Installing.busy());
+        return shown == rootItems && (!java.util.Objects.equals(rootBusy, Installing.busy()) || rootAdb != AdbShell.state(activity)
+                || !java.util.Objects.equals(rootExtras, AdbShell.extrasOff(activity)));
     }
 
     /** returnTo: the submenu ("language" / "screensaver" / "hidden" / "adb" / "updates") being left, so its row comes back selected. */
     private void open(String returnTo) {
+        HomeButtonService.fitScreensaver(activity);
         int minutes = HomeButtonService.screensaverMinutes(activity);
         List<MenuItem> items = new ArrayList<>();
         rootItems = items;
@@ -92,9 +100,14 @@ final class SettingsMenus {
         if (update != null || !apps.isEmpty()) items.add(MenuItem.divider()); // one line under all the updates
         items.add(new MenuItem(activity.getString(R.string.menu_system_settings), this::openSystemSettings));
         int adbRow = items.size();
-        boolean adbReady = AdbShell.isSetUp(activity);
-        items.add(new MenuItem(statusDot(activity.getString(R.string.menu_adb, "●"), adbReady),
-                activity.getString(adbReady ? R.string.menu_adb_detail : R.string.menu_adb_detail_missing),
+        rootAdb = AdbShell.state(activity);
+        rootExtras = AdbShell.extrasOff(activity);
+        items.add(new MenuItem(inline(activity.getString(R.string.menu_adb, "●"), '●', dot(activity, rootAdb)),
+                rootAdb == AdbShell.READY && rootExtras != null ? rootExtras
+                        : activity.getString(rootAdb == AdbShell.MISSING ? (android.os.Build.VERSION.SDK_INT < 30 // no pairing codes before Android 11
+                                ? R.string.menu_adb_detail_missing_old : R.string.menu_adb_detail_missing)
+                        : rootAdb == AdbShell.STOPPED ? R.string.menu_adb_detail_stopped
+                        : HomeButtonService.repairedSinceBoot(activity) ? R.string.menu_adb_detail_repaired : R.string.menu_adb_detail),
                 this::openAdb));
         int languageRow = items.size();
         items.add(new MenuItem(activity.getString(R.string.menu_language), Lang.name(activity), this::openLanguage));
@@ -114,25 +127,17 @@ final class SettingsMenus {
         host.showSettingsMenu(items, null, select);
     }
 
-    /**
-     * Swaps the "●" in label for a dot Glass draws itself, green when done and red when not, so it
-     * looks the same on every TV whatever emoji font (if any) it has.
-     */
-    private CharSequence statusDot(String label, boolean ok) {
-        int size = Math.round(12 * activity.getResources().getDisplayMetrics().density);
-        android.graphics.drawable.GradientDrawable dot = new android.graphics.drawable.GradientDrawable();
-        dot.setShape(android.graphics.drawable.GradientDrawable.OVAL);
-        dot.setColor(ok ? 0xFF34C759 : 0xFFFF453A);
-        dot.setSize(size, size);
-        return inline(label, '●', dot);
-    }
-
     /** A green (ok) or red status dot, the same as ADB Shell's. */
     static android.graphics.drawable.Drawable dot(Context context, boolean ok) {
+        return dot(context, ok ? AdbShell.READY : AdbShell.MISSING);
+    }
+
+    /** ADB Shell's: green, yellow (the Home button service isn't running) or red. Drawn by Glass, so it looks the same on every TV. */
+    private static android.graphics.drawable.Drawable dot(Context context, int state) {
         int size = Math.round(12 * context.getResources().getDisplayMetrics().density);
         android.graphics.drawable.GradientDrawable dot = new android.graphics.drawable.GradientDrawable();
         dot.setShape(android.graphics.drawable.GradientDrawable.OVAL);
-        dot.setColor(ok ? 0xFF34C759 : 0xFFFF453A);
+        dot.setColor(state == AdbShell.READY ? 0xFF34C759 : state == AdbShell.STOPPED ? 0xFFFFCC00 : 0xFFFF453A);
         dot.setSize(size, size);
         return dot;
     }
@@ -187,6 +192,16 @@ final class SettingsMenus {
             Intent launch = intent;
             items.add(new MenuItem(label, () -> host.launch(launch)));
         }
+    }
+
+    /**
+     * A page of the TV's own settings, whatever page was left open there before: Google TV would show that one again
+     * instead. Fire OS keeps its settings in the Amazon launcher: left as they are.
+     */
+    static Intent page(Context c, Intent page) {
+        page.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
+        return c.getPackageManager().hasSystemFeature("amazon.hardware.fire_tv") ? page
+                : page.addFlags(Intent.FLAG_ACTIVITY_CLEAR_TASK);
     }
 
     /**
@@ -261,9 +276,17 @@ final class SettingsMenus {
         List<MenuItem> items = new ArrayList<>();
         items.add(MenuItem.caption(activity.getString(R.string.adb_caption)));
         items.add(MenuItem.divider());
-        if (!AdbShell.isSetUp(activity)) {
-            items.add(new MenuItem(activity.getString(R.string.adb_setup_again), activity.getString(R.string.adb_setup_again_detail),
-                    () -> host.adb().setUp()));
+        int state = AdbShell.state(activity);
+        if (state == AdbShell.STOPPED) {
+            items.add(new MenuItem(activity.getString(R.string.adb_restart_service), activity.getString(R.string.adb_restart_service_detail),
+                    () -> host.adb().restartService((ok, message) -> { })));
+        } else {
+            String extras = AdbShell.extrasOff(activity);
+            if (state == AdbShell.MISSING || extras != null) {
+                items.add(new MenuItem(activity.getString(R.string.adb_setup_again),
+                        state == AdbShell.MISSING ? activity.getString(R.string.adb_setup_again_detail) : extras,
+                        () -> host.adb().setUp()));
+            }
         }
         items.add(new MenuItem(activity.getString(R.string.adb_run_command), () -> host.adb().askForCommand()));
         host.showSettingsMenu(items, () -> open("adb"), -1);
@@ -273,58 +296,81 @@ final class SettingsMenus {
 
     /** The idle time (✓ on the current one) and a preview. */
     private void openScreensaver() {
+        HomeButtonService.fitScreensaver(activity);
+        int own = HomeButtonService.customSeconds(activity);
+        long tvSaver = HomeButtonService.tvScreensaverAfter(activity);
         int current = HomeButtonService.screensaverMinutes(activity);
         List<MenuItem> items = new ArrayList<>();
         items.add(MenuItem.caption(activity.getString(R.string.screensaver_caption)));
         items.add(MenuItem.divider());
         int selected = -1;
-        for (int minutes : SCREENSAVER_MINUTES) {
+        for (int minutes : HomeButtonService.screensaverChoices(tvSaver)) {
             String label = minutes == 0 ? activity.getString(R.string.screensaver_off)
-                    : activity.getString(R.string.screensaver_after, minutes);
+                    : activity.getString(R.string.screensaver_after, HomeButtonService.screensaverShown(minutes, tvSaver));
             if (minutes == current) selected = items.size(); // start on the current choice
             items.add(MenuItem.option(label, minutes == current, () -> setScreensaver(minutes)));
+        }
+        // The owner's own time: set on the phone page, and here to choose from then on
+        if (own > 0 && (current == HomeButtonService.CUSTOM || tvSaver <= 0 || own * 1000L <= tvSaver)) {
+            boolean on = current == HomeButtonService.CUSTOM;
+            if (on) selected = items.size();
+            items.add(MenuItem.option(activity.getString(R.string.screensaver_custom), on,
+                    () -> setScreensaver(HomeButtonService.CUSTOM)));
         }
         items.add(MenuItem.divider());
         items.add(new MenuItem(inline(activity.getString(R.string.screensaver_preview), '▶',
                 activity.getDrawable(R.drawable.ic_play)), () -> ScreensaverActivity.start(activity)));
-        int tvSaver = tvSaverFirstMinutes(current);
-        if (tvSaver > 0) {
+        String note = screensaverNote(activity, tvSaver);
+        if (note != null) {
             items.add(MenuItem.divider());
-            items.add(MenuItem.paragraph(activity.getString(R.string.screensaver_tv_first, tvSaver)));
+            items.add(MenuItem.paragraph(note));
         }
 
         host.showSettingsMenu(items, () -> open("screensaver"), selected);
     }
 
-    private void setScreensaver(int minutes) {
-        HomeButtonService.setScreensaverMinutes(activity, minutes);
+    /** Why there are no longer times, and how to get them; null when none is left out. Also for the phone page. */
+    static String screensaverNote(android.content.Context context, long tvSaver) {
+        if (!HomeButtonService.screensaverLimited(tvSaver)) return null;
+        return context.getString(R.string.screensaver_tv_first, (int) Math.max(1, Math.round(tvSaver / 60_000.0)));
+    }
+
+    private void setScreensaver(int chosen) {
+        HomeButtonService.setScreensaver(activity, chosen, 0);
+        int minutes = HomeButtonService.screensaverMinutes(activity); // the TV's settings may have changed meanwhile
         host.notice(minutes == 0 ? activity.getString(R.string.notice_screensaver_off)
                 : "✓  " + screensaverSummary(minutes));
     }
 
-    /** "Koi pond after 10 minutes idle", or when the TV's own screensaver comes first, that it starts before it. */
+    /** "Koi pond after 10 minutes idle": the TV's own screensaver's time where that comes first. */
     private String screensaverSummary(int minutes) {
         if (minutes == 0) return activity.getString(R.string.screensaver_off);
         int tvSaver = tvSaverFirstMinutes(minutes);
-        return tvSaver > 0 ? activity.getString(R.string.screensaver_early, tvSaver)
+        return tvSaver > 0 ? activity.getString(R.string.screensaver_idle, tvSaver)
+                : minutes == HomeButtonService.CUSTOM ? activity.getString(R.string.screensaver_custom)
                 : activity.getString(R.string.screensaver_idle, minutes);
     }
 
     /** The TV's own screensaver's minutes when it starts before the pond would (so the pond goes first); else 0. */
     private int tvSaverFirstMinutes(int minutes) {
-        long tvSaver = HomeButtonService.tvScreensaverAfter(activity);
-        if (minutes <= 0 || HomeButtonService.pondDelay(minutes, tvSaver) >= minutes * 60_000L) return 0;
-        return (int) Math.max(1, Math.round(tvSaver / 60_000.0));
+        long tvSaver = HomeButtonService.tvSaverFirst(activity,
+                HomeButtonService.pondAfter(minutes, HomeButtonService.customSeconds(activity)));
+        return tvSaver == 0 ? 0 : (int) Math.max(1, Math.round(tvSaver / 60_000.0));
     }
 
     // ---------------------------------------------------------------- Hidden Apps ›
 
     /** Every tile hidden via Menu › Hide, in one list that scrolls; selecting one brings it back. */
     private void openHiddenApps() {
-        hiddenList = new ArrayList<>(AppLoader.loadHidden(activity));
-        showHiddenApps(-1);
-        // The OK that opened the list lands on its first app: a press held a moment too long brought it back
-        host.holdOk(HIDDEN_OK_DELAY_MS);
+        // Reading each app's name and picture takes a moment with many of them: not on the main thread
+        List<AppInfo> loaded = new ArrayList<>();
+        host.background(() -> loaded.addAll(AppLoader.loadHidden(activity)), () -> {
+            if (!host.canOpenMenu()) return;
+            hiddenList = loaded;
+            showHiddenApps(-1);
+            // The OK that opened the list lands on its first app: a press held a moment too long brought it back
+            host.holdOk(HIDDEN_OK_DELAY_MS);
+        });
     }
 
     /** select: the index in hiddenList to select (-1: the first). */

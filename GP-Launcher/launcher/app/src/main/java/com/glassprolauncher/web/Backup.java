@@ -152,23 +152,81 @@ public final class Backup {
         return new Staged(staging, prefs, names);
     }
 
+    /** What was there before a restore: SAVING while it is moved aside, PREVIOUS once all of it is, DONE when it may go. */
+    static final String SAVING = "restore-saving", PREVIOUS = "restore-previous", DONE = "restore-done";
+
+    /** Everything a restore replaces, as names in filesDir. */
+    private static List<String> replaced() {
+        List<String> names = new ArrayList<>(java.util.Arrays.asList(TEXT_FILES));
+        names.addAll(java.util.Arrays.asList(MEDIA_FILES));
+        names.add("wallpaper_blur.png");
+        names.add("icons");
+        return names;
+    }
+
     /**
      * Replaces the user's customisation with the staged one: what the backup doesn't have goes back
-     * to its default. Each file is moved in whole (a rename), never written in place.
+     * to its default. Each file is moved in whole (a rename), never written in place, and what was there
+     * is only deleted once all of it is in: if anything fails, or the power goes (recover), it comes back.
      */
     public static void apply(Staged staged, File filesDir) throws IOException {
-        for (String name : TEXT_FILES) deleteTree(new File(filesDir, name));
-        for (String name : MEDIA_FILES) deleteTree(new File(filesDir, name));
-        deleteTree(new File(filesDir, "wallpaper_blur.png"));
-        deleteTree(new File(filesDir, "icons"));
-        for (String name : staged.names) {
-            if (name.equals(MANIFEST) || name.equals(PREFS)) continue;
-            File from = new File(staged.dir, name), to = new File(filesDir, name);
-            File parent = to.getParentFile();
-            if (!parent.isDirectory() && !parent.mkdirs()) throw new IOException("can't restore");
-            if (!from.renameTo(to)) throw new IOException("can't restore " + name);
+        recover(filesDir);
+        File saving = new File(filesDir, SAVING), previous = new File(filesDir, PREVIOUS), done = new File(filesDir, DONE);
+        try {
+            if (!saving.mkdirs()) throw new IOException("can't restore");
+            for (String name : replaced()) {
+                File f = new File(filesDir, name);
+                if (f.exists()) move(f, new File(saving, name));
+            }
+            move(saving, previous);
+            for (String name : staged.names) {
+                if (name.equals(MANIFEST) || name.equals(PREFS)) continue;
+                File to = new File(filesDir, name), parent = to.getParentFile();
+                if (!parent.isDirectory() && !parent.mkdirs()) throw new IOException("can't restore");
+                move(new File(staged.dir, name), to);
+            }
+            move(previous, done);
+        } catch (IOException | RuntimeException e) {
+            recover(filesDir);
+            deleteTree(staged.dir);
+            throw e;
         }
+        deleteTree(done);
         deleteTree(staged.dir);
+    }
+
+    /** A restore that didn't get to its end: everything as it was before it. Nothing to do otherwise. */
+    public static void recover(File filesDir) {
+        File saving = new File(filesDir, SAVING), previous = new File(filesDir, PREVIOUS);
+        deleteTree(new File(filesDir, DONE));
+        if (previous.isDirectory()) { // what is there now came from the backup
+            for (String name : replaced()) deleteTree(new File(filesDir, name));
+            if (!previous.renameTo(saving)) return;
+        }
+        if (!saving.isDirectory()) return;
+        boolean all = true;
+        for (String name : replaced()) {
+            File kept = new File(saving, name), to = new File(filesDir, name);
+            if (!kept.exists()) continue; // wasn't there, or wasn't moved aside yet
+            deleteTree(to);
+            all &= kept.renameTo(to);
+        }
+        if (all) deleteTree(saving);
+    }
+
+    /** recover() for a process that isn't the one restoring: only what was left standing, not one under way. */
+    public static void recoverLeft(File filesDir) {
+        for (String name : new String[] {SAVING, PREVIOUS}) {
+            File f = new File(filesDir, name);
+            if (f.isDirectory() && Math.abs(System.currentTimeMillis() - f.lastModified()) > 30_000) {
+                recover(filesDir);
+                return;
+            }
+        }
+    }
+
+    private static void move(File from, File to) throws IOException {
+        if (!from.renameTo(to)) throw new IOException("can't move " + from.getName());
     }
 
     private static Properties load(File f) {

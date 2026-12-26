@@ -721,7 +721,7 @@ Glass Pro Launcher 係主畫面；佢開唔到，用家連設定都入唔到。�
 - **浮層（HomeCover）**（Kenneth：「做埋浮層 cap圖」）：Glass Pro Launcher 每次離開前台（onPause）將自己嘅背景畫落一張截圖。**只影背景 + 重 blur**（Kenneth：「截圖時間唔啱唔會好尷尬咩」→「重blur加B」）：只畫 root 喺 `page` 之前嘅 children（背景圖、影片 dim）同 dock 光暈，唔畫時鐘、tile、pill，咁就冇過時內容（例如舊時間）；畫成 1/16 大小（1080p 即 120×67，約 32 KB），再做 3 次半徑 3 嘅 box blur，全屏放大時 Android 會柔化，效果係重 blur。影片背景係 SurfaceView，畫唔到，所以改畫影片第一格靜止圖（Kenneth：「用第一格嘅靜止圖」）：wallpaper view 本身已經載入咗第一格（影片開始播之後先 GONE），直接攞佢個 drawable，centre crop 畫喺 videoHolder 嘅位置，唔要相背景自己嘅 dim（之後畫嘅 videoDim 會 dim 佢，同影片一樣），唔使再讀檔。模擬器實測（測試影片背景）：撳 Home 見到 blur 咗嘅第一格，顏色同播緊嘅影片接近，之後變返 Glass Pro Launcher，影片繼續播，0 crash。模擬器錄影：有相背景時撳 Home 先見到 blur 背景，大約 0.1 秒後變真畫面；預設背景見到 blur 咗嘅 dock 光暈。（以下係之前全畫面截圖版本嘅測試）；收到 homekey 通知即刻用 `TYPE_SYSTEM_ALERT` 全屏蓋住（唔攞焦點、唔收觸控，無動畫），Glass Pro Launcher 攞返焦點 80 ms 後（或 onResume 300 ms 後）拆走；如果上嚟嘅係其他 app（例如 Fire TV 設定）即刻拆；最長 7 秒。權限：setup 喺 Android 7.1 加 `appops set … SYSTEM_ALERT_WINDOW allow`（manifest maxSdkVersion 25）；冇權限就唔蓋，照舊運作。Android 7.1 模擬器錄影逐格：冇浮層時撳 Home 見到 Amazon 主頁 4 格，有浮層 0 格；喺 Glass Pro Launcher 撳 Home、System Home 後撳 Home、Android 設定撳 Home，之後浮層都拆走、遙控照用、0 crash。未量：真 Fire TV Stick 上 onPause 截圖要幾耐。無障礙服務（HomeButtonService）運行緊嘅 Android TV 7.1（例如 Sony）唔會用到浮層，所以嗰度唔影截圖，舊截圖亦放返（Kenneth：「好 改埋佢」）。熄屏唔 poll；HomeButtonService 有行就每 5 秒先睇一次（即係唔做嘢）。
 - **開機**：AOSP 7.1.2 開機時先 bind 通知監聽（MediaListener），之後先開主頁，所以 MediaListener 一連上就開 HomeKeeper，再即刻開 Glass；BOOT_COMPLETED（`BootReceiver`）同 HomeActivity 係後備。
 - **設定**：Android 7.1 先加 `appops set … GET_USAGE_STATS allow && appops write-settings`。7.1 嘅 app-op 改動要 30 分鐘先寫落 disk，模擬器實測：設定完即刻拔電源會冇咗，所以要 `write-settings`。綠點喺 7.1 有使用存取就當 Home 掣搞掂（唔再要無障礙）。
-- **只影響 Android 7.1（Fire OS 6）**（Kenneth：「確保呢次改動淨係影響fire tv os或者android7.1」）：三個新權限（PACKAGE_USAGE_STATS、REORDER_TASKS、RECEIVE_BOOT_COMPLETED）`maxSdkVersion="25"`；`HomeKeeper.wanted()` 要 SDK ≤ 25；設定指令只喺 SDK ≤ 25 先 grant；HomeKeeper 同 BootReceiver 用 `@bool/fire_os6_keeper`，`values-v26` 設做 false，Android 8 或以上連 component 都停用。Android 14 Google TV 模擬器實測：冇新權限、appop 冇改、HomeKeeper 冇行、BootReceiver 冇登記、Home 照用無障礙服務、冇 crash。
+- **只影響 Android 7.1（Fire OS 6）**（Kenneth：「確保呢次改動淨係影響fire tv os或者android7.1」）：三個新權限（PACKAGE_USAGE_STATS、REORDER_TASKS、RECEIVE_BOOT_COMPLETED）`maxSdkVersion="25"`；`HomeKeeper.wanted()` 要 SDK ≤ 25；設定指令只喺 SDK ≤ 25 先 grant；HomeKeeper 同 BootReceiver 用 `@bool/fire_os6_keeper`，`values-v26` 設做 false，Android 8 或以上連 component 都停用（5.3 之後 BootReceiver 改咗：所有版本都有，見文末）。Android 14 Google TV 模擬器實測：冇新權限、appop 冇改、HomeKeeper 冇行、BootReceiver 冇登記、Home 照用無障礙服務、冇 crash。
 - **測試**（Android 7.1 TV 模擬器 + 假 `com.amazon.tv.launcher`，無障礙關咗，扮 Fire OS 6）：
   - 開機 10 次 + 重測 3 次全部成功：開屏後 0.46–1.04 秒 Glass 喺前面（Amazon 主頁出現後 0.14–0.43 秒）。
   - Home 10 次 + 重測 3 次全部成功：每次約 5.4–5.7 秒。原因係原裝 Android 撳 Home 會 `stopAppSwitches` 5 秒，`moveTaskToFront` 會被擋（log：「Task to front request … stopped」）。有啲 Fire OS 6 機都有呢個限制（Ragnarok93 Insignia 電視實測約 5 秒）。
@@ -791,3 +791,16 @@ Glass Pro Launcher 係主畫面；佢開唔到，用家連設定都入唔到。�
 - **按鈕名**：說明文字提到嘅按鈕要同畫面一字不差，`TranslationsTest.buttonsNamedAsWritten` 會查。
 - **README**：單欄，唔用表格（手機會逼埋一邊）。每段淨係得一種方向嘅圖：電視橫圖 640，四張手機圖 160 闊、600 x 946，手機排 2 x 2、電腦一行。
 - **測試**：Android 7、11、14 電視模擬器；真電視未裝過，譯文未經母語人士睇過。
+
+### 5.3 之後，未出版（2026-12-26）
+
+- **錦鯉池做埋電視嘅屏保**（`PondDream`、`TvScreensaver`，Android 14 起）：開咗錦鯉池就設做電視屏保，熄咗還返原本嗰個。用戶喺電視設定揀返第二個，就唔再搶。Android 11 開屏保會喺主進程開，會閃退，所以舊版本由 `ScreensaverActivity` 自己保持屏幕開住。
+- **屏保時間**：可以喺手機頁自訂秒數。電視自己嘅屏保早過揀咗嘅時間，就唔列更長嘅選擇。`/api/state` 嘅 `screensaverChoices` 變成 `[揀嘅分鐘, 實際分鐘]`，另加 `screensaverCustom`、`screensaverCustomMin`、`screensaverCustomMax`。
+- **主頁鍵服務**：Fire TV 以外嘅電視，開機後冇著返就自己修復。`BootReceiver` 同 `RECEIVE_BOOT_COMPLETED` 所以喺所有 Android 版本都有，`HomeKeeper` 照舊只限 7.1。ADB Shell 多咗黃燈（權限齊，但服務冇行）同「重新啟動主頁鍵服務」，亦會列出未開嘅權限。
+- **手機第一次執行指令要喺電視允許**：`/api/adb/run` 多回一個 `ask`。電視問一次，60 秒冇答當唔允許；換咗 QR 或者第二部手機就再問。手機頁冇加密，同一網絡嘅人仍然可能抄到連線資料。
+- **面板**：重新命名、輸入指令、指令結果、允許 USB 偵錯嘅說明，全部用返自己嘅玻璃面板，冇再用系統彈框。鍵盤嘅「完成」只會收起鍵盤，去到第一個掣，要撳 OK 先算（估計 Fire TV 鍵盤撳上離開都會送「完成」，之前即刻儲存）。
+- **備份**：連 GitHub 訂閱同自訂屏保時間。還原中途斷電，下次開會還返原狀。
+- **GitHub 訂閱**：搵最新穩定版時，冇 APK 嘅發佈唔計。SmartTube 嘅 `notification3` 曾經令 stable 用戶俾人當係要 beta。
+- **系統設定頁**（`SettingsMenus.page`）：Wi-Fi、藍牙、應用程式資訊會清走之前留低嘅設定頁先開。Fire TV 照舊。
+- **APK 細咗**：`i18n.json` 喺 build 時壓成 `web/texts.json`（名只存一次，`packTexts`），網址仍然係 `/i18n.json`；圖示無損重壓；剷走 `kotlin/**`。
+- **測試**：Android 7.1、10、11、13 同 Google TV 模擬器；真 Google TV（Android 14）由零安裝同由 5.2.3 升級。Fire TV 已裝，重新命名用佢自己嘅鍵盤未試。

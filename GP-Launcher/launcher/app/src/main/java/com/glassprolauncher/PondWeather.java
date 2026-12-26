@@ -6,7 +6,6 @@ import android.util.Log;
 
 import org.json.JSONObject;
 
-import java.io.ByteArrayOutputStream;
 import java.io.InputStream;
 import java.net.HttpURLConnection;
 import java.net.URL;
@@ -121,10 +120,7 @@ final class PondWeather {
         c.setConnectTimeout(5000);
         c.setReadTimeout(5000);
         try (InputStream in = c.getInputStream()) {
-            ByteArrayOutputStream out = new ByteArrayOutputStream();
-            byte[] buf = new byte[4096];
-            for (int n; (n = in.read(buf)) > 0; ) out.write(buf, 0, n);
-            return out.toString("UTF-8");
+            return new String(Store.readAll(in, 1 << 20), "UTF-8"); // a few KB, when it is what was asked for
         } finally {
             c.disconnect();
         }

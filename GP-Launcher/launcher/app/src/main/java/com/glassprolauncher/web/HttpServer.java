@@ -215,10 +215,15 @@ public final class HttpServer {
                 response = Response.text(500, "error");
             }
             if (response == null) response = Response.text(404, "not found");
-            // anything the handler didn't read is drained so the client sees our answer, not a reset
-            if (!body.drain(4L * 1024 * 1024)) response.headers.put("Connection", "close");
-            response.write(out, "HEAD".equals(request.method));
-            out.flush();
+            try {
+                // anything the handler didn't read is drained so the client sees our answer, not a reset
+                if (!body.drain(4L * 1024 * 1024)) response.headers.put("Connection", "close");
+                response.write(out, "HEAD".equals(request.method));
+                out.flush();
+            } finally {
+                //noinspection ResultOfMethodCallIgnored
+                if (response.deleteAfter) response.file.delete();
+            }
         } catch (SocketException ignored) {
         } catch (Throwable ignored) {
             // nothing a client sends may bring the server (or Glass) down
@@ -363,6 +368,15 @@ public final class HttpServer {
         public static Response file(String contentType, File file) {
             return new Response(200, contentType, null, file);
         }
+
+        /** A file made for this answer only: gone once it is sent, or the phone stopped listening. */
+        public static Response fileOnce(String contentType, File file) {
+            Response r = file(contentType, file);
+            r.deleteAfter = true;
+            return r;
+        }
+
+        private boolean deleteAfter;
 
         public Response header(String name, String value) {
             headers.put(name, value);

@@ -5,34 +5,20 @@ import android.animation.AnimatorSet;
 import android.animation.ObjectAnimator;
 import android.animation.ValueAnimator;
 import android.app.Activity;
-import android.bluetooth.BluetoothAdapter;
-import android.bluetooth.BluetoothDevice;
 import android.content.ActivityNotFoundException;
 import android.content.BroadcastReceiver;
-import android.content.ComponentName;
 import android.content.Context;
 import android.content.Intent;
 import android.content.IntentFilter;
 import android.content.SharedPreferences;
 import android.content.pm.PackageManager;
 import android.graphics.Bitmap;
-import android.graphics.BitmapFactory;
 import android.graphics.Color;
 import android.graphics.Outline;
 import android.graphics.Rect;
-import android.graphics.PorterDuff;
 import android.graphics.drawable.GradientDrawable;
-import android.media.MediaMetadata;
-import android.media.session.MediaController;
-import android.media.session.MediaSessionManager;
-import android.media.session.PlaybackState;
-import android.net.ConnectivityManager;
-import android.net.LinkProperties;
 import android.net.Network;
-import android.net.NetworkCapabilities;
 import android.net.Uri;
-import android.net.wifi.WifiInfo;
-import android.net.wifi.WifiManager;
 import android.os.Bundle;
 import android.os.Handler;
 import android.os.Looper;
@@ -56,6 +42,7 @@ import android.view.ViewTreeObserver;
 import android.view.animation.AccelerateInterpolator;
 import android.view.animation.DecelerateInterpolator;
 import android.view.animation.OvershootInterpolator;
+import android.widget.EditText;
 import android.widget.FrameLayout;
 import android.widget.ImageView;
 import android.widget.LinearLayout;
@@ -70,9 +57,7 @@ import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
 import java.util.Locale;
-import java.util.regex.Pattern;
 import java.util.concurrent.ExecutorService;
-import java.util.concurrent.Executors;
 
 /**
  * Apple TV style home screen.
@@ -181,6 +166,13 @@ public class HomeActivity extends Activity {
         @Override public void installGitHub(GitHubApps.Sub app) { confirmGitHub(app); } // its release notes first
         @Override public void updateDotChanged() { showUpdateDot(); }
         @Override public void holdOk(long ms) { menuOkNotBefore = android.os.SystemClock.uptimeMillis() + ms; }
+        @Override public void background(Runnable work, Runnable done) {
+            io.execute(() -> {
+                work.run();
+                main.post(done);
+            });
+        }
+        @Override public boolean canOpenMenu() { return !menuOpen && !stopped && !isFinishing() && !isDestroyed(); }
     });
 
     /** Glass's own adb (first-run setup, Settings › ADB Shell). */
@@ -191,6 +183,10 @@ public class HomeActivity extends Activity {
             main.removeCallbacks(showHomeOff);
             main.postDelayed(showHomeOff, WHATS_NEW_RETRY_MS);
         }
+        @Override public void showPanel(List<MenuItem> items, int selectRow, boolean wide) {
+            HomeActivity.this.showPanel(items, selectRow, wide ? CENTER_PANEL_DP : HOME_OFF_DP);
+        }
+        @Override public void ask(String command, java.util.function.Consumer<Boolean> answer) { askForPhone(command, answer); }
     });
 
     /** The rest of a tile's Menu: Rename, Change Icon ›, Add to / Remove from Shortcuts. */
@@ -206,6 +202,9 @@ public class HomeActivity extends Activity {
         @Override public void reopenTileMenu() { tileMenu(true); }
         @Override public void notice(CharSequence text) { HomeActivity.this.notice(text); }
         @Override public void reloadApps() { loadApps(); }
+        @Override public void showPanel(List<MenuItem> items, int selectRow) {
+            HomeActivity.this.showPanel(items, selectRow, HOME_OFF_DP);
+        }
         @Override public void background(Runnable work, Runnable done) {
             io.execute(() -> {
                 work.run();
@@ -223,7 +222,17 @@ public class HomeActivity extends Activity {
     private float density;
     private SharedPreferences prefs;
     private final Handler main = new Handler(Looper.getMainLooper());
-    private final ExecutorService io = Executors.newSingleThreadExecutor();
+    /** Work handed in once this screen is destroyed is left out, not a crash: Android 10 closes it behind "Allow USB debugging?". */
+    private final ExecutorService io = new java.util.concurrent.ThreadPoolExecutor(1, 1, 0L, java.util.concurrent.TimeUnit.MILLISECONDS,
+            new java.util.concurrent.LinkedBlockingQueue<>(), new java.util.concurrent.ThreadPoolExecutor.DiscardPolicy());
+    /** How a set up ended whose home screen was gone by then: the next one says it. */
+    private static String noticeWhenBack;
+
+    /** For a home screen that is gone: said by the one in front now, or the next. Main thread. */
+    static void sayWhenBack(String message) {
+        if (front != null) front.main.postDelayed(() -> { if (front != null) front.notice(message); }, 600);
+        else noticeWhenBack = message;
+    }
     private final DecelerateInterpolator ease = new DecelerateInterpolator(1.8f);
 
     // ---------------------------------------------------------------- lifecycle
@@ -284,6 +293,7 @@ public class HomeActivity extends Activity {
         AdbShell.allowListenerOnOldAndroid(this);
         HomeKeeper.start(this);
         setContentView(R.layout.activity_home);
+        getWindow().setSoftInputMode(android.view.WindowManager.LayoutParams.SOFT_INPUT_ADJUST_NOTHING); // see openMenu: the panel makes room itself
         density = getResources().getDisplayMetrics().density;
         layoutConfig = new android.content.res.Configuration(getResources().getConfiguration());
         prefs = getSharedPreferences("focus", MODE_PRIVATE);
@@ -408,7 +418,8 @@ public class HomeActivity extends Activity {
         web.addAction(WebService.ACTION_DO);
         // Only Glass Pro Launcher itself may send these
         if (android.os.Build.VERSION.SDK_INT >= 33) registerReceiver(webReceiver, web, WebService.PERMISSION, null, Context.RECEIVER_NOT_EXPORTED);
-        else registerReceiver(webReceiver, web, WebService.PERMISSION, null);
+        else //noinspection UnspecifiedRegisterReceiverFlag (the flag came with Android 13; the permission guards it here)
+            registerReceiver(webReceiver, web, WebService.PERMISSION, null);
         WebService.resume(this);
         startFrameMetrics();
         if (safeModeReverted) main.postDelayed(() -> notice(getString(R.string.notice_safe_mode)), 1200);
@@ -549,7 +560,8 @@ public class HomeActivity extends Activity {
         notice(getString(R.string.notice_update_downloading, Updater.shown(update.version)));
         WebService.stop(this); // no phone mid-upload while the app is replaced
         Context app = getApplicationContext();
-        io.execute(() -> {
+        // Not on io: that ends with this screen, and an update still waiting there would count as on its way for good
+        GitHubApps.net.execute(() -> {
             try {
                 // Each step re-shows the notice, so it stays up for as long as the download runs
                 Updater.install(app, update, percent -> main.post(() -> notice(percent < 0
@@ -883,7 +895,7 @@ public class HomeActivity extends Activity {
         items.add(MenuItem.paragraph(WelcomeFlow.body(this)));
         items.add(MenuItem.divider());
         items.add(new MenuItem(WelcomeFlow.directButton(this), () -> endWelcome(false)));
-        items.add(new MenuItem(WelcomeFlow.pairButton(this), () -> endWelcome(true)));
+        if (WelcomeFlow.pairs()) items.add(new MenuItem(WelcomeFlow.pairButton(this), () -> endWelcome(true)));
         openCentered(items, -1);
         welcomeDialogOpen = true;
     }
@@ -955,6 +967,165 @@ public class HomeActivity extends Activity {
             menuOkNotBefore = android.os.SystemClock.uptimeMillis() + 1000; // not by an OK meant for what was there
         }
     };
+
+    /** A phone waits to hear whether it may run askedCommand (see AdbShell.askForPhone), else null. */
+    private java.util.function.Consumer<Boolean> asked;
+    private String askedCommand;
+    /** The question is the open menu. */
+    private boolean askOpen;
+    /** How long the question stays. The phone page waits longer (app.js). */
+    private static final long ASK_MS = 60_000, ASK_RETRY_MS = 250;
+    private final Runnable askTooLate = () -> {
+        if (askOpen) closeMenu();
+        answerPhone(asked, false);
+    };
+
+    private void askForPhone(String command, java.util.function.Consumer<Boolean> answer) {
+        if (askOpen) closeMenu();
+        answerPhone(asked, false); // another phone's, still unanswered
+        asked = answer;
+        askedCommand = command;
+        main.postDelayed(askTooLate, ASK_MS);
+        showAsk.run();
+    }
+
+    /** Only the first answer to a question counts. */
+    private void answerPhone(java.util.function.Consumer<Boolean> to, boolean allowed) {
+        if (to == null || to != asked) return;
+        asked = null;
+        main.removeCallbacks(askTooLate);
+        to.accept(allowed);
+    }
+
+    private final Runnable showAsk = new Runnable() {
+        @Override public void run() {
+            main.removeCallbacks(this);
+            if (asked == null || askOpen) return;
+            // Coming back from an app moves the focus and closes menus first: the question comes after that
+            if (stopped || front != HomeActivity.this || panelHasToWait()) {
+                main.postDelayed(this, ASK_RETRY_MS);
+                return;
+            }
+            if (dockAway) showDock(false); // or the first press would only bring it back
+            restartDockIdle();
+            java.util.function.Consumer<Boolean> to = asked;
+            // Characters that aren't seen (they can turn the reading order round) show as a box
+            SpannableStringBuilder text = AdbShell.mono(askedCommand.replaceAll("\\p{Cf}", "\u25A1"));
+            text.append("\n\n").append(getString(R.string.adb_ask_detail));
+            List<MenuItem> items = new ArrayList<>();
+            items.add(MenuItem.title(getString(R.string.adb_ask_title)));
+            items.add(MenuItem.paragraph(text));
+            items.add(MenuItem.divider());
+            items.add(new MenuItem(getString(R.string.adb_ask_allow), () -> answerPhone(to, true)));
+            items.add(new MenuItem(getString(R.string.adb_ask_deny), () -> answerPhone(to, false)));
+            openCentered(items, items.size() - 1, HOME_OFF_DP); // a stray OK allows nothing
+            askOpen = true;
+            menuStays = true;
+            menuOkNotBefore = SystemClock.uptimeMillis() + 1000; // nor does one meant for what was there
+        }
+    };
+
+    /** Something is going on that a panel mustn't take the place of: a tile being moved, the welcome, a name half typed. */
+    private boolean panelHasToWait() {
+        return moving || welcoming || welcomeDialogOpen || typing != null || appsLoading > 0 || !root.isLaidOut();
+    }
+
+    /** A panel that came while another app was in front, or while it had to wait. The last one counts. */
+    private Runnable waitingPanel;
+    private final Runnable showWaitingPanel = new Runnable() {
+        @Override public void run() {
+            main.removeCallbacks(this);
+            if (waitingPanel == null || stopped || front != HomeActivity.this) return; // onResume asks again
+            if (askOpen || panelHasToWait()) {
+                main.postDelayed(this, ASK_RETRY_MS);
+                return;
+            }
+            Runnable open = waitingPanel;
+            waitingPanel = null;
+            open.run();
+        }
+    };
+
+    /** Rename, a command to type, what it printed: only Back or one of its buttons closes it. */
+    private void showPanel(List<MenuItem> items, int selectRow, int widthDp) {
+        boolean overMenu = menuOpen; // comes by itself while a menu is in use
+        waitingPanel = () -> {
+            if (dockAway) showDock(false); // or the first press would only bring it back
+            restartDockIdle();
+            openCentered(items, selectRow, widthDp);
+            menuStays = true;
+            if (overMenu) menuOkNotBefore = SystemClock.uptimeMillis() + 1000; // not by an OK meant for that menu
+            if (typing != null) {
+                EditText field = typing;
+                showKeyboard();
+                main.post(field::selectAll); // typing replaces the old name
+            }
+        };
+        showWaitingPanel.run();
+    }
+
+    /** The open panel's line to type in, else null. */
+    private EditText typing;
+    /** Left, Right and Menu don't close the open menu. */
+    private boolean menuStays;
+
+    private void showKeyboard() {
+        EditText field = typing;
+        if (field == null) return;
+        field.requestFocus();
+        main.post(() -> { // once it is laid out and has the focus
+            if (field == typing) getSystemService(android.view.inputmethod.InputMethodManager.class).showSoftInput(field, 0);
+        });
+    }
+
+    private void endTyping() {
+        EditText field = typing;
+        if (field == null) return;
+        typing = null;
+        getSystemService(android.view.inputmethod.InputMethodManager.class).hideSoftInputFromWindow(field.getWindowToken(), 0);
+        field.setFocusable(false); // gives the focus up for good
+    }
+
+    /** A line to type in, styled as the panel's rows are. */
+    private void styleField(EditText field) {
+        field.setTextColor(0xE6FFFFFF);
+        field.setHintTextColor(0x80FFFFFF);
+        field.setHighlightColor(0x59FFFFFF);
+        field.setTextSize(MENU_SP);
+        field.setGravity(Gravity.CENTER_VERTICAL);
+        field.setPadding((int) dp(16), 0, (int) dp(16), 0);
+        field.setImeOptions(field.getImeOptions() | android.view.inputmethod.EditorInfo.IME_FLAG_NO_EXTRACT_UI
+                | android.view.inputmethod.EditorInfo.IME_FLAG_NO_FULLSCREEN);
+        field.setOnEditorActionListener((v, id, event) -> {
+            if (field == typing) doneTyping();
+            return true;
+        });
+    }
+
+    /**
+     * The keyboard is done: on to the first button, which takes an OK of its own. Fire TV's keyboard also says it's
+     * done when Up leaves it, and that saved the name before any button could be reached.
+     */
+    private void doneTyping() {
+        getSystemService(android.view.inputmethod.InputMethodManager.class).hideSoftInputFromWindow(typing.getWindowToken(), 0);
+        for (int i = 0; i < menuEntries.size(); i++) {
+            if (menuEntries.get(i).action == null || menuEntries.get(i).field != null) continue;
+            menuIdx = i;
+            break;
+        }
+        updateMenuSelection();
+        menuKeysNotBefore = SystemClock.uptimeMillis() + 300; // the press that closed the keyboard may come here too
+    }
+
+    private long menuKeysNotBefore;
+
+    /** The question's menu is going: closed, or another one takes its place. After the picked row's own answer. */
+    private void askGone() {
+        if (!askOpen) return;
+        askOpen = false;
+        java.util.function.Consumer<Boolean> to = asked;
+        main.post(() -> answerPhone(to, false));
+    }
 
     /** The centred glass panel; selectRow is the row focus starts on. */
     private void openCentered(List<MenuItem> items, int selectRow) {
@@ -1074,7 +1245,7 @@ public class HomeActivity extends Activity {
         });
     }
 
-    /** An update began or ended with the Settings menu open: its update rows can be chosen again, or not for now. */
+    /** An update began or ended with the Settings menu open (its update rows can be chosen again, or not for now), or ADB Shell's light changed. */
     private void refreshSettingsMenu() {
         if (!menuOpen || !settingsMenus.outOfDate(menuEntries)) return;
         CharSequence chosen = menuIdx >= 0 && menuIdx < menuEntries.size() ? menuEntries.get(menuIdx).label : null;
@@ -1101,6 +1272,15 @@ public class HomeActivity extends Activity {
     private static HomeActivity front;
     /** How an update went, for the next time the home screen is in front. */
     private static String installNews;
+
+    static boolean isInFront() {
+        return front != null;
+    }
+
+    /** The Home button service has come up: ADB Shell's light in an open Settings menu may change. Main thread. */
+    static void homeButtonServiceChanged() {
+        if (front != null) front.main.postDelayed(front::refreshSettingsMenu, 300);
+    }
 
     /**
      * How an update went. Said now if the home screen is in front, else when it next is: it never comes to the front
@@ -1134,6 +1314,7 @@ public class HomeActivity extends Activity {
     protected void onStop() {
         super.onStop();
         stopped = true;
+        if (askOpen) closeMenu();
         topBarStatus.stop();
         nowPlaying.stop();
         look.onStop();
@@ -1167,6 +1348,7 @@ public class HomeActivity extends Activity {
         super.onPause();
         if (front == this) front = null;
         main.removeCallbacks(showWhatsNew);
+        main.removeCallbacks(showWaitingPanel);
         main.removeCallbacks(watchInstalls);
         main.removeCallbacks(okLongPress); // OK's release may never reach us now
         okHeld = false;
@@ -1190,6 +1372,11 @@ public class HomeActivity extends Activity {
         installScreenGone(backByIntent || homePressedAt != 0);
         backByIntent = false;
         if (adbShell != null) adbShell.repairViaTlsIfNeeded();
+        String ended = noticeWhenBack;
+        noticeWhenBack = null;
+        if (ended != null) main.postDelayed(() -> notice(ended), 600);
+        if (adbShell != null) adbShell.showPromptClosed();
+        if (waitingPanel != null) main.postDelayed(showWaitingPanel, ASK_RETRY_MS);
         HomeCover.glassResumed();
         // Here, not in onStart: a short pause (Home pressed or sent again right after the update) takes it off the queue
         main.removeCallbacks(showWhatsNew);
@@ -1217,8 +1404,9 @@ public class HomeActivity extends Activity {
         super.onDestroy();
         unregisterReceiver(packageReceiver);
         unregisterReceiver(webReceiver);
+        answerPhone(asked, false);
+        stopFrameMetrics(); // before the line below: it posts to main
         main.removeCallbacksAndMessages(null); // no delayed callbacks may run after shutdownNow or touch destroyed views
-        stopFrameMetrics();
         look.onDestroy();
         io.shutdownNow();
     }
@@ -1407,6 +1595,10 @@ public class HomeActivity extends Activity {
         // Back or Menu held ended a move and then went on to leave the grid or open a menu
         if (event.getRepeatCount() > 0 && (key == KeyEvent.KEYCODE_BACK || key == KeyEvent.KEYCODE_MENU || (moving && isOk(key)))) return true;
         if (menuOpen) {
+            if ((key == KeyEvent.KEYCODE_DPAD_LEFT || key == KeyEvent.KEYCODE_DPAD_RIGHT)
+                    && typing != null && menuIdx >= 0 && menuEntries.get(menuIdx).field == typing) {
+                return super.dispatchKeyEvent(event); // the cursor
+            }
             menuKey(key);
             return true;
         }
@@ -1540,7 +1732,7 @@ public class HomeActivity extends Activity {
         if (zone == TOP) {
             if (topIdx == PILL_MEDIA) nowPlaying.openMediaApp();
             else if (topIdx == hdmiPill) openInputs();
-            else if (topIdx == PILL_WIFI) launch(new Intent(Settings.ACTION_WIFI_SETTINGS));
+            else if (topIdx == PILL_WIFI) launch(SettingsMenus.page(this, new Intent(Settings.ACTION_WIFI_SETTINGS)));
             else if (topIdx == PILL_BLUETOOTH) topBarStatus.openBluetoothSettings();
             else if (topIdx == PILL_SHORTCUTS) settingsMenus.openShortcuts();
             else if (topIdx == PILL_QR) openQrPanel();
@@ -1578,7 +1770,10 @@ public class HomeActivity extends Activity {
     private void hideFocused() {
         AppInfo app = focusedApp();
         if (app == null) return;
-        AppLoader.hide(this, app.packageName);
+        if (!AppLoader.hide(this, app.packageName)) {
+            notice(getString(R.string.notice_not_saved));
+            return;
+        }
         notice(getString(R.string.notice_hidden, app.label));
         loadApps(); // focus stays on the same position, now the next tile
     }
@@ -1644,8 +1839,8 @@ public class HomeActivity extends Activity {
     private void openAppInfo() {
         AppInfo app = focusedApp();
         if (app == null) return;
-        launch(new Intent(Settings.ACTION_APPLICATION_DETAILS_SETTINGS,
-                Uri.fromParts("package", app.packageName, null)));
+        launch(SettingsMenus.page(this, new Intent(Settings.ACTION_APPLICATION_DETAILS_SETTINGS,
+                Uri.fromParts("package", app.packageName, null))));
     }
 
     /** Which app has the focus, and where. */
@@ -1912,6 +2107,9 @@ public class HomeActivity extends Activity {
         boolean refresh = menuRefresh && menuOpen && inputsMenu.getVisibility() == View.VISIBLE;
         menuRefresh = false;
         qrOpen = false; // openQrPanel sets it again for its own menu
+        askGone();
+        endTyping();
+        menuStays = false;
         welcomeDialogOpen = false;
         if (noticeShowing) { // a confirmation still on screen would sit on top of the menu
             main.removeCallbacks(endNotice);
@@ -1962,6 +2160,14 @@ public class HomeActivity extends Activity {
                 LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, (int) dp(1));
                 lp.setMargins((int) dp(12), (int) dp(6), (int) dp(12), (int) dp(6));
                 menuAdd(line, lp);
+                continue;
+            }
+            if (item.field != null) {
+                styleField(item.field);
+                typing = item.field;
+                LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, (int) dp(46));
+                lp.setMargins(0, (int) dp(4), 0, (int) dp(4));
+                menuAdd(item.field, lp);
                 continue;
             }
             if (item.picture != null) { // the QR code: square, sharp (no filtering), padded by its own white quiet zone
@@ -2139,7 +2345,8 @@ public class HomeActivity extends Activity {
         showPage(!center);
         if (center) { // the middle of the screen
             x = (root.getWidth() - menuW) / 2f;
-            y = (root.getHeight() - menuH) / 2f;
+            // With a line to type in: higher up, the keyboard takes the lower half
+            y = typing != null ? dp(32) : (root.getHeight() - menuH) / 2f;
         } else if (panel) {
             // The QR panel stays under its pill, nudged up as far as it needs to fit on screen
             y = Math.max(dp(16), Math.min(y, root.getHeight() - menuH - dp(16)));
@@ -2326,6 +2533,9 @@ public class HomeActivity extends Activity {
         if (!menuOpen) return;
         menuOpen = false;
         qrOpen = false;
+        askGone();
+        endTyping();
+        menuStays = false;
         welcomeDialogOpen = false;
         showPage(true);
         main.removeCallbacks(titleBack);
@@ -2378,6 +2588,8 @@ public class HomeActivity extends Activity {
     }
 
     private void menuKey(int key) {
+        if (typing != null && SystemClock.uptimeMillis() < menuKeysNotBefore) return;
+        if (menuStays && (key == KeyEvent.KEYCODE_DPAD_LEFT || key == KeyEvent.KEYCODE_DPAD_RIGHT || key == KeyEvent.KEYCODE_MENU)) return;
         switch (key) {
             case KeyEvent.KEYCODE_DPAD_UP: // status lines (no action) are skipped
                 if (menuIdx < 0) {
@@ -2403,6 +2615,12 @@ public class HomeActivity extends Activity {
             case KeyEvent.KEYCODE_BUTTON_A:
                 if (android.os.SystemClock.uptimeMillis() < menuOkNotBefore) break; // just opened (Hidden Apps)
                 if (welcomeDialogOpen && menuIdx < 0) break; // require D-pad before confirming
+                if (typing != null && menuIdx >= 0 && menuEntries.get(menuIdx).field == typing) {
+                    // OK on the line opens the keyboard again; a real keyboard's Enter is done typing
+                    if (key == KeyEvent.KEYCODE_ENTER || key == KeyEvent.KEYCODE_NUMPAD_ENTER) doneTyping();
+                    else showKeyboard();
+                    break;
+                }
                 if (menuIdx == scrollIdx && menuIdx >= 0) { // OK on the notes: a page further down
                     scrollNotes(notesPage());
                     break;
@@ -2520,6 +2738,7 @@ public class HomeActivity extends Activity {
             row.setSingleLine(false);
             row.setMaxLines(choices.contains(row) ? 2 : 4);
             row.setEllipsize(TextUtils.TruncateAt.END);
+            //noinspection WrongConstant (LineBreaker's, the same value, came with Android 10)
             row.setBreakStrategy(android.text.Layout.BREAK_STRATEGY_BALANCED);
             row.getLayoutParams().height = ViewGroup.LayoutParams.WRAP_CONTENT;
             row.setPadding(row.getPaddingLeft(), (int) dp(6), row.getPaddingRight(), (int) dp(6));
@@ -2562,7 +2781,7 @@ public class HomeActivity extends Activity {
             View child = menuRows.get(i);
             if (!(child instanceof TextView) && i != scrollIdx) continue; // dividers keep their own colour
             if (i != menuIdx) {
-                child.setBackground(null);
+                child.setBackground(child == typing ? getDrawable(R.drawable.menu_field) : null);
                 continue;
             }
             PopFrame frame = new PopFrame(getDrawable(R.drawable.menu_row_selected));
@@ -3721,6 +3940,7 @@ public class HomeActivity extends Activity {
     /** The bar at most this wide: a longer text goes onto more lines of about the same length, and the bar hugs them. */
     private void fitBar(int room) {
         if (room <= 0) return; // not laid out yet
+        //noinspection WrongConstant (as above)
         moveHint.setBreakStrategy(android.text.Layout.BREAK_STRATEGY_BALANCED);
         moveHint.setMaxWidth(room);
         moveHint.measure(View.MeasureSpec.makeMeasureSpec(room, View.MeasureSpec.AT_MOST),
@@ -3998,7 +4218,7 @@ public class HomeActivity extends Activity {
             qrStarting = true;
             qrReason = null;
         }
-        WebService.start(this);
+        if (!WebService.start(this)) qrStarting = false;
         showQrPanel(false);
     }
 
@@ -4200,6 +4420,7 @@ public class HomeActivity extends Activity {
             getWindow().addOnFrameMetricsAvailableListener(frameListener, new Handler(frameThread.getLooper()));
         } catch (RuntimeException e) {
             frameListener = null;
+            stopFrameMetrics(); // the thread has nothing to do
         }
     }
 

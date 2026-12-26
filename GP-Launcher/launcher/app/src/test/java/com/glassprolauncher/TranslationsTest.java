@@ -132,8 +132,30 @@ public class TranslationsTest {
             assertTrue(lang + ": Help", js.contains("'" + lang + "': {\n") || js.contains("'" + lang + "': {\r\n")
                     || js.contains("\n      " + lang + ": {"));
             assertTrue(lang + ": same welcome text as another", texts.add(WelcomeFlow.text(lang)));
-            // direct button, pairing button, text
-            if (!lang.equals("en")) assertEquals(lang, 4, flow.split(Pattern.quote("case \"" + lang + "\": return"), -1).length);
+            // direct button, pairing button, text, what changes without the pairing code, one ADB connection
+            if (!lang.equals("en")) assertEquals(lang, 6, flow.split(Pattern.quote("case \"" + lang + "\": return"), -1).length);
+        }
+    }
+
+    /** TVs older than Android 11 have no pairing codes: their welcome doesn't send anyone to one. */
+    @Test public void welcomeWithoutPairing() throws Exception {
+        JSONObject all = new JSONObject(new String(Files.readAllBytes(new File("src/main/assets/web/i18n.json").toPath()), StandardCharsets.UTF_8));
+        for (String lang : LANGS) {
+            String[] full = WelcomeFlow.text(lang).split("\n\n");
+            String old = WelcomeFlow.textWithoutPairing(lang, false), six = WelcomeFlow.textWithoutPairing(lang, true);
+            assertEquals(lang, 7, full.length);
+            assertEquals(lang, 5, old.split("\n\n").length);
+            assertTrue(lang + ": pairing again", full[6].contains(WelcomeFlow.withoutPairing(lang)[1]));
+            assertFalse(lang + ": pairing again", old.contains(WelcomeFlow.withoutPairing(lang)[1]));
+            assertFalse(lang + ": the pairing code", old.contains(full[3].split("\n")[0]) || old.contains(full[4]));
+            assertFalse(lang + ": Help is for the pairing code", old.contains(all.getJSONObject(lang).getString("adb_pair_title")));
+            assertEquals(lang + ": steps of the direct connection", 4, old.split("\n\n")[2].split("\n- ").length - 1);
+            assertTrue(lang + ": the permissions", old.contains(full[5]));
+            // Fire OS 6 lets one ADB connection in at a time: said at the end of the first step, and only there
+            assertEquals(lang, old, six.replace("\n- " + WelcomeFlow.oneConnection(lang), ""));
+            assertTrue(lang + ": one ADB connection", six.split("\n\n")[1].endsWith(WelcomeFlow.oneConnection(lang)));
+            assertTrue(lang, WelcomeFlow.oneConnection(lang).contains("Fire OS 6") && WelcomeFlow.oneConnection(lang).contains("Home Assistant"));
+            if (!lang.equals("en")) assertNotEquals(lang + ": translated", WelcomeFlow.oneConnection("en"), WelcomeFlow.oneConnection(lang));
         }
     }
 

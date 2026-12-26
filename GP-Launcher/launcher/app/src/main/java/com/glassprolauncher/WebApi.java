@@ -52,7 +52,6 @@ final class WebApi implements HttpServer.Handler {
 
     private static final Pattern PACKAGE = Pattern.compile("[A-Za-z0-9_][A-Za-z0-9._-]{0,199}");
     private static final Pattern HOST = Pattern.compile("(localhost|\\d{1,3}(\\.\\d{1,3}){3}|\\[[0-9a-fA-F:.]+\\])(:\\d{1,5})?");
-    private static final int[] SCREENSAVER_CHOICES = {0, 2, 5, 10, 15, 30};
     private static final long JSON_MAX = 16 * 1024;
 
     private final Context context;
@@ -62,10 +61,12 @@ final class WebApi implements HttpServer.Handler {
     private final DeviceTier.Specs specs;
     /** One change at a time: two requests must never write the same files together. */
     private final Object writeLock = new Object();
-    private static final long ADB_BUSY_TIMEOUT_MS = 135_000L;
+    private static final long ADB_BUSY_TIMEOUT_MS = 195_000L; // with the TV's question (AdbShell.ASK_MS)
     private final Object adbLock = new Object();
     private String adbActiveId;
     private long adbActiveSince;
+    /** The phone (see phone()) whose command that is, and the one the TV's owner allowed to run them. */
+    private String adbActivePhone, adbAllowedPhone;
     private Places placesCache;
     private long placesCacheTime;
     private final Map<String, byte[]> thumbs = new HashMap<>();
@@ -142,7 +143,7 @@ final class WebApi implements HttpServer.Handler {
             case "/api/adb/setup/result": return get ? adbSetupResult(ADB_SETUP_RESULT, r.query.get("id")) : notAllowed();
             case "/api/adb/pair": return post ? adbPair(json(r)) : notAllowed();
             case "/api/adb/pair/result": return get ? adbSetupResult(ADB_PAIR_RESULT, r.query.get("id")) : notAllowed();
-            case "/api/adb/run": return post ? adbRun(json(r)) : notAllowed();
+            case "/api/adb/run": return post ? adbRun(json(r), phone(r)) : notAllowed();
             case "/api/adb/result": return get ? adbResult(r.query.get("id")) : notAllowed();
             case "/api/hdmi": return post ? hdmi(json(r)) : notAllowed();
             case "/api/hdmi/result": return get ? adbSetupResult(HDMI_RESULT, r.query.get("id")) : notAllowed();
@@ -170,7 +171,7 @@ final class WebApi implements HttpServer.Handler {
             case "/": case "/index.html": name = "index.html"; type = "text/html; charset=utf-8"; break;
             case "/app.js": name = "app.js"; type = "text/javascript; charset=utf-8"; break;
             case "/style.css": name = "style.css"; type = "text/css; charset=utf-8"; break;
-            case "/i18n.json": name = "i18n.json"; type = "application/json; charset=utf-8"; break;
+            case "/i18n.json": name = "texts.json"; type = "application/json; charset=utf-8"; break;
             case "/icon.png": name = "icon.png"; type = "image/png"; break;
             default: return Response.text(404, "not found");
         }
@@ -247,20 +248,22 @@ final class WebApi implements HttpServer.Handler {
         o.put("backgroundStamp", still == null ? 0 : still.lastModified());
         SharedState shared = SharedState.load(files);
         JSONObject prefs = new JSONObject();
-        prefs.put("screensaver", shared.screensaverMinutes);
+        long tvSaver = HomeButtonService.tvScreensaverAfter(context);
+        // As the main process keeps them (fitScreensaver), also when it hasn't yet
+        prefs.put("screensaver", HomeButtonService.fitMinutes(shared.screensaverMinutes, tvSaver)); // CUSTOM: the seconds below
+        prefs.put("screensaverCustom", HomeButtonService.fitCustom(shared.screensaverMinutes, shared.screensaverCustom, tvSaver));
+        prefs.put("screensaverCustomMin", HomeButtonService.CUSTOM_MIN);
+        prefs.put("screensaverCustomMax", tvSaver > 0 ? tvSaver / 1000 : HomeButtonService.CUSTOM_MAX);
         prefs.put("language", shared.language);
         JSONArray languages = new JSONArray();
         for (String[] lang : Lang.LANGUAGES) languages.put(new JSONArray().put(lang[0]).put(lang[1]));
         prefs.put("languages", languages);
         JSONArray minutes = new JSONArray();
-        for (int m : SCREENSAVER_CHOICES) minutes.put(m);
-        prefs.put("screensaverChoices", minutes);
-        long tvSaverMs = HomeButtonService.tvScreensaverAfter(context);
-        if (shared.screensaverMinutes > 0
-                && HomeButtonService.pondDelay(shared.screensaverMinutes, tvSaverMs) < shared.screensaverMinutes * 60_000L) {
-            int tvSaver = (int) Math.max(1, Math.round(tvSaverMs / 60_000.0));
-            prefs.put("screensaverNote", Lang.wrap(context, shared.language).getString(R.string.screensaver_tv_first, tvSaver));
+        for (int m : HomeButtonService.screensaverChoices(tvSaver)) { // the choice, and what it comes to
+            minutes.put(new JSONArray().put(m).put(HomeButtonService.screensaverShown(m, tvSaver)));
         }
+        prefs.put("screensaverChoices", minutes);
+        prefs.put("screensaverNote", SettingsMenus.screensaverNote(Lang.wrap(context, shared.language), tvSaver)); // left out when null
         JSONObject updates = new JSONObject();
         updates.put("daily", shared.updateChecks);
         updates.put("whatsNew", shared.whatsNew); // ReleaseNotes.showAfterUpdate
@@ -275,7 +278,10 @@ final class WebApi implements HttpServer.Handler {
         updates.put("checkedAt", shared.updateCheckedAt);
         updates.put("triedAt", shared.updateTriedAt);
         prefs.put("updates", updates);
-        prefs.put("adbSetUp", AdbShell.isSetUp(context));
+        int adb = AdbShell.state(context);
+        prefs.put("adbSetUp", adb != AdbShell.MISSING);
+        prefs.put("adbStopped", adb == AdbShell.STOPPED); // set up, but the TV isn't running the Home button service
+        prefs.put("adbExtrasOff", AdbShell.extrasOff(Lang.wrap(context, shared.language))); // a ready line, or left out
         if (HdmiInputs.offered(context)) prefs.put("hdmi", hdmiState());
         prefs.put("github", "https://github.com/" + Updater.REPO);
         o.put("prefs", prefs);
@@ -593,11 +599,12 @@ final class WebApi implements HttpServer.Handler {
     private Response prefs(JSONObject body) {
         Intent apply = new Intent(ApplyReceiver.ACTION_PREFS).setClass(context, ApplyReceiver.class);
         if (body.has("screensaver")) {
-            int m = body.optInt("screensaver", -1);
-            boolean allowed = false;
-            for (int c : SCREENSAVER_CHOICES) allowed |= c == m;
-            if (!allowed) return error(422, "screensaver");
+            int m = body.optInt("screensaver", -1), custom = body.optInt("screensaverCustom", 0);
+            boolean own = m == HomeButtonService.CUSTOM && (custom >= HomeButtonService.CUSTOM_MIN
+                    || custom == 0 && SharedState.load(files).screensaverCustom > 0);
+            if (!own && !HomeButtonService.isScreensaverChoice(m)) return error(422, "screensaver");
             apply.putExtra("screensaver", m);
+            apply.putExtra("screensaverCustom", custom);
         }
         if (body.has("language")) {
             String tag = body.optString("language", "");
@@ -687,10 +694,23 @@ final class WebApi implements HttpServer.Handler {
         return ok(o);
     }
 
-    private Response adbRun(JSONObject body) throws JSONException {
+    /** This phone, for as long as it is connected with this QR code. */
+    private String phone(Request r) {
+        try {
+            byte[] d = java.security.MessageDigest.getInstance("SHA-256").digest((gate.key() + " " + r.header("x-glass-session"))
+                    .getBytes(java.nio.charset.StandardCharsets.UTF_8));
+            return android.util.Base64.encodeToString(d, android.util.Base64.NO_WRAP);
+        } catch (java.security.NoSuchAlgorithmException e) { // every Android has it
+            throw new IllegalStateException(e);
+        }
+    }
+
+    /** ask: the phone's first command, which waits for Allow on the TV (AdbShell.askForPhone, which decides). */
+    private Response adbRun(JSONObject body, String phone) throws JSONException {
         String cmd = body.optString("cmd", "").trim();
         if (cmd.isEmpty() || cmd.length() > ADB_COMMAND_MAX) return error(422, "cmd");
         String id;
+        boolean ask;
         synchronized (adbLock) {
             long now = System.currentTimeMillis();
             if (adbActiveId != null && !adbResultMatches(adbActiveId) && now - adbActiveSince < ADB_BUSY_TIMEOUT_MS) {
@@ -699,10 +719,12 @@ final class WebApi implements HttpServer.Handler {
             id = Long.toHexString(new java.security.SecureRandom().nextLong());
             adbActiveId = id;
             adbActiveSince = now;
+            adbActivePhone = phone;
+            ask = !phone.equals(adbAllowedPhone);
             Store.delete(new File(files, ADB_RESULT)); // the last command's output is gone; this one's comes later
         }
-        onTv(new Intent(WebService.ACTION_DO).putExtra("do", "adbRun").putExtra("id", id).putExtra("cmd", cmd));
-        return ok(new JSONObject().put("id", id));
+        onTv(new Intent(WebService.ACTION_DO).putExtra("do", "adbRun").putExtra("id", id).putExtra("cmd", cmd).putExtra("phone", phone));
+        return ok(new JSONObject().put("id", id).put("ask", ask));
     }
 
     private boolean adbResultMatches(String id) {
@@ -726,7 +748,10 @@ final class WebApi implements HttpServer.Handler {
             JSONObject saved = new JSONObject(new String(bytes, java.nio.charset.StandardCharsets.UTF_8));
             if (id.equals(saved.optString("id"))) {
                 synchronized (adbLock) {
-                    if (id.equals(adbActiveId)) adbActiveId = null;
+                    if (id.equals(adbActiveId)) {
+                        adbActiveId = null;
+                        if (saved.optBoolean("allowed")) adbAllowedPhone = adbActivePhone;
+                    }
                 }
                 String output = saved.optString("output", "");
                 if (output.length() > ADB_OUTPUT_MAX) output = output.substring(0, ADB_OUTPUT_MAX) + "\n…";
@@ -808,7 +833,7 @@ final class WebApi implements HttpServer.Handler {
         if (!Limits.roomFor(Math.multiplyExact(r.contentLength, 2L), freeSpace())) return error(507, "space");
         boolean bundle = "bundle".equals(r.query.get("kind"));
         try {
-            String id = ApkPush.push(context, r.body, r.contentLength, bundle);
+            String id = ApkPush.push(context, r.body, r.contentLength, bundle, freeSpace() - Limits.FREE_SPACE_MARGIN);
             return ok(new JSONObject().put("id", id));
         } catch (ApkPush.Refused e) {
             switch (e.code) {
@@ -934,6 +959,9 @@ final class WebApi implements HttpServer.Handler {
         Properties prefs = new Properties();
         prefs.setProperty("language", shared.language);
         prefs.setProperty("screensaver", String.valueOf(shared.screensaverMinutes));
+        prefs.setProperty("screensaverCustom", String.valueOf(shared.screensaverCustom));
+        String subs = GitHubApps.forBackup(context);
+        if (subs != null) prefs.setProperty("github", subs);
         synchronized (writeLock) {
             try (OutputStream os = new FileOutputStream(out)) {
                 Backup.export(files, prefs, Updater.currentVersion(context), os);
@@ -942,7 +970,7 @@ final class WebApi implements HttpServer.Handler {
                 throw e;
             }
         }
-        return Response.file("application/zip", out)
+        return Response.fileOnce("application/zip", out)
                 .header("Content-Disposition", "attachment; filename=\"glass-pro-launcher-backup.zip\"");
     }
 
@@ -958,7 +986,12 @@ final class WebApi implements HttpServer.Handler {
             } catch (IOException e) {
                 return error(422, "backup");
             }
-            Backup.apply(staged, files);
+            try {
+                Backup.apply(staged, files);
+            } catch (IOException e) { // everything is as it was
+                android.util.Log.w("WebApi", "backup not restored", e);
+                return error(500, "failed");
+            }
             checkRestoredBackground();
             makeBlur();
             Advanced a = Advanced.load(files);
@@ -967,11 +1000,14 @@ final class WebApi implements HttpServer.Handler {
             Intent apply = new Intent(ApplyReceiver.ACTION_PREFS).setClass(context, ApplyReceiver.class);
             try {
                 apply.putExtra("screensaver", Integer.parseInt(staged.prefs.getProperty("screensaver", "-1").trim()));
+                apply.putExtra("screensaverCustom", Integer.parseInt(staged.prefs.getProperty("screensaverCustom", "0").trim()));
             } catch (NumberFormatException ignored) {
             }
             String lang = staged.prefs.getProperty("language");
             if (lang != null) apply.putExtra("language", lang.trim());
             context.sendBroadcast(apply); // ApplyReceiver checks both values again
+            String subs = staged.prefs.getProperty("github"); // not in backups from before 5.4
+            if (subs != null) onTv(new Intent(WebService.ACTION_DO).putExtra("do", "ghRestore").putExtra("value", subs));
         }
         changed("all");
         return ok(new JSONObject());
