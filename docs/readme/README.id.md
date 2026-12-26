@@ -48,7 +48,7 @@ Kirim foto atau video pendek (hingga 4K) dari ponsel dan jadikan latar belakang.
 
 Biarkan remote sebentar dan Dock akan memudar, menyisakan jam dan video Anda; tekan tombol apa saja untuk memunculkannya lagi.
 
-<p align="center"><img src="../live-background-5.2.gif" alt="Video sebagai latar: Dock dan tombol memudar, menyisakan jam" width="640"></p>
+<p align="center"><img src="../live-background-5.4.webp" alt="Video sebagai latar: Dock dan tombol memudar, menyisakan jam" width="640"></p>
 
 ### 🪟 Kaca sungguhan
 

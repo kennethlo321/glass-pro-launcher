@@ -48,7 +48,7 @@ https://github.com/user-attachments/assets/b48f2536-5b4a-4bda-ad3d-6344dcc808ce
 
 วางรีโมตไว้สักครู่ ด็อกจะค่อยๆ จางหาย เหลือแค่นาฬิกากับวิดีโอของคุณ กดปุ่มใดก็ได้เพื่อเรียกกลับมา
 
-<p align="center"><img src="../live-background-5.2.gif" alt="วิดีโอเป็นพื้นหลัง: ด็อกและปุ่มจางหาย เหลือแต่นาฬิกา" width="640"></p>
+<p align="center"><img src="../live-background-5.4.webp" alt="วิดีโอเป็นพื้นหลัง: ด็อกและปุ่มจางหาย เหลือแต่นาฬิกา" width="640"></p>
 
 ### 🪟 กระจกสมจริง
 

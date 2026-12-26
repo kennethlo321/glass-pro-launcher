@@ -48,7 +48,7 @@ Envie uma foto ou um vídeo curto (até 4K) pelo celular e ele vira o fundo. Cad
 
 Deixe o controle de lado e o dock some, restando só o relógio e o seu vídeo; qualquer botão traz tudo de volta.
 
-<p align="center"><img src="../live-background-5.2.gif" alt="Um vídeo de fundo: o dock e os botões somem e fica o relógio" width="640"></p>
+<p align="center"><img src="../live-background-5.4.webp" alt="Um vídeo de fundo: o dock e os botões somem e fica o relógio" width="640"></p>
 
 ### 🪟 Vidro de verdade
 

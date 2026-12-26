@@ -48,7 +48,7 @@ https://github.com/user-attachments/assets/b48f2536-5b4a-4bda-ad3d-6344dcc808ce
 
 रिमोट को छोड़ दें तो डॉक धीरे-धीरे गायब हो जाता है और सिर्फ़ घड़ी व आपका वीडियो रह जाता है; कोई भी बटन दबाने पर वह लौट आता है।
 
-<p align="center"><img src="../live-background-5.2.gif" alt="बैकग्राउंड में वीडियो: डॉक और बटन गायब होते हैं, घड़ी रह जाती है" width="640"></p>
+<p align="center"><img src="../live-background-5.4.webp" alt="बैकग्राउंड में वीडियो: डॉक और बटन गायब होते हैं, घड़ी रह जाती है" width="640"></p>
 
 ### 🪟 असली कांच
 

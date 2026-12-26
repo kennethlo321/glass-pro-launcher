@@ -48,7 +48,7 @@ Pošlete z telefonu fotku nebo krátké video (až 4K) a stane se pozadím. Kaž
 
 Nechte ovladač chvíli ležet a Dock zmizí, zůstanou jen hodiny a vaše video; libovolné tlačítko ho vrátí.
 
-<p align="center"><img src="../live-background-5.2.gif" alt="Video na pozadí: Dock a tlačítka zmizí, zůstanou hodiny" width="640"></p>
+<p align="center"><img src="../live-background-5.4.webp" alt="Video na pozadí: Dock a tlačítka zmizí, zůstanou hodiny" width="640"></p>
 
 ### 🪟 Skutečné sklo
 

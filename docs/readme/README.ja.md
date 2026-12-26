@@ -48,7 +48,7 @@ https://github.com/user-attachments/assets/b48f2536-5b4a-4bda-ad3d-6344dcc808ce
 
 リモコンを置いてしばらくすると Dock が消え、時計と動画だけが残ります。ボタンを押せば戻ります。
 
-<p align="center"><img src="../live-background-5.2.gif" alt="動画が背景：Dock とボタンが消えて時計だけになる" width="640"></p>
+<p align="center"><img src="../live-background-5.4.webp" alt="動画が背景：Dock とボタンが消えて時計だけになる" width="640"></p>
 
 ### 🪟 本物のガラス
 

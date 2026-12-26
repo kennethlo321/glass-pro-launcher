@@ -48,7 +48,7 @@ Invia una foto o un breve video (fino a 4K) dal telefono e diventa lo sfondo. Og
 
 Posa il telecomando e il dock svanisce: restano solo l'orologio e il tuo video. Un tasto qualsiasi lo riporta.
 
-<p align="center"><img src="../live-background-5.2.gif" alt="Un video come sfondo: dock e pulsanti svaniscono, resta l'orologio" width="640"></p>
+<p align="center"><img src="../live-background-5.4.webp" alt="Un video come sfondo: dock e pulsanti svaniscono, resta l'orologio" width="640"></p>
 
 ### 🪟 Vero vetro
 

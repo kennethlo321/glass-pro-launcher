@@ -48,7 +48,7 @@ Schick ein Foto oder kurzes Video (bis 4K) vom Handy, und es wird zum Hintergrun
 
 Leg die Fernbedienung weg, und das Dock blendet sich aus: Es bleiben nur die Uhr und dein Video. Jede Taste holt es zurück.
 
-<p align="center"><img src="../live-background-5.2.gif" alt="Ein Video als Hintergrund: Dock und Tasten blenden aus, die Uhr bleibt" width="640"></p>
+<p align="center"><img src="../live-background-5.4.webp" alt="Ein Video als Hintergrund: Dock und Tasten blenden aus, die Uhr bleibt" width="640"></p>
 
 ### 🪟 Echtes Glas
 

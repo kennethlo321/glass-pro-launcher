@@ -48,7 +48,7 @@ https://github.com/user-attachments/assets/b48f2536-5b4a-4bda-ad3d-6344dcc808ce
 
 放下遥控器一会儿，Dock 会淡出，只留下时钟和你的视频；按任意按钮就回来。
 
-<p align="center"><img src="../live-background-5.2.gif" alt="视频做背景：Dock 和按钮淡出，只剩时钟" width="640"></p>
+<p align="center"><img src="../live-background-5.4.webp" alt="视频做背景：Dock 和按钮淡出，只剩时钟" width="640"></p>
 
 ### 🪟 真正的玻璃
 

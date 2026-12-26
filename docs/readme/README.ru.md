@@ -48,7 +48,7 @@ https://github.com/user-attachments/assets/b48f2536-5b4a-4bda-ad3d-6344dcc808ce
 
 Отложите пульт — док растворится, останутся только часы и ваше видео; любая кнопка вернёт его.
 
-<p align="center"><img src="../live-background-5.2.gif" alt="Видео на фоне: док и кнопки исчезают, остаются часы" width="640"></p>
+<p align="center"><img src="../live-background-5.4.webp" alt="Видео на фоне: док и кнопки исчезают, остаются часы" width="640"></p>
 
 ### 🪟 Настоящее стекло
 

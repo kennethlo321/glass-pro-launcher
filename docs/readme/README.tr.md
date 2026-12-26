@@ -48,7 +48,7 @@ Telefonunuzdan bir fotoğraf veya kısa bir video (4K'ya kadar) gönderin, arka 
 
 Kumandayı bırakın, Dock solup gider ve yalnızca saat ile videonuz kalır; herhangi bir tuş onu geri getirir.
 
-<p align="center"><img src="../live-background-5.2.gif" alt="Arka planda video: Dock ve düğmeler solar, saat kalır" width="640"></p>
+<p align="center"><img src="../live-background-5.4.webp" alt="Arka planda video: Dock ve düğmeler solar, saat kalır" width="640"></p>
 
 ### 🪟 Gerçek cam
 

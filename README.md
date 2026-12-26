@@ -55,7 +55,7 @@ Send a photo or a short video (up to 4K) from your phone and it becomes the back
 
 Leave the remote alone and the dock fades away, leaving just the clock and your video. Any button brings it back.
 
-<p align="center"><img src="docs/live-background-5.2.gif" alt="A video as the background: the dock and buttons fade away, leaving the clock" width="640"></p>
+<p align="center"><img src="docs/live-background-5.4.webp" alt="A video as the background: the dock and buttons fade away, leaving the clock" width="640"></p>
 
 ### 🪟 Real glass
 

@@ -48,7 +48,7 @@ Envoyez une photo ou une courte vidéo (jusqu'en 4K) depuis votre téléphone : 
 
 Posez la télécommande : le dock s'efface, il ne reste que l'horloge et votre vidéo. Un appui sur un bouton le fait revenir.
 
-<p align="center"><img src="../live-background-5.2.gif" alt="Une vidéo en fond : le dock et les boutons s'effacent, l'horloge reste" width="640"></p>
+<p align="center"><img src="../live-background-5.4.webp" alt="Une vidéo en fond : le dock et les boutons s'effacent, l'horloge reste" width="640"></p>
 
 ### 🪟 Du vrai verre
 

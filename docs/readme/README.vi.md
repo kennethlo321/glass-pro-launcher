@@ -48,7 +48,7 @@ Gửi ảnh hoặc video ngắn (tối đa 4K) từ điện thoại để làm h
 
 Để yên điều khiển và Dock sẽ mờ dần, chỉ còn đồng hồ và video của bạn; nhấn nút bất kỳ để hiện lại.
 
-<p align="center"><img src="../live-background-5.2.gif" alt="Video làm hình nền: Dock và các nút mờ dần, chỉ còn đồng hồ" width="640"></p>
+<p align="center"><img src="../live-background-5.4.webp" alt="Video làm hình nền: Dock và các nút mờ dần, chỉ còn đồng hồ" width="640"></p>
 
 ### 🪟 Kính thật
 

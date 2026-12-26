@@ -48,7 +48,7 @@ Envía una foto o un vídeo corto (hasta 4K) desde el móvil y será el fondo. C
 
 Deja el mando y el dock se desvanece: solo quedan el reloj y tu vídeo. Cualquier botón lo trae de vuelta.
 
-<p align="center"><img src="../live-background-5.2.gif" alt="Un vídeo de fondo: el dock y los botones se desvanecen y queda el reloj" width="640"></p>
+<p align="center"><img src="../live-background-5.4.webp" alt="Un vídeo de fondo: el dock y los botones se desvanecen y queda el reloj" width="640"></p>
 
 ### 🪟 Cristal de verdad
 

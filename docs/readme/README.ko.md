@@ -48,7 +48,7 @@ https://github.com/user-attachments/assets/b48f2536-5b4a-4bda-ad3d-6344dcc808ce
 
 리모컨을 잠시 놓아두면 Dock이 사라지고 시계와 동영상만 남습니다. 아무 버튼이나 누르면 돌아옵니다.
 
-<p align="center"><img src="../live-background-5.2.gif" alt="동영상 배경: Dock과 버튼이 사라져 시계만 남음" width="640"></p>
+<p align="center"><img src="../live-background-5.4.webp" alt="동영상 배경: Dock과 버튼이 사라져 시계만 남음" width="640"></p>
 
 ### 🪟 진짜 유리
 

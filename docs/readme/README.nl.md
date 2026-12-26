@@ -48,7 +48,7 @@ Stuur een foto of korte video (tot 4K) vanaf je telefoon en het wordt de achterg
 
 Leg de afstandsbediening weg en het Dock vervaagt, tot alleen de klok en je video overblijven; elke knop brengt het terug.
 
-<p align="center"><img src="../live-background-5.2.gif" alt="Een video als achtergrond: het Dock en de knoppen vervagen, de klok blijft" width="640"></p>
+<p align="center"><img src="../live-background-5.4.webp" alt="Een video als achtergrond: het Dock en de knoppen vervagen, de klok blijft" width="640"></p>
 
 ### 🪟 Echt glas
 

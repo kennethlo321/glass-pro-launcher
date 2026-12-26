@@ -48,7 +48,7 @@ Wyślij z telefonu zdjęcie lub krótki film (do 4K), a stanie się tłem. Każd
 
 Odłóż pilota, a Dock zniknie i zostanie tylko zegar oraz Twój film; dowolny przycisk go przywraca.
 
-<p align="center"><img src="../live-background-5.2.gif" alt="Film jako tło: Dock i przyciski znikają, zostaje zegar" width="640"></p>
+<p align="center"><img src="../live-background-5.4.webp" alt="Film jako tło: Dock i przyciski znikają, zostaje zegar" width="640"></p>
 
 ### 🪟 Prawdziwe szkło
 

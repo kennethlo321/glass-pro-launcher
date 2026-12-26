@@ -48,7 +48,7 @@ https://github.com/user-attachments/assets/b48f2536-5b4a-4bda-ad3d-6344dcc808ce
 
 Відкладіть пульт — док розчиниться, залишаться тільки годинник і ваше відео; будь-яка кнопка поверне його.
 
-<p align="center"><img src="../live-background-5.2.gif" alt="Відео на фоні: док і кнопки зникають, залишається годинник" width="640"></p>
+<p align="center"><img src="../live-background-5.4.webp" alt="Відео на фоні: док і кнопки зникають, залишається годинник" width="640"></p>
 
 ### 🪟 Справжнє скло
 
