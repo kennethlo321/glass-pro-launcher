@@ -63,11 +63,12 @@
     <string name="menu_language">"Langue  ›"</string>
     <string name="screensaver_caption">"Économiseur d'écran"</string>
     <string name="screensaver_off">"Désactivé"</string>
-    <string name="screensaver_idle">"Étang aux koïs après %d minutes d'inactivité"</string>
     <string name="screensaver_after">"Après %d minutes"</string>
     <string name="screensaver_custom">"Personnalisé"</string>
     <string name="screensaver_preview">"▶  Aperçu"</string>
+    <string name="screensaver_not_here">"%s (non téléchargé)"</string>
     <string name="notice_screensaver_off">"✓  Économiseur d'écran désactivé"</string>
+    <string name="notice_screensaver_downloading">"Téléchargement de l\'économiseur d\'écran…"</string>
     <string name="screensaver_tv_first">"L\'économiseur d\'écran de la TV démarre après %d min : les durées plus longues ne sont pas disponibles. Si votre TV le permet, désactivez-le ou retardez son démarrage pour débloquer plus de choix."</string>
     <string name="hdmi_inputs">"Entrées HDMI"</string>
     <string name="hdmi_hint">"%s  ·  Retour pour revenir à l'accueil"</string>
@@ -159,7 +160,7 @@
     <string name="whats_new_older">"Les plus anciennes sont sur GitHub."</string>
     <string name="whats_new_ok">"OK"</string>
     <string name="whats_new_never">"Ne plus afficher"</string>
-    <string name="notice_whats_new_off">"Les nouveautés ne s\'afficheront plus. Réactivez-les depuis votre téléphone (Plus)."</string>
+    <string name="notice_whats_new_off">"Les nouveautés ne s\'afficheront plus. Réactivez-les depuis votre téléphone (Principal)."</string>
     <string name="gh_notes_loading">"Chargement des notes de version…"</string>
     <string name="gh_notes_install">"Mettre à jour"</string>
     <string name="gh_notes_later">"Plus tard"</string>

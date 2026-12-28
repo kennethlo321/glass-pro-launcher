@@ -11,10 +11,6 @@ Tanpa iklan, tanpa keruwetan, tanpa komputer.
 
 [English](../../README.md) · [繁體中文](README.zh-TW.md) · [简体中文](README.zh-CN.md) · **Bahasa Indonesia** · [Čeština](README.cs.md) · [Deutsch](README.de.md) · [Español](README.es.md) · [Français](README.fr.md) · [Italiano](README.it.md) · [Nederlands](README.nl.md) · [Polski](README.pl.md) · [Português (Brasil)](README.pt-BR.md) · [Tiếng Việt](README.vi.md) · [Türkçe](README.tr.md) · [Русский](README.ru.md) · [Українська](README.uk.md) · [हिन्दी](README.hi.md) · [ไทย](README.th.md) · [日本語](README.ja.md) · [한국어](README.ko.md)
 
-<br>
-
-https://github.com/user-attachments/assets/b48f2536-5b4a-4bda-ad3d-6344dcc808ce
-
 </div>
 
 ## Keunggulan
@@ -30,11 +26,45 @@ Berfungsi di **Android 7 hingga Android TV, Google TV, dan Fire TV terbaru**. Si
 
 Jika penyiapan gagal, Anda tetap bisa [memberikan izin dari komputer](../../README.md#get-it).
 
-<p align="center"><img src="../settings-5.2.jpg" alt="Menu Setelan dengan titik hijau di samping ADB Shell" width="640"></p>
+<p align="center"><img src="../setup-6.0.jpg" alt="Lima langkah penyiapan di TV dan ponsel" width="720"><br><b>1</b> Pilih bahasa · <b>2</b> Pilih cara menghubungkan · <b>3</b> Pindai kode QR · <b>4</b> Atur izin di ponsel · <b>5</b> Lampu hijau: selesai</p>
 
-### 🪶 Hanya 966 KB
+### 🪶 Hanya 880 KB
 
 Lebih kecil daripada kebanyakan foto di ponsel Anda: cepat diunduh, dan penyimpanan TV tetap lega untuk aplikasi Anda. Open source, tanpa pelacak, tanpa iklan.
+
+### 🧩 Buat widget sendiri
+
+Tulis apa yang ingin Anda lihat: halte bus Anda, harga saham, cuaca. AI apa pun bisa menulis widgetnya untuk Anda, dan angka di layar utama selalu diperbarui.
+
+<p align="center"><img src="../widgets-6.0.jpg" alt="Widget di atas dock: RAM kosong, hari libur berikutnya, dolar AS, dan cuaca" width="640"></p>
+
+1. Di halaman ponsel, buka **Lainnya › Buat widget sendiri** dan tulis apa yang ingin Anda lihat.
+2. Ketuk **Salin prompt**, lalu tempelkan ke obrolan dengan AI pilihan Anda. Tidak perlu API KEY.
+3. Tempelkan jawabannya, periksa pratinjaunya, lalu tambahkan ke TV.
+
+<p align="center"><img src="../make-widget-6.0.jpg" alt="Buat widget sendiri" width="640"></p>
+
+**Apa yang ingin Anda taruh di sana?** Selama ada sumber publiknya, TV bisa menampilkannya. Tulis dengan kata-kata sendiri:
+
+- Tiga peluncuran roket berikutnya
+- Seberapa kuat aurora sekarang, dalam bentuk meteran
+- Seberapa cepat stasiun luar angkasa melaju
+- Dolar AS dalam rupiah, dengan garis sebulan terakhir
+- Berapa hari lagi sampai hari libur nasional berikutnya
+- Berapa orang yang sedang memainkan game favorit saya
+- Gempa terbaru di dunia
+
+<p align="center"><img src="../widgets-space-6.0.jpg" alt="Widget tentang luar angkasa: peluncuran roket, stasiun luar angkasa, dan aurora" width="640"></p>
+
+<p align="center"><img src="../widgets-world-6.0.jpg" alt="Widget di atas dock: suhu di Banff, gempa terbaru, dan Bitcoin bulan ini" width="640"></p>
+
+Widget berjajar tepat di atas Dock, dengan empat tempat (tiga jika memakai jam ringkas dan Dock kecil): widget persegi memakai satu, widget lebar memakai dua. Bentuk, urutan, dan tingginya dipilih di halaman ponsel; pada widget yang rendah, isinya otomatis ditata ulang dan mengecil. Dengan jam ringkas, barisan dimulai dari sisi jam. Widget menghilang saat menu dibuka, dan turun ke tempat Dock saat Dock memudar. Jika ada widget, nama aplikasi yang dipilih tidak ditampilkan. Di halaman ponsel, Anda bisa membuatnya memudar bersama dock atau tampil hanya saat dock memudar.
+
+**Tentang TV itu sendiri:** sepuluh widget menampilkan sisa RAM, sisa penyimpanan, dan sudah berapa lama TV menyala, dalam bentuk cincin, meteran, balok, air, atau angka biasa. Buka **Status TV** di halaman yang sama, lalu ketuk salah satunya. Daftarnya diambil dari GitHub hanya saat Anda membukanya; datanya tidak pernah keluar dari TV. AI juga bisa membuat widget lain dari data ini.
+
+<p align="center"><img src="../widgets-tv-6.0.jpg" alt="Penyimpanan dan RAM kosong sebagai air, batang, meteran, dan blok" width="640"></p>
+
+TV mengambil datanya sendiri, langsung dari sumber publik; AI hanya diperlukan untuk membuat widget. Data yang memerlukan login tidak bisa ditampilkan.
 
 ### ✨ Bersih, seperti Apple TV
 
@@ -76,7 +106,7 @@ Semuanya tetap di jaringan rumah Anda.
 
 **ADB Shell** · *Izinkan ponsel ini menjalankan perintah?* TV bertanya sekali setiap kali ponsel terhubung. Hanya izinkan ponsel Anda sendiri.
 
-<p align="center"><img src="../phone-background-5.2.jpg" alt="Memilih latar belakang di halaman ponsel" width="160"> <img src="../phone-reorder-5.2.jpg" alt="Menyeret aplikasi untuk mengurutkannya di halaman ponsel" width="160"> <img src="../phone-setup-5.2.jpg" alt="Koneksi langsung dan Kode penyambungan di halaman ponsel" width="160"> <img src="../phone-inputs-5.2.jpg" alt="Memberi nama dan menyembunyikan input HDMI di halaman ponsel" width="160"></p>
+<p align="center"><img src="../phone-tabs-6.0.jpg" alt="Semua tab di halaman ponsel" width="720"></p>
 
 ### 📦 Instal dan perbarui aplikasi dari ponsel
 
@@ -93,7 +123,7 @@ Di halaman ponsel, **Lainnya › Input HDMI** menempatkannya di tombol Wi-Fi, Bl
 
 Untuk TV dengan port HDMI yang mengizinkan aplikasi lain menampilkannya; TV box dan stick tidak memilikinya.
 
-<p align="center"><img src="../hdmi-5.2.jpg" alt="Menu HDMI di layar utama, input pertama bernama Nintendo Switch" width="640"></p>
+<p align="center"><img src="../hdmi-5.2.jpg" alt="Menu HDMI di layar utama, input pertama bernama Nintendo Switch" width="480"> <img src="../phone-inputs-5.2.jpg" alt="Memberi nama dan menyembunyikan input HDMI di halaman ponsel" width="160"></p>
 
 ### 🎨 Sesuaikan selera Anda
 
@@ -101,11 +131,21 @@ Tekan Menu pada aplikasi mana pun untuk **memindahkan**, **menyembunyikan**, **m
 
 <p align="center"><img src="../app-menu-5.2.jpg" alt="Menu aplikasi tepat di sampingnya: info, pindahkan, sembunyikan, ganti nama, dan lainnya" width="640"></p>
 
-### 🎏 Screensaver kolam koi
+### 🎏 Sepuluh screensaver
 
-Kolam mengikuti langit sungguhan di tempat Anda: cerah, senja, kabut, hujan, dan malam.
+Kolam Koi, Warna Mengalir, Pipa 3D, Hujan Digital, Burung Senja, Ombak, Garis Bintang, Kembang Api, Jam Flip, Matahari Terbenam di Laut. Pilih salah satu di **Setelan › Screensaver** atau di ponsel, dan tentukan kapan mulainya. Di Android 14 ke atas, ini menjadi screensaver TV itu sendiri.
 
-<p align="center"><img src="../pond-5.2.jpg" alt="Screensaver kolam koi pada malam hujan" width="640"></p>
+<p align="center"><img src="../screensavers-6.0.jpg" alt="Sepuluh screensaver" width="720"></p>
+
+Screensaver yang dipilih cukup diunduh sekali, lalu bisa berjalan tanpa internet. Hanya yang dipilih yang disimpan di TV, dan **Hapus dari TV ini** di halaman ponsel menghapusnya sampai bersih. Kolam koi, yang terpilih sejak awal, mengikuti langit sungguhan di tempat Anda: cerah, senja, kabut, hujan, dan malam.
+
+**Atau buat sendiri:** di halaman ponsel, buka **Utama › Buat screensaver sendiri**. Tulis apa yang ingin Anda lihat, tempelkan prompt ke obrolan dengan AI apa pun, tempelkan jawabannya kembali, lalu lihat di TV. Jika ada kesalahan atau gerakannya tidak mulus, halaman itu memberi teks untuk dikirim kembali ke AI. Buatan Anda tetap ada di TV saat Anda memilih yang lain, dan tidak bisa mengakses jaringan. **Lainnya › Cadangan** menyimpannya bersama widget Anda dalam file yang sama.
+
+<p align="center"><img src="../make-screensaver-6.0.jpg" alt="Buat screensaver sendiri" width="640"></p>
+
+**Masing-masing dari ketiganya berawal dari satu kalimat:** aurora di atas danau bersalju, lampion terbang di atas kota tua, ubur-ubur bercahaya di laut dalam. AI menulisnya dengan prompt dari aplikasi, dan semuanya berjalan di TV.
+
+<p align="center"><img src="../screensavers-own-6.0.jpg" alt="Tiga screensaver yang ditulis AI: aurora, lampion terbang, dan ubur-ubur" width="640"></p>
 
 ### 🌏 Dua puluh bahasa
 
@@ -152,7 +192,7 @@ Bingung pilih yang mana? Buka "Proses debug nirkabel": jika ada "Sambungkan pera
 
 ### Izin yang diaktifkan
 
-- Layanan aksesibilitas: Beranda kembali ke Glass Pro Launcher, dan waktu tanpa aktivitas memunculkan kolam koi
+- Layanan aksesibilitas: Beranda kembali ke Glass Pro Launcher, dan waktu tanpa aktivitas memunculkan screensaver
 - Akses notifikasi: Sedang Diputar menampilkan lagu dan mengontrol pemutaran
 - `WRITE_SECURE_SETTINGS`: menjaga layanan tombol Beranda tetap aktif
 - `ACCESS_FINE_LOCATION`: membaca nama Wi-Fi (lokasi Anda tidak pernah dibaca)
@@ -197,6 +237,14 @@ Glass Pro Launcher dibangun di atas proyek open source berikut (detail di [versi
 [Glass TV](https://github.com/R4maa/glass-tv-launcher) (R4maa),
 [Fire TV Glass](https://github.com/ivantrj/firetv-glass-launcher) (ivantrj),
 [nagomi](https://github.com/msk1039/nagomi) (kolam koi, hanya untuk penggunaan nonkomersial),
+[WebGL-Fluid-Simulation](https://github.com/PavelDoGreat/WebGL-Fluid-Simulation),
+[pipes](https://github.com/1j01/pipes),
+[matrix](https://github.com/Rezmason/matrix),
+[vanta](https://github.com/tengbao/vanta),
+[particles.js](https://github.com/VincentGarreau/particles.js),
+[fireworks-js](https://github.com/crashmax-dev/fireworks-js),
+[FlipClock](https://github.com/objectivehtml/FlipClock),
+[three.js](https://github.com/mrdoob/three.js) (sembilan screensaver lainnya),
 [Stickman](https://github.com/MohamedNofal/stickman) (adb tanpa komputer).
 
 Dibuat oleh Kenneth bersama **[Claude Code](https://claude.com/claude-code)** dari Anthropic.

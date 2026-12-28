@@ -1,0 +1,8 @@
+{
+ "name": {"en":"Koi Pond","zh-TW":"錦鯉池","zh-CN":"锦鲤池","ja":"鯉の池","ko":"잉어 연못","fr":"Étang aux koïs","de":"Koi-Teich","es":"Estanque koi","pt-BR":"Lago de carpas","it":"Stagno delle carpe","ru":"Пруд с карпами","id":"Kolam Koi","cs":"Jezírko s koi","nl":"Koivijver","pl":"Staw z karpiami koi","vi":"Hồ cá koi","tr":"Koi Havuzu","uk":"Ставок із коропами","hi":"मछलियों का तालाब","th":"บ่อปลาคาร์ป"},
+ "version": 1,
+ "main": "tv-main",
+ "by": "msk1039, adapted for TV by Glass Pro Launcher",
+ "source": "https://github.com/msk1039/nagomi",
+ "licence": "PolyForm Noncommercial 1.0.0"
+}

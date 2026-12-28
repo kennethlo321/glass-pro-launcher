@@ -69,11 +69,12 @@
     <string name="menu_language">"भाषा  ›"</string>
     <string name="screensaver_caption">"स्क्रीनसेवर"</string>
     <string name="screensaver_off">"बंद"</string>
-    <string name="screensaver_idle">"%d मिनट इस्तेमाल न होने पर मछलियों का तालाब"</string>
     <string name="screensaver_after">"%d मिनट बाद"</string>
     <string name="screensaver_custom">"कस्टम"</string>
     <string name="screensaver_preview">"▶  अभी देखें"</string>
+    <string name="screensaver_not_here">"%s (डाउनलोड नहीं हुआ)"</string>
     <string name="notice_screensaver_off">"✓  स्क्रीनसेवर बंद"</string>
+    <string name="notice_screensaver_downloading">"स्क्रीनसेवर डाउनलोड हो रहा है…"</string>
     <string name="screensaver_tv_first">"टीवी का अपना स्क्रीनसेवर %d मि॰ बाद शुरू होता है, इसलिए इससे लंबा समय उपलब्ध नहीं है। अगर आपका टीवी अनुमति देता है, तो ज़्यादा विकल्प पाने के लिए स्क्रीनसेवर बंद करें या देर से शुरू होने पर सेट करें।"</string>
     <string name="hdmi_inputs">"HDMI इनपुट"</string>
     <string name="hdmi_hint">"%s  ·  लौटने के लिए वापस दबाएं"</string>
@@ -166,7 +167,7 @@
     <string name="whats_new_older">"पुराने अपडेट GitHub पर हैं।"</string>
     <string name="whats_new_ok">"ठीक है"</string>
     <string name="whats_new_never">"फिर न दिखाएं"</string>
-    <string name="notice_whats_new_off">"नया क्या है अब नहीं दिखेगा। इसे फ़ोन (ज़्यादा) से फिर चालू करें।"</string>
+    <string name="notice_whats_new_off">"नया क्या है अब नहीं दिखेगा। इसे फ़ोन (मुख्य) से फिर चालू करें।"</string>
     <string name="gh_notes_loading">"रिलीज़ नोट लोड हो रहे हैं…"</string>
     <string name="gh_notes_install">"अपडेट करें"</string>
     <string name="gh_notes_later">"अभी नहीं"</string>

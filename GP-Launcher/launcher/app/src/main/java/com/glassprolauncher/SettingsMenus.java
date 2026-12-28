@@ -82,6 +82,7 @@ final class SettingsMenus {
         int minutes = HomeButtonService.screensaverMinutes(activity);
         List<MenuItem> items = new ArrayList<>();
         rootItems = items;
+        Savers.look(activity, null); // here before the Screensaver menu is open
         rootBusy = Installing.busy();
         String wait = rootBusy == null ? null : activity.getString(R.string.menu_update_waits, rootBusy); // one at a time
         Updater.Release update = Updater.offered(activity);
@@ -296,6 +297,10 @@ final class SettingsMenus {
 
     /** The idle time (✓ on the current one) and a preview. */
     private void openScreensaver() {
+        openScreensaver(false);
+    }
+
+    private void openScreensaver(boolean fromSavers) {
         HomeButtonService.fitScreensaver(activity);
         int own = HomeButtonService.customSeconds(activity);
         long tvSaver = HomeButtonService.tvScreensaverAfter(activity);
@@ -317,9 +322,16 @@ final class SettingsMenus {
             items.add(MenuItem.option(activity.getString(R.string.screensaver_custom), on,
                     () -> setScreensaver(HomeButtonService.CUSTOM)));
         }
+        Savers.look(activity, null);
+        String saver = Savers.name(activity);
+        if (saver != null && Savers.list(activity).size() > 1) {
+            items.add(MenuItem.divider());
+            if (fromSavers) selected = items.size();
+            items.add(new MenuItem(saver + "  ›", this::openSavers));
+        }
         items.add(MenuItem.divider());
         items.add(new MenuItem(inline(activity.getString(R.string.screensaver_preview), '▶',
-                activity.getDrawable(R.drawable.ic_play)), () -> ScreensaverActivity.start(activity)));
+                activity.getDrawable(R.drawable.ic_play)), () -> Savers.preview(activity, this::saverNotice)));
         String note = screensaverNote(activity, tvSaver);
         if (note != null) {
             items.add(MenuItem.divider());
@@ -327,6 +339,31 @@ final class SettingsMenus {
         }
 
         host.showSettingsMenu(items, () -> open("screensaver"), selected);
+    }
+
+    /** Which screensaver: the TV keeps only the chosen one, which is downloaded now. */
+    private void openSavers() {
+        Savers.renew(activity);
+        List<MenuItem> items = new ArrayList<>();
+        int selected = -1;
+        for (Savers.Saver s : Savers.list(activity)) {
+            String name = s.name(Lang.get(activity));
+            boolean on = s.id.equals(Savers.chosen(activity));
+            if (on) selected = items.size();
+            items.add(MenuItem.option(Savers.label(activity, activity.getFilesDir(), s, Lang.get(activity)), on, () -> {
+                if (!on) saverNotice(true);
+                Savers.choose(activity, s.id, ok -> {
+                    if (!ok) saverNotice(false);
+                    else if (!on) host.notice("✓  " + name);
+                });
+            }));
+        }
+        host.showSettingsMenu(items, () -> openScreensaver(true), selected);
+    }
+
+    /** true: it is being downloaded; false: that failed. */
+    private void saverNotice(boolean downloading) {
+        host.notice(activity.getString(downloading ? R.string.notice_screensaver_downloading : R.string.notice_update_download_failed));
     }
 
     /** Why there are no longer times, and how to get them; null when none is left out. Also for the phone page. */
@@ -342,13 +379,14 @@ final class SettingsMenus {
                 : "✓  " + screensaverSummary(minutes));
     }
 
-    /** "Koi pond after 10 minutes idle": the TV's own screensaver's time where that comes first. */
+    /** "Koi Pond · After 10 minutes": the TV's own screensaver's time where that comes first. */
     private String screensaverSummary(int minutes) {
         if (minutes == 0) return activity.getString(R.string.screensaver_off);
         int tvSaver = tvSaverFirstMinutes(minutes);
-        return tvSaver > 0 ? activity.getString(R.string.screensaver_idle, tvSaver)
+        String when = tvSaver > 0 ? activity.getString(R.string.screensaver_after, tvSaver)
                 : minutes == HomeButtonService.CUSTOM ? activity.getString(R.string.screensaver_custom)
-                : activity.getString(R.string.screensaver_idle, minutes);
+                : activity.getString(R.string.screensaver_after, minutes), saver = Savers.name(activity);
+        return saver == null ? when : saver + " · " + when;
     }
 
     /** The TV's own screensaver's minutes when it starts before the pond would (so the pond goes first); else 0. */

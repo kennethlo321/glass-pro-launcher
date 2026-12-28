@@ -62,6 +62,8 @@ final class GlassDrawable extends Drawable implements Drawable.Callback {
     private static final float DEFAULT_LIGHT = 225f;
 
     private final View owner;
+    /** The panel whose tone this one has: itself, or the dock for a widget. */
+    private final View toneOf;
     private final Scene scene;
     private final Drawable base;
     private final int glass;
@@ -91,8 +93,9 @@ final class GlassDrawable extends Drawable implements Drawable.Callback {
     /** The tone being shown, easing toward the one wanted (NaN: not drawn yet, so it starts there). */
     private float tone = Float.NaN;
 
-    GlassDrawable(View owner, Scene scene, Drawable base, int glass, float radius, float density) {
+    GlassDrawable(View owner, View toneOf, Scene scene, Drawable base, int glass, float radius, float density) {
         this.owner = owner;
+        this.toneOf = toneOf == null ? owner : toneOf;
         this.scene = scene;
         this.base = base;
         this.glass = glass;
@@ -140,7 +143,7 @@ final class GlassDrawable extends Drawable implements Drawable.Callback {
 
         if (glass == Luma.CLEAR && scene.lens) drawLens(canvas, winLeft, winTop, scaleX, scaleY);
         base.draw(canvas);
-        if (glass != Luma.CLEAR) drawTone(canvas, screen, winLeft, winTop, b.width() * scaleX, b.height() * scaleY);
+        if (glass != Luma.CLEAR) drawTone(canvas, screen);
         drawTop(canvas);
         drawDepth(canvas);
         drawEdge(canvas, winLeft, winTop, scaleX, scaleY);
@@ -295,13 +298,14 @@ final class GlassDrawable extends Drawable implements Drawable.Callback {
         return m;
     }
 
-    private void drawTone(Canvas canvas, View screen, float winLeft, float winTop, float w, float h) {
+    private void drawTone(Canvas canvas, View screen) {
         Luma luma = scene.luma;
         float want = 0f;
         if (luma != null && screen != null && screen.getWidth() > 0 && screen.getHeight() > 0) {
             screen.getLocationInWindow(screenPos);
-            float sw = screen.getWidth(), sh = screen.getHeight();
-            float l = (winLeft - screenPos[0]) / sw, t = (winTop - screenPos[1]) / sh;
+            toneOf.getLocationInWindow(ownerPos);
+            float sw = screen.getWidth(), sh = screen.getHeight(), w = toneOf.getWidth() * toneOf.getScaleX(), h = toneOf.getHeight() * toneOf.getScaleY();
+            float l = (ownerPos[0] - screenPos[0]) / sw, t = (ownerPos[1] - screenPos[1]) / sh;
             // The home screen dims the background before the glass sits on it: measure what is really behind
             int dim = glass == Luma.FROST ? Background.FROST_DIM_LIGHT : Background.DIM_ALPHA; // frosted glass is dimmed less
             float shown = luma.average(l, t, l + w / sw, t + h / sh) * (1f - dim / 255f);

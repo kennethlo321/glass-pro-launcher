@@ -1,0 +1,59 @@
+{
+ "fluid": {
+  "name": {"en":"Fluid","zh-TW":"流動色彩","zh-CN":"流动色彩","ja":"流れる色彩","ko":"흐르는 색채","fr":"Couleurs fluides","de":"Fließende Farben","es":"Colores fluidos","pt-BR":"Cores fluidas","it":"Colori fluidi","ru":"Потоки цвета","id":"Warna Mengalir","cs":"Plynoucí barvy","nl":"Vloeiende kleuren","pl":"Płynące kolory","vi":"Dòng chảy sắc màu","tr":"Akan Renkler","uk":"Потоки кольору","hi":"बहते रंग","th":"สีสันที่ไหลลื่น"},
+  "version": 1,
+  "by": "Pavel Dobryakov",
+  "source": "https://github.com/PavelDoGreat/WebGL-Fluid-Simulation"
+ },
+ "pipes": {
+  "name": {"en":"3D Pipes","zh-TW":"立體水管","zh-CN":"立体水管","ja":"3D パイプ","ko":"3D 파이프","fr":"Tuyaux 3D","de":"3D-Rohre","es":"Tuberías 3D","pt-BR":"Canos 3D","it":"Tubi 3D","ru":"3D-трубы","id":"Pipa 3D","cs":"3D potrubí","nl":"3D-buizen","pl":"Rury 3D","vi":"Đường ống 3D","tr":"3B Borular","uk":"3D-труби","hi":"3D पाइप","th":"ท่อ 3 มิติ"},
+  "version": 1,
+  "by": "Isaiah Odhner",
+  "source": "https://github.com/1j01/pipes",
+  "three": true
+ },
+ "rain": {
+  "name": {"en":"Digital Rain","zh-TW":"數位雨","zh-CN":"数字雨","ja":"デジタルレイン","ko":"디지털 비","fr":"Pluie numérique","de":"Digitaler Regen","es":"Lluvia digital","pt-BR":"Chuva digital","it":"Pioggia digitale","ru":"Цифровой дождь","id":"Hujan Digital","cs":"Digitální déšť","nl":"Digitale regen","pl":"Cyfrowy deszcz","vi":"Mưa kỹ thuật số","tr":"Dijital Yağmur","uk":"Цифровий дощ","hi":"डिजिटल बारिश","th":"ฝนดิจิทัล"},
+  "version": 1,
+  "by": "Rezmason",
+  "source": "https://github.com/Rezmason/matrix"
+ },
+ "birds": {
+  "name": {"en":"Birds at Dusk","zh-TW":"黃昏飛鳥","zh-CN":"黄昏飞鸟","ja":"夕暮れの鳥","ko":"해 질 녘의 새","fr":"Oiseaux au crépuscule","de":"Vögel in der Dämmerung","es":"Aves al atardecer","pt-BR":"Pássaros ao entardecer","it":"Uccelli al tramonto","ru":"Птицы в сумерках","id":"Burung Senja","cs":"Ptáci za soumraku","nl":"Vogels in de schemering","pl":"Ptaki o zmierzchu","vi":"Chim bay chiều tà","tr":"Alacakaranlıkta Kuşlar","uk":"Птахи в сутінках","hi":"सांझ के पंछी","th":"นกยามเย็น"},
+  "version": 1,
+  "by": "Teng Bao",
+  "source": "https://github.com/tengbao/vanta",
+  "three": true
+ },
+ "waves": {
+  "name": {"en":"Waves","zh-TW":"波浪","zh-CN":"波浪","ja":"波","ko":"물결","fr":"Vagues","de":"Wellen","es":"Olas","pt-BR":"Ondas","it":"Onde","ru":"Волны","id":"Ombak","cs":"Vlny","nl":"Golven","pl":"Fale","vi":"Sóng","tr":"Dalgalar","uk":"Хвилі","hi":"लहरें","th":"คลื่น"},
+  "version": 1,
+  "by": "Teng Bao",
+  "source": "https://github.com/tengbao/vanta",
+  "three": true
+ },
+ "net": {
+  "name": {"en":"Starry Lines","zh-TW":"星點連線","zh-CN":"星点连线","ja":"星をつなぐ線","ko":"별을 잇는 선","fr":"Lignes étoilées","de":"Sternenlinien","es":"Líneas de estrellas","pt-BR":"Linhas de estrelas","it":"Linee di stelle","ru":"Звёздные линии","id":"Garis Bintang","cs":"Hvězdné linie","nl":"Sterrenlijnen","pl":"Gwiezdne linie","vi":"Những đường sao","tr":"Yıldız Çizgileri","uk":"Зоряні лінії","hi":"तारों की रेखाएं","th":"เส้นดวงดาว"},
+  "version": 1,
+  "by": "Vincent Garreau",
+  "source": "https://github.com/VincentGarreau/particles.js"
+ },
+ "fireworks": {
+  "name": {"en":"Fireworks","zh-TW":"煙火","zh-CN":"烟花","ja":"花火","ko":"불꽃놀이","fr":"Feux d'artifice","de":"Feuerwerk","es":"Fuegos artificiales","pt-BR":"Fogos de artifício","it":"Fuochi d'artificio","ru":"Фейерверк","id":"Kembang Api","cs":"Ohňostroj","nl":"Vuurwerk","pl":"Fajerwerki","vi":"Pháo hoa","tr":"Havai Fişek","uk":"Феєрверк","hi":"आतिशबाज़ी","th":"ดอกไม้ไฟ"},
+  "version": 1,
+  "by": "Vitalij Ryndin",
+  "source": "https://github.com/crashmax-dev/fireworks-js"
+ },
+ "clock": {
+  "name": {"en":"Flip Clock","zh-TW":"翻頁時鐘","zh-CN":"翻页时钟","ja":"パタパタ時計","ko":"플립 시계","fr":"Horloge à volets","de":"Klappzahlenuhr","es":"Reloj de paletas","pt-BR":"Relógio flip","it":"Orologio a palette","ru":"Перекидные часы","id":"Jam Flip","cs":"Překlápěcí hodiny","nl":"Klapklok","pl":"Zegar klapkowy","vi":"Đồng hồ lật","tr":"Flip Saat","uk":"Перекидний годинник","hi":"फ्लिप घड़ी","th":"นาฬิกาพลิก"},
+  "version": 1,
+  "by": "Objective HTML",
+  "source": "https://github.com/objectivehtml/FlipClock"
+ },
+ "ocean": {
+  "name": {"en":"Ocean Sunset","zh-TW":"海上夕陽","zh-CN":"海上夕阳","ja":"海の夕日","ko":"바다의 석양","fr":"Coucher de soleil en mer","de":"Sonnenuntergang am Meer","es":"Atardecer en el mar","pt-BR":"Pôr do sol no mar","it":"Tramonto sul mare","ru":"Закат над морем","id":"Matahari Terbenam di Laut","cs":"Západ slunce nad mořem","nl":"Zonsondergang op zee","pl":"Zachód słońca nad morzem","vi":"Hoàng hôn trên biển","tr":"Denizde Gün Batımı","uk":"Захід сонця над морем","hi":"समुद्र पर सूर्यास्त","th":"พระอาทิตย์ตกกลางทะเล"},
+  "version": 1,
+  "by": "three.js authors",
+  "source": "https://github.com/mrdoob/three.js"
+ }
+}

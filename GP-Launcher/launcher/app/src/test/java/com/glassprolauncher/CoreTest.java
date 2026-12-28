@@ -152,6 +152,12 @@ public class CoreTest {
         assertEquals(4, a.dockApps);
         Properties p = new Properties();
         p.setProperty("clockSize", "60");
+        assertEquals(100, a.cardsHeight);
+        p.setProperty("cardsHeight", "75");
+        assertFalse(a.cardsIdle);
+        assertFalse(a.cardsFade);
+        p.setProperty("cardsIdle", "on");
+        p.setProperty("cardsFade", "on");
         p.setProperty("dockApps", "6");
         a = Advanced.fromProperties(p);
         assertEquals(60, a.clockSize);
@@ -160,6 +166,13 @@ public class CoreTest {
         a.save(dir);
         Advanced b = Advanced.load(dir);
         assertEquals(60, b.clockSize);
+        assertEquals(75, b.cardsHeight);
+        assertTrue(b.cardsIdle);
+        assertTrue(b.cardsFade);
+        for (String bad : new String[] {"55", "101", "72", "", "abc"}) {
+            p.setProperty("cardsHeight", bad);
+            assertEquals(bad, 100, Advanced.fromProperties(p).cardsHeight);
+        }
         assertEquals(6, b.dockApps);
         for (String bad : new String[] {"55", "105", "72", "big", ""}) {
             p.setProperty("clockSize", bad);

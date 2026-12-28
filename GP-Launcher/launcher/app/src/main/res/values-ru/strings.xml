@@ -70,11 +70,12 @@
     <string name="menu_language">"Язык  ›"</string>
     <string name="screensaver_caption">"Заставка"</string>
     <string name="screensaver_off">"Выкл."</string>
-    <string name="screensaver_idle">"Пруд с карпами через %d мин простоя"</string>
     <string name="screensaver_after">"Через %d мин"</string>
     <string name="screensaver_custom">"Своё время"</string>
     <string name="screensaver_preview">"▶  Посмотреть сейчас"</string>
+    <string name="screensaver_not_here">"%s (не загружено)"</string>
     <string name="notice_screensaver_off">"✓  Заставка выключена"</string>
+    <string name="notice_screensaver_downloading">"Загрузка заставки…"</string>
     <string name="screensaver_tv_first">"Собственная заставка телевизора включается через %d мин, поэтому более долгое время недоступно. Если телевизор позволяет, отключите её или увеличьте время до её запуска, чтобы открыть больше вариантов."</string>
     <string name="hdmi_inputs">"Входы HDMI"</string>
     <string name="hdmi_hint">"%s  ·  «Назад» — вернуться на главный экран"</string>
@@ -167,7 +168,7 @@
     <string name="whats_new_older">"Более ранние обновления — на GitHub."</string>
     <string name="whats_new_ok">"ОК"</string>
     <string name="whats_new_never">"Больше не показывать"</string>
-    <string name="notice_whats_new_off">"Что нового больше не будет показываться. Включить снова можно на телефоне (Ещё)."</string>
+    <string name="notice_whats_new_off">"«Что нового» больше не будет показываться. Включить снова можно на телефоне (Основное)."</string>
     <string name="gh_notes_loading">"Загрузка описания версии…"</string>
     <string name="gh_notes_install">"Обновить"</string>
     <string name="gh_notes_later">"Не сейчас"</string>

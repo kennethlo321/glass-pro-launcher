@@ -11,10 +11,6 @@ Keine Werbung, kein Durcheinander, kein Computer nötig.
 
 [English](../../README.md) · [繁體中文](README.zh-TW.md) · [简体中文](README.zh-CN.md) · [Bahasa Indonesia](README.id.md) · [Čeština](README.cs.md) · **Deutsch** · [Español](README.es.md) · [Français](README.fr.md) · [Italiano](README.it.md) · [Nederlands](README.nl.md) · [Polski](README.pl.md) · [Português (Brasil)](README.pt-BR.md) · [Tiếng Việt](README.vi.md) · [Türkçe](README.tr.md) · [Русский](README.ru.md) · [Українська](README.uk.md) · [हिन्दी](README.hi.md) · [ไทย](README.th.md) · [日本語](README.ja.md) · [한국어](README.ko.md)
 
-<br>
-
-https://github.com/user-attachments/assets/b48f2536-5b4a-4bda-ad3d-6344dcc808ce
-
 </div>
 
 ## Highlights
@@ -30,11 +26,45 @@ Läuft von **Android 7 bis zum neuesten Android TV, Google TV und Fire TV**. Ber
 
 Klappt die Einrichtung nicht, kannst du die [Berechtigungen am Computer erteilen](../../README.md#get-it).
 
-<p align="center"><img src="../settings-5.2.jpg" alt="Einstellungsmenü mit grünem Punkt neben ADB Shell" width="640"></p>
+<p align="center"><img src="../setup-6.0.jpg" alt="Die fünf Einrichtungsschritte auf Fernseher und Handy" width="720"><br><b>1</b> Sprache wählen · <b>2</b> Verbindungsart wählen · <b>3</b> QR-Code scannen · <b>4</b> Berechtigungen auf dem Handy einrichten · <b>5</b> Grünes Licht: fertig</p>
 
-### 🪶 Nur 966 KB
+### 🪶 Nur 880 KB
 
 Kleiner als die meisten Fotos auf deinem Handy: schnell geladen, und der Speicher des Fernsehers bleibt für deine Apps frei. Open Source, keine Tracker, keine Werbung.
+
+### 🧩 Eigene Widgets
+
+Sag, was du sehen willst: deine Bushaltestelle, einen Aktienkurs, das Wetter. Eine beliebige KI schreibt das Widget für dich, und die Zahlen auf dem Startbildschirm bleiben aktuell.
+
+<p align="center"><img src="../widgets-6.0.jpg" alt="Widgets über dem Dock: freier RAM, der nächste Feiertag, der US-Dollar und das Wetter" width="640"></p>
+
+1. Öffne auf der Handy-Seite **Mehr › Eigene Widgets** und schreib, was du sehen willst.
+2. Tippe auf **Prompt kopieren** und füge ihn in einen Chat mit einer beliebigen KI ein. Ein API KEY ist nicht nötig.
+3. Füge die Antwort ein, prüfe die Vorschau und füge das Widget zum Fernseher hinzu.
+
+<p align="center"><img src="../make-widget-6.0.jpg" alt="Eigene Widgets" width="640"></p>
+
+**Was kommt bei dir hin?** Gibt es dafür eine öffentliche Quelle, kann dein Fernseher es zeigen. Sag es in deinen eigenen Worten:
+
+- Die nächsten drei Raketenstarts
+- Wie stark die Polarlichter gerade sind, als Anzeige mit Skala
+- Wie schnell die Raumstation fliegt
+- Der US-Dollar in Euro, mit einer Linie für den Monat
+- Tage bis zum nächsten Feiertag
+- Wie viele Leute gerade mein Lieblingsspiel spielen
+- Die neuesten Erdbeben weltweit
+
+<p align="center"><img src="../widgets-space-6.0.jpg" alt="Widgets über den Weltraum: Raketenstarts, Raumstation und Polarlichter" width="640"></p>
+
+<p align="center"><img src="../widgets-world-6.0.jpg" alt="Widgets über dem Dock: die Temperatur in Banff, die neuesten Erdbeben und Bitcoin im letzten Monat" width="640"></p>
+
+Die Widgets stehen in einer Reihe direkt über dem Dock. Sie hat vier Plätze (drei mit der kompakten Uhr und kleinem Dock): Ein quadratisches Widget braucht einen, ein breites zwei. Form, Reihenfolge und Höhe wählst du auf der Handy-Seite; bei geringer Höhe ordnet sich der Inhalt neu und wird kleiner. Mit der kompakten Uhr beginnt die Reihe auf der Seite der Uhr. Bei Menüs blendet sie sich aus, und wenn das Dock verschwindet, rückt sie an seine Stelle. Mit Widgets wird der Name der ausgewählten App nicht angezeigt. Auf der Handy-Seite kannst du sie zusammen mit dem Dock ausblenden oder nur anzeigen, wenn das Dock ausgeblendet ist.
+
+**Über den Fernseher selbst:** Zehn Widgets zeigen freien RAM, freien Speicher und wie lange er schon läuft, als Ring, Anzeige, Blöcke, Wasser oder einfache Zahlen. Öffne **TV-Status** auf derselben Seite und tippe eines an. Die Liste kommt erst beim Öffnen von GitHub; die Werte verlassen den Fernseher nie. Eine KI kann daraus weitere bauen.
+
+<p align="center"><img src="../widgets-tv-6.0.jpg" alt="Freier Speicher und freier RAM als Wasser, Balken, Skala und Blöcke" width="640"></p>
+
+Der Fernseher holt die Daten selbst, direkt aus der öffentlichen Quelle; die KI wird nur zum Erstellen gebraucht. Daten, für die man sich anmelden muss, können nicht angezeigt werden.
 
 ### ✨ Aufgeräumt wie Apple TV
 
@@ -76,7 +106,7 @@ Alles bleibt in deinem Heimnetz.
 
 **ADB Shell** · *Darf dieses Handy Befehle ausführen?* Der Fernseher fragt bei jeder Verbindung eines Handys einmal nach. Lass nur dein eigenes Handy zu.
 
-<p align="center"><img src="../phone-background-5.2.jpg" alt="Hintergrund auf der Handy-Seite auswählen" width="160"> <img src="../phone-reorder-5.2.jpg" alt="Apps auf der Handy-Seite per Ziehen sortieren" width="160"> <img src="../phone-setup-5.2.jpg" alt="Direktverbindung und Kopplungscode auf der Handy-Seite" width="160"> <img src="../phone-inputs-5.2.jpg" alt="HDMI-Eingänge auf der Handy-Seite benennen und ausblenden" width="160"></p>
+<p align="center"><img src="../phone-tabs-6.0.jpg" alt="Alle Tabs der Handy-Seite" width="720"></p>
 
 ### 📦 Apps vom Handy installieren und aktualisieren
 
@@ -93,7 +123,7 @@ Auf der Handy-Seite legt **Mehr › HDMI-Eingänge** sie auf die WLAN-, Bluetoot
 
 Für Fernseher mit HDMI-Anschlüssen, die andere Apps anzeigen dürfen; Boxen und Sticks haben keine.
 
-<p align="center"><img src="../hdmi-5.2.jpg" alt="Das HDMI-Menü auf dem Startbildschirm, der erste Eingang heißt Nintendo Switch" width="640"></p>
+<p align="center"><img src="../hdmi-5.2.jpg" alt="Das HDMI-Menü auf dem Startbildschirm, der erste Eingang heißt Nintendo Switch" width="480"> <img src="../phone-inputs-5.2.jpg" alt="HDMI-Eingänge auf der Handy-Seite benennen und ausblenden" width="160"></p>
 
 ### 🎨 Ganz nach deinem Geschmack
 
@@ -101,11 +131,21 @@ Drücke bei einer App auf Menü, um sie zu **verschieben**, **auszublenden**, **
 
 <p align="center"><img src="../app-menu-5.2.jpg" alt="Das Menü einer App direkt daneben: Info, Verschieben, Ausblenden, Umbenennen und mehr" width="640"></p>
 
-### 🎏 Koi-Teich als Bildschirmschoner
+### 🎏 Zehn Bildschirmschoner
 
-Der Teich folgt dem echten Himmel bei dir: Sonne, Abendrot, Nebel, Regen und Nacht.
+Koi-Teich, Fließende Farben, 3D-Rohre, Digitaler Regen, Vögel in der Dämmerung, Wellen, Sternenlinien, Feuerwerk, Klappzahlenuhr, Sonnenuntergang am Meer. Wähle einen unter **Einstellungen › Bildschirmschoner** oder auf dem Handy und leg fest, wann er startet. Ab Android 14 wird er zum Bildschirmschoner des Fernsehers selbst.
 
-<p align="center"><img src="../pond-5.2.jpg" alt="Der Koi-Teich in einer regnerischen Nacht" width="640"></p>
+<p align="center"><img src="../screensavers-6.0.jpg" alt="Die zehn Bildschirmschoner" width="720"></p>
+
+Der gewählte wird einmal heruntergeladen und läuft danach offline. Nur dieser eine bleibt auf dem Fernseher, und **Von diesem Fernseher entfernen** auf der Handy-Seite löscht ihn restlos. Der Koi-Teich, der standardmäßig eingestellt ist, folgt dem echten Himmel bei dir: Sonne, Abendrot, Nebel, Regen und Nacht.
+
+**Oder mach deinen eigenen:** auf der Handy-Seite unter **Allgemein › Eigener Bildschirmschoner**. Schreib, was du sehen willst, füge den Prompt in einen Chat mit einer beliebigen KI ein, füge ihre Antwort wieder ein und sieh sie dir auf dem Fernseher an. Bei einem Fehler oder wenn es ruckelt, gibt dir die Seite den Text, den du an die KI zurückschickst. Dein eigener bleibt auf dem Fernseher, auch wenn du einen anderen wählst, und er hat keinen Zugriff auf das Netzwerk. **Mehr › Sicherung** speichert ihn und deine Widgets in derselben Datei.
+
+<p align="center"><img src="../make-screensaver-6.0.jpg" alt="Eigener Bildschirmschoner" width="640"></p>
+
+**Diese drei begannen mit je einem Satz:** Polarlichter über einem verschneiten See, Himmelslaternen über einer alten Stadt, leuchtende Quallen in der Tiefsee. Eine KI hat sie mit dem Prompt der App geschrieben, und sie laufen auf dem Fernseher.
+
+<p align="center"><img src="../screensavers-own-6.0.jpg" alt="Drei von einer KI geschriebene Bildschirmschoner: Polarlichter, Himmelslaternen und Quallen" width="640"></p>
 
 ### 🌏 Zwanzig Sprachen
 
@@ -152,7 +192,7 @@ Nicht sicher? Öffne „Debugging über WLAN“: Steht dort „Gerät über eine
 
 ### Berechtigungen
 
-- Barrierefreiheit: Home-Taste umleiten & Leerlaufzeit für Koi-Teich
+- Barrierefreiheit: Home-Taste umleiten & Leerlaufzeit für den Bildschirmschoner
 - Benachrichtigungszugriff: Aktuelle Wiedergabe anzeigen & steuern
 - `WRITE_SECURE_SETTINGS`: hält den Home-Button-Dienst aktiv
 - `ACCESS_FINE_LOCATION`: liest den WLAN-Namen (keinen Standort)
@@ -197,6 +237,14 @@ Glass Pro Launcher baut auf diesen Open-Source-Projekten auf (Details in der [en
 [Glass TV](https://github.com/R4maa/glass-tv-launcher) (R4maa),
 [Fire TV Glass](https://github.com/ivantrj/firetv-glass-launcher) (ivantrj),
 [nagomi](https://github.com/msk1039/nagomi) (der Teich, nur für nicht kommerzielle Nutzung),
+[WebGL-Fluid-Simulation](https://github.com/PavelDoGreat/WebGL-Fluid-Simulation),
+[pipes](https://github.com/1j01/pipes),
+[matrix](https://github.com/Rezmason/matrix),
+[vanta](https://github.com/tengbao/vanta),
+[particles.js](https://github.com/VincentGarreau/particles.js),
+[fireworks-js](https://github.com/crashmax-dev/fireworks-js),
+[FlipClock](https://github.com/objectivehtml/FlipClock),
+[three.js](https://github.com/mrdoob/three.js) (die anderen neun Bildschirmschoner),
 [Stickman](https://github.com/MohamedNofal/stickman) (adb ohne Computer).
 
 Entwickelt von Kenneth zusammen mit **[Claude Code](https://claude.com/claude-code)** von Anthropic.

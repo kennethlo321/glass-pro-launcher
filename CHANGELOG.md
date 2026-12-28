@@ -3,6 +3,40 @@
 What changed in each version. From 1.3 this is a personal fork: versions are built and installed here (see
 [RELEASING.md](RELEASING.md)); 1.2.2 and earlier are upstream Glass TV releases.
 
+## 6.0 · 2026-12-27
+
+### Added
+
+- **Make your own widgets.** Say what you want to see on the phone page, copy the prompt into a chat with any AI, and paste its
+  answer back: a bus stop, a share price, the weather, live right above the dock. No API KEY needed. There are four
+  places: a square widget takes one, a wide one two, and you choose the shape, the order and the height. In a low widget the
+  text moves and shrinks to fit. With the compact clock at the right they start from the right.
+  When the dock fades away they stand in the middle, where it was. They can fade away too, or show only then. The TV's own
+  ones follow the app's language.
+- **Nine more screensavers:** Fluid, 3D Pipes, Digital Rain, Birds at Dusk, Waves, Starry Lines, Fireworks, Flip Clock and Ocean
+  Sunset. Choose one in **Settings › Screensaver** or on the phone page.
+- **Make your own screensaver.** Write what you want to see on the phone page, copy the prompt into a chat with any AI, paste its
+  answer back and look at it on the TV. If it has an error or isn't smooth, there is a text to send back to the AI.
+- **Ten widgets for the TV's status:** free RAM, free storage and how long it has been on, as a ring, a gauge, blocks,
+  water or plain numbers. The list is read from GitHub when you open it. Your own widgets can use these looks too.
+- **Backup keeps your widgets and your own screensaver too,** and which screensaver you chose.
+- **Remove from this TV** on the phone page turns the screensaver off and takes everything of it off the TV.
+
+### Changed
+
+- **A Main tab on the phone page** for what the TV's own Settings has too: ADB Shell, Language, Screensaver and Updates. **More** keeps
+  what only the phone does.
+- **Screensavers are downloaded when you choose them,** and then work offline. Only the chosen one stays on the TV. It comes
+  first in the list, and the others are marked as not downloaded. After this update the koi pond is downloaded again once.
+- **The app is 880 KB** (966 KB before).
+
+### Fixed
+
+- **The phone page stays connected after a new video background.** It could close half a minute later, until the QR code was
+  opened again.
+- **Many Bluetooth devices fit on the screen.** A long name ends in "…", and when there are more devices than fit above the dock, the
+  last line says how many more.
+
 ## 5.4 · 2026-12-26
 
 ### Added

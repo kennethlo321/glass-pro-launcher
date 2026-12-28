@@ -91,6 +91,8 @@ final class WebApi implements HttpServer.Handler {
             case "/api/video": return limits.videoMax;
             case "/api/import": return Limits.IMPORT_MAX;
             case "/api/apk": return Limits.APK_MAX;
+            case "/api/screensaver/try":
+            case "/api/screensaver/own": return Savers.OWN_MAX;
             default: return JSON_MAX;
         }
     }
@@ -137,6 +139,9 @@ final class WebApi implements HttpServer.Handler {
             case "/api/prefs": return post ? prefs(json(r)) : notAllowed();
             case "/api/tier/accept": return post ? acceptTier() : notAllowed();
             case "/api/screensaver/preview": return post ? onTv("screensaver") : notAllowed();
+            case "/api/screensaver/try": return post ? saverPage(r, Savers.TRIAL) : get ? saverTried() : notAllowed();
+            case "/api/screensaver/own": return post ? saverPage(r, Savers.OWN) : notAllowed();
+            case "/api/screensaver/own/remove": return post ? saverOwnRemove() : notAllowed();
             case "/api/updates/check": return post ? onTv("updateCheck") : notAllowed();
             case "/api/updates/install": return post ? installUpdate() : notAllowed();
             case "/api/adb/setup": return post ? adbSetup() : notAllowed();
@@ -152,6 +157,14 @@ final class WebApi implements HttpServer.Handler {
             case "/api/apk": return post ? pushApk(r) : notAllowed();
             case "/api/apk/status": return get ? apkStatus(r.query.get("id")) : notAllowed();
             case "/api/apk/cancel": return post ? apkCancel(json(r)) : notAllowed();
+            case "/api/cards": return get ? cards() : notAllowed();
+            case "/api/cards/sources": return get ? cardSources() : post ? cardOwnSources(json(r)) : notAllowed();
+            case "/api/cards/ready": return get ? cardsReady() : notAllowed();
+            case "/api/cards/look": return post ? cardLook(json(r)) : notAllowed();
+            case "/api/cards/try": return post ? cardTry(json(r)) : notAllowed();
+            case "/api/cards/save": return post ? cardSave(json(r)) : notAllowed();
+            case "/api/cards/arrange": return post ? cardArrange(json(r)) : notAllowed();
+            case "/api/cards/remove": return post ? cardRemove(json(r)) : notAllowed();
             case "/api/github": return get ? github() : notAllowed();
             case "/api/github/follow": return post ? githubFollow(json(r)) : notAllowed();
             case "/api/github/asset": return post ? githubDo("ghAsset", json(r), "asset") : notAllowed();
@@ -172,6 +185,7 @@ final class WebApi implements HttpServer.Handler {
             case "/app.js": name = "app.js"; type = "text/javascript; charset=utf-8"; break;
             case "/style.css": name = "style.css"; type = "text/css; charset=utf-8"; break;
             case "/i18n.json": name = "texts.json"; type = "application/json; charset=utf-8"; break;
+            case "/card-icons.json": name = "card-icons.json"; type = "application/json; charset=utf-8"; break;
             case "/icon.png": name = "icon.png"; type = "image/png"; break;
             default: return Response.text(404, "not found");
         }
@@ -234,6 +248,9 @@ final class WebApi implements HttpServer.Handler {
         settings.put("dockSize", adv.dockSize);
         settings.put("dockHide", adv.dockHide);
         settings.put("clockSize", adv.clockSize);
+        settings.put("cardsHeight", adv.cardsHeight);
+        settings.put("cardsIdle", adv.cardsIdle);
+        settings.put("cardsFade", adv.cardsFade);
         settings.put("fadeSeconds", adv.fadeSeconds);
         settings.put("fadeClock", adv.fadeClock);
         settings.put("compact", adv.compact);
@@ -252,6 +269,14 @@ final class WebApi implements HttpServer.Handler {
         // As the main process keeps them (fitScreensaver), also when it hasn't yet
         prefs.put("screensaver", HomeButtonService.fitMinutes(shared.screensaverMinutes, tvSaver)); // CUSTOM: the seconds below
         prefs.put("screensaverCustom", HomeButtonService.fitCustom(shared.screensaverMinutes, shared.screensaverCustom, tvSaver));
+        prefs.put("screensaverHere", Savers.kept(files) != null);
+        Savers.look(context, () -> changed("settings"));
+        JSONArray savers = new JSONArray();
+        Context words = Lang.wrap(context, shared.language);
+        for (Savers.Saver s : Savers.list(context)) savers.put(new JSONArray().put(s.id).put(Savers.label(words, files, s, shared.language)));
+        prefs.put("savers", savers);
+        prefs.put("saver", shared.saver);
+        prefs.put("saverOwn", Savers.ownName(files));
         prefs.put("screensaverCustomMin", HomeButtonService.CUSTOM_MIN);
         prefs.put("screensaverCustomMax", tvSaver > 0 ? tvSaver / 1000 : HomeButtonService.CUSTOM_MAX);
         prefs.put("language", shared.language);
@@ -570,13 +595,16 @@ final class WebApi implements HttpServer.Handler {
         synchronized (writeLock) {
             Advanced a = Advanced.load(files);
             Properties p = a.toProperties();
-            for (String key : new String[] {"glass", "glow", "quality", "tier", "dockSize", "dockHide", "clockSize", "dockApps", "fadeSeconds", "fadeClock", "compact", "foldSeconds", "alignDock", "pillSide"}) {
+            for (String key : new String[] {"glass", "glow", "quality", "tier", "dockSize", "dockHide", "clockSize", "cardsHeight", "cardsIdle", "cardsFade", "dockApps", "fadeSeconds", "fadeClock", "compact", "foldSeconds", "alignDock", "pillSide"}) {
                 if (body.has(key)) p.setProperty(key, body.optString(key, ""));
             }
             Advanced updated = Advanced.fromProperties(p); // unknown values fall back to defaults
             if (body.has("tier") && !body.optString("tier", "").equals(updated.tier)) return error(422, "tier");
             if (body.has("dockSize") && !body.optString("dockSize", "").equals(String.valueOf(updated.dockSize))) return error(422, "dockSize");
             if (body.has("clockSize") && !body.optString("clockSize", "").equals(String.valueOf(updated.clockSize))) return error(422, "clockSize");
+            if (body.has("cardsHeight") && !body.optString("cardsHeight", "").equals(String.valueOf(updated.cardsHeight))) return error(422, "cardsHeight");
+            if (body.has("cardsIdle") && !body.optString("cardsIdle", "").equals(updated.cardsIdle ? "on" : "off")) return error(422, "cardsIdle");
+            if (body.has("cardsFade") && !body.optString("cardsFade", "").equals(updated.cardsFade ? "on" : "off")) return error(422, "cardsFade");
             if (body.has("fadeSeconds") && !body.optString("fadeSeconds", "").equals(String.valueOf(updated.fadeSeconds))) return error(422, "fadeSeconds");
             if (body.has("fadeClock") && !body.optString("fadeClock", "").equals(updated.fadeClock ? "on" : "off")) return error(422, "fadeClock");
             if (body.has("compact") && !body.optString("compact", "").equals(updated.compact ? "on" : "off")) return error(422, "compact");
@@ -605,6 +633,14 @@ final class WebApi implements HttpServer.Handler {
             if (!own && !HomeButtonService.isScreensaverChoice(m)) return error(422, "screensaver");
             apply.putExtra("screensaver", m);
             apply.putExtra("screensaverCustom", custom);
+        }
+        if (body.optBoolean("screensaverRemove")) apply.putExtra("screensaverRemove", true);
+        if (body.has("saver")) {
+            String id = body.optString("saver");
+            boolean offered = false;
+            for (Savers.Saver s : Savers.list(context)) offered |= s.id.equals(id);
+            if (!offered) return error(422, "saver");
+            apply.putExtra("saver", id);
         }
         if (body.has("language")) {
             String tag = body.optString("language", "");
@@ -644,6 +680,35 @@ final class WebApi implements HttpServer.Handler {
 
     private Response onTv(Intent intent) {
         context.sendBroadcast(intent.setPackage(context.getPackageName()));
+        return ok(new JSONObject());
+    }
+
+    /** A screensaver an AI wrote, as pasted on the phone: shown once, or in use from now on. */
+    private Response saverPage(Request r, String id) throws IOException {
+        String html = r.bodyText(Savers.OWN_MAX);
+        if (!Savers.page(html)) return error(422, "page");
+        try {
+            Savers.write(files, id, html);
+        } catch (IOException e) {
+            return error(500, "save");
+        }
+        if (id.equals(Savers.TRIAL)) return onTv("screensaverTry");
+        context.sendBroadcast(new Intent(ApplyReceiver.ACTION_PREFS).setClass(context, ApplyReceiver.class).putExtra("saver", Savers.OWN));
+        return ok(new JSONObject());
+    }
+
+    /** What went wrong on the TV, and how many pictures a second it managed; not done while it is still being watched. */
+    private Response saverTried() throws JSONException {
+        String tried = Savers.tried(files);
+        return ok((tried == null ? new JSONObject() : new JSONObject(tried)).put("done", tried != null));
+    }
+
+    /** The owner's own, while another is in use; the one in use goes with "Remove from this TV". */
+    private Response saverOwnRemove() {
+        File own = Savers.file(files, Savers.OWN);
+        if (own.equals(Savers.kept(files))) return error(409, "used");
+        Store.delete(own);
+        changed("settings");
         return ok(new JSONObject());
     }
 
@@ -946,6 +1011,120 @@ final class WebApi implements HttpServer.Handler {
         return error(409, "none");
     }
 
+    // ---------------------------------------------------------------- AI cards (Cards)
+
+    private Response cards() throws JSONException {
+        Advanced adv = Advanced.load(files);
+        String language = SharedState.load(files).language;
+        JSONArray cards = new JSONArray();
+        for (JSONObject c : Cards.load(files)) cards.put(Cards.worded(c, language));
+        return ok(new JSONObject().put("cards", cards).put("places", Cards.PLACES)
+                .put("shown", Cards.places(adv.compact, adv.dockSize))
+                .put("fromRight", adv.compact && !adv.pillLeft).put("own", Cards.ownSources(files)));
+    }
+
+    /** What the phone's AI starts from: the user's own sources and the list on GitHub. */
+    private Response cardSources() throws JSONException {
+        String list = Cards.sources(Cards.ownSources(files), Cards.SOURCES.newest());
+        return list == null ? error(502, "sources") : ok(new JSONObject().put("text", list));
+    }
+
+    private Response cardsReady() throws JSONException {
+        String list = Cards.READY.newest();
+        return list == null ? error(502, "ready") : ok(new JSONObject(list));
+    }
+
+    private Response cardOwnSources(JSONObject body) {
+        String own = body.optString("own", "").replace("\r\n", "\n").trim();
+        if (own.length() > Cards.OWN_MAX) return error(422, "own");
+        try {
+            Store.writeText(new File(files, Cards.OWN), own);
+        } catch (IOException e) {
+            return error(507, "save");
+        }
+        return ok(new JSONObject());
+    }
+
+    /** The phone's AI wants to see what some public addresses answer. */
+    private Response cardLook(JSONObject body) throws JSONException {
+        List<String> urls = new ArrayList<>();
+        JSONArray a = body.optJSONArray("urls");
+        for (int i = 0; a != null && i < a.length() && i < 10; i++) urls.add(a.optString(i));
+        return ok(new JSONObject().put("text", Cards.look(urls, body.optString("find", ""), context)));
+    }
+
+    /** A card as the TV would show it now, or what is wrong with it. */
+    private Response cardTry(JSONObject body) throws JSONException {
+        JSONObject card = Cards.clean(body.optJSONObject("card")), o = new JSONObject();
+        if (card == null) return ok(o.put("problem", "title, url and value_as are needed, each a short text"));
+        try {
+            long now = System.currentTimeMillis();
+            JSONArray rows = new JSONArray();
+            String language = SharedState.load(files).language;
+            Cards.hours(Lang.wrap(context, language), language);
+            Cards.Values got = Cards.run(card, now, context);
+            for (String[] l : Cards.lines(got.rows, now, Cards.units(language))) rows.put(new JSONArray().put(l[0]).put(l[1]));
+            o.put("rows", rows);
+            if (got.trend != null) o.put("trend", new JSONArray(got.trend));
+            if (got.bar != null) {
+                JSONArray bars = new JSONArray(); // a bar for each row, null where there is none
+                for (Cards.Row r : got.rows) bars.put(r.bar == null ? JSONObject.NULL : (Object) r.bar.part(now));
+                o.put("bars", bars);
+            }
+            if (rows.length() == 0) o.put("empty", true).put("problem", "the address works, but no row at list has a usable value: a wrong id, path or direction, or nothing just now");
+        } catch (IOException | RuntimeException e) {
+            o.put("problem", String.valueOf(e.getMessage()));
+            if (String.valueOf(e.getMessage()).startsWith("nothing at list")) o.put("empty", true); // no buses, no list: some sources do that
+        }
+        return ok(o);
+    }
+
+    private Response cardSave(JSONObject body) {
+        JSONObject card = Cards.clean(body.optJSONObject("card"));
+        if (card == null) return error(422, "card");
+        List<JSONObject> list = Cards.load(files);
+        int at = body.optInt("at", -1); // a card that changed takes its own place, if it is still there
+        if (at >= 0) {
+            if (at >= list.size() || !list.get(at).optString("url").equals(body.optString("was"))) return error(409, "gone");
+            Cards.resize(card, Cards.wide(list.get(at)));
+            list.set(at, card);
+            return saveCards(list);
+        }
+        if (Cards.used(list) >= Cards.PLACES) return error(409, "full");
+        list.add(card); // a wide one becomes square if only one place is left (Cards.load)
+        return saveCards(list);
+    }
+
+    /** A card to another place in the row (to), or to another size (wide). */
+    private Response cardArrange(JSONObject body) {
+        List<JSONObject> list = Cards.load(files);
+        int at = body.optInt("at", -1), to = body.optInt("to", at);
+        if (at < 0 || at >= list.size() || !list.get(at).optString("url").equals(body.optString("was"))) return error(409, "gone");
+        if (to < 0 || to >= list.size()) return error(422, "to");
+        JSONObject card = list.remove(at);
+        if (body.has("wide")) Cards.resize(card, body.optBoolean("wide"));
+        list.add(to, card);
+        return Cards.used(list) > Cards.PLACES ? error(409, "full") : saveCards(list);
+    }
+
+    private Response cardRemove(JSONObject body) {
+        List<JSONObject> list = Cards.load(files);
+        int at = body.optInt("at", -1);
+        if (at < 0 || at >= list.size()) return error(422, "at");
+        list.remove(at);
+        return saveCards(list);
+    }
+
+    private Response saveCards(List<JSONObject> list) {
+        try {
+            Cards.save(files, list);
+        } catch (IOException e) {
+            return error(507, "save");
+        }
+        context.sendBroadcast(new Intent(WebService.ACTION_CHANGED).setPackage(context.getPackageName()).putExtra("what", "cards"));
+        return ok(new JSONObject());
+    }
+
     private Response acceptTier() {
         context.sendBroadcast(new Intent(ApplyReceiver.ACTION_ACCEPT_TIER).setClass(context, ApplyReceiver.class));
         return ok(new JSONObject());
@@ -960,8 +1139,11 @@ final class WebApi implements HttpServer.Handler {
         prefs.setProperty("language", shared.language);
         prefs.setProperty("screensaver", String.valueOf(shared.screensaverMinutes));
         prefs.setProperty("screensaverCustom", String.valueOf(shared.screensaverCustom));
+        prefs.setProperty("saver", shared.saver);
         String subs = GitHubApps.forBackup(context);
         if (subs != null) prefs.setProperty("github", subs);
+        prefs.setProperty("cards", packed(new JSONArray(Cards.load(files)).toString())); // here, not files of their own: older versions refuse a backup with files they don't know
+        prefs.setProperty("cardSources", packed(Cards.ownSources(files)));
         synchronized (writeLock) {
             try (OutputStream os = new FileOutputStream(out)) {
                 Backup.export(files, prefs, Updater.currentVersion(context), os);
@@ -972,6 +1154,20 @@ final class WebApi implements HttpServer.Handler {
         }
         return Response.fileOnce("application/zip", out)
                 .header("Content-Disposition", "attachment; filename=\"glass-pro-launcher-backup.zip\"");
+    }
+
+    /** Properties write a Chinese character as six letters; this way it is four, and the longest cards stay under what a backup's preferences may weigh. */
+    private static String packed(String s) {
+        return android.util.Base64.encodeToString(s.getBytes(java.nio.charset.StandardCharsets.UTF_8), android.util.Base64.URL_SAFE | android.util.Base64.NO_PADDING | android.util.Base64.NO_WRAP);
+    }
+
+    /** Null: not there, or damaged. */
+    private static String unpacked(String s) {
+        try {
+            return s == null ? null : new String(android.util.Base64.decode(s, android.util.Base64.URL_SAFE), java.nio.charset.StandardCharsets.UTF_8);
+        } catch (IllegalArgumentException e) {
+            return null;
+        }
     }
 
     private Response importBackup(Request r) throws IOException {
@@ -986,11 +1182,21 @@ final class WebApi implements HttpServer.Handler {
             } catch (IOException e) {
                 return error(422, "backup");
             }
+            File own = new File(staged.dir, Backup.SAVER);
+            if (own.exists() && !Savers.whole(own)) {
+                Backup.discard(staged);
+                return error(422, "backup");
+            }
             try {
                 Backup.apply(staged, files);
             } catch (IOException e) { // everything is as it was
                 android.util.Log.w("WebApi", "backup not restored", e);
                 return error(500, "failed");
+            }
+            try { // not in backups from before AI cards: they stay as they are
+                Cards.restore(files, unpacked(staged.prefs.getProperty("cards")), unpacked(staged.prefs.getProperty("cardSources")));
+            } catch (IOException e) {
+                android.util.Log.w("WebApi", "cards not restored", e);
             }
             checkRestoredBackground();
             makeBlur();
@@ -1003,6 +1209,9 @@ final class WebApi implements HttpServer.Handler {
                 apply.putExtra("screensaverCustom", Integer.parseInt(staged.prefs.getProperty("screensaverCustom", "0").trim()));
             } catch (NumberFormatException ignored) {
             }
+            String saver = staged.prefs.getProperty("saver", ""); // not in backups from before 5.5
+            if (saver.matches("[a-z0-9]{1,24}") && !"0".equals(staged.prefs.getProperty("screensaver"))
+                    && (!saver.equals(Savers.OWN) || Savers.file(files, Savers.OWN).isFile())) apply.putExtra("saver", saver);
             String lang = staged.prefs.getProperty("language");
             if (lang != null) apply.putExtra("language", lang.trim());
             context.sendBroadcast(apply); // ApplyReceiver checks both values again

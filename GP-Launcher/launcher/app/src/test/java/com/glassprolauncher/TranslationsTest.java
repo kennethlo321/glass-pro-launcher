@@ -170,6 +170,7 @@ public class TranslationsTest {
             // the order of the apps waits for Done; the other changes don't
             assertTrue(lang + ": reorder_hint", web.getString("reorder_hint").contains(web.getString("done")));
             assertTrue(lang + ": gh_off", web.getString("gh_off").contains(web.getString("gh_check")));
+            if (!lang.equals("en")) assertNotEquals(lang + ": times on a widget", Cards.units("en")[3], Cards.units(lang)[3]);
             assertEquals(lang, web.getString("adb_setup"), tv.get("adb_setup_again"));
             assertEquals(lang, web.getString("updates_check"), tv.get("updates_check_now"));
             assertTrue(lang + ": Settings › Updates",

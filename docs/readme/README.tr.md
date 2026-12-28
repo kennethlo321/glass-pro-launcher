@@ -11,10 +11,6 @@ Reklam yok, karmaşa yok, bilgisayar gerekmez.
 
 [English](../../README.md) · [繁體中文](README.zh-TW.md) · [简体中文](README.zh-CN.md) · [Bahasa Indonesia](README.id.md) · [Čeština](README.cs.md) · [Deutsch](README.de.md) · [Español](README.es.md) · [Français](README.fr.md) · [Italiano](README.it.md) · [Nederlands](README.nl.md) · [Polski](README.pl.md) · [Português (Brasil)](README.pt-BR.md) · [Tiếng Việt](README.vi.md) · **Türkçe** · [Русский](README.ru.md) · [Українська](README.uk.md) · [हिन्दी](README.hi.md) · [ไทย](README.th.md) · [日本語](README.ja.md) · [한국어](README.ko.md)
 
-<br>
-
-https://github.com/user-attachments/assets/b48f2536-5b4a-4bda-ad3d-6344dcc808ce
-
 </div>
 
 ## Öne çıkanlar
@@ -30,11 +26,45 @@ https://github.com/user-attachments/assets/b48f2536-5b4a-4bda-ad3d-6344dcc808ce
 
 Kurulum başarısız olursa [izinleri bilgisayardan verebilirsiniz](../../README.md#get-it).
 
-<p align="center"><img src="../settings-5.2.jpg" alt="ADB Shell'in yanında yeşil nokta olan Ayarlar menüsü" width="640"></p>
+<p align="center"><img src="../setup-6.0.jpg" alt="TV'de ve telefonda beş kurulum adımı" width="720"><br><b>1</b> Dilinizi seçin · <b>2</b> Bağlantı yöntemini seçin · <b>3</b> QR kodunu tarayın · <b>4</b> İzinleri telefonunuzda ayarlayın · <b>5</b> Yeşil ışık: tamamlandı</p>
 
-### 🪶 Yalnızca 966 KB
+### 🪶 Yalnızca 880 KB
 
 Telefonunuzdaki çoğu fotoğraftan küçük: hızla iner ve TV'nin depolama alanını uygulamalarınıza bırakır. Açık kaynak, izleyici yok, reklam yok.
+
+### 🧩 Kendi widget'larınızı yapın
+
+Görmek istediğinizi yazın: otobüs durağınız, bir hisse fiyatı, hava durumu. İstediğiniz yapay zekâ widget'ı sizin için yazar, ana ekrandaki sayılar da hep güncel kalır.
+
+<p align="center"><img src="../widgets-6.0.jpg" alt="Dock'un üstündeki widget'lar: boş RAM, sıradaki tatil, dolar ve hava durumu" width="640"></p>
+
+1. Telefon sayfasında **Diğer › Kendi widget'larınızı yapın** bölümünü açın ve görmek istediğinizi yazın.
+2. **Prompt'u kopyala** düğmesine dokunun ve istediğiniz yapay zekâyla bir sohbete yapıştırın. API KEY gerekmez.
+3. Yanıtı yapıştırın, önizlemeyi kontrol edin ve TV'ye ekleyin.
+
+<p align="center"><img src="../make-widget-6.0.jpg" alt="Kendi widget'larınızı yapın" width="640"></p>
+
+**Siz oraya ne koyacaksınız?** Herkese açık bir kaynağı varsa TV'niz gösterebilir. Kendi sözlerinizle söyleyin:
+
+- Sıradaki üç roket fırlatması
+- Kuzey ışıklarının şu anki gücü, gösterge olarak
+- Uzay istasyonunun ne kadar hızlı uçtuğu
+- Doların TL karşılığı, bir aylık çizgisiyle
+- Bir sonraki resmî tatile kaç gün kaldığı
+- En sevdiğim oyunu şu anda kaç kişinin oynadığı
+- Dünyadaki son depremler
+
+<p align="center"><img src="../widgets-space-6.0.jpg" alt="Uzayla ilgili widget'lar: roket fırlatmaları, uzay istasyonu ve kuzey ışıkları" width="640"></p>
+
+<p align="center"><img src="../widgets-world-6.0.jpg" alt="Dock'un üstündeki widget'lar: Banff'te sıcaklık, son depremler ve bu ay Bitcoin" width="640"></p>
+
+Widget'lar Dock'un hemen üstünde sıralanır; dört yer vardır (kompakt saat ve küçük Dock ile üç): kare olan bir, geniş olan iki yer kaplar. Biçimi, sırayı ve yüksekliği telefon sayfasında seçersiniz; alçak bir widget'ta içerik kendiliğinden yeniden yerleşir ve küçülür. Kompakt saatle sıra, saatin olduğu taraftan başlar. Menü açılınca kaybolur, Dock kaybolunca onun yerine iner. Widget varken seçili uygulamanın adı gösterilmez. Telefon sayfasında, dock ile birlikte kaybolmalarını veya yalnızca dock kaybolduğunda gösterilmelerini seçebilirsiniz.
+
+**TV'nin kendisi hakkında:** On widget; boş RAM'i, boş alanı ve TV'nin ne kadar süredir açık olduğunu halka, gösterge, bloklar, su veya düz sayılar olarak gösterir. Aynı sayfada **TV durumu** bölümünü açıp birine dokunun. Liste yalnızca açtığınızda GitHub'dan gelir; değerler TV'den hiç çıkmaz. Yapay zekâ bu verilerle başka widget'lar da yapabilir.
+
+<p align="center"><img src="../widgets-tv-6.0.jpg" alt="Boş depolama ve boş RAM: su, çubuk, gösterge ve bloklar hâlinde" width="640"></p>
+
+TV verileri doğrudan herkese açık kaynaktan kendisi alır; yapay zekâ yalnızca widget'ı yaparken gerekir. Giriş gerektiren veriler gösterilemez.
 
 ### ✨ Apple TV gibi sade
 
@@ -76,7 +106,7 @@ Her şey ev ağınızda kalır.
 
 **ADB Shell** · *Bu telefonun komut çalıştırmasına izin verilsin mi?* TV, bir telefon her bağlandığında bir kez sorar. Yalnızca kendi telefonunuza izin verin.
 
-<p align="center"><img src="../phone-background-5.2.jpg" alt="Telefon sayfasında arka plan seçme" width="160"> <img src="../phone-reorder-5.2.jpg" alt="Telefon sayfasında uygulamaları sürükleyerek sıralama" width="160"> <img src="../phone-setup-5.2.jpg" alt="Telefon sayfasında Doğrudan bağlantı ve Eşleme kodu" width="160"> <img src="../phone-inputs-5.2.jpg" alt="Telefon sayfasında HDMI girişlerini adlandırma ve gizleme" width="160"></p>
+<p align="center"><img src="../phone-tabs-6.0.jpg" alt="Telefon sayfasının tüm sekmeleri" width="720"></p>
 
 ### 📦 Telefonunuzdan uygulama yükleyin ve güncelleyin
 
@@ -93,7 +123,7 @@ Telefon sayfasında **Diğer › HDMI Girişleri**, bunları Wi-Fi, Bluetooth ve
 
 Diğer uygulamaların göstermesine izin veren HDMI bağlantı noktalı TV'ler içindir; TV kutularında ve stick'lerde bu yoktur.
 
-<p align="center"><img src="../hdmi-5.2.jpg" alt="Ana ekranda HDMI menüsü, ilk girişin adı Nintendo Switch" width="640"></p>
+<p align="center"><img src="../hdmi-5.2.jpg" alt="Ana ekranda HDMI menüsü, ilk girişin adı Nintendo Switch" width="480"> <img src="../phone-inputs-5.2.jpg" alt="Telefon sayfasında HDMI girişlerini adlandırma ve gizleme" width="160"></p>
 
 ### 🎨 Kendinize göre ayarlayın
 
@@ -101,11 +131,21 @@ Bir uygulamanın üzerinde Menü tuşuna basarak onu **taşıyın**, **gizleyin*
 
 <p align="center"><img src="../app-menu-5.2.jpg" alt="Uygulamanın hemen yanındaki menüsü: bilgi, taşı, gizle, yeniden adlandır ve daha fazlası" width="640"></p>
 
-### 🎏 Koi havuzu ekran koruyucusu
+### 🎏 On ekran koruyucu
 
-Havuz, bulunduğunuz yerdeki gerçek gökyüzünü izler: güneş, gün batımı, sis, yağmur ve gece.
+Koi Havuzu, Akan Renkler, 3B Borular, Dijital Yağmur, Alacakaranlıkta Kuşlar, Dalgalar, Yıldız Çizgileri, Havai Fişek, Flip Saat, Denizde Gün Batımı. **Ayarlar › Ekran koruyucu** bölümünden veya telefonunuzdan birini seçin ve ne zaman başlayacağını belirleyin. Android 14 ve sonrasında TV'nin kendi ekran koruyucusu olur.
 
-<p align="center"><img src="../pond-5.2.jpg" alt="Yağmurlu bir gecede koi havuzu" width="640"></p>
+<p align="center"><img src="../screensavers-6.0.jpg" alt="On ekran koruyucu" width="720"></p>
+
+Seçtiğiniz ekran koruyucu bir kez indirilir, sonra internetsiz çalışır. TV'de yalnızca o kalır; telefon sayfasındaki **Bu TV'den kaldır** onu tamamen siler. Başlangıçta seçili gelen koi havuzu, bulunduğunuz yerdeki gerçek gökyüzünü izler: güneş, gün batımı, sis, yağmur ve gece.
+
+**Ya da kendinizinkini yapın:** telefon sayfasında **Genel › Kendi ekran koruyucunuzu yapın** bölümünü açın. Görmek istediğinizi yazın, prompt'u istediğiniz yapay zekâyla bir sohbete yapıştırın, yanıtını geri yapıştırın ve TV'de izleyin. Hata varsa veya akıcı değilse sayfa, yapay zekâya geri göndereceğiniz metni verir. Başka birini seçseniz de sizinki TV'de kalır ve ağa erişemez. **Diğer › Yedekleme**, onu widget'larınızla birlikte aynı dosyada saklar.
+
+<p align="center"><img src="../make-screensaver-6.0.jpg" alt="Kendi ekran koruyucunuzu yapın" width="640"></p>
+
+**Bu üçünün her biri tek bir cümleyle başladı:** karlı bir gölün üzerinde kuzey ışıkları, eski bir kentin üzerinde dilek fenerleri, derin denizde parlayan denizanaları. Bir yapay zekâ bunları uygulamanın prompt'uyla yazdı ve TV'de çalışıyorlar.
+
+<p align="center"><img src="../screensavers-own-6.0.jpg" alt="Bir yapay zekânın yazdığı üç ekran koruyucu: kuzey ışıkları, dilek fenerleri ve denizanaları" width="640"></p>
 
 ### 🌏 Yirmi dil
 
@@ -152,7 +192,7 @@ Hangisini seçeceğinizden emin değil misiniz? "Kablosuz hata ayıklama"yı aç
 
 ### Açılacak izinler
 
-- Erişilebilirlik hizmeti: Ana Ekran tuşu Glass Pro Launcher'a döner, boşta kalınca koi havuzu görünür
+- Erişilebilirlik hizmeti: Ana Ekran tuşu Glass Pro Launcher'a döner, boşta kalınca ekran koruyucu görünür
 - Bildirim erişimi: Şimdi Çalıyor şarkıyı gösterir ve oynatmayı yönetir
 - `WRITE_SECURE_SETTINGS`: Ana Ekran tuşu hizmetini açık tutar
 - `ACCESS_FINE_LOCATION`: kablosuz ağ adını okur (konumunuz asla okunmaz)
@@ -197,6 +237,14 @@ Glass Pro Launcher şu açık kaynak projelerin üzerine kuruludur (ayrıntılar
 [Glass TV](https://github.com/R4maa/glass-tv-launcher) (R4maa),
 [Fire TV Glass](https://github.com/ivantrj/firetv-glass-launcher) (ivantrj),
 [nagomi](https://github.com/msk1039/nagomi) (koi havuzu, yalnızca ticari olmayan kullanım için),
+[WebGL-Fluid-Simulation](https://github.com/PavelDoGreat/WebGL-Fluid-Simulation),
+[pipes](https://github.com/1j01/pipes),
+[matrix](https://github.com/Rezmason/matrix),
+[vanta](https://github.com/tengbao/vanta),
+[particles.js](https://github.com/VincentGarreau/particles.js),
+[fireworks-js](https://github.com/crashmax-dev/fireworks-js),
+[FlipClock](https://github.com/objectivehtml/FlipClock),
+[three.js](https://github.com/mrdoob/three.js) (diğer dokuz ekran koruyucu),
 [Stickman](https://github.com/MohamedNofal/stickman) (bilgisayarsız adb).
 
 Kenneth tarafından, Anthropic'in **[Claude Code](https://claude.com/claude-code)** aracıyla birlikte geliştirildi.

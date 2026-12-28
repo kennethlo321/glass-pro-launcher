@@ -69,11 +69,12 @@
     <string name="menu_language">"Taal  ›"</string>
     <string name="screensaver_caption">"Screensaver"</string>
     <string name="screensaver_off">"Uit"</string>
-    <string name="screensaver_idle">"Koivijver na %d minuten inactiviteit"</string>
     <string name="screensaver_after">"Na %d minuten"</string>
     <string name="screensaver_custom">"Aangepast"</string>
     <string name="screensaver_preview">"▶  Nu bekijken"</string>
+    <string name="screensaver_not_here">"%s (niet gedownload)"</string>
     <string name="notice_screensaver_off">"✓  Screensaver uit"</string>
+    <string name="notice_screensaver_downloading">"Screensaver downloaden…"</string>
     <string name="screensaver_tv_first">"De eigen screensaver van de tv start na %d min, dus langere tijden zijn niet beschikbaar. Als je tv het toelaat, zet de screensaver dan uit of laat die later starten om meer keuzes te ontgrendelen."</string>
     <string name="hdmi_inputs">"HDMI-ingangen"</string>
     <string name="hdmi_hint">"%s  ·  Druk op Terug om terug te gaan"</string>
@@ -166,7 +167,7 @@
     <string name="whats_new_older">"Oudere updates staan op GitHub."</string>
     <string name="whats_new_ok">"OK"</string>
     <string name="whats_new_never">"Niet meer tonen"</string>
-    <string name="notice_whats_new_off">"Wat er nieuw is wordt niet meer getoond. Zet het weer aan op je telefoon (Meer)."</string>
+    <string name="notice_whats_new_off">"Wat er nieuw is wordt niet meer getoond. Zet het weer aan op je telefoon (Algemeen)."</string>
     <string name="gh_notes_loading">"Release-opmerkingen laden…"</string>
     <string name="gh_notes_install">"Updaten"</string>
     <string name="gh_notes_later">"Niet nu"</string>

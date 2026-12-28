@@ -11,10 +11,6 @@ Sem anúncios, sem bagunça, sem computador.
 
 [English](../../README.md) · [繁體中文](README.zh-TW.md) · [简体中文](README.zh-CN.md) · [Bahasa Indonesia](README.id.md) · [Čeština](README.cs.md) · [Deutsch](README.de.md) · [Español](README.es.md) · [Français](README.fr.md) · [Italiano](README.it.md) · [Nederlands](README.nl.md) · [Polski](README.pl.md) · **Português (Brasil)** · [Tiếng Việt](README.vi.md) · [Türkçe](README.tr.md) · [Русский](README.ru.md) · [Українська](README.uk.md) · [हिन्दी](README.hi.md) · [ไทย](README.th.md) · [日本語](README.ja.md) · [한국어](README.ko.md)
 
-<br>
-
-https://github.com/user-attachments/assets/b48f2536-5b4a-4bda-ad3d-6344dcc808ce
-
 </div>
 
 ## Destaques
@@ -30,11 +26,45 @@ Funciona do **Android 7 até as versões mais novas de Android TV, Google TV e F
 
 Se a configuração falhar, você ainda pode [dar as permissões por um computador](../../README.md#get-it).
 
-<p align="center"><img src="../settings-5.2.jpg" alt="Menu Configurações com um ponto verde ao lado do ADB Shell" width="640"></p>
+<p align="center"><img src="../setup-6.0.jpg" alt="Os cinco passos de configuração na TV e no celular" width="720"><br><b>1</b> Escolha o idioma · <b>2</b> Escolha como conectar · <b>3</b> Escaneie o código QR · <b>4</b> Configure as permissões no celular · <b>5</b> Luz verde: tudo pronto</p>
 
-### 🪶 Só 966 KB
+### 🪶 Só 880 KB
 
 Menor que a maioria das fotos do seu celular: baixa rápido e deixa o armazenamento da TV para os seus apps. Código aberto, sem rastreadores, sem anúncios.
+
+### 🧩 Crie seus widgets
+
+Diga o que você quer ver: seu ponto de ônibus, o preço de uma ação, a previsão do tempo. Qualquer IA escreve o widget para você, e os números da tela inicial ficam sempre atualizados.
+
+<p align="center"><img src="../widgets-6.0.jpg" alt="Widgets acima do dock: RAM livre, próximo feriado, dólar e previsão do tempo" width="640"></p>
+
+1. Na página do celular, abra **Mais › Crie seus widgets** e escreva o que você quer ver.
+2. Toque em **Copiar o prompt** e cole em uma conversa com a IA que preferir. Nenhuma API KEY é necessária.
+3. Cole a resposta, confira a prévia e adicione o widget à TV.
+
+<p align="center"><img src="../make-widget-6.0.jpg" alt="Crie seus widgets" width="640"></p>
+
+**O que você vai colocar lá?** Se existe uma fonte pública, sua TV pode mostrar. Diga com suas próprias palavras:
+
+- Os próximos três lançamentos de foguetes
+- A força da aurora boreal agora, em um medidor
+- A que velocidade a estação espacial está voando
+- O dólar em reais, com a linha do mês
+- Quantos dias faltam para o próximo feriado
+- Quantas pessoas estão jogando meu jogo favorito
+- Os últimos terremotos no mundo
+
+<p align="center"><img src="../widgets-space-6.0.jpg" alt="Widgets sobre o espaço: lançamentos de foguetes, estação espacial e aurora boreal" width="640"></p>
+
+<p align="center"><img src="../widgets-world-6.0.jpg" alt="Widgets acima do dock: a temperatura em Banff, os últimos terremotos e o Bitcoin neste mês" width="640"></p>
+
+Os widgets ficam em uma fileira logo acima do dock, com quatro lugares (três com o relógio compacto e um dock pequeno): um quadrado ocupa um, um largo ocupa dois. A forma, a ordem e a altura são escolhidas na página do celular; em um widget baixo, o conteúdo se reorganiza e diminui. Com o relógio compacto, a fileira começa do lado do relógio. Ela some quando um menu é aberto e, quando o dock desaparece, desce para o lugar dele. Com widgets, o nome do app selecionado não aparece. Na página do celular, você pode fazer com que eles sumam junto com o Dock ou apareçam só quando o Dock some.
+
+**Sobre a própria TV:** dez widgets mostram a RAM livre, o espaço livre e há quanto tempo ela está ligada, como anel, medidor, blocos, água ou apenas números. Abra **Status da TV** na mesma página e toque em um. A lista só vem do GitHub quando você a abre; os valores nunca saem da TV. Uma IA pode criar outros a partir deles.
+
+<p align="center"><img src="../widgets-tv-6.0.jpg" alt="Armazenamento e RAM livres como água, barra, medidor e blocos" width="640"></p>
+
+A própria TV busca os dados, direto da fonte pública; a IA só é necessária para criar o widget. Dados que exigem login não podem ser mostrados.
 
 ### ✨ Limpo, como a Apple TV
 
@@ -76,7 +106,7 @@ Tudo fica na rede da sua casa.
 
 **ADB Shell** · *Permitir que este celular execute comandos?* A TV pergunta uma vez sempre que um celular se conecta. Permita apenas o seu próprio celular.
 
-<p align="center"><img src="../phone-background-5.2.jpg" alt="Escolhendo um fundo na página do celular" width="160"> <img src="../phone-reorder-5.2.jpg" alt="Arrastando apps para ordenar na página do celular" width="160"> <img src="../phone-setup-5.2.jpg" alt="Conexão direta e conexão por código na página do celular" width="160"> <img src="../phone-inputs-5.2.jpg" alt="Dando nome e ocultando entradas HDMI na página do celular" width="160"></p>
+<p align="center"><img src="../phone-tabs-6.0.jpg" alt="Todas as abas da página do celular" width="720"></p>
 
 ### 📦 Instale e atualize apps pelo celular
 
@@ -93,7 +123,7 @@ Na página do celular, **Mais › Entradas HDMI** coloca as entradas no botão d
 
 Para TVs com portas HDMI que deixam outros apps mostrá-las; TV boxes e sticks não têm nenhuma.
 
-<p align="center"><img src="../hdmi-5.2.jpg" alt="O menu HDMI na tela inicial, com a primeira entrada chamada Nintendo Switch" width="640"></p>
+<p align="center"><img src="../hdmi-5.2.jpg" alt="O menu HDMI na tela inicial, com a primeira entrada chamada Nintendo Switch" width="480"> <img src="../phone-inputs-5.2.jpg" alt="Dando nome e ocultando entradas HDMI na página do celular" width="160"></p>
 
 ### 🎨 Do seu jeito
 
@@ -101,11 +131,21 @@ Aperte Menu em qualquer app para **mover**, **ocultar**, **renomear** ou dar a e
 
 <p align="center"><img src="../app-menu-5.2.jpg" alt="O menu de um app, bem ao lado dele: informações, mover, ocultar, renomear e mais" width="640"></p>
 
-### 🎏 Protetor de tela com lago de carpas
+### 🎏 Dez protetores de tela
 
-O lago acompanha o céu real de onde você está: sol, pôr do sol, neblina, chuva e noite.
+Lago de carpas, Cores fluidas, Canos 3D, Chuva digital, Pássaros ao entardecer, Ondas, Linhas de estrelas, Fogos de artifício, Relógio flip, Pôr do sol no mar. Escolha um em **Configurações › Protetor de tela** ou no celular e defina quando ele começa. No Android 14 ou mais recente, ele se torna o protetor de tela da própria TV.
 
-<p align="center"><img src="../pond-5.2.jpg" alt="O lago de carpas em uma noite de chuva" width="640"></p>
+<p align="center"><img src="../screensavers-6.0.jpg" alt="Os dez protetores de tela" width="720"></p>
+
+O escolhido é baixado uma vez e depois funciona sem internet. Só ele fica na TV, e **Remover desta TV** na página do celular não deixa nada para trás. O lago de carpas, que já vem selecionado, acompanha o céu real de onde você está: sol, pôr do sol, neblina, chuva e noite.
+
+**Ou crie o seu:** na página do celular, **Principal › Crie seu protetor de tela**. Escreva o que você quer ver, cole o prompt em uma conversa com qualquer IA, cole a resposta de volta e veja na TV. Se houver um erro ou não ficar fluido, a página mostra o texto para enviar de volta à IA. O seu continua na TV quando você escolhe outro, e ele não tem acesso à rede. **Mais › Backup** guarda ele e seus widgets no mesmo arquivo.
+
+<p align="center"><img src="../make-screensaver-6.0.jpg" alt="Crie seu protetor de tela" width="640"></p>
+
+**Estes três começaram com uma única frase cada:** aurora boreal sobre um lago nevado, lanternas voadoras sobre uma cidade antiga, águas-vivas brilhantes no fundo do mar. Uma IA escreveu cada um com o prompt do app, e eles rodam na TV.
+
+<p align="center"><img src="../screensavers-own-6.0.jpg" alt="Três protetores de tela escritos por uma IA: aurora boreal, lanternas voadoras e águas-vivas" width="640"></p>
 
 ### 🌏 Vinte idiomas
 
@@ -152,7 +192,7 @@ Não sabe qual? Abra "Depuração por Wi-Fi": se aparecer "Parear o dispositivo 
 
 ### Permissões ativadas
 
-- Acessibilidade: redireciona o botão Início e detecta inatividade (lago de carpas)
+- Acessibilidade: redireciona o botão Início e detecta inatividade (protetor de tela)
 - Acesso a notificações: exibe e controla "Tocando agora"
 - `WRITE_SECURE_SETTINGS`: mantém o serviço do botão Início ativo
 - `ACCESS_FINE_LOCATION`: lê o nome do Wi-Fi (nunca sua localização)
@@ -197,6 +237,14 @@ O Glass Pro Launcher se apoia nestes projetos de código aberto (detalhes na [ve
 [Glass TV](https://github.com/R4maa/glass-tv-launcher) (R4maa),
 [Fire TV Glass](https://github.com/ivantrj/firetv-glass-launcher) (ivantrj),
 [nagomi](https://github.com/msk1039/nagomi) (o lago, apenas para uso não comercial),
+[WebGL-Fluid-Simulation](https://github.com/PavelDoGreat/WebGL-Fluid-Simulation),
+[pipes](https://github.com/1j01/pipes),
+[matrix](https://github.com/Rezmason/matrix),
+[vanta](https://github.com/tengbao/vanta),
+[particles.js](https://github.com/VincentGarreau/particles.js),
+[fireworks-js](https://github.com/crashmax-dev/fireworks-js),
+[FlipClock](https://github.com/objectivehtml/FlipClock),
+[three.js](https://github.com/mrdoob/three.js) (os outros nove protetores de tela),
 [Stickman](https://github.com/MohamedNofal/stickman) (adb sem computador).
 
 Criado por Kenneth junto com o **[Claude Code](https://claude.com/claude-code)** da Anthropic.

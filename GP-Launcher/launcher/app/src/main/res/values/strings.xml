@@ -3,6 +3,7 @@
          (it ignores the TV's system language). Values are quoted so double spaces and edge spaces stay. -->
     <string name="app_name" translatable="false">Glass Pro Launcher</string>
     <string name="music">"Music"</string>
+    <string name="more_count" translatable="false">"+%1$d"</string>
     <string name="media_listener_label" translatable="false">Glass Pro Launcher Now Playing</string>
     <string name="a11y_label" translatable="false">Glass Pro Launcher Home button</string>
     <string name="a11y_description" translatable="false">Opens the Glass Pro Launcher home screen when you press Home, instead of the Amazon launcher.</string>
@@ -75,11 +76,12 @@
     <string name="menu_language">"Language  ›"</string>
     <string name="screensaver_caption">"Screensaver"</string>
     <string name="screensaver_off">"Off"</string>
-    <string name="screensaver_idle">"Koi pond after %d minutes idle"</string>
     <string name="screensaver_after">"After %d minutes"</string>
     <string name="screensaver_custom">"Custom"</string>
     <string name="screensaver_preview">"▶  Preview now"</string>
+    <string name="screensaver_not_here">"%s (not downloaded)"</string>
     <string name="notice_screensaver_off">"✓  Screensaver off"</string>
+    <string name="notice_screensaver_downloading">"Downloading the screensaver…"</string>
     <string name="screensaver_tv_first">"The TV\'s own screensaver starts after %d min, so longer times aren\'t available. If your TV allows it, turn it off or make it start later to unlock more choices."</string>
     <string name="hdmi_inputs">"HDMI inputs"</string>
     <string name="hdmi_hint">"%s  ·  Press Back to return"</string>
@@ -173,7 +175,7 @@
     <string name="whats_new_older">"Earlier updates are on GitHub."</string>
     <string name="whats_new_ok">"OK"</string>
     <string name="whats_new_never">"Don\'t show again"</string>
-    <string name="notice_whats_new_off">"What\'s new won\'t show again. Turn it back on from your phone (More)."</string>
+    <string name="notice_whats_new_off">"What\'s new won\'t show again. Turn it back on from your phone (Main)."</string>
     <string name="gh_notes_loading">"Loading the release notes…"</string>
     <string name="gh_notes_install">"Update"</string>
     <string name="gh_notes_later">"Not now"</string>

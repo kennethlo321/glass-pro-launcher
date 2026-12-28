@@ -11,10 +11,6 @@ Fire TV と Android TV のための、Apple TV 風のシンプルなホーム画
 
 [English](../../README.md) · [繁體中文](README.zh-TW.md) · [简体中文](README.zh-CN.md) · [Bahasa Indonesia](README.id.md) · [Čeština](README.cs.md) · [Deutsch](README.de.md) · [Español](README.es.md) · [Français](README.fr.md) · [Italiano](README.it.md) · [Nederlands](README.nl.md) · [Polski](README.pl.md) · [Português (Brasil)](README.pt-BR.md) · [Tiếng Việt](README.vi.md) · [Türkçe](README.tr.md) · [Русский](README.ru.md) · [Українська](README.uk.md) · [हिन्दी](README.hi.md) · [ไทย](README.th.md) · **日本語** · [한국어](README.ko.md)
 
-<br>
-
-https://github.com/user-attachments/assets/b48f2536-5b4a-4bda-ad3d-6344dcc808ce
-
 </div>
 
 ## 特長
@@ -30,11 +26,45 @@ https://github.com/user-attachments/assets/b48f2536-5b4a-4bda-ad3d-6344dcc808ce
 
 うまくいかない場合は[パソコンから権限を設定](../../README.md#get-it)できます。
 
-<p align="center"><img src="../settings-5.2.jpg" alt="設定メニュー。ADB Shell の横に緑の点" width="640"></p>
+<p align="center"><img src="../setup-6.0.jpg" alt="テレビとスマホでの 5 つの設定手順" width="720"><br><b>1</b> 言語を選ぶ · <b>2</b> 接続方法を選ぶ · <b>3</b> QR コードを読み取る · <b>4</b> スマホで権限を設定する · <b>5</b> 緑のランプが点けば完了</p>
 
-### 🪶 わずか 966 KB
+### 🪶 わずか 880 KB
 
 スマホの写真 1 枚より小さいことがほとんど。すぐにダウンロードでき、テレビの容量も圧迫しません。オープンソース、トラッキングなし、広告なし。
+
+### 🧩 自作ウィジェット
+
+バスの到着時刻、株価、天気など、見たいものを書くだけ。好きな AI がウィジェットを作り、ホーム画面の数字は常に更新されます。
+
+<p align="center"><img src="../widgets-6.0.jpg" alt="Dock の上のウィジェット：RAM の空き、次の祝日、ドル、天気" width="640"></p>
+
+1. スマホのページで **その他 › 自作ウィジェット** を開き、見たいものを書きます。
+2. **プロンプトをコピー**を押し、好きな AI のチャットに貼り付けます。API KEY は不要です。
+3. 回答を貼り付け、プレビューを確認してテレビに追加します。
+
+<p align="center"><img src="../make-widget-6.0.jpg" alt="自作ウィジェット" width="640"></p>
+
+**何を置きますか？** 公開されているデータがあれば、テレビに表示できます。自分の言葉で伝えてください：
+
+- 次のロケット打ち上げ 3 件
+- 今のオーロラの強さをメーターで
+- 宇宙ステーションの今の速さ
+- ドル円と 1 か月の推移
+- 次の祝日まであと何日か
+- 好きなゲームを今何人が遊んでいるか
+- 世界の最新の地震
+
+<p align="center"><img src="../widgets-space-6.0.jpg" alt="宇宙のウィジェット：ロケット打ち上げ、宇宙ステーション、オーロラ" width="640"></p>
+
+<p align="center"><img src="../widgets-world-6.0.jpg" alt="Dock の上のウィジェット：バンフの気温、最新の地震、ビットコインの 1 か月の推移" width="640"></p>
+
+ウィジェットは Dock のすぐ上に並び、場所は 4 つあります（コンパクトな時計と小さい Dock では 3 つ）。正方形は 1 つ分、横長は 2 つ分です。形、順番、高さはスマホのページで選べ、低くすると内容が自動で並び替わり、縮小されます。コンパクトな時計では、時計のある側から並びます。メニューを開くと消え、Dock が消えるとその位置まで下がります。ウィジェットを置くと、選択中のアプリ名は表示されません。スマホのページで、Dock と一緒にフェードアウトさせるか、Dock が消えている間だけ表示するかを選べます。
+
+**テレビ自体の情報：** 空き RAM、空き容量、起動時間を、リング、メーター、ブロック、水位、数字で示すウィジェットが 10 種類あります。同じページの**テレビの状態**を開き、タップして追加します。一覧は開いたときだけ GitHub から読み込み、テレビの情報が外に送られることはありません。この情報を使って、AI に別のウィジェットを作ってもらうこともできます。
+
+<p align="center"><img src="../widgets-tv-6.0.jpg" alt="ストレージと RAM の空きを水位、バー、メーター、ブロックで表示" width="640"></p>
+
+データはテレビが公開元から直接取得します。AI が必要なのは作るときだけです。ログインが必要なデータは表示できません。
 
 ### ✨ Apple TV のようにすっきり
 
@@ -76,7 +106,7 @@ https://github.com/user-attachments/assets/b48f2536-5b4a-4bda-ad3d-6344dcc808ce
 
 **ADB Shell** · *このスマホにコマンドの実行を許可しますか？* スマホが接続されるたびに 1 回だけ確認します。自分のスマホだけを許可してください。
 
-<p align="center"><img src="../phone-background-5.2.jpg" alt="スマホのページで背景を選ぶ" width="160"> <img src="../phone-reorder-5.2.jpg" alt="スマホのページでアプリをドラッグして並べ替え" width="160"> <img src="../phone-setup-5.2.jpg" alt="スマホのページの直接接続とペア設定コード" width="160"> <img src="../phone-inputs-5.2.jpg" alt="スマホのページで HDMI 入力の名前を変えたり隠したりする" width="160"></p>
+<p align="center"><img src="../phone-tabs-6.0.jpg" alt="スマホのページのすべてのタブ" width="720"></p>
 
 ### 📦 スマホからアプリをインストール・更新
 
@@ -93,7 +123,7 @@ https://github.com/user-attachments/assets/b48f2536-5b4a-4bda-ad3d-6344dcc808ce
 
 HDMI 端子があり、他のアプリでの表示を許可しているテレビ向けです。HDMI 入力のないボックス型やスティック型では表示されません。
 
-<p align="center"><img src="../hdmi-5.2.jpg" alt="ホーム画面の HDMI メニュー。最初の入力の名前は Nintendo Switch" width="640"></p>
+<p align="center"><img src="../hdmi-5.2.jpg" alt="ホーム画面の HDMI メニュー。最初の入力の名前は Nintendo Switch" width="480"> <img src="../phone-inputs-5.2.jpg" alt="スマホのページで HDMI 入力の名前を変えたり隠したりする" width="160"></p>
 
 ### 🎨 自分好みに
 
@@ -101,11 +131,21 @@ HDMI 端子があり、他のアプリでの表示を許可しているテレビ
 
 <p align="center"><img src="../app-menu-5.2.jpg" alt="アプリのすぐそばに開くメニュー：アプリ情報、移動、非表示、名前の変更など" width="640"></p>
 
-### 🎏 鯉の池のスクリーンセーバー
+### 🎏 10 種類のスクリーンセーバー
 
-池はあなたの地域の本当の空に合わせて変わります：晴れ、夕暮れ、霧、雨、夜。
+鯉の池、流れる色彩、3D パイプ、デジタルレイン、夕暮れの鳥、波、星をつなぐ線、花火、パタパタ時計、海の夕日。**設定 › スクリーンセーバー** かスマホで選び、始まるまでの時間を決めます。Android 14 以降では、テレビ本体のスクリーンセーバーになります。
 
-<p align="center"><img src="../pond-5.2.jpg" alt="雨の夜の鯉の池スクリーンセーバー" width="640"></p>
+<p align="center"><img src="../screensavers-6.0.jpg" alt="10 種類のスクリーンセーバー" width="720"></p>
+
+選んだものは一度ダウンロードすれば、オフラインでも動きます。テレビに残るのは選んだ 1 つだけで、スマホのページの**このテレビから削除**で完全に消せます。最初に設定されている鯉の池は、あなたの地域の本当の空に合わせて変わります：晴れ、夕暮れ、霧、雨、夜。
+
+**自分で作ることもできます：** スマホのページで **メイン › 自作スクリーンセーバー** を開き、見たい映像を書きます。プロンプトを好きな AI のチャットに貼り付け、回答を貼り付けると、テレビでプレビューできます。エラーがあるときや滑らかに動かないときは、AI に送り返す文章がページに表示されます。別のスクリーンセーバーを選んでも自作のものはテレビに残り、ネットワークには接続できません。**その他 › バックアップ** で、ウィジェットと一緒に 1 つのファイルに保存されます。
+
+<p align="center"><img src="../make-screensaver-6.0.jpg" alt="自作スクリーンセーバー" width="640"></p>
+
+**この 3 つは、それぞれ一文から始まりました：** 雪の湖のオーロラ、古い町の空に昇るランタン、深海で光るクラゲ。アプリのプロンプトを使って AI が書いたもので、テレビでそのまま動きます。
+
+<p align="center"><img src="../screensavers-own-6.0.jpg" alt="AI が書いた 3 つのスクリーンセーバー：オーロラ、ランタン、クラゲ" width="640"></p>
 
 ### 🌏 20 言語
 
@@ -140,10 +180,10 @@ Glass Pro Launcher を応援していただきありがとうございます！
 - `READ_EXTERNAL_STORAGE` / `READ_MEDIA_IMAGES` (Android 13+)：「アイコンを変更」で写真を選ぶ
 - `REQUEST_INSTALL_PACKAGES`：アプリから直接アップデートをインストール
 - 通知へのアクセス：「再生中」で曲の情報を表示し、再生を操作
-- ユーザー補助サービス：ホームボタンで Glass Pro Launcher に戻り、操作のない時間を検知して鯉の池を表示
+- ユーザー補助サービス：ホームボタンで Glass Pro Launcher に戻り、操作のない時間を検知してスクリーンセーバーを表示
 - `BLUETOOTH_CONNECT`（Android 12 以降）：Bluetooth ボタンにオン / オフを表示
 - `ACCESS_RESTRICTED_SETTINGS`（Android 13 以降）：サイドロードしたアプリでもホームボタンのサービスを有効に保つ（Google TV では手動の「制限付き設定を許可」が表示されないことが多い）
-- `GET_USAGE_STATS`、`SYSTEM_ALERT_WINDOW`、`DUMP`（Fire OS 6 のみ）：Fire OS 6 はホームボタンのサービスに対応していないため、これらで代わりを務め、鯉の池のために操作のない時間を検知
+- `GET_USAGE_STATS`、`SYSTEM_ALERT_WINDOW`、`DUMP`（Fire OS 6 のみ）：Fire OS 6 はホームボタンのサービスに対応していないため、これらで代わりを務め、スクリーンセーバーのために操作のない時間を検知
 
 **ADB Shell の緑のランプ**
 
@@ -182,6 +222,14 @@ Glass Pro Launcher は次のオープンソースプロジェクトをもとに�
 [Glass TV](https://github.com/R4maa/glass-tv-launcher)（R4maa）、
 [Fire TV Glass](https://github.com/ivantrj/firetv-glass-launcher)（ivantrj）、
 [nagomi](https://github.com/msk1039/nagomi)（鯉の池、非商用のみ）、
+[WebGL-Fluid-Simulation](https://github.com/PavelDoGreat/WebGL-Fluid-Simulation)、
+[pipes](https://github.com/1j01/pipes)、
+[matrix](https://github.com/Rezmason/matrix)、
+[vanta](https://github.com/tengbao/vanta)、
+[particles.js](https://github.com/VincentGarreau/particles.js)、
+[fireworks-js](https://github.com/crashmax-dev/fireworks-js)、
+[FlipClock](https://github.com/objectivehtml/FlipClock)、
+[three.js](https://github.com/mrdoob/three.js)（ほかの 9 種類のスクリーンセーバー）、
 [Stickman](https://github.com/MohamedNofal/stickman)（パソコン不要の adb）。
 
 Kenneth と Anthropic の **[Claude Code](https://claude.com/claude-code)** で作りました。

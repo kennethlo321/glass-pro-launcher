@@ -63,11 +63,12 @@
     <string name="menu_language">"語言  ›"</string>
     <string name="screensaver_caption">"螢幕保護"</string>
     <string name="screensaver_off">"關閉"</string>
-    <string name="screensaver_idle">"閒置 %d 分鐘後顯示錦鯉池"</string>
     <string name="screensaver_after">"%d 分鐘後"</string>
     <string name="screensaver_custom">"自訂"</string>
     <string name="screensaver_preview">"▶  立即預覽"</string>
+    <string name="screensaver_not_here">"%s（未下載）"</string>
     <string name="notice_screensaver_off">"✓  已關閉螢幕保護"</string>
+    <string name="notice_screensaver_downloading">"正在下載螢幕保護…"</string>
     <string name="screensaver_tv_first">"電視內建的螢幕保護程式會在閒置 %d 分鐘後啟動，因此無法選擇更長的時間。如果電視允許，關閉內建螢幕保護程式或延後啟動時間，即可解鎖更多選擇。"</string>
     <string name="hdmi_inputs">"HDMI 輸入"</string>
     <string name="hdmi_hint">"%s  ·  按返回鍵可返回主畫面"</string>
@@ -159,7 +160,7 @@
     <string name="whats_new_older">"更早的更新內容請參閱 GitHub。"</string>
     <string name="whats_new_ok">"確定"</string>
     <string name="whats_new_never">"不再顯示"</string>
-    <string name="notice_whats_new_off">"以後不會再顯示更新內容。可在手機（更多）重新開啟。"</string>
+    <string name="notice_whats_new_off">"以後不會再顯示更新內容。可在手機（核心功能）重新開啟。"</string>
     <string name="gh_notes_loading">"正在載入更新說明…"</string>
     <string name="gh_notes_install">"更新"</string>
     <string name="gh_notes_later">"稍後再說"</string>

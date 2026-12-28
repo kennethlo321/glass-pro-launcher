@@ -69,11 +69,12 @@
     <string name="menu_language">"Dil  ›"</string>
     <string name="screensaver_caption">"Ekran koruyucu"</string>
     <string name="screensaver_off">"Kapalı"</string>
-    <string name="screensaver_idle">"%d dakika boşta kalınca koi havuzu"</string>
     <string name="screensaver_after">"%d dakika sonra"</string>
     <string name="screensaver_custom">"Özel"</string>
     <string name="screensaver_preview">"▶  Şimdi önizle"</string>
+    <string name="screensaver_not_here">"%s (indirilmedi)"</string>
     <string name="notice_screensaver_off">"✓  Ekran koruyucu kapalı"</string>
+    <string name="notice_screensaver_downloading">"Ekran koruyucu indiriliyor…"</string>
     <string name="screensaver_tv_first">"TV\'nin kendi ekran koruyucusu %d dk sonra başlıyor, bu yüzden daha uzun süreler kullanılamıyor. TV\'niz izin veriyorsa daha fazla seçeneğin kilidini açmak için ekran koruyucuyu kapatın veya daha geç başlatın."</string>
     <string name="hdmi_inputs">"HDMI girişleri"</string>
     <string name="hdmi_hint">"%s  ·  Dönmek için Geri tuşuna basın"</string>
@@ -166,7 +167,7 @@
     <string name="whats_new_older">"Önceki güncellemeler GitHub\'da."</string>
     <string name="whats_new_ok">"Tamam"</string>
     <string name="whats_new_never">"Bir daha gösterme"</string>
-    <string name="notice_whats_new_off">"Yenilikler bir daha gösterilmeyecek. Telefonunuzdan (Diğer) yeniden açabilirsiniz."</string>
+    <string name="notice_whats_new_off">"Yenilikler bir daha gösterilmeyecek. Telefonunuzdan (Genel) yeniden açabilirsiniz."</string>
     <string name="gh_notes_loading">"Sürüm notları yükleniyor…"</string>
     <string name="gh_notes_install">"Güncelle"</string>
     <string name="gh_notes_later">"Şimdi değil"</string>

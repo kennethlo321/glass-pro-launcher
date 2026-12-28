@@ -11,10 +11,6 @@ Fire TV와 Android TV를 위한 Apple TV 스타일의 깔끔한 홈 화면입니
 
 [English](../../README.md) · [繁體中文](README.zh-TW.md) · [简体中文](README.zh-CN.md) · [Bahasa Indonesia](README.id.md) · [Čeština](README.cs.md) · [Deutsch](README.de.md) · [Español](README.es.md) · [Français](README.fr.md) · [Italiano](README.it.md) · [Nederlands](README.nl.md) · [Polski](README.pl.md) · [Português (Brasil)](README.pt-BR.md) · [Tiếng Việt](README.vi.md) · [Türkçe](README.tr.md) · [Русский](README.ru.md) · [Українська](README.uk.md) · [हिन्दी](README.hi.md) · [ไทย](README.th.md) · [日本語](README.ja.md) · **한국어**
 
-<br>
-
-https://github.com/user-attachments/assets/b48f2536-5b4a-4bda-ad3d-6344dcc808ce
-
 </div>
 
 ## 특징
@@ -30,11 +26,45 @@ https://github.com/user-attachments/assets/b48f2536-5b4a-4bda-ad3d-6344dcc808ce
 
 설정에 실패하면 [컴퓨터로 권한을 설정](../../README.md#get-it)할 수 있습니다.
 
-<p align="center"><img src="../settings-5.2.jpg" alt="설정 메뉴, ADB Shell 옆에 초록 점" width="640"></p>
+<p align="center"><img src="../setup-6.0.jpg" alt="TV와 휴대폰에서의 다섯 단계 설정" width="720"><br><b>1</b> 언어 선택 · <b>2</b> 연결 방법 선택 · <b>3</b> QR 코드 스캔 · <b>4</b> 휴대폰에서 권한 설정 · <b>5</b> 초록불이 켜지면 완료</p>
 
-### 🪶 단 966 KB
+### 🪶 단 880 KB
 
 휴대폰 사진 한 장보다 작은 경우가 대부분입니다. 금방 내려받고 TV 저장 공간도 거의 차지하지 않습니다. 오픈 소스, 추적 없음, 광고 없음.
+
+### 🧩 나만의 위젯 만들기
+
+버스 도착 시간, 주가, 날씨처럼 보고 싶은 것을 적으세요. 어떤 AI든 위젯을 만들어 주고, 홈 화면의 숫자는 계속 업데이트됩니다.
+
+<p align="center"><img src="../widgets-6.0.jpg" alt="Dock 위의 위젯: 남은 RAM, 다음 공휴일, 미국 달러, 날씨" width="640"></p>
+
+1. 휴대폰 페이지에서 **더보기 › 나만의 위젯 만들기**를 열고 보고 싶은 것을 적습니다.
+2. **프롬프트 복사**를 누르고 원하는 AI의 대화에 붙여넣습니다. API KEY는 필요 없습니다.
+3. 답변을 다시 붙여넣고, 미리보기를 확인한 뒤 TV에 추가합니다.
+
+<p align="center"><img src="../make-widget-6.0.jpg" alt="나만의 위젯 만들기" width="640"></p>
+
+**무엇을 놓아 볼까요?** 공개된 데이터만 있으면 TV에 표시할 수 있습니다. 원하는 것을 편하게 말해 보세요:
+
+- 다음 로켓 발사 세 건
+- 지금 오로라가 얼마나 강한지 게이지로
+- 우주 정거장이 지금 얼마나 빨리 나는지
+- 원/달러 환율과 한 달 동안의 추이
+- 다음 공휴일까지 며칠 남았는지
+- 내가 좋아하는 게임을 지금 몇 명이 하고 있는지
+- 전 세계 최신 지진
+
+<p align="center"><img src="../widgets-space-6.0.jpg" alt="우주 위젯: 로켓 발사, 우주 정거장, 오로라" width="640"></p>
+
+<p align="center"><img src="../widgets-world-6.0.jpg" alt="Dock 위의 위젯: 밴프의 기온, 최신 지진, 한 달 동안의 비트코인" width="640"></p>
+
+위젯은 Dock 바로 위에 놓이며 자리는 네 칸입니다(간단한 시계와 작은 Dock에서는 세 칸). 정사각형은 한 칸, 가로형은 두 칸을 차지합니다. 모양, 순서, 높이는 휴대폰 페이지에서 고르며, 높이를 낮추면 내용이 자동으로 다시 배치되고 작아집니다. 간단한 시계에서는 시계가 있는 쪽부터 놓입니다. 메뉴를 열면 사라지고, Dock이 사라지면 그 자리로 내려옵니다. 위젯을 놓으면 선택한 앱의 이름은 표시되지 않습니다. 휴대폰 페이지에서 위젯이 Dock과 함께 사라지게 하거나, Dock이 사라졌을 때만 표시되게 할 수 있습니다.
+
+**TV 자체 정보:** 남은 RAM, 남은 저장 공간, 켜진 시간을 고리, 계기, 블록, 물, 숫자로 보여 주는 위젯이 열 가지 있습니다. 같은 페이지에서 **TV 상태**를 열고 하나를 누르면 추가됩니다. 목록은 열 때만 GitHub에서 가져오며, TV의 정보는 밖으로 나가지 않습니다. 이 정보로 AI에게 다른 위젯을 만들어 달라고 할 수도 있습니다.
+
+<p align="center"><img src="../widgets-tv-6.0.jpg" alt="남은 저장 공간과 RAM을 물, 막대, 게이지, 블록으로 표시" width="640"></p>
+
+데이터는 TV가 공개된 출처에서 직접 가져오며, AI는 위젯을 만들 때만 필요합니다. 로그인이 필요한 데이터는 표시할 수 없습니다.
 
 ### ✨ Apple TV처럼 깔끔하게
 
@@ -76,7 +106,7 @@ TV의 **QR** 버튼을 휴대폰으로 스캔하면:
 
 **ADB Shell** · *이 휴대폰이 명령을 실행하도록 허용할까요?* 휴대폰이 연결될 때마다 한 번만 묻습니다. 본인의 휴대폰만 허용하세요.
 
-<p align="center"><img src="../phone-background-5.2.jpg" alt="휴대폰 페이지에서 배경 고르기" width="160"> <img src="../phone-reorder-5.2.jpg" alt="휴대폰 페이지에서 앱을 끌어 순서 바꾸기" width="160"> <img src="../phone-setup-5.2.jpg" alt="휴대폰 페이지의 직접 연결과 페어링 코드" width="160"> <img src="../phone-inputs-5.2.jpg" alt="휴대폰 페이지에서 HDMI 입력 이름 바꾸기와 숨기기" width="160"></p>
+<p align="center"><img src="../phone-tabs-6.0.jpg" alt="휴대폰 페이지의 모든 탭" width="720"></p>
 
 ### 📦 휴대폰으로 앱 설치·업데이트
 
@@ -93,7 +123,7 @@ TV에 연결한 게임기나 셋톱박스로 홈 화면에서 바로 전환하�
 
 HDMI 단자가 있고 다른 앱의 표시를 허용하는 TV용이며, HDMI 입력이 없는 박스와 스틱에는 나타나지 않습니다.
 
-<p align="center"><img src="../hdmi-5.2.jpg" alt="홈 화면의 HDMI 메뉴, 첫 번째 입력 이름은 Nintendo Switch" width="640"></p>
+<p align="center"><img src="../hdmi-5.2.jpg" alt="홈 화면의 HDMI 메뉴, 첫 번째 입력 이름은 Nintendo Switch" width="480"> <img src="../phone-inputs-5.2.jpg" alt="휴대폰 페이지에서 HDMI 입력 이름 바꾸기와 숨기기" width="160"></p>
 
 ### 🎨 내 마음대로
 
@@ -101,11 +131,21 @@ HDMI 단자가 있고 다른 앱의 표시를 허용하는 TV용이며, HDMI 입
 
 <p align="center"><img src="../app-menu-5.2.jpg" alt="앱 바로 옆에 열리는 메뉴: 앱 정보, 이동, 숨기기, 이름 바꾸기 등" width="640"></p>
 
-### 🎏 잉어 연못 화면 보호기
+### 🎏 화면 보호기 열 가지
 
-연못은 사는 곳의 실제 하늘을 따라 바뀝니다: 맑음, 노을, 안개, 비, 밤.
+잉어 연못, 흐르는 색채, 3D 파이프, 디지털 비, 해 질 녘의 새, 물결, 별을 잇는 선, 불꽃놀이, 플립 시계, 바다의 석양. **설정 › 화면 보호기**나 휴대폰에서 고르고 시작 시간을 정하세요. Android 14 이상에서는 TV의 기본 화면 보호기가 됩니다.
 
-<p align="center"><img src="../pond-5.2.jpg" alt="비 오는 밤의 잉어 연못 화면 보호기" width="640"></p>
+<p align="center"><img src="../screensavers-6.0.jpg" alt="화면 보호기 열 가지" width="720"></p>
+
+고른 화면 보호기는 한 번만 내려받으면 오프라인에서도 작동합니다. TV에는 고른 것 하나만 남고, 휴대폰 페이지의 **이 TV에서 삭제**를 누르면 완전히 지워집니다. 처음에 설정된 잉어 연못은 사는 곳의 실제 하늘을 따라 바뀝니다: 맑음, 노을, 안개, 비, 밤.
+
+**직접 만들 수도 있습니다:** 휴대폰 페이지에서 **핵심 기능 › 나만의 화면 보호기 만들기**를 열고 보고 싶은 화면을 적으세요. 프롬프트를 원하는 AI의 대화에 붙여넣고 답변을 다시 붙여넣으면 TV에서 미리 볼 수 있습니다. 오류가 있거나 매끄럽지 않으면 AI에게 다시 보낼 글을 페이지가 알려 줍니다. 다른 화면 보호기를 골라도 직접 만든 것은 TV에 남으며, 네트워크에는 연결할 수 없습니다. **더보기 › 백업**은 이것과 위젯을 같은 파일에 함께 저장합니다.
+
+<p align="center"><img src="../make-screensaver-6.0.jpg" alt="나만의 화면 보호기 만들기" width="640"></p>
+
+**이 세 가지는 각각 한 문장에서 시작했습니다:** 눈 덮인 호수 위의 오로라, 옛 마을 위로 떠오르는 풍등, 깊은 바다에서 빛나는 해파리. AI가 앱의 프롬프트로 만들었고, TV에서 그대로 실행됩니다.
+
+<p align="center"><img src="../screensavers-own-6.0.jpg" alt="AI가 만든 화면 보호기 세 가지: 오로라, 풍등, 해파리" width="640"></p>
 
 ### 🌏 20개 언어
 
@@ -140,10 +180,10 @@ Glass Pro Launcher를 응원해 주셔서 감사합니다!
 - `READ_EXTERNAL_STORAGE` / `READ_MEDIA_IMAGES` (Android 13+): "아이콘 변경"에서 사진 선택
 - `REQUEST_INSTALL_PACKAGES`: 앱에서 바로 업데이트 설치
 - 알림 접근: "재생 중"에 곡 정보를 표시하고 재생 제어
-- 접근성 서비스: 홈 버튼으로 Glass Pro Launcher에 돌아가고, 사용하지 않는 시간을 감지해 잉어 연못 표시
+- 접근성 서비스: 홈 버튼으로 Glass Pro Launcher로 돌아가고, 사용하지 않는 시간을 감지해 화면 보호기 표시
 - `BLUETOOTH_CONNECT` (Android 12 이상): 블루투스 버튼에 켜짐 / 꺼짐 표시
 - `ACCESS_RESTRICTED_SETTINGS` (Android 13 이상): 사이드로드된 앱에서도 홈 버튼 서비스가 켜진 상태로 유지되도록 허용 (Google TV는 수동 "제한된 설정 허용" 옵션을 숨기는 경우가 많음)
-- `GET_USAGE_STATS`, `SYSTEM_ALERT_WINDOW`, `DUMP` (Fire OS 6만): Fire OS 6은 홈 버튼 서비스를 지원하지 않아 이 권한들로 대신하며, 잉어 연못을 위해 사용하지 않는 시간을 감지
+- `GET_USAGE_STATS`, `SYSTEM_ALERT_WINDOW`, `DUMP` (Fire OS 6만): Fire OS 6은 홈 버튼 서비스를 지원하지 않아 이 권한들로 대신하며, 화면 보호기를 위해 사용하지 않는 시간을 감지
 
 **ADB Shell의 초록 불**
 
@@ -182,6 +222,14 @@ Glass Pro Launcher는 다음 오픈 소스 프로젝트를 바탕으로 만들�
 [Glass TV](https://github.com/R4maa/glass-tv-launcher)(R4maa),
 [Fire TV Glass](https://github.com/ivantrj/firetv-glass-launcher)(ivantrj),
 [nagomi](https://github.com/msk1039/nagomi)(잉어 연못, 비상업적 용도만),
+[WebGL-Fluid-Simulation](https://github.com/PavelDoGreat/WebGL-Fluid-Simulation),
+[pipes](https://github.com/1j01/pipes),
+[matrix](https://github.com/Rezmason/matrix),
+[vanta](https://github.com/tengbao/vanta),
+[particles.js](https://github.com/VincentGarreau/particles.js),
+[fireworks-js](https://github.com/crashmax-dev/fireworks-js),
+[FlipClock](https://github.com/objectivehtml/FlipClock),
+[three.js](https://github.com/mrdoob/three.js)(다른 아홉 가지 화면 보호기),
 [Stickman](https://github.com/MohamedNofal/stickman)(컴퓨터 없는 adb).
 
 Kenneth와 Anthropic의 <b><a href="https://claude.com/claude-code">Claude Code</a></b>가 함께 만들었습니다.

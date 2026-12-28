@@ -339,6 +339,8 @@ public class HomeButtonService extends AccessibilityService {
         fitScreensaver(context);
         SharedState.sync(context);
         TvScreensaver.sync(context, true);
+        Savers.again();
+        Savers.ensure(context);
         if (running != null) running.armScreensaver();
     }
 
@@ -662,7 +664,12 @@ public class HomeButtonService extends AccessibilityService {
             handler.postDelayed(this.idle, RECHECK);
             return;
         }
-        ScreensaverActivity.start(this);
+        if (Savers.ready(this)) {
+            ScreensaverActivity.start(this);
+        } else {
+            Savers.ensure(this);
+            handler.postDelayed(this.idle, RECHECK);
+        }
     };
 
     /** Not a time for the pond: the screen is off, or something is playing or mirrored. Also used by HomeKeeper. */

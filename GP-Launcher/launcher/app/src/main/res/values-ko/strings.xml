@@ -63,11 +63,12 @@
     <string name="menu_language">"언어  ›"</string>
     <string name="screensaver_caption">"화면 보호기"</string>
     <string name="screensaver_off">"끄기"</string>
-    <string name="screensaver_idle">"%d분 동안 사용하지 않으면 잉어 연못 표시"</string>
     <string name="screensaver_after">"%d분 후"</string>
     <string name="screensaver_custom">"사용자 지정"</string>
     <string name="screensaver_preview">"▶  지금 미리보기"</string>
+    <string name="screensaver_not_here">"%s(다운로드 안 됨)"</string>
     <string name="notice_screensaver_off">"✓  화면 보호기 꺼짐"</string>
+    <string name="notice_screensaver_downloading">"화면 보호기 다운로드 중…"</string>
     <string name="screensaver_tv_first">"TV 자체 화면 보호기가 %d분 후에 시작되므로 더 긴 시간은 선택할 수 없습니다. TV에서 설정할 수 있다면 화면 보호기를 끄거나 시작 시간을 늦추면 더 많은 시간을 선택할 수 있습니다."</string>
     <string name="hdmi_inputs">"HDMI 입력"</string>
     <string name="hdmi_hint">"%s  ·  뒤로 버튼을 누르면 홈으로 돌아갑니다"</string>
@@ -159,7 +160,7 @@
     <string name="whats_new_older">"이전 업데이트 내용은 GitHub에서 볼 수 있습니다."</string>
     <string name="whats_new_ok">"확인"</string>
     <string name="whats_new_never">"다시 표시 안 함"</string>
-    <string name="notice_whats_new_off">"업데이트 내용을 더 이상 표시하지 않습니다. 휴대폰(더보기)에서 다시 켤 수 있습니다."</string>
+    <string name="notice_whats_new_off">"업데이트 내용을 더 이상 표시하지 않습니다. 휴대폰(핵심 기능)에서 다시 켤 수 있습니다."</string>
     <string name="gh_notes_loading">"릴리스 노트를 불러오는 중…"</string>
     <string name="gh_notes_install">"업데이트"</string>
     <string name="gh_notes_later">"나중에"</string>

@@ -11,10 +11,6 @@ Không quảng cáo, không rối mắt, không cần máy tính.
 
 [English](../../README.md) · [繁體中文](README.zh-TW.md) · [简体中文](README.zh-CN.md) · [Bahasa Indonesia](README.id.md) · [Čeština](README.cs.md) · [Deutsch](README.de.md) · [Español](README.es.md) · [Français](README.fr.md) · [Italiano](README.it.md) · [Nederlands](README.nl.md) · [Polski](README.pl.md) · [Português (Brasil)](README.pt-BR.md) · **Tiếng Việt** · [Türkçe](README.tr.md) · [Русский](README.ru.md) · [Українська](README.uk.md) · [हिन्दी](README.hi.md) · [ไทย](README.th.md) · [日本語](README.ja.md) · [한국어](README.ko.md)
 
-<br>
-
-https://github.com/user-attachments/assets/b48f2536-5b4a-4bda-ad3d-6344dcc808ce
-
 </div>
 
 ## Điểm nổi bật
@@ -30,11 +26,45 @@ Hoạt động từ **Android 7 đến các bản Android TV, Google TV và Fire
 
 Nếu thiết lập không thành công, bạn vẫn có thể [cấp quyền từ máy tính](../../README.md#get-it).
 
-<p align="center"><img src="../settings-5.2.jpg" alt="Menu Cài đặt có chấm xanh cạnh ADB Shell" width="640"></p>
+<p align="center"><img src="../setup-6.0.jpg" alt="Năm bước thiết lập trên TV và điện thoại" width="720"><br><b>1</b> Chọn ngôn ngữ · <b>2</b> Chọn cách kết nối · <b>3</b> Quét mã QR · <b>4</b> Thiết lập quyền trên điện thoại · <b>5</b> Đèn xanh: hoàn tất</p>
 
-### 🪶 Chỉ 966 KB
+### 🪶 Chỉ 880 KB
 
 Nhỏ hơn phần lớn ảnh trong điện thoại của bạn: tải nhanh và để dành bộ nhớ TV cho ứng dụng. Mã nguồn mở, không theo dõi, không quảng cáo.
+
+### 🧩 Tự tạo tiện ích
+
+Viết điều bạn muốn xem: trạm xe buýt, giá cổ phiếu, thời tiết. AI bất kỳ sẽ viết tiện ích cho bạn, và các con số trên màn hình chính luôn được cập nhật.
+
+<p align="center"><img src="../widgets-6.0.jpg" alt="Các tiện ích phía trên Dock: RAM trống, ngày lễ tiếp theo, đô la Mỹ và thời tiết" width="640"></p>
+
+1. Trên trang ở điện thoại, mở **Thêm › Tự tạo tiện ích** và viết điều bạn muốn xem.
+2. Nhấn **Sao chép prompt** rồi dán vào cuộc trò chuyện với AI bạn thích. Không cần API KEY.
+3. Dán câu trả lời, kiểm tra bản xem trước rồi thêm vào TV.
+
+<p align="center"><img src="../make-widget-6.0.jpg" alt="Tự tạo tiện ích" width="640"></p>
+
+**Bạn sẽ đặt gì ở đó?** Chỉ cần có nguồn dữ liệu công khai, TV của bạn có thể hiển thị. Hãy nói theo cách của bạn:
+
+- Ba lần phóng tên lửa sắp tới
+- Cực quang lúc này mạnh cỡ nào, hiện bằng đồng hồ đo
+- Trạm vũ trụ đang bay nhanh cỡ nào
+- Tỷ giá đô la Mỹ sang tiền Việt, kèm đường biểu diễn một tháng
+- Còn bao nhiêu ngày đến ngày lễ tiếp theo
+- Bao nhiêu người đang chơi trò chơi tôi thích nhất
+- Những trận động đất mới nhất trên thế giới
+
+<p align="center"><img src="../widgets-space-6.0.jpg" alt="Các tiện ích về không gian: phóng tên lửa, trạm vũ trụ và cực quang" width="640"></p>
+
+<p align="center"><img src="../widgets-world-6.0.jpg" alt="Các tiện ích phía trên Dock: nhiệt độ ở Banff, các trận động đất mới nhất và Bitcoin trong một tháng" width="640"></p>
+
+Các tiện ích xếp thành hàng ngay phía trên Dock, có bốn chỗ (ba chỗ khi dùng đồng hồ thu gọn và Dock nhỏ): tiện ích vuông chiếm một, tiện ích rộng chiếm hai. Hình dạng, thứ tự và chiều cao được chọn trên trang ở điện thoại; khi tiện ích thấp, nội dung tự sắp xếp lại và thu nhỏ. Với đồng hồ thu gọn, hàng bắt đầu từ phía đồng hồ. Tiện ích ẩn đi khi mở menu, và hạ xuống chỗ của Dock khi Dock mờ đi. Khi có tiện ích, tên ứng dụng đang chọn không hiển thị. Trên trang điện thoại, bạn có thể cho các tiện ích mờ đi cùng dock, hoặc chỉ hiện khi dock đã mờ đi.
+
+**Về chính chiếc TV:** mười tiện ích cho biết RAM còn trống, bộ nhớ còn trống và TV đã bật bao lâu, dưới dạng vòng tròn, đồng hồ đo, khối, mực nước hoặc chỉ là con số. Mở **Trạng thái TV** trên cùng trang đó rồi nhấn vào một tiện ích. Danh sách chỉ được tải từ GitHub khi bạn mở; dữ liệu không bao giờ rời khỏi TV. AI cũng có thể tạo tiện ích khác từ các dữ liệu này.
+
+<p align="center"><img src="../widgets-tv-6.0.jpg" alt="Bộ nhớ và RAM trống dưới dạng mực nước, thanh, đồng hồ đo và khối" width="640"></p>
+
+TV tự lấy dữ liệu trực tiếp từ nguồn công khai; AI chỉ cần khi tạo tiện ích. Không thể hiển thị dữ liệu cần đăng nhập.
 
 ### ✨ Gọn gàng như Apple TV
 
@@ -76,7 +106,7 @@ Tất cả chỉ nằm trong mạng gia đình của bạn.
 
 **ADB Shell** · *Cho phép điện thoại này chạy lệnh không?* TV hỏi một lần mỗi khi có điện thoại kết nối. Chỉ cho phép điện thoại của chính bạn.
 
-<p align="center"><img src="../phone-background-5.2.jpg" alt="Chọn hình nền trên trang điện thoại" width="160"> <img src="../phone-reorder-5.2.jpg" alt="Kéo để sắp xếp ứng dụng trên trang điện thoại" width="160"> <img src="../phone-setup-5.2.jpg" alt="Kết nối trực tiếp và Mã ghép nối trên trang điện thoại" width="160"> <img src="../phone-inputs-5.2.jpg" alt="Đặt tên và ẩn cổng vào HDMI trên trang điện thoại" width="160"></p>
+<p align="center"><img src="../phone-tabs-6.0.jpg" alt="Tất cả các thẻ của trang điện thoại" width="720"></p>
 
 ### 📦 Cài và cập nhật ứng dụng từ điện thoại
 
@@ -93,7 +123,7 @@ Trên trang điện thoại, **Thêm › Cổng vào HDMI** đặt chúng vào n
 
 Dành cho TV có cổng HDMI cho phép ứng dụng khác hiển thị; TV box và stick không có cổng này.
 
-<p align="center"><img src="../hdmi-5.2.jpg" alt="Menu HDMI trên màn hình chính, cổng đầu tiên tên là Nintendo Switch" width="640"></p>
+<p align="center"><img src="../hdmi-5.2.jpg" alt="Menu HDMI trên màn hình chính, cổng đầu tiên tên là Nintendo Switch" width="480"> <img src="../phone-inputs-5.2.jpg" alt="Đặt tên và ẩn cổng vào HDMI trên trang điện thoại" width="160"></p>
 
 ### 🎨 Theo ý bạn
 
@@ -101,11 +131,21 @@ Nhấn Menu trên ứng dụng bất kỳ để **di chuyển**, **ẩn**, **đ�
 
 <p align="center"><img src="../app-menu-5.2.jpg" alt="Menu của ứng dụng ngay bên cạnh: thông tin, di chuyển, ẩn, đổi tên và nhiều mục khác" width="640"></p>
 
-### 🎏 Trình bảo vệ màn hình hồ cá koi
+### 🎏 Mười trình bảo vệ màn hình
 
-Hồ cá theo bầu trời thật nơi bạn ở: nắng, hoàng hôn, sương mù, mưa và đêm.
+Hồ cá koi, Dòng chảy sắc màu, Đường ống 3D, Mưa kỹ thuật số, Chim bay chiều tà, Sóng, Những đường sao, Pháo hoa, Đồng hồ lật, Hoàng hôn trên biển. Chọn một trong **Cài đặt › Trình bảo vệ màn hình** hoặc trên điện thoại, và đặt thời gian bắt đầu. Trên Android 14 trở lên, đó sẽ là trình bảo vệ màn hình của chính TV.
 
-<p align="center"><img src="../pond-5.2.jpg" alt="Hồ cá koi trong đêm mưa" width="640"></p>
+<p align="center"><img src="../screensavers-6.0.jpg" alt="Mười trình bảo vệ màn hình" width="720"></p>
+
+Trình bạn chọn chỉ tải về một lần rồi chạy được cả khi không có mạng. TV chỉ giữ lại trình đó, và **Xóa khỏi TV này** trên trang ở điện thoại sẽ xóa sạch. Hồ cá koi, được chọn sẵn lúc đầu, theo bầu trời thật nơi bạn ở: nắng, hoàng hôn, sương mù, mưa và đêm.
+
+**Hoặc tự tạo:** trên trang ở điện thoại, mở **Chính › Tự tạo trình bảo vệ màn hình**. Viết điều bạn muốn xem, dán prompt vào cuộc trò chuyện với AI bất kỳ, dán câu trả lời trở lại rồi xem trên TV. Nếu có lỗi hoặc không mượt, trang sẽ đưa đoạn văn bản để bạn gửi lại cho AI. Trình của bạn vẫn ở lại TV khi bạn chọn trình khác, và không thể truy cập mạng. **Thêm › Sao lưu** lưu nó cùng các tiện ích trong cùng một tệp.
+
+<p align="center"><img src="../make-screensaver-6.0.jpg" alt="Tự tạo trình bảo vệ màn hình" width="640"></p>
+
+**Ba trình bảo vệ màn hình này đều bắt đầu từ một câu:** cực quang trên hồ tuyết, đèn trời bay trên phố cổ, sứa phát sáng dưới biển sâu. AI đã viết chúng theo prompt của ứng dụng, và chúng chạy ngay trên TV.
+
+<p align="center"><img src="../screensavers-own-6.0.jpg" alt="Ba trình bảo vệ màn hình do AI viết: cực quang, đèn trời và sứa" width="640"></p>
 
 ### 🌏 Hai mươi ngôn ngữ
 
@@ -152,7 +192,7 @@ Không chắc nên chọn cách nào? Mở "Gỡ lỗi qua Wi-Fi": nếu thấy 
 
 ### Các quyền sẽ được bật
 
-- Dịch vụ hỗ trợ tiếp cận: nút Home quay về Glass Pro Launcher, và hồ cá koi hiện khi không dùng
+- Dịch vụ hỗ trợ tiếp cận: nút Home quay về Glass Pro Launcher, và trình bảo vệ màn hình hiện khi không dùng
 - Quyền truy cập thông báo: Đang phát hiện tên bài hát và điều khiển phát
 - `WRITE_SECURE_SETTINGS`: giữ cho dịch vụ nút Home luôn bật
 - `ACCESS_FINE_LOCATION`: đọc tên Wi-Fi (không bao giờ đọc vị trí của bạn)
@@ -197,6 +237,14 @@ Glass Pro Launcher được xây dựng dựa trên các dự án mã nguồn m�
 [Glass TV](https://github.com/R4maa/glass-tv-launcher) (R4maa),
 [Fire TV Glass](https://github.com/ivantrj/firetv-glass-launcher) (ivantrj),
 [nagomi](https://github.com/msk1039/nagomi) (hồ cá, chỉ dùng cho mục đích phi thương mại),
+[WebGL-Fluid-Simulation](https://github.com/PavelDoGreat/WebGL-Fluid-Simulation),
+[pipes](https://github.com/1j01/pipes),
+[matrix](https://github.com/Rezmason/matrix),
+[vanta](https://github.com/tengbao/vanta),
+[particles.js](https://github.com/VincentGarreau/particles.js),
+[fireworks-js](https://github.com/crashmax-dev/fireworks-js),
+[FlipClock](https://github.com/objectivehtml/FlipClock),
+[three.js](https://github.com/mrdoob/three.js) (chín trình bảo vệ màn hình còn lại),
 [Stickman](https://github.com/MohamedNofal/stickman) (adb không cần máy tính).
 
 Do Kenneth thực hiện cùng **[Claude Code](https://claude.com/claude-code)** của Anthropic.

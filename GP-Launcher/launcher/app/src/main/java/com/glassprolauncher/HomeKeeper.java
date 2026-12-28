@@ -335,8 +335,12 @@ public class HomeKeeper extends Service {
                 handler.postDelayed(this, IDLE_RECHECK);
                 return;
             }
-            pondShowing = true; // until the usage events say otherwise
-            ScreensaverActivity.start(HomeKeeper.this);
+            if (Savers.ready(HomeKeeper.this)) {
+                pondShowing = true; // until the usage events say otherwise
+                ScreensaverActivity.start(HomeKeeper.this);
+            } else {
+                Savers.ensure(HomeKeeper.this);
+            }
             handler.postDelayed(this, IDLE_RECHECK);
         }
     };

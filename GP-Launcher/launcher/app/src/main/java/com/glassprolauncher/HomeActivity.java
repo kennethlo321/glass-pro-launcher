@@ -217,6 +217,8 @@ public class HomeActivity extends Activity {
     private static final float GLOW_SQUASH = 0.42f;
     /** Background picture / video, frosted glass and dock glow (Advanced Settings). */
     private Look look;
+    /** The AI cards beside the compact clock. */
+    private CardsPanel cardsPanel;
     private boolean safeModeReverted;
     private long loadedConfigStamp;
     private float density;
@@ -378,6 +380,9 @@ public class HomeActivity extends Activity {
             @Override public void installGitHub(GitHubApps.Sub app) { HomeActivity.this.installGitHub(app); }
             @Override public AdbShell adb() { return adbShell; }
             @Override public boolean isAlive() { return !isFinishing() && !isDestroyed(); }
+            @Override public void saverNotice(boolean downloading) {
+                notice(getString(downloading ? R.string.notice_screensaver_downloading : R.string.notice_update_download_failed));
+            }
         });
 
         clock.setTypeface(Fonts.outfit(this, 120));
@@ -412,6 +417,11 @@ public class HomeActivity extends Activity {
         look.addFrostPanel(inputsMenu, 20, 0x66141417, 0x33FFFFFF, 1, 0x59000000); // clear: a light tint, text gets a shadow
         for (View pill : pills) look.addFrostPanel(pill, 20, 0x26141417, 0x1FFFFFFF, 1, 0x1F000000);
         look.addFrostPanel(timePill, 20, 0x26141417, 0x1FFFFFFF, 1, 0x1F000000);
+        cardsPanel = new CardsPanel(this, look, (ViewGroup) page, band); // before the look is applied: its panels are glass too
+        cardsPanel.reload();
+        band.addOnLayoutChangeListener((v, l, t, r, b, ol, ot, or, ob) -> { // another number of apps makes the dock lower or higher
+            if (l != ol || t != ot || r != or || b != ob) band.post(() -> placeCards(false));
+        });
         highlight.setOnMoved(look::setLight); // the glass's rims catch the focus frame's light
         IntentFilter web = new IntentFilter(WebService.ACTION_STATE);
         web.addAction(WebService.ACTION_CHANGED);
@@ -505,6 +515,7 @@ public class HomeActivity extends Activity {
             if (!welcomeDialogOpen && !stopped && !WelcomeFlow.shouldShow(this)) moveHighlight();
         });
         restartDockIdle();
+        cardsPanel.start();
         nowPlaying.start();
         main.removeCallbacks(markReady);
         main.postDelayed(markReady, READY_AFTER_MS);
@@ -937,7 +948,7 @@ public class HomeActivity extends Activity {
             int ok = items.size(); // focus starts on OK, so a stray press doesn't switch it off
             items.add(new MenuItem(getString(R.string.whats_new_ok), () -> {}));
             items.add(new MenuItem(getString(R.string.whats_new_never), () -> {
-                ReleaseNotes.setShowAfterUpdate(HomeActivity.this, false); // back on from the phone page (More)
+                ReleaseNotes.setShowAfterUpdate(HomeActivity.this, false); // back on from the phone page (Main)
                 notice(getString(R.string.notice_whats_new_off));
             }));
             openCentered(items, ok);
@@ -1316,6 +1327,7 @@ public class HomeActivity extends Activity {
         stopped = true;
         if (askOpen) closeMenu();
         topBarStatus.stop();
+        cardsPanel.stop();
         nowPlaying.stop();
         look.onStop();
         main.removeCallbacks(dockIdle);
@@ -1408,6 +1420,7 @@ public class HomeActivity extends Activity {
         stopFrameMetrics(); // before the line below: it posts to main
         main.removeCallbacksAndMessages(null); // no delayed callbacks may run after shutdownNow or touch destroyed views
         look.onDestroy();
+        cardsPanel.destroy();
         io.shutdownNow();
     }
 
@@ -1981,10 +1994,11 @@ public class HomeActivity extends Activity {
      * The dock's app name: shown only while the focus is in the dock; it fades out as the focus goes up to the
      * top bar (as under a menu) or down the page. Hidden while
      * moving (the page is scrolled up then and it would be cut off at the top), and under any menu (a top-bar
-     * one reaches down to the dock's glass; an app's opens over the name).
+     * one reaches down to the dock's glass; an app's opens over the name). With AI cards it isn't shown at all: they
+     * have its place, unless they only come when the dock goes.
      */
     private float dockTitleAlpha() {
-        return moving || dockAway || titleUnderMenu ? 0f : zone == DOCK ? 1f : 0f;
+        return moving || dockAway || titleUnderMenu || !cardsPanel.isEmpty() && !cardsIdle ? 0f : zone == DOCK ? 1f : 0f;
     }
 
     /** A menu (or a Wi-Fi / Bluetooth peek) is open: the dock's app name has faded out under it. */
@@ -1997,6 +2011,7 @@ public class HomeActivity extends Activity {
         main.removeCallbacks(titleBack);
         if (titleUnderMenu == under) return;
         titleUnderMenu = under;
+        showCards(180);
         if (titleFade != null) titleFade.cancel();
         dockTitle.animate().cancel();
         dockTitle.setTranslationX(0);
@@ -2008,6 +2023,7 @@ public class HomeActivity extends Activity {
     }
 
     private void updateDockTitle(boolean animate) {
+        showCards(animate ? 200 : 0); // not over the grid, nor while a tile is carried
         float alpha = dockTitleAlpha();
         if (titleFade != null) titleFade.cancel();
         glow.animate().alpha(dockAway ? 0f : zone == DOCK ? 1f : 0.5f).setDuration(animate ? 300 : 0).start();
@@ -2237,6 +2253,7 @@ public class HomeActivity extends Activity {
                 item.endIcon.setBounds(0, 0, item.endIcon.getIntrinsicWidth(), item.endIcon.getIntrinsicHeight());
                 row.setCompoundDrawables(null, null, item.endIcon, null);
                 row.setCompoundDrawablePadding((int) dp(16));
+                row.setMaxWidth((int) dp(PEEK_DP)); // a longer name ends in "…", so the dots stay on screen and the clock clear
             }
             if (item.icon != null) { // a preview before the label, no wider than a 16:9 tile
                 int h = (int) dp(30);
@@ -2355,7 +2372,10 @@ public class HomeActivity extends Activity {
             // over the other buttons, and down over the tiles, which with clear glass mixed with its words):
             // what doesn't fit scrolls as the selection moves
             int room = (int) (dockTop() - dp(16) - y);
-            if (menuH > room) fitMenu(Math.max(room, (int) dp(140)));
+            if (menuH > room) {
+                if (peek && items.get(0).endIcon != null) cutPeek(room);
+                else fitMenu(Math.max(room, (int) dp(140)));
+            }
         } else {
             // A tile's menu: right under the tile (its name makes way: it heads the menu), or else right over it but
             // never up over the clock, the date or the top bar. Always the same length, TILE_MENU_CHOICES and a half,
@@ -2940,6 +2960,23 @@ public class HomeActivity extends Activity {
     }
 
     /**
+     * The Bluetooth peek with more devices than fit over the dock: focus never enters it, so it can't scroll.
+     * Whole rows only, and the last one says how many aren't shown ("+3"). One device shows at the least.
+     */
+    private void cutPeek(int height) {
+        int all = inputsMenu.getChildCount();
+        int fit = (height - inputsMenu.getPaddingTop() - inputsMenu.getPaddingBottom()) / Math.max(1, inputsMenu.getChildAt(0).getMeasuredHeight());
+        int shown = Math.max(1, fit - 1);
+        if (all <= shown + 1) return;
+        TextView more = (TextView) inputsMenu.getChildAt(shown);
+        more.setText(getString(R.string.more_count, all - shown));
+        more.setTextColor(0xB3FFFFFF);
+        more.setCompoundDrawables(null, null, null, null);
+        inputsMenu.removeViews(shown + 1, all - shown - 1);
+        menuRows.subList(shown + 1, all).clear();
+    }
+
+    /**
      * A capped menu's height, no taller than the room given, ending through the middle of a row's first line of
      * text: cut cleanly between two rows, or between a row's name and its description, nothing said there was
      * more below. When the room doesn't reach that far into the next row, the row above is cut instead.
@@ -3076,6 +3113,9 @@ public class HomeActivity extends Activity {
             moveHighlight();
         }
         hideDockWhenIdle = adv.hideWhenIdle();
+        boolean onlyIdle = hideDockWhenIdle && adv.cardsIdle, cardsChange = cardsIdle != onlyIdle || cardsFade != adv.cardsFade;
+        cardsIdle = onlyIdle;
+        cardsFade = adv.cardsFade;
         dockIdleMs = adv.fadeSeconds * 1000L;
         if (fadeClock != adv.fadeClock) {
             fadeClock = adv.fadeClock;
@@ -3085,6 +3125,12 @@ public class HomeActivity extends Activity {
         foldIdleMs = adv.foldSeconds * 1000L;
         alignDock = adv.alignDock;
         pillLeft = adv.pillLeft;
+        cardsHeight = adv.cardsHeight;
+        if (cardsChange) {
+            showCards(400);
+            if (dockAway) look.setPanelsHidden(noPanels());
+            updateDockTitle(true);
+        }
         setCompact(adv.compact);
         alignBar(false); // the dock size or the clock style may have changed
         restartDockIdle();
@@ -3180,6 +3226,11 @@ public class HomeActivity extends Activity {
         return bottom + (y - bottom) * scale + drop;
     }
 
+    /** How much lower the dock is drawn on the home view for its size. */
+    private float homeDrop() {
+        return dp(MAX_DROP_DP) * Math.min(1f, (1f - homeDockScale) / (1f - FULL_DROP_AT));
+    }
+
     /**
      * The compact dock is only small on the home view. Down into the grid (or carrying a tile)
      * the page slides up under the dock, so it grows back to full size there: a small dock over
@@ -3188,7 +3239,7 @@ public class HomeActivity extends Activity {
     private void updateDockSize(boolean animate) {
         boolean small = homeDockScale < 1f && zone != GRID && !moving;
         float scale = small ? homeDockScale : 1f;
-        float drop = small ? dp(MAX_DROP_DP) * Math.min(1f, (1f - scale) / (1f - FULL_DROP_AT)) : 0f;
+        float drop = small ? homeDrop() : 0f;
         if (scale == dockScale && drop == dockDrop && dockAnimator == null) {
             if (shownScale != scale || shownDrop != drop) { // not drawn yet (first layout)
                 shownScale = scale;
@@ -3255,7 +3306,8 @@ public class HomeActivity extends Activity {
     /** The dock, its name, glow, focus frame and the top-bar buttons fade out; the clock and date too if set. */
     private void hideDock() {
         dockAway = true;
-        look.setPanelsHidden(true); // no live blur while nothing frosted shows
+        look.setPanelsHidden(noPanels()); // no live blur while nothing frosted shows
+        showCards(700);
         alignBar(true); // compact clock: the time pill slides into the corner
         if (installingShown && fadeClock) { // an empty screen was asked for; the result still shows
             main.removeCallbacks(endNotice);
@@ -3283,6 +3335,7 @@ public class HomeActivity extends Activity {
     private void showDock(boolean animate) {
         dockAway = false;
         look.setPanelsHidden(false);
+        showCards(animate ? 250 : 0);
         alignBar(animate);
         slideNotice(animate);
         if (animate && Installing.current(SystemClock.uptimeMillis()) != null) { // back with the rest, if it had faded
@@ -3330,6 +3383,61 @@ public class HomeActivity extends Activity {
             if (zone == TOP) moveHighlight();
         }
     };
+
+    /** The AI cards show on the home view: not under a menu, over the grid or while a tile is carried. With the dock away they stay or go (Advanced.cardsFade), or that is the only time they show (Advanced.cardsIdle). */
+    private void showCards(long ms) {
+        boolean free = !titleUnderMenu && !moving && zone != GRID;
+        cardsPanel.setSeen(free && (dockAway ? cardsStay() : !cardsIdle), free && cardsIdle, ms);
+    }
+
+    /** The cards show with the dock away: because they are to stay, or because that is the only time they do. */
+    private boolean cardsStay() {
+        return cardsIdle || !cardsFade;
+    }
+
+    /** With the dock away: nothing of glass shows. */
+    private boolean noPanels() {
+        return cardsPanel.isEmpty() || !cardsStay();
+    }
+
+    /** The room between the cards, and under them; the least under the clock; and where a notice under the top buttons ends. */
+    private static final float CARDS_GAP_DP = 24, CARDS_CLEAR_DP = 16, NOTICE_END_DP = 146;
+    /** As low as the owner can make the cards: a title and four lines fit. */
+    private static final float CARDS_LOW_DP = 98;
+
+    /**
+     * The AI cards' row, right over the dock, as far from it as the cards are from each other. With the big clock it runs from the clock's left edge
+     * to the last button's right edge, whatever the dock's size. The compact clock leaves nothing on one side to line up
+     * with, so there it is as wide as the dock's glass. A place is as wide as high, or a little lower if there isn't
+     * the room, and the owner may want them lower still. They start at the side of the clock, big or compact. With the
+     * dock away the cards come down to where it stood, and to the middle, unless they go too.
+     */
+    private void placeCards(boolean animate) {
+        if (page.getWidth() == 0 || band.getWidth() == 0 || date.getHeight() == 0 && !compact) return;
+        float cx = page.getWidth() / 2f, bottom = band.getBottom() + homeDrop();
+        float dockTop = bottom - (band.getBottom() - band.getTop()) * homeDockScale;
+        float left = compact ? cx - band.getWidth() / 2f * homeDockScale : dp(BAR_END_DP);
+        float gap = dp(CARDS_GAP_DP) * (compact ? homeDockScale : 1f);
+        int slots = Cards.places(compact, Math.round(homeDockScale * 100));
+        float width = (page.getWidth() - 2 * left - (slots - 1) * gap) / slots;
+        float above = compact ? dp(BAR_TOP_DP) + timePill.getLayoutParams().height : clockBottom();
+        float height = Math.min(width, dockTop - gap - Math.max(above + dp(CARDS_CLEAR_DP), dp(NOTICE_END_DP)));
+        height = Math.max(height * cardsHeight / 100f, Math.min(height, dp(CARDS_LOW_DP)));
+        float top = dockTop - gap - height;
+        cardsPanel.place(Math.round(left), Math.round(top), Math.round(width), Math.round(gap), Math.round(height), slots, compact && !pillLeft);
+        boolean away = cardsIdle || dockAway && cardsStay(); // only ever seen there: they wait there
+        cardsPanel.slideTo(away, away ? Math.round(bottom - height) - Math.round(top) : 0, animate ? slideMs() : 0, ease);
+    }
+
+    /** Where the big clock's date ends. It is as wide as the time, so its height follows from that; taken from the widest time of that length, or the cards would move with the minutes. */
+    private float clockBottom() {
+        String time = clock.getText().length() > 4 ? "00:00" : "0:00", day = date.getText().toString();
+        Rect ink = new Rect(), dayInk = new Rect();
+        clock.getPaint().getTextBounds(time, 0, time.length(), ink);
+        date.getPaint().getTextBounds(day, 0, day.length(), dayInk);
+        float scale = dayInk.width() <= 0 ? 1f : (float) ink.width() / dayInk.width();
+        return header.getTop() + header.getTranslationY() + date.getTop() + (date.getBaseline() + Math.max(0, dayInk.bottom)) * scale;
+    }
 
     /** How long focus rests on the time pill before the buttons open out of it by themselves. */
     private static final long UNFOLD_DWELL_MS = 1000;
@@ -3382,6 +3490,12 @@ public class HomeActivity extends Activity {
     private boolean alignDock = true;
     /** Compact: the time pill and the buttons sit on the left (the phone page's Position), mirrored. */
     private boolean pillLeft;
+    /** The widgets' height, in percent. */
+    private int cardsHeight = Advanced.CARDS_MAX;
+    /** The cards show only while the dock is away; never so with a dock that stays. */
+    private boolean cardsIdle;
+    /** The cards fade away with the dock. */
+    private boolean cardsFade;
 
     /** The time pill and its buttons are on the left: only with the compact clock (the big clock is there). */
     private boolean barLeft() {
@@ -3407,6 +3521,7 @@ public class HomeActivity extends Activity {
             side = Math.max(Math.round(dp(CORNER_END_DP)), Math.round(left ? dockEdge : page.getWidth() - dockEdge));
         }
         setTopSide(pillRow, top, side, left);
+        placeCards(animate);
         int pillTop = top, pillSide = side;
         if (lineUp && barFolded && dockAway) { // in line with nothing: the corner
             pillTop = Math.round(dp(CORNER_TOP_DP));
@@ -4189,6 +4304,9 @@ public class HomeActivity extends Activity {
         date.setScaleY(scale);
         float timeLeft = clock.getLeft() + clock.getPaddingLeft() + ink.left;
         date.setTranslationX(timeLeft - (date.getLeft() + inkStart));
+        // Mostly run while the page is being laid out, when a new size for the cards would be passed over: right after it
+        if (page.isInLayout()) page.post(() -> placeCards(false));
+        else placeCards(false);
     }
 
     // ---------------------------------------------------------------- Advanced Settings (QR pill, phone page)
@@ -4197,6 +4315,7 @@ public class HomeActivity extends Activity {
     /** The centred panel (What's new, release notes): its width, and the room its title, buttons and margins take. */
     private static final int CENTER_PANEL_DP = 640, HOME_OFF_DP = 460, CENTER_CHROME_DP = 230;
     private static final int NOTE_DP = 340; // a note under a settings menu wraps at this width
+    private static final int PEEK_DP = 380; // a row with something at its right edge (a Bluetooth device) is no wider
     /** The next openMenu draws the centred panel (see openCentered). */
     private boolean centerNext;
     /** How wide the centred panel is. */
@@ -4332,6 +4451,12 @@ public class HomeActivity extends Activity {
                 if (Updater.enabled(HomeActivity.this)) checkForUpdate(false);
                 return;
             }
+            if ("cards".equals(what)) {
+                cardsPanel.reload();
+                if (dockAway) look.setPanelsHidden(noPanels());
+                updateDockTitle(true); // the app name makes room for the first one, and is back after the last
+                return;
+            }
             if ("hdmi".equals(what)) { // the HDMI inputs' button, or their names
                 applyHdmiPlace();
                 return;
@@ -4358,6 +4483,7 @@ public class HomeActivity extends Activity {
     private final Runnable markReady = () -> {
         File files = getFilesDir();
         io.execute(() -> SafeMode.ready(files));
+        Savers.ensure(this);
     };
 
     private android.os.HandlerThread frameThread;

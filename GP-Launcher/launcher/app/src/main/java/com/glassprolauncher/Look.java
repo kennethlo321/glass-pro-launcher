@@ -134,6 +134,16 @@ final class Look {
         if (shadows != null) shadows.addPanel(v, radiusDp * density);
     }
 
+    /** A panel of the same glass as another one: its colours, its corners, and its tone wherever it stands. */
+    void addFrostPanelLike(View other, View v) {
+        float[] s = frostStyles.get(frostViews.indexOf(other));
+        addFrostPanel(v, s[0], (int) s[1], (int) s[2], s[3], (int) s[4]);
+        toneOf.put(v, other);
+    }
+
+    /** The panels whose tone is another one's. */
+    private final java.util.Map<View, View> toneOf = new java.util.HashMap<>();
+
     private static final int CLEAR_STROKE = 0x40FFFFFF;
     private boolean clearOn;
 
@@ -316,7 +326,7 @@ final class Look {
                 glass = Luma.BASIC;
             }
             // Mid and high levels: the light and the tone on top of the glass's own background
-            v.setBackground(base == null || !glassExtras ? base : new GlassDrawable(v, scene, base, glass, s[0] * density, density));
+            v.setBackground(base == null || !glassExtras ? base : new GlassDrawable(v, toneOf.get(v), scene, base, glass, s[0] * density, density));
         }
     }
 

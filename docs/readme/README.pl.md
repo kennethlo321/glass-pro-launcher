@@ -11,10 +11,6 @@ Bez reklam, bez bałaganu, bez komputera.
 
 [English](../../README.md) · [繁體中文](README.zh-TW.md) · [简体中文](README.zh-CN.md) · [Bahasa Indonesia](README.id.md) · [Čeština](README.cs.md) · [Deutsch](README.de.md) · [Español](README.es.md) · [Français](README.fr.md) · [Italiano](README.it.md) · [Nederlands](README.nl.md) · **Polski** · [Português (Brasil)](README.pt-BR.md) · [Tiếng Việt](README.vi.md) · [Türkçe](README.tr.md) · [Русский](README.ru.md) · [Українська](README.uk.md) · [हिन्दी](README.hi.md) · [ไทย](README.th.md) · [日本語](README.ja.md) · [한국어](README.ko.md)
 
-<br>
-
-https://github.com/user-attachments/assets/b48f2536-5b4a-4bda-ad3d-6344dcc808ce
-
 </div>
 
 ## Najważniejsze zalety
@@ -30,11 +26,45 @@ Działa od **Androida 7 po najnowsze Android TV, Google TV i Fire TV**. Skonfigu
 
 Jeśli konfiguracja się nie uda, możesz [nadać uprawnienia z komputera](../../README.md#get-it).
 
-<p align="center"><img src="../settings-5.2.jpg" alt="Menu Ustawienia z zieloną kropką obok ADB Shell" width="640"></p>
+<p align="center"><img src="../setup-6.0.jpg" alt="Pięć kroków konfiguracji na telewizorze i w telefonie" width="720"><br><b>1</b> Wybierz język · <b>2</b> Wybierz sposób połączenia · <b>3</b> Zeskanuj kod QR · <b>4</b> Skonfiguruj uprawnienia w telefonie · <b>5</b> Zielona lampka: gotowe</p>
 
-### 🪶 Tylko 966 KB
+### 🪶 Tylko 880 KB
 
 Mniej niż większość zdjęć w Twoim telefonie: szybko się pobiera i zostawia pamięć telewizora na Twoje aplikacje. Open source, bez śledzenia, bez reklam.
+
+### 🧩 Własne widżety
+
+Napisz, co chcesz widzieć: swój przystanek, kurs akcji, pogodę. Dowolna AI napisze widżet za Ciebie, a liczby na ekranie głównym będą zawsze aktualne.
+
+<p align="center"><img src="../widgets-6.0.jpg" alt="Widżety nad Dockiem: wolna pamięć RAM, następne święto, dolar i pogoda" width="640"></p>
+
+1. Na stronie w telefonie otwórz **Więcej › Własne widżety** i napisz, co chcesz widzieć.
+2. Naciśnij **Kopiuj prompt** i wklej go do czatu z dowolną AI. API KEY nie jest potrzebny.
+3. Wklej odpowiedź, sprawdź podgląd i dodaj widżet do telewizora.
+
+<p align="center"><img src="../make-widget-6.0.jpg" alt="Własne widżety" width="640"></p>
+
+**Co tam umieścisz?** Jeśli istnieje publiczne źródło, telewizor może to pokazać. Powiedz to własnymi słowami:
+
+- Trzy najbliższe starty rakiet
+- Jak silna jest teraz zorza polarna, na wskaźniku
+- Jak szybko leci stacja kosmiczna
+- Dolar w złotych, z wykresem za ostatni miesiąc
+- Ile dni zostało do następnego święta
+- Ile osób gra teraz w moją ulubioną grę
+- Najnowsze trzęsienia ziemi na świecie
+
+<p align="center"><img src="../widgets-space-6.0.jpg" alt="Widżety o kosmosie: starty rakiet, stacja kosmiczna i zorza polarna" width="640"></p>
+
+<p align="center"><img src="../widgets-world-6.0.jpg" alt="Widżety nad Dockiem: temperatura w Banff, najnowsze trzęsienia ziemi i bitcoin w tym miesiącu" width="640"></p>
+
+Widżety stoją w rzędzie tuż nad Dockiem. Miejsca są cztery (trzy przy kompaktowym zegarze i małym Docku): kwadratowy zajmuje jedno, szeroki dwa. Kształt, kolejność i wysokość wybierzesz na stronie w telefonie; w niskim widżecie treść sama się przestawia i zmniejsza. Przy kompaktowym zegarze rząd zaczyna się po stronie zegara. Znika przy otwartym menu, a gdy Dock się chowa, zjeżdża na jego miejsce. Gdy są widżety, nazwa wybranej aplikacji nie jest pokazywana. Na stronie w telefonie możesz ustawić, aby znikały razem z dockiem albo były widoczne tylko, gdy dock zniknie.
+
+**O samym telewizorze:** dziesięć widżetów pokazuje wolny RAM, wolne miejsce i czas od włączenia, jako pierścień, wskaźnik, bloki, wodę lub zwykłe liczby. Otwórz **Stan telewizora** na tej samej stronie i dotknij wybranego. Lista jest pobierana z GitHuba dopiero po otwarciu; same dane nigdy nie opuszczają telewizora. AI może zrobić z nich także inne widżety.
+
+<p align="center"><img src="../widgets-tv-6.0.jpg" alt="Wolne miejsce i wolna pamięć RAM jako woda, pasek, wskaźnik i klocki" width="640"></p>
+
+Telewizor sam pobiera dane, prosto z publicznego źródła; AI jest potrzebna tylko do stworzenia widżetu. Danych wymagających logowania nie da się pokazać.
 
 ### ✨ Czysto, jak w Apple TV
 
@@ -76,7 +106,7 @@ Wszystko zostaje w Twojej sieci domowej.
 
 **ADB Shell** · *Zezwolić temu telefonowi na wykonywanie poleceń?* Telewizor pyta raz przy każdym połączeniu telefonu. Zezwalaj na dostęp tylko własnemu telefonowi.
 
-<p align="center"><img src="../phone-background-5.2.jpg" alt="Wybór tła na stronie w telefonie" width="160"> <img src="../phone-reorder-5.2.jpg" alt="Układanie aplikacji przez przeciąganie na stronie w telefonie" width="160"> <img src="../phone-setup-5.2.jpg" alt="Połączenie bezpośrednie i Kod parowania na stronie w telefonie" width="160"> <img src="../phone-inputs-5.2.jpg" alt="Nazywanie i ukrywanie wejść HDMI na stronie w telefonie" width="160"></p>
+<p align="center"><img src="../phone-tabs-6.0.jpg" alt="Wszystkie karty strony w telefonie" width="720"></p>
 
 ### 📦 Instaluj i aktualizuj aplikacje z telefonu
 
@@ -93,7 +123,7 @@ Na stronie w telefonie **Więcej › Wejścia HDMI** umieszcza je pod przyciskie
 
 Dla telewizorów z portami HDMI, które pozwalają innym aplikacjom je wyświetlać; przystawki i sticki ich nie mają.
 
-<p align="center"><img src="../hdmi-5.2.jpg" alt="Menu HDMI na ekranie głównym, pierwsze wejście nazwane Nintendo Switch" width="640"></p>
+<p align="center"><img src="../hdmi-5.2.jpg" alt="Menu HDMI na ekranie głównym, pierwsze wejście nazwane Nintendo Switch" width="480"> <img src="../phone-inputs-5.2.jpg" alt="Nazywanie i ukrywanie wejść HDMI na stronie w telefonie" width="160"></p>
 
 ### 🎨 Po swojemu
 
@@ -101,11 +131,21 @@ Naciśnij Menu na dowolnej aplikacji, aby ją **przenieść**, **ukryć**, **zmi
 
 <p align="center"><img src="../app-menu-5.2.jpg" alt="Menu aplikacji tuż obok niej: informacje, przenieś, ukryj, zmień nazwę i więcej" width="640"></p>
 
-### 🎏 Wygaszacz ze stawem koi
+### 🎏 Dziesięć wygaszaczy ekranu
 
-Staw podąża za prawdziwym niebem w Twojej okolicy: słońce, zachód, mgła, deszcz i noc.
+Staw z karpiami koi, Płynące kolory, Rury 3D, Cyfrowy deszcz, Ptaki o zmierzchu, Fale, Gwiezdne linie, Fajerwerki, Zegar klapkowy, Zachód słońca nad morzem. Wybierz jeden w **Ustawienia › Wygaszacz ekranu** albo w telefonie i ustal, kiedy ma się włączać. Na Androidzie 14 i nowszym staje się wygaszaczem samego telewizora.
 
-<p align="center"><img src="../pond-5.2.jpg" alt="Staw koi w deszczową noc" width="640"></p>
+<p align="center"><img src="../screensavers-6.0.jpg" alt="Dziesięć wygaszaczy ekranu" width="720"></p>
+
+Wybrany wygaszacz pobiera się raz, a potem działa bez internetu. Na telewizorze zostaje tylko on, a **Usuń z tego telewizora** na stronie w telefonie usuwa go bez śladu. Staw z karpiami koi, ustawiony na początku, podąża za prawdziwym niebem w Twojej okolicy: słońce, zachód, mgła, deszcz i noc.
+
+**Albo zrób własny:** na stronie w telefonie otwórz **Główne › Własny wygaszacz ekranu**. Napisz, co chcesz widzieć, wklej prompt do czatu z dowolną AI, wklej jej odpowiedź i obejrzyj wynik na telewizorze. Jeśli jest błąd albo obraz nie jest płynny, strona da Ci tekst do odesłania AI. Twój wygaszacz zostaje na telewizorze, gdy wybierzesz inny, i nie ma dostępu do sieci. **Więcej › Kopia zapasowa** zapisuje go razem z widżetami w tym samym pliku.
+
+<p align="center"><img src="../make-screensaver-6.0.jpg" alt="Własny wygaszacz ekranu" width="640"></p>
+
+**Każdy z tych trzech zaczął się od jednego zdania:** zorza polarna nad zaśnieżonym jeziorem, latające lampiony nad starym miastem, świecące meduzy w głębinach. Napisała je AI na podstawie promptu z aplikacji i działają na telewizorze.
+
+<p align="center"><img src="../screensavers-own-6.0.jpg" alt="Trzy wygaszacze ekranu napisane przez AI: zorza polarna, latające lampiony i meduzy" width="640"></p>
 
 ### 🌏 Dwadzieścia języków
 
@@ -152,7 +192,7 @@ Nie wiesz, co wybrać? Otwórz „Debugowanie bezprzewodowe”: jeśli widzisz �
 
 ### Uprawnienia, które zostaną włączone
 
-- Usługa ułatwień dostępu: Home wraca do Glass Pro Launchera, a przy bezczynności pojawia się staw z koi
+- Usługa ułatwień dostępu: Home wraca do Glass Pro Launchera, a przy bezczynności pojawia się wygaszacz ekranu
 - Dostęp do powiadomień: Teraz odtwarzane pokazuje utwór i steruje odtwarzaniem
 - `WRITE_SECURE_SETTINGS`: utrzymuje usługę przycisku Home włączoną
 - `ACCESS_FINE_LOCATION`: odczytuje nazwę Wi-Fi (Twoja lokalizacja nigdy nie jest odczytywana)
@@ -197,6 +237,14 @@ Glass Pro Launcher opiera się na tych projektach open source (szczegóły w [we
 [Glass TV](https://github.com/R4maa/glass-tv-launcher) (R4maa),
 [Fire TV Glass](https://github.com/ivantrj/firetv-glass-launcher) (ivantrj),
 [nagomi](https://github.com/msk1039/nagomi) (staw, tylko do użytku niekomercyjnego),
+[WebGL-Fluid-Simulation](https://github.com/PavelDoGreat/WebGL-Fluid-Simulation),
+[pipes](https://github.com/1j01/pipes),
+[matrix](https://github.com/Rezmason/matrix),
+[vanta](https://github.com/tengbao/vanta),
+[particles.js](https://github.com/VincentGarreau/particles.js),
+[fireworks-js](https://github.com/crashmax-dev/fireworks-js),
+[FlipClock](https://github.com/objectivehtml/FlipClock),
+[three.js](https://github.com/mrdoob/three.js) (pozostałe dziewięć wygaszaczy),
 [Stickman](https://github.com/MohamedNofal/stickman) (adb bez komputera).
 
 Stworzone przez Kennetha razem z **[Claude Code](https://claude.com/claude-code)** firmy Anthropic.

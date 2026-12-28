@@ -28,6 +28,12 @@ public class ScreensaverActivity extends Activity {
                 .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK));
     }
 
+    /** Shows a page the owner has just pasted (Savers.TRIAL), and notes how it goes. */
+    static void trial(Context context) {
+        context.startActivity(new Intent(context, ScreensaverActivity.class).putExtra(Savers.TRIAL, true)
+                .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK));
+    }
+
     private Pond pond;
     private final Handler main = new Handler(Looper.getMainLooper());
 
@@ -45,11 +51,25 @@ public class ScreensaverActivity extends Activity {
             }
         }, hold);
 
-        Intent in = getIntent();
+        show(getIntent());
+    }
+
+    /** Another page to try while one is on screen: that takes its place. */
+    @Override
+    protected void onNewIntent(Intent intent) {
+        super.onNewIntent(intent);
+        if (!intent.getBooleanExtra(Savers.TRIAL, false)) return;
+        if (pond != null) pond.giveWay();
+        pond = null;
+        show(intent);
+    }
+
+    private void show(Intent in) {
         PondWeather.Look look = in.hasExtra("weather")
                 ? new PondWeather.Look(in.getStringExtra("weather"), in.getBooleanExtra("rain", false)) : null;
         try {
-            pond = new Pond(this, look, in.hasExtra("giant") ? in.getBooleanExtra("giant", false) : null, false);
+            pond = new Pond(this, look, in.hasExtra("giant") ? in.getBooleanExtra("giant", false) : null, false,
+                    in.getBooleanExtra(Savers.TRIAL, false), this::finish);
             setContentView(pond.view);
         } catch (RuntimeException e) { // no WebView just now (it is being updated)
             Log.w("Screensaver", "no pond", e);

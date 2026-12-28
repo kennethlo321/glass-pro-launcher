@@ -70,11 +70,12 @@
     <string name="menu_language">"Lingua  ›"</string>
     <string name="screensaver_caption">"Salvaschermo"</string>
     <string name="screensaver_off">"Disattivato"</string>
-    <string name="screensaver_idle">"Stagno delle carpe dopo %d minuti di inattività"</string>
     <string name="screensaver_after">"Dopo %d minuti"</string>
     <string name="screensaver_custom">"Personalizzato"</string>
     <string name="screensaver_preview">"▶  Guarda ora"</string>
+    <string name="screensaver_not_here">"%s (non scaricato)"</string>
     <string name="notice_screensaver_off">"✓  Salvaschermo disattivato"</string>
+    <string name="notice_screensaver_downloading">"Download del salvaschermo in corso…"</string>
     <string name="screensaver_tv_first">"Il salvaschermo della TV parte dopo %d min, quindi i tempi più lunghi non sono disponibili. Se la TV lo consente, disattivalo o ritardane l\'avvio per sbloccare altre opzioni."</string>
     <string name="hdmi_inputs">"Ingressi HDMI"</string>
     <string name="hdmi_hint">"%s  ·  Premi Indietro per tornare alla home"</string>
@@ -167,7 +168,7 @@
     <string name="whats_new_older">"Quelli precedenti sono su GitHub."</string>
     <string name="whats_new_ok">"OK"</string>
     <string name="whats_new_never">"Non mostrare più"</string>
-    <string name="notice_whats_new_off">"Le novità non verranno più mostrate. Riattivale dal telefono (Altro)."</string>
+    <string name="notice_whats_new_off">"Le novità non verranno più mostrate. Riattivale dal telefono (Principale)."</string>
     <string name="gh_notes_loading">"Caricamento delle note di rilascio…"</string>
     <string name="gh_notes_install">"Aggiorna"</string>
     <string name="gh_notes_later">"Non ora"</string>

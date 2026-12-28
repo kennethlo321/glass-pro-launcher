@@ -279,6 +279,20 @@ public class WebTest {
         assertFalse(new File(other, "dock.txt").exists());
     }
 
+    @Test public void theOwnersScreensaverIsInTheBackup() throws Exception {
+        File files = tmp.newFolder("files"), other = tmp.newFolder("other"), staging = new File(tmp.getRoot(), "staging");
+        ByteArrayOutputStream without = new ByteArrayOutputStream(), with = new ByteArrayOutputStream();
+        put(files, "screensaver/koi.html.gz", "downloaded again by itself");
+        Backup.export(files, new Properties(), "5.5", without);
+        put(files, Backup.SAVER, "mine");
+        Backup.export(files, new Properties(), "5.5", with);
+        Backup.apply(Backup.stage(new ByteArrayInputStream(with.toByteArray()), staging), other);
+        assertEquals("mine", get(other, Backup.SAVER));
+        Backup.apply(Backup.stage(new ByteArrayInputStream(without.toByteArray()), staging), other); // it can't be downloaded again: it stays
+        assertEquals("mine", get(other, Backup.SAVER));
+        assertFalse(new File(other, "screensaver/koi.html.gz").exists());
+    }
+
     private static void put(File dir, String name, String text) throws IOException {
         File f = new File(dir, name);
         f.getParentFile().mkdirs();

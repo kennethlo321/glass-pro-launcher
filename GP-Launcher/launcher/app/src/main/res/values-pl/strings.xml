@@ -69,11 +69,12 @@
     <string name="menu_language">"Język  ›"</string>
     <string name="screensaver_caption">"Wygaszacz ekranu"</string>
     <string name="screensaver_off">"Wyłączony"</string>
-    <string name="screensaver_idle">"Staw z karpiami koi po %d min bezczynności"</string>
     <string name="screensaver_after">"Po %d min"</string>
     <string name="screensaver_custom">"Własny"</string>
     <string name="screensaver_preview">"▶  Podgląd"</string>
+    <string name="screensaver_not_here">"%s (niepobrany)"</string>
     <string name="notice_screensaver_off">"✓  Wygaszacz ekranu wyłączony"</string>
+    <string name="notice_screensaver_downloading">"Pobieranie wygaszacza ekranu…"</string>
     <string name="screensaver_tv_first">"Własny wygaszacz telewizora włącza się po %d min, więc dłuższe czasy są niedostępne. Jeśli telewizor na to pozwala, wyłącz wygaszacz lub opóźnij jego start, aby odblokować więcej opcji."</string>
     <string name="hdmi_inputs">"Wejścia HDMI"</string>
     <string name="hdmi_hint">"%s  ·  Naciśnij Wstecz, aby wrócić"</string>
@@ -166,7 +167,7 @@
     <string name="whats_new_older">"Wcześniejsze aktualizacje są na GitHubie."</string>
     <string name="whats_new_ok">"OK"</string>
     <string name="whats_new_never">"Nie pokazuj więcej"</string>
-    <string name="notice_whats_new_off">"Nowości nie będą już pokazywane. Włączysz je ponownie w telefonie (Więcej)."</string>
+    <string name="notice_whats_new_off">"Nowości nie będą już pokazywane. Włączysz je ponownie w telefonie (Główne)."</string>
     <string name="gh_notes_loading">"Wczytywanie informacji o wydaniu…"</string>
     <string name="gh_notes_install">"Aktualizuj"</string>
     <string name="gh_notes_later">"Nie teraz"</string>

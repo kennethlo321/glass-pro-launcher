@@ -11,10 +11,6 @@ Niente pubblicità, niente confusione, niente computer.
 
 [English](../../README.md) · [繁體中文](README.zh-TW.md) · [简体中文](README.zh-CN.md) · [Bahasa Indonesia](README.id.md) · [Čeština](README.cs.md) · [Deutsch](README.de.md) · [Español](README.es.md) · [Français](README.fr.md) · **Italiano** · [Nederlands](README.nl.md) · [Polski](README.pl.md) · [Português (Brasil)](README.pt-BR.md) · [Tiếng Việt](README.vi.md) · [Türkçe](README.tr.md) · [Русский](README.ru.md) · [Українська](README.uk.md) · [हिन्दी](README.hi.md) · [ไทย](README.th.md) · [日本語](README.ja.md) · [한국어](README.ko.md)
 
-<br>
-
-https://github.com/user-attachments/assets/b48f2536-5b4a-4bda-ad3d-6344dcc808ce
-
 </div>
 
 ## In evidenza
@@ -30,11 +26,45 @@ Funziona da **Android 7 fino alle ultime Android TV, Google TV e Fire TV**. Conf
 
 Se la configurazione non riesce, puoi sempre [dare i permessi da un computer](../../README.md#get-it).
 
-<p align="center"><img src="../settings-5.2.jpg" alt="Menu Impostazioni con un punto verde accanto ad ADB Shell" width="640"></p>
+<p align="center"><img src="../setup-6.0.jpg" alt="I cinque passaggi di configurazione su TV e telefono" width="720"><br><b>1</b> Scegli la lingua · <b>2</b> Scegli come collegarti · <b>3</b> Scansiona il codice QR · <b>4</b> Configura i permessi sul telefono · <b>5</b> Luce verde: fatto</p>
 
-### 🪶 Solo 966 KB
+### 🪶 Solo 880 KB
 
 Più piccolo di gran parte delle foto sul tuo telefono: si scarica in un attimo e lascia lo spazio della TV alle tue app. Open source, senza tracciamento né pubblicità.
+
+### 🧩 Crea i tuoi widget
+
+Scrivi che cosa vuoi vedere: la tua fermata dell'autobus, il prezzo di un'azione, il meteo. Qualsiasi IA scrive il widget per te, e i numeri nella schermata Home restano aggiornati.
+
+<p align="center"><img src="../widgets-6.0.jpg" alt="Widget sopra il dock: RAM libera, prossima festività, dollaro e meteo" width="640"></p>
+
+1. Nella pagina sul telefono, apri **Altro › Crea i tuoi widget** e scrivi che cosa vuoi vedere.
+2. Tocca **Copia il prompt** e incollalo in una chat con l'IA che preferisci. Non serve nessuna API KEY.
+3. Incolla la risposta, controlla l'anteprima e aggiungi il widget alla TV.
+
+<p align="center"><img src="../make-widget-6.0.jpg" alt="Crea i tuoi widget" width="640"></p>
+
+**Tu cosa ci metterai?** Se esiste una fonte pubblica, la tua TV può mostrarlo. Dillo con parole tue:
+
+- I prossimi tre lanci di razzi
+- Quanto è forte adesso l'aurora boreale, con un indicatore
+- A che velocità vola la stazione spaziale
+- Il dollaro in euro, con la linea del mese
+- Quanti giorni mancano alla prossima festività
+- Quante persone stanno giocando al mio gioco preferito
+- Gli ultimi terremoti nel mondo
+
+<p align="center"><img src="../widgets-space-6.0.jpg" alt="Widget sullo spazio: lanci di razzi, stazione spaziale e aurora boreale" width="640"></p>
+
+<p align="center"><img src="../widgets-world-6.0.jpg" alt="Widget sopra il dock: la temperatura a Banff, gli ultimi terremoti e il bitcoin in questo mese" width="640"></p>
+
+I widget stanno in fila subito sopra il dock, in quattro posti (tre con l'orologio compatto e un dock piccolo): uno quadrato ne occupa uno, uno largo due. Forma, ordine e altezza si scelgono nella pagina sul telefono; in un widget basso il contenuto si ridispone e si rimpicciolisce. Con l'orologio compatto la fila parte dal lato dell'orologio. Si fa da parte quando apri un menu e, quando il dock scompare, scende al suo posto. Con i widget, il nome dell'app selezionata non viene mostrato. Sulla pagina del telefono puoi farli sparire insieme al Dock o mostrarli solo quando il Dock è sparito.
+
+**Sulla TV stessa:** dieci widget mostrano la RAM libera, lo spazio libero e da quanto tempo è accesa, come anello, indicatore, blocchi, acqua o semplici numeri. Apri **Stato della TV** nella stessa pagina e toccane uno. L'elenco arriva da GitHub solo quando lo apri; i valori non lasciano mai la TV. Un'IA può crearne altri con gli stessi dati.
+
+<p align="center"><img src="../widgets-tv-6.0.jpg" alt="Spazio e RAM liberi come acqua, barra, indicatore e blocchi" width="640"></p>
+
+La TV recupera i dati da sola, direttamente dalla fonte pubblica; l'IA serve solo per creare il widget. I dati che richiedono un accesso non si possono mostrare.
 
 ### ✨ Pulito, come Apple TV
 
@@ -76,7 +106,7 @@ Tutto resta nella tua rete di casa.
 
 **ADB Shell** · *Consentire a questo telefono di eseguire comandi?* La TV lo chiede una volta a ogni connessione di un telefono. Consenti solo il tuo.
 
-<p align="center"><img src="../phone-background-5.2.jpg" alt="Scelta dello sfondo nella pagina sul telefono" width="160"> <img src="../phone-reorder-5.2.jpg" alt="Riordino delle app trascinandole nella pagina sul telefono" width="160"> <img src="../phone-setup-5.2.jpg" alt="Connessione diretta e connessione con codice nella pagina sul telefono" width="160"> <img src="../phone-inputs-5.2.jpg" alt="Rinominare e nascondere gli ingressi HDMI nella pagina sul telefono" width="160"></p>
+<p align="center"><img src="../phone-tabs-6.0.jpg" alt="Tutte le schede della pagina sul telefono" width="720"></p>
 
 ### 📦 Installa e aggiorna le app dal telefono
 
@@ -93,7 +123,7 @@ Nella pagina sul telefono, **Altro › Ingressi HDMI** li mette sul pulsante Wi-
 
 Per TV con porte HDMI che le altre app possono mostrare; box e stick non ne hanno.
 
-<p align="center"><img src="../hdmi-5.2.jpg" alt="Il menu HDMI nella home, con il primo ingresso chiamato Nintendo Switch" width="640"></p>
+<p align="center"><img src="../hdmi-5.2.jpg" alt="Il menu HDMI nella home, con il primo ingresso chiamato Nintendo Switch" width="480"> <img src="../phone-inputs-5.2.jpg" alt="Rinominare e nascondere gli ingressi HDMI nella pagina sul telefono" width="160"></p>
 
 ### 🎨 Fallo tuo
 
@@ -101,11 +131,21 @@ Premi Menu su un'app per **spostarla**, **nasconderla**, **rinominarla** o darle
 
 <p align="center"><img src="../app-menu-5.2.jpg" alt="Il menu di un'app, proprio accanto: informazioni, sposta, nascondi, rinomina e altro" width="640"></p>
 
-### 🎏 Salvaschermo con laghetto di koi
+### 🎏 Dieci salvaschermo
 
-Il laghetto segue il cielo vero di dove ti trovi: sole, tramonto, foschia, pioggia e notte.
+Stagno delle carpe, Colori fluidi, Tubi 3D, Pioggia digitale, Uccelli al tramonto, Onde, Linee di stelle, Fuochi d'artificio, Orologio a palette, Tramonto sul mare. Scegline uno in **Impostazioni › Salvaschermo** o sul telefono, e decidi quando parte. Da Android 14 in poi diventa il salvaschermo della TV stessa.
 
-<p align="center"><img src="../pond-5.2.jpg" alt="Il laghetto di koi in una notte di pioggia" width="640"></p>
+<p align="center"><img src="../screensavers-6.0.jpg" alt="I dieci salvaschermo" width="720"></p>
+
+Quello che scegli viene scaricato una volta e poi funziona anche offline. Solo quello resta sulla TV, e **Rimuovi da questa TV** nella pagina sul telefono non lascia tracce. Lo stagno delle carpe, già scelto all'inizio, segue il cielo vero di dove ti trovi: sole, tramonto, foschia, pioggia e notte.
+
+**Oppure crea il tuo:** nella pagina sul telefono, **Principale › Crea il tuo salvaschermo**. Scrivi che cosa vuoi vedere, incolla il prompt in una chat con qualsiasi IA, incolla la risposta e guardalo sulla TV. Se c'è un errore o non è fluido, la pagina ti dà il testo da rimandare all'IA. Il tuo resta sulla TV anche se ne scegli un altro, e non può accedere alla rete. **Altro › Backup** lo salva, insieme ai widget, nello stesso file.
+
+<p align="center"><img src="../make-screensaver-6.0.jpg" alt="Crea il tuo salvaschermo" width="640"></p>
+
+**Questi tre sono nati da una sola frase ciascuno:** aurora boreale su un lago innevato, lanterne volanti sopra un borgo antico, meduse luminose negli abissi. Li ha scritti un'IA con il prompt dell'app, e girano sulla TV.
+
+<p align="center"><img src="../screensavers-own-6.0.jpg" alt="Tre salvaschermo scritti da un'IA: aurora boreale, lanterne volanti e meduse" width="640"></p>
 
 ### 🌏 Venti lingue
 
@@ -152,7 +192,7 @@ Non sai quale? Apri «Debug wireless»: se vedi «Accoppia dispositivo con codic
 
 ### Permessi attivati
 
-- Accessibilità: reindirizza Home e rileva inattività (laghetto koi)
+- Accessibilità: reindirizza Home e rileva inattività (salvaschermo)
 - Accesso alle notifiche: info e comandi «In riproduzione»
 - `WRITE_SECURE_SETTINGS`: mantiene attivo il servizio del tasto Home
 - `ACCESS_FINE_LOCATION`: legge il nome del Wi-Fi (mai la posizione)
@@ -197,6 +237,14 @@ Glass Pro Launcher si basa su questi progetti open source (dettagli nella [versi
 [Glass TV](https://github.com/R4maa/glass-tv-launcher) (R4maa),
 [Fire TV Glass](https://github.com/ivantrj/firetv-glass-launcher) (ivantrj),
 [nagomi](https://github.com/msk1039/nagomi) (il laghetto, solo per uso non commerciale),
+[WebGL-Fluid-Simulation](https://github.com/PavelDoGreat/WebGL-Fluid-Simulation),
+[pipes](https://github.com/1j01/pipes),
+[matrix](https://github.com/Rezmason/matrix),
+[vanta](https://github.com/tengbao/vanta),
+[particles.js](https://github.com/VincentGarreau/particles.js),
+[fireworks-js](https://github.com/crashmax-dev/fireworks-js),
+[FlipClock](https://github.com/objectivehtml/FlipClock),
+[three.js](https://github.com/mrdoob/three.js) (gli altri nove salvaschermo),
 [Stickman](https://github.com/MohamedNofal/stickman) (adb senza computer).
 
 Creato da Kenneth insieme a **[Claude Code](https://claude.com/claude-code)** di Anthropic.

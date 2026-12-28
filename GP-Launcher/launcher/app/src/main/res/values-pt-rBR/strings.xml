@@ -70,11 +70,12 @@
     <string name="menu_language">"Idioma  ›"</string>
     <string name="screensaver_caption">"Protetor de tela"</string>
     <string name="screensaver_off">"Desligado"</string>
-    <string name="screensaver_idle">"Lago de carpas após %d minutos parado"</string>
     <string name="screensaver_after">"Após %d minutos"</string>
     <string name="screensaver_custom">"Personalizado"</string>
     <string name="screensaver_preview">"▶  Ver agora"</string>
+    <string name="screensaver_not_here">"%s (não baixado)"</string>
     <string name="notice_screensaver_off">"✓  Protetor de tela desligado"</string>
+    <string name="notice_screensaver_downloading">"Baixando o protetor de tela…"</string>
     <string name="screensaver_tv_first">"O protetor de tela da própria TV começa após %d min, por isso tempos maiores não estão disponíveis. Se a sua TV permitir, desative-o ou adie o início para liberar mais opções."</string>
     <string name="hdmi_inputs">"Entradas HDMI"</string>
     <string name="hdmi_hint">"%s  ·  Aperte Voltar para ir ao início"</string>
@@ -167,7 +168,7 @@
     <string name="whats_new_older">"As anteriores estão no GitHub."</string>
     <string name="whats_new_ok">"OK"</string>
     <string name="whats_new_never">"Não mostrar novamente"</string>
-    <string name="notice_whats_new_off">"As novidades não aparecerão mais. Ative de novo pelo celular (Mais)."</string>
+    <string name="notice_whats_new_off">"As novidades não aparecerão mais. Ative de novo pelo celular (Principal)."</string>
     <string name="gh_notes_loading">"Carregando as notas da versão…"</string>
     <string name="gh_notes_install">"Atualizar"</string>
     <string name="gh_notes_later">"Agora não"</string>

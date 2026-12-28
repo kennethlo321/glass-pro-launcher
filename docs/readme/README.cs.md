@@ -11,10 +11,6 @@ Bez reklam, bez nepořádku, bez počítače.
 
 [English](../../README.md) · [繁體中文](README.zh-TW.md) · [简体中文](README.zh-CN.md) · [Bahasa Indonesia](README.id.md) · **Čeština** · [Deutsch](README.de.md) · [Español](README.es.md) · [Français](README.fr.md) · [Italiano](README.it.md) · [Nederlands](README.nl.md) · [Polski](README.pl.md) · [Português (Brasil)](README.pt-BR.md) · [Tiếng Việt](README.vi.md) · [Türkçe](README.tr.md) · [Русский](README.ru.md) · [Українська](README.uk.md) · [हिन्दी](README.hi.md) · [ไทย](README.th.md) · [日本語](README.ja.md) · [한국어](README.ko.md)
 
-<br>
-
-https://github.com/user-attachments/assets/b48f2536-5b4a-4bda-ad3d-6344dcc808ce
-
 </div>
 
 ## Přednosti
@@ -30,11 +26,45 @@ Funguje od **Androidu 7 až po nejnovější Android TV, Google TV a Fire TV**. 
 
 Kdyby se nastavení nepovedlo, můžete [oprávnění udělit z počítače](../../README.md#get-it).
 
-<p align="center"><img src="../settings-5.2.jpg" alt="Nabídka Nastavení se zelenou tečkou u ADB Shell" width="640"></p>
+<p align="center"><img src="../setup-6.0.jpg" alt="Pět kroků nastavení na televizi a v telefonu" width="720"><br><b>1</b> Vyberte jazyk · <b>2</b> Vyberte způsob připojení · <b>3</b> Naskenujte QR kód · <b>4</b> Nastavte oprávnění v telefonu · <b>5</b> Zelená kontrolka: hotovo</p>
 
-### 🪶 Jen 966 kB
+### 🪶 Jen 880 kB
 
 Menší než většina fotek ve vašem telefonu: rychle se stáhne a úložiště TV nechá vašim aplikacím. Open source, bez sledování, bez reklam.
+
+### 🧩 Vlastní widgety
+
+Napište, co chcete vidět: svou zastávku, cenu akcie, počasí. Widget za vás napíše libovolná AI a čísla na domovské obrazovce zůstanou aktuální.
+
+<p align="center"><img src="../widgets-6.0.jpg" alt="Widgety nad Dockem: volná RAM, další svátek, americký dolar a počasí" width="640"></p>
+
+1. Na stránce v telefonu otevřete **Další › Vlastní widgety** a napište, co chcete vidět.
+2. Klepněte na **Kopírovat prompt** a vložte ho do chatu s libovolnou AI. API KEY není potřeba.
+3. Vložte její odpověď, zkontrolujte náhled a přidejte widget na TV.
+
+<p align="center"><img src="../make-widget-6.0.jpg" alt="Vlastní widgety" width="640"></p>
+
+**Co si tam dáte?** Pokud to má veřejný zdroj, televize to umí ukázat. Řekněte to vlastními slovy:
+
+- Tři nejbližší starty raket
+- Jak silná je teď polární záře, jako ukazatel
+- Jak rychle letí vesmírná stanice
+- Americký dolar v korunách s křivkou za měsíc
+- Kolik dní zbývá do dalšího státního svátku
+- Kolik lidí teď hraje moji oblíbenou hru
+- Nejnovější zemětřesení ve světě
+
+<p align="center"><img src="../widgets-space-6.0.jpg" alt="Widgety o vesmíru: starty raket, vesmírná stanice a polární záře" width="640"></p>
+
+<p align="center"><img src="../widgets-world-6.0.jpg" alt="Widgety nad Dockem: teplota v Banffu, nejnovější zemětřesení a bitcoin za poslední měsíc" width="640"></p>
+
+Widgety stojí v řadě přímo nad Dockem, která má čtyři místa (tři s kompaktními hodinami a malým Dockem): čtvercový zabere jedno, široký dvě. Tvar, pořadí a výšku vyberete na stránce v telefonu; v nízkém widgetu se obsah sám přeskládá a zmenší. S kompaktními hodinami začíná řada na straně hodin. Při otevření nabídky zmizí, a když se Dock skryje, sjede na jeho místo. S widgety se nezobrazuje název vybrané aplikace. Na stránce v telefonu si můžete zvolit, že zmizí spolu s dockem, nebo že se zobrazí, jen když dock zmizí.
+
+**O samotné televizi:** deset widgetů ukazuje volnou RAM, volné úložiště a jak dlouho je zapnutá, jako prstenec, ukazatel, bloky, vodu nebo prostá čísla. Na stejné stránce otevřete **Stav TV** a na některý klepněte. Seznam se z GitHubu načte, až když ho otevřete; hodnoty televizi nikdy neopustí. AI z nich může vytvořit i další widgety.
+
+<p align="center"><img src="../widgets-tv-6.0.jpg" alt="Volné úložiště a volná RAM jako voda, pruh, ukazatel a dílky" width="640"></p>
+
+Data si televize bere sama přímo z veřejného zdroje; AI je potřeba jen k vytvoření widgetu. Data, která vyžadují přihlášení, zobrazit nelze.
 
 ### ✨ Čistota jako na Apple TV
 
@@ -76,7 +106,7 @@ Vše zůstává ve vaší domácí síti.
 
 **ADB Shell** · *Povolit tomuto telefonu spouštět příkazy?* TV se zeptá jednou při každém připojení telefonu. Povolte jen svůj vlastní telefon.
 
-<p align="center"><img src="../phone-background-5.2.jpg" alt="Výběr pozadí na stránce v telefonu" width="160"> <img src="../phone-reorder-5.2.jpg" alt="Řazení aplikací tažením na stránce v telefonu" width="160"> <img src="../phone-setup-5.2.jpg" alt="Přímé připojení a Párovací kód na stránce v telefonu" width="160"> <img src="../phone-inputs-5.2.jpg" alt="Pojmenování a skrývání vstupů HDMI na stránce v telefonu" width="160"></p>
+<p align="center"><img src="../phone-tabs-6.0.jpg" alt="Všechny karty stránky v telefonu" width="720"></p>
 
 ### 📦 Instalace a aktualizace aplikací z telefonu
 
@@ -93,7 +123,7 @@ Na stránce v telefonu je **Další › Vstupy HDMI** umístí na tlačítko Wi-
 
 Pro TV s porty HDMI, které je dovolí zobrazit jiným aplikacím; boxy a sticky žádné nemají.
 
-<p align="center"><img src="../hdmi-5.2.jpg" alt="Nabídka HDMI na domovské obrazovce, první vstup se jmenuje Nintendo Switch" width="640"></p>
+<p align="center"><img src="../hdmi-5.2.jpg" alt="Nabídka HDMI na domovské obrazovce, první vstup se jmenuje Nintendo Switch" width="480"> <img src="../phone-inputs-5.2.jpg" alt="Pojmenování a skrývání vstupů HDMI na stránce v telefonu" width="160"></p>
 
 ### 🎨 Přizpůsobte si ho
 
@@ -101,11 +131,21 @@ Stiskněte Menu na libovolné aplikaci a můžete ji **přesunout**, **skrýt**,
 
 <p align="center"><img src="../app-menu-5.2.jpg" alt="Nabídka aplikace hned vedle ní: informace, přesunout, skrýt, přejmenovat a další" width="640"></p>
 
-### 🎏 Spořič s koi jezírkem
+### 🎏 Deset spořičů obrazovky
 
-Jezírko sleduje skutečnou oblohu u vás: slunce, západ slunce, mlhu, déšť i noc.
+Jezírko s koi, Plynoucí barvy, 3D potrubí, Digitální déšť, Ptáci za soumraku, Vlny, Hvězdné linie, Ohňostroj, Překlápěcí hodiny, Západ slunce nad mořem. Vyberte si v **Nastavení › Spořič obrazovky** nebo v telefonu a zvolte, kdy se spustí. Na Androidu 14 a novějším se stane přímo spořičem televize.
 
-<p align="center"><img src="../pond-5.2.jpg" alt="Spořič s koi jezírkem za deštivé noci" width="640"></p>
+<p align="center"><img src="../screensavers-6.0.jpg" alt="Deset spořičů obrazovky" width="720"></p>
+
+Vybraný spořič se stáhne jednou a pak funguje bez internetu. Na televizi zůstává jen ten jeden a **Odebrat z této televize** na stránce v telefonu ho smaže beze zbytku. Jezírko s koi, nastavené od začátku, sleduje skutečnou oblohu u vás: slunce, západ slunce, mlhu, déšť i noc.
+
+**Nebo si vytvořte vlastní:** na stránce v telefonu otevřete **Hlavní › Vlastní spořič obrazovky**. Napište, co chcete vidět, vložte prompt do chatu s libovolnou AI, její odpověď vložte zpět a podívejte se na výsledek na TV. Když obsahuje chybu nebo není plynulý, stránka vám dá text, který pošlete zpět AI. Váš spořič zůstane na televizi, i když vyberete jiný, a nemá přístup k síti. **Další › Záloha** ho uloží i s widgety do stejného souboru.
+
+<p align="center"><img src="../make-screensaver-6.0.jpg" alt="Vlastní spořič obrazovky" width="640"></p>
+
+**Každý z těchto tří začal jednou větou:** polární záře nad zasněženým jezerem, létající lampiony nad starým městem, svítící medúzy v hlubokém moři. Napsala je AI podle promptu z aplikace a běží přímo na televizi.
+
+<p align="center"><img src="../screensavers-own-6.0.jpg" alt="Tři spořiče obrazovky napsané AI: polární záře, létající lampiony a medúzy" width="640"></p>
 
 ### 🌏 Dvacet jazyků
 
@@ -152,7 +192,7 @@ Nevíte, který zvolit? Otevřete „Bezdrátové ladění“: pokud vidíte „
 
 ### Oprávnění, která se zapnou
 
-- Služba usnadnění: tlačítko Domů vede do Glass Pro Launcheru a při nečinnosti se ukáže jezírko s koi
+- Služba usnadnění: tlačítko Domů vede do Glass Pro Launcheru a při nečinnosti se ukáže spořič obrazovky
 - Přístup k oznámením: Právě hraje ukazuje skladbu a ovládá přehrávání
 - `WRITE_SECURE_SETTINGS`: udržuje službu tlačítka Domů zapnutou
 - `ACCESS_FINE_LOCATION`: čte název Wi-Fi (vaše poloha se nikdy nečte)
@@ -197,6 +237,14 @@ Glass Pro Launcher stojí na těchto open source projektech (podrobnosti v [angl
 [Glass TV](https://github.com/R4maa/glass-tv-launcher) (R4maa),
 [Fire TV Glass](https://github.com/ivantrj/firetv-glass-launcher) (ivantrj),
 [nagomi](https://github.com/msk1039/nagomi) (jezírko, pouze pro nekomerční použití),
+[WebGL-Fluid-Simulation](https://github.com/PavelDoGreat/WebGL-Fluid-Simulation),
+[pipes](https://github.com/1j01/pipes),
+[matrix](https://github.com/Rezmason/matrix),
+[vanta](https://github.com/tengbao/vanta),
+[particles.js](https://github.com/VincentGarreau/particles.js),
+[fireworks-js](https://github.com/crashmax-dev/fireworks-js),
+[FlipClock](https://github.com/objectivehtml/FlipClock),
+[three.js](https://github.com/mrdoob/three.js) (ostatních devět spořičů),
 [Stickman](https://github.com/MohamedNofal/stickman) (adb bez počítače).
 
 Vytvořil Kenneth společně s **[Claude Code](https://claude.com/claude-code)** od společnosti Anthropic.

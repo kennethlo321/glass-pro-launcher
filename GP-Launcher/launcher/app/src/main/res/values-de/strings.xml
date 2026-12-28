@@ -70,11 +70,12 @@
     <string name="menu_language">"Sprache  ›"</string>
     <string name="screensaver_caption">"Bildschirmschoner"</string>
     <string name="screensaver_off">"Aus"</string>
-    <string name="screensaver_idle">"Koi-Teich nach %d Min. Inaktivität"</string>
     <string name="screensaver_after">"Nach %d Min."</string>
     <string name="screensaver_custom">"Benutzerdefiniert"</string>
     <string name="screensaver_preview">"▶  Jetzt ansehen"</string>
+    <string name="screensaver_not_here">"%s (nicht geladen)"</string>
     <string name="notice_screensaver_off">"✓  Bildschirmschoner aus"</string>
+    <string name="notice_screensaver_downloading">"Bildschirmschoner wird heruntergeladen…"</string>
     <string name="screensaver_tv_first">"Der eigene Bildschirmschoner des Fernsehers startet nach %d Min., längere Zeiten sind daher nicht verfügbar. Falls dein Fernseher es erlaubt, schalte den Bildschirmschoner aus oder lass ihn später starten, um mehr Auswahl freizuschalten."</string>
     <string name="hdmi_inputs">"HDMI-Eingänge"</string>
     <string name="hdmi_hint">"%s  ·  Mit Zurück zum Startbildschirm"</string>
@@ -167,7 +168,7 @@
     <string name="whats_new_older">"Ältere Updates stehen auf GitHub."</string>
     <string name="whats_new_ok">"OK"</string>
     <string name="whats_new_never">"Nicht mehr anzeigen"</string>
-    <string name="notice_whats_new_off">"Neuerungen werden nicht mehr angezeigt. Am Handy (Mehr) wieder einschalten."</string>
+    <string name="notice_whats_new_off">"Neuerungen werden nicht mehr angezeigt. Am Handy (Allgemein) wieder einschalten."</string>
     <string name="gh_notes_loading">"Versionshinweise werden geladen…"</string>
     <string name="gh_notes_install">"Aktualisieren"</string>
     <string name="gh_notes_later">"Später"</string>

@@ -24,6 +24,8 @@ final class PhoneCommandDispatcher {
         void installGitHub(GitHubApps.Sub app);
         AdbShell adb();
         boolean isAlive();
+        /** The screensaver is being downloaded (true), or that failed. */
+        void saverNotice(boolean downloading);
     }
 
     private final Context context;
@@ -43,7 +45,10 @@ final class PhoneCommandDispatcher {
         if (what == null) return;
         switch (what) {
             case "screensaver":
-                ScreensaverActivity.start(context);
+                Savers.preview(context, host::saverNotice);
+                break;
+            case "screensaverTry":
+                Savers.trial(context);
                 break;
             case "updateCheck":
                 host.checkForUpdate(true);

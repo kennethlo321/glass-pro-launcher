@@ -11,10 +11,6 @@ Sans pubs, sans encombrement, sans ordinateur.
 
 [English](../../README.md) · [繁體中文](README.zh-TW.md) · [简体中文](README.zh-CN.md) · [Bahasa Indonesia](README.id.md) · [Čeština](README.cs.md) · [Deutsch](README.de.md) · [Español](README.es.md) · **Français** · [Italiano](README.it.md) · [Nederlands](README.nl.md) · [Polski](README.pl.md) · [Português (Brasil)](README.pt-BR.md) · [Tiếng Việt](README.vi.md) · [Türkçe](README.tr.md) · [Русский](README.ru.md) · [Українська](README.uk.md) · [हिन्दी](README.hi.md) · [ไทย](README.th.md) · [日本語](README.ja.md) · [한국어](README.ko.md)
 
-<br>
-
-https://github.com/user-attachments/assets/b48f2536-5b4a-4bda-ad3d-6344dcc808ce
-
 </div>
 
 ## Points forts
@@ -30,11 +26,45 @@ Fonctionne d'**Android 7 aux derniers Android TV, Google TV et Fire TV**. Config
 
 Si la configuration échoue, vous pouvez toujours [donner les autorisations depuis un ordinateur](../../README.md#get-it).
 
-<p align="center"><img src="../settings-5.2.jpg" alt="Menu Paramètres avec un point vert à côté d'ADB Shell" width="640"></p>
+<p align="center"><img src="../setup-6.0.jpg" alt="Les cinq étapes de configuration sur la TV et le téléphone" width="720"><br><b>1</b> Choisissez la langue · <b>2</b> Choisissez le mode de connexion · <b>3</b> Scannez le code QR · <b>4</b> Configurez les autorisations sur le téléphone · <b>5</b> Voyant vert : c'est terminé</p>
 
-### 🪶 Seulement 966 Ko
+### 🪶 Seulement 880 Ko
 
 Plus légère que la plupart des photos de votre téléphone : vite téléchargée, elle laisse le stockage de la TV à vos apps. Open source, sans pistage ni pubs.
+
+### 🧩 Créez vos widgets
+
+Dites ce que vous voulez voir : votre arrêt de bus, un cours de bourse, la météo. N'importe quelle IA écrit le widget pour vous, et les chiffres de l'écran d'accueil restent à jour.
+
+<p align="center"><img src="../widgets-6.0.jpg" alt="Des widgets au-dessus du dock : RAM libre, prochain jour férié, dollar américain et météo" width="640"></p>
+
+1. Sur la page du téléphone, ouvrez **Plus › Créez vos widgets** et écrivez ce que vous voulez voir.
+2. Touchez **Copier le prompt** et collez-le dans une conversation avec l'IA de votre choix. Aucune API KEY n'est nécessaire.
+3. Collez sa réponse, vérifiez l'aperçu et ajoutez le widget à la TV.
+
+<p align="center"><img src="../make-widget-6.0.jpg" alt="Créez vos widgets" width="640"></p>
+
+**Et vous, qu'allez-vous y mettre ?** S'il existe une source publique, votre TV peut l'afficher. Dites-le avec vos mots :
+
+- Les trois prochains lancements de fusées
+- L'intensité des aurores boréales en ce moment, sur une jauge
+- La vitesse de la station spatiale
+- Le dollar américain en euros, avec la courbe du mois
+- Le nombre de jours avant le prochain jour férié
+- Combien de personnes jouent à mon jeu préféré
+- Les derniers séismes dans le monde
+
+<p align="center"><img src="../widgets-space-6.0.jpg" alt="Des widgets sur l'espace : lancements de fusées, station spatiale et aurores boréales" width="640"></p>
+
+<p align="center"><img src="../widgets-world-6.0.jpg" alt="Des widgets au-dessus du dock : la température à Banff, les derniers séismes et le bitcoin sur un mois" width="640"></p>
+
+Les widgets s'alignent juste au-dessus du dock, sur quatre places (trois avec l'horloge compacte et un petit dock) : un widget carré en prend une, un widget large deux. La forme, l'ordre et la hauteur se choisissent sur la page du téléphone ; dans un widget bas, le contenu se réorganise et rétrécit. Avec l'horloge compacte, la rangée commence du côté de l'horloge. Elle s'efface devant les menus et descend à la place du dock quand il disparaît. Avec des widgets, le nom de l'app sélectionnée ne s'affiche plus. Sur la page du téléphone, vous pouvez les faire disparaître avec le Dock ou ne les afficher que lorsque le Dock a disparu.
+
+**À propos de la TV elle-même :** dix widgets montrent la RAM libre, le stockage libre et la durée depuis l'allumage, sous forme d'anneau, de jauge, de blocs, d'eau ou de simples chiffres. Ouvrez **État de la TV** sur la même page et touchez-en un. La liste ne vient de GitHub que lorsque vous l'ouvrez ; les valeurs ne quittent jamais la TV. Une IA peut en créer d'autres à partir de ces données.
+
+<p align="center"><img src="../widgets-tv-6.0.jpg" alt="Stockage et RAM libres sous forme d'eau, de barre, de jauge et de blocs" width="640"></p>
+
+La TV récupère elle-même les données, directement à la source publique ; l'IA ne sert qu'à créer le widget. Les données qui demandent une connexion à un compte ne peuvent pas être affichées.
 
 ### ✨ Épuré, comme Apple TV
 
@@ -76,7 +106,7 @@ Tout reste sur votre réseau domestique.
 
 **ADB Shell** · *Autoriser ce téléphone à exécuter des commandes ?* La TV le demande une fois à chaque connexion d'un téléphone. N'autorisez que votre propre téléphone.
 
-<p align="center"><img src="../phone-background-5.2.jpg" alt="Choix du fond sur la page du téléphone" width="160"> <img src="../phone-reorder-5.2.jpg" alt="Réorganisation des apps sur la page du téléphone" width="160"> <img src="../phone-setup-5.2.jpg" alt="Connexion directe et code d'association sur la page du téléphone" width="160"> <img src="../phone-inputs-5.2.jpg" alt="Renommer ou masquer les entrées HDMI sur la page du téléphone" width="160"></p>
+<p align="center"><img src="../phone-tabs-6.0.jpg" alt="Tous les onglets de la page du téléphone" width="720"></p>
 
 ### 📦 Installer et mettre à jour des apps depuis le téléphone
 
@@ -93,7 +123,7 @@ Sur la page du téléphone, **Plus › Entrées HDMI** les place sur le bouton W
 
 Pour les TV dotées de ports HDMI qui laissent les autres apps les afficher ; les boîtiers et clés n'en ont pas.
 
-<p align="center"><img src="../hdmi-5.2.jpg" alt="Le menu HDMI sur l'accueil, la première entrée nommée Nintendo Switch" width="640"></p>
+<p align="center"><img src="../hdmi-5.2.jpg" alt="Le menu HDMI sur l'accueil, la première entrée nommée Nintendo Switch" width="480"> <img src="../phone-inputs-5.2.jpg" alt="Renommer ou masquer les entrées HDMI sur la page du téléphone" width="160"></p>
 
 ### 🎨 À votre goût
 
@@ -101,11 +131,21 @@ Appuyez sur Menu sur une app pour la **déplacer**, la **masquer**, la **renomme
 
 <p align="center"><img src="../app-menu-5.2.jpg" alt="Le menu d'une app, juste à côté d'elle : infos, déplacer, masquer, renommer, et plus" width="640"></p>
 
-### 🎏 Un étang aux koïs en économiseur
+### 🎏 Dix économiseurs d'écran
 
-L'étang suit le vrai ciel de chez vous : soleil, coucher de soleil, brume, pluie et nuit.
+Étang aux koïs, Couleurs fluides, Tuyaux 3D, Pluie numérique, Oiseaux au crépuscule, Vagues, Lignes étoilées, Feux d'artifice, Horloge à volets, Coucher de soleil en mer. Choisissez-en un dans **Paramètres › Économiseur d'écran** ou sur votre téléphone, ainsi que le délai avant son démarrage. À partir d'Android 14, il devient l'économiseur de la TV elle-même.
 
-<p align="center"><img src="../pond-5.2.jpg" alt="L'étang aux koïs une nuit de pluie" width="640"></p>
+<p align="center"><img src="../screensavers-6.0.jpg" alt="Les dix économiseurs d'écran" width="720"></p>
+
+Celui que vous choisissez est téléchargé une seule fois, puis fonctionne hors ligne. Lui seul reste sur la TV, et **Supprimer de ce téléviseur** sur la page du téléphone ne laisse aucune trace. L'étang aux koïs, présent au départ, suit le vrai ciel de chez vous : soleil, coucher de soleil, brume, pluie et nuit.
+
+**Ou créez le vôtre :** sur la page du téléphone, **Principal › Créez votre économiseur d’écran**. Écrivez ce que vous voulez voir, collez le prompt dans une conversation avec n'importe quelle IA, puis collez sa réponse et regardez le résultat sur la TV. En cas d'erreur ou de manque de fluidité, la page vous donne le texte à renvoyer à l'IA. Votre création reste sur la TV quand vous en choisissez un autre, et elle n'a pas accès au réseau. **Plus › Sauvegarde** la conserve avec vos widgets dans le même fichier.
+
+<p align="center"><img src="../make-screensaver-6.0.jpg" alt="Créez votre économiseur d’écran" width="640"></p>
+
+**Ces trois-là sont nés d'une seule phrase chacun :** des aurores boréales sur un lac enneigé, des lanternes volantes au-dessus d'une vieille ville, des méduses lumineuses au fond de la mer. Une IA les a écrits avec le prompt de l'application, et ils tournent sur la TV.
+
+<p align="center"><img src="../screensavers-own-6.0.jpg" alt="Trois économiseurs d'écran écrits par une IA : aurores boréales, lanternes volantes et méduses" width="640"></p>
 
 ### 🌏 Vingt langues
 
@@ -140,10 +180,10 @@ Merci de soutenir Glass Pro Launcher !
 - `READ_EXTERNAL_STORAGE` / `READ_MEDIA_IMAGES` (Android 13+) : choisit des photos dans **Changer l'icône**
 - `REQUEST_INSTALL_PACKAGES` : installe les mises à jour directement depuis l'app
 - Accès aux notifications : « En lecture » affiche le morceau et contrôle la lecture
-- Service d'accessibilité : Accueil ramène à Glass Pro Launcher, et l'inactivité est détectée pour afficher l'étang aux koïs
+- Service d'accessibilité : Accueil ramène à Glass Pro Launcher, et l'inactivité est détectée pour afficher l'économiseur d'écran
 - `BLUETOOTH_CONNECT` (Android 12 et plus) : le bouton Bluetooth indique s'il est activé
 - `ACCESS_RESTRICTED_SETTINGS` (Android 13 et plus) : permet de garder le service du bouton Accueil activé pour les apps installées hors Play Store (Google TV masque souvent l'option manuelle « Autoriser les paramètres restreints »)
-- `GET_USAGE_STATS`, `SYSTEM_ALERT_WINDOW`, `DUMP` (Fire OS 6 uniquement) : Fire OS 6 ne prend pas en charge le service du bouton Accueil, ces autorisations le remplacent et détectent l'inactivité pour l'étang aux koïs
+- `GET_USAGE_STATS`, `SYSTEM_ALERT_WINDOW`, `DUMP` (Fire OS 6 uniquement) : Fire OS 6 ne prend pas en charge le service du bouton Accueil, ces autorisations le remplacent et détectent l'inactivité pour l'économiseur d'écran
 
 **Le voyant vert d'ADB Shell**
 
@@ -183,6 +223,14 @@ Glass Pro Launcher s'appuie sur ces projets open source (détails dans la [versi
 [Glass TV](https://github.com/R4maa/glass-tv-launcher) (R4maa),
 [Fire TV Glass](https://github.com/ivantrj/firetv-glass-launcher) (ivantrj),
 [nagomi](https://github.com/msk1039/nagomi) (l'étang, usage non commercial uniquement),
+[WebGL-Fluid-Simulation](https://github.com/PavelDoGreat/WebGL-Fluid-Simulation),
+[pipes](https://github.com/1j01/pipes),
+[matrix](https://github.com/Rezmason/matrix),
+[vanta](https://github.com/tengbao/vanta),
+[particles.js](https://github.com/VincentGarreau/particles.js),
+[fireworks-js](https://github.com/crashmax-dev/fireworks-js),
+[FlipClock](https://github.com/objectivehtml/FlipClock),
+[three.js](https://github.com/mrdoob/three.js) (les neuf autres économiseurs),
 [Stickman](https://github.com/MohamedNofal/stickman) (adb sans ordinateur).
 
 Créé par Kenneth avec **[Claude Code](https://claude.com/claude-code)** d'Anthropic.

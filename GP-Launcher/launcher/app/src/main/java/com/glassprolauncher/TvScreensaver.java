@@ -48,6 +48,7 @@ final class TvScreensaver {
         try {
             String now = Settings.Secure.getString(cr, COMPONENTS);
             boolean pondOn = HomeButtonService.pondAfter(context) > 0;
+            if (pondOn && !Savers.ready(context)) return; // once it is downloaded
             switch (decide(pondOn, HomeButtonService.tvScreensaverAfter(context) > 0, isPond(context, now),
                     prefs.getBoolean("took", false), chosen)) {
                 case TAKE:

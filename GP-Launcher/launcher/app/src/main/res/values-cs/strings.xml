@@ -69,11 +69,12 @@
     <string name="menu_language">"Jazyk  ›"</string>
     <string name="screensaver_caption">"Spořič obrazovky"</string>
     <string name="screensaver_off">"Vypnuto"</string>
-    <string name="screensaver_idle">"Jezírko s koi po %d min nečinnosti"</string>
     <string name="screensaver_after">"Po %d min"</string>
     <string name="screensaver_custom">"Vlastní"</string>
     <string name="screensaver_preview">"▶  Ukázat teď"</string>
+    <string name="screensaver_not_here">"%s (nestaženo)"</string>
     <string name="notice_screensaver_off">"✓  Spořič obrazovky vypnut"</string>
+    <string name="notice_screensaver_downloading">"Stahování spořiče obrazovky…"</string>
     <string name="screensaver_tv_first">"Vlastní spořič TV se spustí po %d min, takže delší časy nejsou k dispozici. Pokud to TV umožňuje, vypněte ho nebo nastavte pozdější spuštění a odemknou se další možnosti."</string>
     <string name="hdmi_inputs">"Vstupy HDMI"</string>
     <string name="hdmi_hint">"%s  ·  Pro návrat stiskněte Zpět"</string>
@@ -166,7 +167,7 @@
     <string name="whats_new_older">"Starší aktualizace jsou na GitHubu."</string>
     <string name="whats_new_ok">"OK"</string>
     <string name="whats_new_never">"Příště nezobrazovat"</string>
-    <string name="notice_whats_new_off">"Novinky se už nebudou zobrazovat. Znovu je zapnete z telefonu (Další)."</string>
+    <string name="notice_whats_new_off">"Novinky se už nebudou zobrazovat. Znovu je zapnete z telefonu (Hlavní)."</string>
     <string name="gh_notes_loading">"Načítají se poznámky k vydání…"</string>
     <string name="gh_notes_install">"Aktualizovat"</string>
     <string name="gh_notes_later">"Teď ne"</string>

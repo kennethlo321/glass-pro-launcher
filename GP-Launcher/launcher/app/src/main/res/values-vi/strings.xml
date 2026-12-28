@@ -69,11 +69,12 @@
     <string name="menu_language">"Ngôn ngữ  ›"</string>
     <string name="screensaver_caption">"Trình bảo vệ màn hình"</string>
     <string name="screensaver_off">"Tắt"</string>
-    <string name="screensaver_idle">"Hồ cá koi sau %d phút không dùng"</string>
     <string name="screensaver_after">"Sau %d phút"</string>
     <string name="screensaver_custom">"Tùy chỉnh"</string>
     <string name="screensaver_preview">"▶  Xem thử ngay"</string>
+    <string name="screensaver_not_here">"%s (chưa tải)"</string>
     <string name="notice_screensaver_off">"✓  Đã tắt trình bảo vệ màn hình"</string>
+    <string name="notice_screensaver_downloading">"Đang tải trình bảo vệ màn hình…"</string>
     <string name="screensaver_tv_first">"Trình bảo vệ màn hình có sẵn của TV bắt đầu sau %d phút, nên không thể chọn thời gian dài hơn. Nếu TV cho phép, hãy tắt hoặc đặt cho nó bắt đầu muộn hơn để mở khóa thêm lựa chọn."</string>
     <string name="hdmi_inputs">"Cổng vào HDMI"</string>
     <string name="hdmi_hint">"%s  ·  Nhấn Quay lại để trở về"</string>
@@ -166,7 +167,7 @@
     <string name="whats_new_older">"Các bản cập nhật trước có trên GitHub."</string>
     <string name="whats_new_ok">"OK"</string>
     <string name="whats_new_never">"Không hiện lại"</string>
-    <string name="notice_whats_new_off">"Nội dung mới sẽ không hiện nữa. Bật lại từ điện thoại (Thêm)."</string>
+    <string name="notice_whats_new_off">"Nội dung mới sẽ không hiện nữa. Bật lại từ điện thoại (Chính)."</string>
     <string name="gh_notes_loading">"Đang tải ghi chú phát hành…"</string>
     <string name="gh_notes_install">"Cập nhật"</string>
     <string name="gh_notes_later">"Để sau"</string>

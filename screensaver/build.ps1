@@ -1,10 +1,9 @@
-# Builds the koi pond (screensaver/nagomi) into Glass Pro Launcher's APK assets, where
-# ScreensaverActivity loads it as assets/nagomi/index.html. Run after changing
-# anything under nagomi/; the output is committed so Gradle builds don't need Node.
+# Builds the koi pond (screensaver/nagomi) and packs it into ready/, where Glass Pro Launcher downloads it from
+# (pack.mjs). Run after changing anything under nagomi/, with a higher "version" in koi.json. The output is committed.
 # Native tools write warnings to stderr, which Windows PowerShell would turn into errors; exit codes are checked instead
 $ErrorActionPreference = 'Continue'
 $nagomi = Join-Path $PSScriptRoot 'nagomi'
-$out = Join-Path $PSScriptRoot '..\GP-Launcher\launcher\app\src\main\assets\nagomi'
+$out = Join-Path $nagomi 'dist'
 
 Push-Location $nagomi
 try {
@@ -17,6 +16,7 @@ try {
     Pop-Location
 }
 
-# PolyForm Noncommercial: every copy of the pond, including the one inside the APK, must carry its licence
+# PolyForm Noncommercial: every copy of the pond must carry its licence: pack.mjs puts it into the file
 Copy-Item (Join-Path $nagomi 'LICENSE') (Join-Path $out 'LICENSE')
-Write-Output "built into $out"
+node (Join-Path $PSScriptRoot 'pack.mjs') $out koi (Join-Path $PSScriptRoot 'koi.json')
+if ($LASTEXITCODE) { throw 'packing failed' }

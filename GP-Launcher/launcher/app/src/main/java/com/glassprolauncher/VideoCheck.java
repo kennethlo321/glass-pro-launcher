@@ -153,7 +153,7 @@ final class VideoCheck {
         int frames = 0;
         long start = System.nanoTime();
         try {
-            texture = Build.VERSION.SDK_INT >= 26 ? new SurfaceTexture(false) : new SurfaceTexture(0);
+            texture = new SurfaceTexture(0); // not SurfaceTexture(boolean) of Android 8: R8 leaves an unfinished one beside it, and collecting that crashes
             surface = new Surface(texture);
             codec = MediaCodec.createByCodecName(decoderName);
             codec.configure(format, surface, null, 0);

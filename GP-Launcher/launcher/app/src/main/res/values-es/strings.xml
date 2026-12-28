@@ -70,11 +70,12 @@
     <string name="menu_language">"Idioma  ›"</string>
     <string name="screensaver_caption">"Salvapantallas"</string>
     <string name="screensaver_off">"Desactivado"</string>
-    <string name="screensaver_idle">"Estanque koi tras %d minutos de inactividad"</string>
     <string name="screensaver_after">"Tras %d minutos"</string>
     <string name="screensaver_custom">"Personalizado"</string>
     <string name="screensaver_preview">"▶  Ver ahora"</string>
+    <string name="screensaver_not_here">"%s (sin descargar)"</string>
     <string name="notice_screensaver_off">"✓  Salvapantallas desactivado"</string>
+    <string name="notice_screensaver_downloading">"Descargando el salvapantallas…"</string>
     <string name="screensaver_tv_first">"El salvapantallas propio de la TV empieza tras %d min, así que no hay tiempos más largos disponibles. Si tu TV lo permite, desactívalo o retrasa su inicio para desbloquear más opciones."</string>
     <string name="hdmi_inputs">"Entradas HDMI"</string>
     <string name="hdmi_hint">"%s  ·  Pulsa Atrás para volver al inicio"</string>
@@ -167,7 +168,7 @@
     <string name="whats_new_older">"Las anteriores están en GitHub."</string>
     <string name="whats_new_ok">"Aceptar"</string>
     <string name="whats_new_never">"No volver a mostrar"</string>
-    <string name="notice_whats_new_off">"Las novedades no se volverán a mostrar. Actívalas de nuevo desde el móvil (Más)."</string>
+    <string name="notice_whats_new_off">"Las novedades no se volverán a mostrar. Actívalas de nuevo desde el móvil (Principal)."</string>
     <string name="gh_notes_loading">"Cargando las notas de la versión…"</string>
     <string name="gh_notes_install">"Actualizar"</string>
     <string name="gh_notes_later">"Ahora no"</string>

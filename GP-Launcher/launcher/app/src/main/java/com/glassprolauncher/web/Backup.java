@@ -30,12 +30,15 @@ public final class Backup {
 
     static final String[] TEXT_FILES = {"names.txt", "shortcuts.txt", "dock.txt", "hidden.txt", "order.txt", "advanced.properties"};
     static final String[] MEDIA_FILES = {"wallpaper.jpg", "wallpaper.png", "background.mp4", "background_frame.jpg"};
+    /** The owner's own screensaver, only in the backup of a TV that has one (versions before 5.5 refuse it). A restore without one leaves it be. */
+    public static final String SAVER = "screensaver/own.html.gz";
     static final Pattern ICON = Pattern.compile("icons/[A-Za-z0-9_][A-Za-z0-9._-]{0,199}\\.png");
 
     /** The largest allowed size for an entry name, or -1 if the name isn't allowed. */
     static long maxSize(String name) {
         if (name.equals(MANIFEST) || name.equals(PREFS)) return 64 * 1024;
         for (String t : TEXT_FILES) if (t.equals(name)) return Limits.MB;
+        if (name.equals(SAVER)) return 4 * Limits.MB;
         if (name.equals("background.mp4")) return 160 * Limits.MB;
         for (String m : MEDIA_FILES) if (m.equals(name)) return 30 * Limits.MB;
         if (ICON.matcher(name).matches() && !name.contains("..")) return Limits.ICON_MAX;
@@ -52,6 +55,7 @@ public final class Backup {
             putProperties(zip, PREFS, prefs);
             for (String name : TEXT_FILES) putFile(zip, name, new File(filesDir, name));
             for (String name : MEDIA_FILES) putFile(zip, name, new File(filesDir, name));
+            putFile(zip, SAVER, new File(filesDir, SAVER));
             File[] icons = new File(filesDir, "icons").listFiles();
             if (icons != null) {
                 for (File icon : icons) {
@@ -150,6 +154,11 @@ public final class Backup {
             throw new IOException("not a Glass Pro Launcher backup");
         }
         return new Staged(staging, prefs, names);
+    }
+
+    /** One that isn't wanted after all. */
+    public static void discard(Staged staged) {
+        deleteTree(staged.dir);
     }
 
     /** What was there before a restore: SAVING while it is moved aside, PREVIOUS once all of it is, DONE when it may go. */

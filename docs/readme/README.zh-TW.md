@@ -11,10 +11,6 @@
 
 [English](../../README.md) · **繁體中文** · [简体中文](README.zh-CN.md) · [Bahasa Indonesia](README.id.md) · [Čeština](README.cs.md) · [Deutsch](README.de.md) · [Español](README.es.md) · [Français](README.fr.md) · [Italiano](README.it.md) · [Nederlands](README.nl.md) · [Polski](README.pl.md) · [Português (Brasil)](README.pt-BR.md) · [Tiếng Việt](README.vi.md) · [Türkçe](README.tr.md) · [Русский](README.ru.md) · [Українська](README.uk.md) · [हिन्दी](README.hi.md) · [ไทย](README.th.md) · [日本語](README.ja.md) · [한국어](README.ko.md)
 
-<br>
-
-https://github.com/user-attachments/assets/b48f2536-5b4a-4bda-ad3d-6344dcc808ce
-
 </div>
 
 ## 特色
@@ -30,11 +26,45 @@ https://github.com/user-attachments/assets/b48f2536-5b4a-4bda-ad3d-6344dcc808ce
 
 如果設定失敗，也可以[用電腦設定權限](../../README.md#get-it)。
 
-<p align="center"><img src="../settings-5.2.jpg" alt="設定選單，ADB Shell 旁邊有綠點" width="640"></p>
+<p align="center"><img src="../setup-6.0.jpg" alt="電視和手機上的五個設定步驟" width="720"><br><b>1</b> 選擇語言 · <b>2</b> 選擇連線方式 · <b>3</b> 掃描 QR code · <b>4</b> 在手機上設定權限 · <b>5</b> 亮起綠燈就完成了</p>
 
-### 🪶 只有 966 KB
+### 🪶 只有 880 KB
 
 比手機裡大部分的照片還小：下載快，也幾乎不佔用電視的儲存空間。開源，沒有追蹤，沒有廣告。
+
+### 🧩 自製小工具
+
+說出想看的內容，例如公車到站時間、股價或天氣，任何 AI 都能幫你編寫小工具，主畫面上的數字會持續更新。
+
+<p align="center"><img src="../widgets-6.0.jpg" alt="Dock 上方的小工具：可用 RAM、下一個假日、美元匯率和天氣" width="640"></p>
+
+1. 在手機頁開啟**更多 › 自製小工具**，寫下想看什麼。
+2. **複製 prompt**，貼到任何 AI 的對話，不需要 API KEY。
+3. 把回答貼回來，確認預覽後加到電視。
+
+<p align="center"><img src="../make-widget-6.0.jpg" alt="自製小工具" width="640"></p>
+
+**你想放什麼？** 只要有公開的資料來源，電視就能顯示。用自己的話說就好：
+
+- 接下來三次火箭發射
+- 現在的極光強度，用儀表顯示
+- 太空站現在飛得多快
+- 美元兌新台幣，加上一個月的走勢
+- 距離下一個國定假日還有幾天
+- 現在有多少人在玩我最愛的遊戲
+- 全球最新的地震
+
+<p align="center"><img src="../widgets-space-6.0.jpg" alt="太空主題的小工具：火箭發射、太空站和極光" width="640"></p>
+
+<p align="center"><img src="../widgets-world-6.0.jpg" alt="Dock 上方的小工具：班夫的氣溫、最新的地震和比特幣一個月的走勢" width="640"></p>
+
+小工具排在 Dock 上方，共有四格（精簡時鐘搭配較小的 Dock 時為三格）：正方形佔一格，長方形佔兩格，可在手機頁選擇形狀、次序和高度；調低高度時，內容會自動重新排列和縮小。使用精簡時鐘時，小工具從時鐘那一邊開始排列。開啟選單時小工具會淡出，Dock 淡出時則會移到 Dock 的位置。放了小工具後，主畫面不再顯示所選應用程式的名稱。在手機頁可以選擇讓小工具和 Dock 一起淡出，或只在 Dock 淡出時顯示。
+
+**電視本身的資料：** 另有十款小工具，以圓環、儀表、方格、水位或數字顯示剩餘的 RAM、剩餘空間和開機時間。在同一頁開啟**電視狀態**，點一下即可加入。清單在開啟時才從 GitHub 下載，電視的資料不會外傳。你也可以請 AI 用這些資料製作其他小工具。
+
+<p align="center"><img src="../widgets-tv-6.0.jpg" alt="以水位、橫條、儀表和方格顯示可用儲存空間和 RAM" width="640"></p>
+
+資料由電視直接向公開來源讀取，製作小工具時才需要 AI。需要登入的資料不能顯示。
 
 ### ✨ 像 Apple TV 一樣簡潔
 
@@ -76,7 +106,7 @@ https://github.com/user-attachments/assets/b48f2536-5b4a-4bda-ad3d-6344dcc808ce
 
 **ADB Shell** · *允許這個手機執行指令嗎？* 每次手機連線時，電視只會詢問一次。請只允許自己的手機。
 
-<p align="center"><img src="../phone-background-5.2.jpg" alt="在手機頁選擇背景" width="160"> <img src="../phone-reorder-5.2.jpg" alt="在手機頁拖動應用程式來排序" width="160"> <img src="../phone-setup-5.2.jpg" alt="手機頁上的直接連線和配對碼連線" width="160"> <img src="../phone-inputs-5.2.jpg" alt="在手機頁為 HDMI 輸入改名或隱藏" width="160"></p>
+<p align="center"><img src="../phone-tabs-6.0.jpg" alt="手機頁的所有分頁" width="720"></p>
 
 ### 📦 用手機安裝和更新應用程式
 
@@ -93,7 +123,7 @@ https://github.com/user-attachments/assets/b48f2536-5b4a-4bda-ad3d-6344dcc808ce
 
 適用於有 HDMI 連接埠，且允許其他應用程式顯示輸入的電視；電視盒和電視棒沒有 HDMI 輸入，因此不會出現此選項。
 
-<p align="center"><img src="../hdmi-5.2.jpg" alt="主畫面的 HDMI 選單，第一個輸入命名為 Nintendo Switch" width="640"></p>
+<p align="center"><img src="../hdmi-5.2.jpg" alt="主畫面的 HDMI 選單，第一個輸入命名為 Nintendo Switch" width="480"> <img src="../phone-inputs-5.2.jpg" alt="在手機頁為 HDMI 輸入改名或隱藏" width="160"></p>
 
 ### 🎨 隨你喜歡
 
@@ -101,11 +131,21 @@ https://github.com/user-attachments/assets/b48f2536-5b4a-4bda-ad3d-6344dcc808ce
 
 <p align="center"><img src="../app-menu-5.2.jpg" alt="緊貼應用程式的選單：應用程式資訊、移動、隱藏、重新命名，往下還有更多" width="640"></p>
 
-### 🎏 錦鯉池螢幕保護
+### 🎏 十款螢幕保護程式
 
-錦鯉池跟著你所在地的真實天空變化：晴天、日落、霧、雨和夜晚。
+錦鯉池、流動色彩、立體水管、數位雨、黃昏飛鳥、波浪、星點連線、煙火、翻頁時鐘和海上夕陽。在**設定 › 螢幕保護**或手機上選擇，並設定多久後出現。Android 14 以上會成為電視本身的螢幕保護程式。
 
-<p align="center"><img src="../pond-5.2.jpg" alt="雨夜的錦鯉池螢幕保護" width="640"></p>
+<p align="center"><img src="../screensavers-6.0.jpg" alt="十款螢幕保護程式" width="720"></p>
+
+選好後只需下載一次，之後不用網路也能播放。電視只會保留選用的那一款，在手機頁按**從電視移除**就會完全清除。錦鯉池是新安裝時的預設，會跟著你所在地的真實天空變化：晴天、日落、霧、雨和夜晚。
+
+**也可以自製：** 在手機頁開啟**核心功能 › 自製螢幕保護程式**，寫下想看的畫面，把 prompt 貼到任何 AI 的對話，再把回答貼回來，就能在電視上預覽。如果有錯誤或不夠流暢，手機頁會提供內容讓你貼回給 AI 修改。換用其他螢幕保護程式時，自製的那一款仍會保留，而且不能連上網路。**更多 › 備份**會把它和小工具一起存進備份檔。
+
+<p align="center"><img src="../make-screensaver-6.0.jpg" alt="自製螢幕保護程式" width="640"></p>
+
+**這三款各自從一句話開始：** 雪湖上的極光、古鎮上空的天燈、深海裡發光的水母。AI 依照 App 提供的 prompt 寫成，直接在電視上播放。
+
+<p align="center"><img src="../screensavers-own-6.0.jpg" alt="AI 寫的三款螢幕保護程式：極光、天燈和水母" width="640"></p>
 
 ### 🌏 20 種語言
 
@@ -140,10 +180,10 @@ English, 繁體中文, 简体中文, Bahasa Indonesia, Čeština, Deutsch, Espa�
 - `READ_EXTERNAL_STORAGE` / `READ_MEDIA_IMAGES` (Android 13+)：「更換圖示」時選擇照片
 - `REQUEST_INSTALL_PACKAGES`：在應用程式內直接安裝更新
 - 通知存取：「正在播放」顯示歌曲資訊並控制播放
-- 無障礙服務：按主頁鍵回到 Glass Pro Launcher，並偵測閒置時間以顯示錦鯉池
+- 無障礙服務：按主頁鍵回到 Glass Pro Launcher，並偵測閒置時間以顯示螢幕保護程式
 - `BLUETOOTH_CONNECT`（Android 12 以上）：藍牙按鈕顯示開關狀態
 - `ACCESS_RESTRICTED_SETTINGS`（Android 13 以上）：讓側載安裝的主頁鍵服務保持開啟（Google TV 通常隱藏了手動「允許受限制的設定」選項）
-- `GET_USAGE_STATS`、`SYSTEM_ALERT_WINDOW`、`DUMP`（僅 Fire OS 6）：Fire OS 6 不支援主頁鍵服務，改用這些權限代替，並偵測閒置時間以顯示錦鯉池
+- `GET_USAGE_STATS`、`SYSTEM_ALERT_WINDOW`、`DUMP`（僅 Fire OS 6）：Fire OS 6 不支援主頁鍵服務，改用這些權限代替，並偵測閒置時間以顯示螢幕保護程式
 
 **ADB Shell 綠燈**
 
@@ -182,6 +222,14 @@ Glass Pro Launcher 基於以下開源專案，詳情見[英文版](../../README.
 [Glass TV](https://github.com/R4maa/glass-tv-launcher)（R4maa）、
 [Fire TV Glass](https://github.com/ivantrj/firetv-glass-launcher)（ivantrj）、
 [nagomi](https://github.com/msk1039/nagomi)（錦鯉池，僅限非商業用途）、
+[WebGL-Fluid-Simulation](https://github.com/PavelDoGreat/WebGL-Fluid-Simulation)、
+[pipes](https://github.com/1j01/pipes)、
+[matrix](https://github.com/Rezmason/matrix)、
+[vanta](https://github.com/tengbao/vanta)、
+[particles.js](https://github.com/VincentGarreau/particles.js)、
+[fireworks-js](https://github.com/crashmax-dev/fireworks-js)、
+[FlipClock](https://github.com/objectivehtml/FlipClock)、
+[three.js](https://github.com/mrdoob/three.js)（其他九款螢幕保護程式）、
 [Stickman](https://github.com/MohamedNofal/stickman)（免電腦 adb）。
 
 由 Kenneth 與 Anthropic 的 **[Claude Code](https://claude.com/claude-code)** 一起製作。

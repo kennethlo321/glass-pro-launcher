@@ -69,11 +69,12 @@
     <string name="menu_language">"ภาษา  ›"</string>
     <string name="screensaver_caption">"โปรแกรมพักหน้าจอ"</string>
     <string name="screensaver_off">"ปิด"</string>
-    <string name="screensaver_idle">"บ่อปลาคาร์ปเมื่อไม่ได้ใช้งาน %d นาที"</string>
     <string name="screensaver_after">"หลังจาก %d นาที"</string>
     <string name="screensaver_custom">"กำหนดเอง"</string>
     <string name="screensaver_preview">"▶  ดูตัวอย่างตอนนี้"</string>
+    <string name="screensaver_not_here">"%s (ยังไม่ได้ดาวน์โหลด)"</string>
     <string name="notice_screensaver_off">"✓  ปิดโปรแกรมพักหน้าจอแล้ว"</string>
+    <string name="notice_screensaver_downloading">"กำลังดาวน์โหลดโปรแกรมพักหน้าจอ…"</string>
     <string name="screensaver_tv_first">"โปรแกรมพักหน้าจอของทีวีเริ่มหลังจาก %d นาที จึงเลือกเวลาที่นานกว่านี้ไม่ได้ หากทีวีอนุญาต ให้ปิดหรือตั้งให้เริ่มช้าลงเพื่อปลดล็อกตัวเลือกเพิ่มเติม"</string>
     <string name="hdmi_inputs">"ช่องสัญญาณ HDMI"</string>
     <string name="hdmi_hint">"%s  ·  กดกลับเพื่อย้อนกลับ"</string>
@@ -166,7 +167,7 @@
     <string name="whats_new_older">"การอัปเดตก่อนหน้าอยู่บน GitHub"</string>
     <string name="whats_new_ok">"ตกลง"</string>
     <string name="whats_new_never">"ไม่ต้องแสดงอีก"</string>
-    <string name="notice_whats_new_off">"จะไม่แสดงมีอะไรใหม่อีก เปิดใหม่ได้จากโทรศัพท์ (เพิ่มเติม)"</string>
+    <string name="notice_whats_new_off">"จะไม่แสดง \"มีอะไรใหม่\" อีก เปิดใหม่ได้จากโทรศัพท์ (หลัก)"</string>
     <string name="gh_notes_loading">"กำลังโหลดบันทึกประจำรุ่น…"</string>
     <string name="gh_notes_install">"อัปเดต"</string>
     <string name="gh_notes_later">"ไว้ทีหลัง"</string>

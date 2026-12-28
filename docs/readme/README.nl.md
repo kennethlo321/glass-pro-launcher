@@ -11,10 +11,6 @@ Geen reclame, geen rommel, geen computer nodig.
 
 [English](../../README.md) · [繁體中文](README.zh-TW.md) · [简体中文](README.zh-CN.md) · [Bahasa Indonesia](README.id.md) · [Čeština](README.cs.md) · [Deutsch](README.de.md) · [Español](README.es.md) · [Français](README.fr.md) · [Italiano](README.it.md) · **Nederlands** · [Polski](README.pl.md) · [Português (Brasil)](README.pt-BR.md) · [Tiếng Việt](README.vi.md) · [Türkçe](README.tr.md) · [Русский](README.ru.md) · [Українська](README.uk.md) · [हिन्दी](README.hi.md) · [ไทย](README.th.md) · [日本語](README.ja.md) · [한국어](README.ko.md)
 
-<br>
-
-https://github.com/user-attachments/assets/b48f2536-5b4a-4bda-ad3d-6344dcc808ce
-
 </div>
 
 ## Hoogtepunten
@@ -30,11 +26,45 @@ Werkt van **Android 7 tot de nieuwste Android TV, Google TV en Fire TV**. Stel r
 
 Lukt het instellen niet, dan kun je de [rechten vanaf een computer geven](../../README.md#get-it).
 
-<p align="center"><img src="../settings-5.2.jpg" alt="Het menu Instellingen met een groene stip naast ADB Shell" width="640"></p>
+<p align="center"><img src="../setup-6.0.jpg" alt="De vijf installatiestappen op de tv en de telefoon" width="720"><br><b>1</b> Kies je taal · <b>2</b> Kies hoe je verbinding maakt · <b>3</b> Scan de QR-code · <b>4</b> Stel de machtigingen in op je telefoon · <b>5</b> Groen lampje: klaar</p>
 
-### 🪶 Slechts 966 KB
+### 🪶 Slechts 880 KB
 
 Kleiner dan de meeste foto's op je telefoon: snel gedownload, en de opslag van de tv blijft vrij voor je apps. Open source, geen trackers, geen reclame.
+
+### 🧩 Maak je eigen widgets
+
+Zeg wat je wilt zien: je bushalte, een aandelenkoers, het weer. Een AI naar keuze schrijft de widget voor je, en de cijfers op het startscherm blijven actueel.
+
+<p align="center"><img src="../widgets-6.0.jpg" alt="Widgets boven het dock: vrij RAM, de volgende feestdag, de dollar en het weer" width="640"></p>
+
+1. Open op de telefoonpagina **Meer › Maak je eigen widgets** en schrijf wat je wilt zien.
+2. Tik op **Prompt kopiëren** en plak die in een chat met een AI naar keuze. Je hebt geen API KEY nodig.
+3. Plak het antwoord, bekijk het voorbeeld en zet de widget op de tv.
+
+<p align="center"><img src="../make-widget-6.0.jpg" alt="Maak je eigen widgets" width="640"></p>
+
+**Wat zet jij erop?** Als er een openbare bron voor is, kan je tv het laten zien. Zeg het in je eigen woorden:
+
+- De volgende drie raketlanceringen
+- Hoe sterk het noorderlicht nu is, als meter
+- Hoe snel het ruimtestation vliegt
+- De Amerikaanse dollar in euro's, met een lijn voor de maand
+- Hoeveel dagen tot de volgende feestdag
+- Hoeveel mensen mijn favoriete spel spelen
+- De nieuwste aardbevingen ter wereld
+
+<p align="center"><img src="../widgets-space-6.0.jpg" alt="Widgets over de ruimte: raketlanceringen, het ruimtestation en het noorderlicht" width="640"></p>
+
+<p align="center"><img src="../widgets-world-6.0.jpg" alt="Widgets boven het dock: de temperatuur in Banff, de nieuwste aardbevingen en bitcoin deze maand" width="640"></p>
+
+De widgets staan op een rij vlak boven het Dock, met vier plaatsen (drie met de compacte klok en een klein Dock): een vierkante neemt er één in, een brede twee. Vorm, volgorde en hoogte kies je op de telefoonpagina; in een lage widget schikt de inhoud zich opnieuw en wordt die kleiner. Met de compacte klok begint de rij aan de kant van de klok. Bij een menu verdwijnt de rij, en als het Dock vervaagt, zakt ze naar die plek. Met widgets wordt de naam van de gekozen app niet getoond. Op de telefoonpagina kun je ze samen met het dock laten vervagen, of alleen tonen als het dock is vervaagd.
+
+**Over de tv zelf:** tien widgets tonen het vrije RAM, de vrije opslag en hoelang de tv al aanstaat, als ring, meter, blokken, water of gewone cijfers. Open **Status van de tv** op dezelfde pagina en tik er een aan. De lijst komt pas van GitHub als je hem opent; de waarden verlaten de tv nooit. Een AI kan er andere mee maken.
+
+<p align="center"><img src="../widgets-tv-6.0.jpg" alt="Vrije opslag en vrij RAM als water, balk, meter en blokjes" width="640"></p>
+
+De tv haalt de gegevens zelf op, rechtstreeks bij de openbare bron; de AI is alleen nodig om de widget te maken. Gegevens waarvoor je moet inloggen, kunnen niet worden getoond.
 
 ### ✨ Opgeruimd, net als Apple TV
 
@@ -76,7 +106,7 @@ Alles blijft in je thuisnetwerk.
 
 **ADB Shell** · *Mag deze telefoon opdrachten uitvoeren?* De tv vraagt dit één keer elke keer dat een telefoon verbinding maakt. Sta alleen je eigen telefoon toe.
 
-<p align="center"><img src="../phone-background-5.2.jpg" alt="Een achtergrond kiezen op de telefoonpagina" width="160"> <img src="../phone-reorder-5.2.jpg" alt="Apps op volgorde slepen op de telefoonpagina" width="160"> <img src="../phone-setup-5.2.jpg" alt="Directe verbinding en Koppelingscode op de telefoonpagina" width="160"> <img src="../phone-inputs-5.2.jpg" alt="HDMI-ingangen een naam geven en verbergen op de telefoonpagina" width="160"></p>
+<p align="center"><img src="../phone-tabs-6.0.jpg" alt="Alle tabbladen van de telefoonpagina" width="720"></p>
 
 ### 📦 Apps installeren en updaten vanaf je telefoon
 
@@ -93,7 +123,7 @@ Op de telefoonpagina zet **Meer › HDMI-ingangen** ze achter de knop Wifi, Blue
 
 Voor tv's met HDMI-poorten die andere apps mogen tonen; kastjes en sticks hebben er geen.
 
-<p align="center"><img src="../hdmi-5.2.jpg" alt="Het HDMI-menu op het startscherm, de eerste ingang heet Nintendo Switch" width="640"></p>
+<p align="center"><img src="../hdmi-5.2.jpg" alt="Het HDMI-menu op het startscherm, de eerste ingang heet Nintendo Switch" width="480"> <img src="../phone-inputs-5.2.jpg" alt="HDMI-ingangen een naam geven en verbergen op de telefoonpagina" width="160"></p>
 
 ### 🎨 Maak hem van jezelf
 
@@ -101,11 +131,21 @@ Druk op Menu bij een app om die te **verplaatsen**, te **verbergen**, te **herno
 
 <p align="center"><img src="../app-menu-5.2.jpg" alt="Het menu van een app, er vlak naast: info, verplaatsen, verbergen, naam wijzigen en meer" width="640"></p>
 
-### 🎏 Koivijver als schermbeveiliging
+### 🎏 Tien screensavers
 
-De vijver volgt de echte lucht bij jou: zon, zonsondergang, mist, regen en nacht.
+Koivijver, Vloeiende kleuren, 3D-buizen, Digitale regen, Vogels in de schemering, Golven, Sterrenlijnen, Vuurwerk, Klapklok, Zonsondergang op zee. Kies er een in **Instellingen › Screensaver** of op je telefoon, en bepaal wanneer die start. Vanaf Android 14 wordt het de screensaver van de tv zelf.
 
-<p align="center"><img src="../pond-5.2.jpg" alt="De koivijver op een regenachtige nacht" width="640"></p>
+<p align="center"><img src="../screensavers-6.0.jpg" alt="De tien screensavers" width="720"></p>
+
+De gekozen screensaver wordt één keer gedownload en werkt daarna offline. Alleen die blijft op de tv staan, en **Van deze tv verwijderen** op de telefoonpagina wist alles. De koivijver, die standaard is ingesteld, volgt de echte lucht bij jou: zon, zonsondergang, mist, regen en nacht.
+
+**Of maak je eigen:** op de telefoonpagina onder **Algemeen › Maak je eigen screensaver**. Schrijf wat je wilt zien, plak de prompt in een chat met een AI naar keuze, plak het antwoord terug en bekijk het op de tv. Zit er een fout in of loopt het niet soepel, dan geeft de pagina je de tekst om naar de AI terug te sturen. Je eigen screensaver blijft op de tv als je een andere kiest, en heeft geen toegang tot het netwerk. **Meer › Back-up** bewaart hem samen met je widgets in hetzelfde bestand.
+
+<p align="center"><img src="../make-screensaver-6.0.jpg" alt="Maak je eigen screensaver" width="640"></p>
+
+**Deze drie begonnen elk met één zin:** noorderlicht boven een besneeuwd meer, wensballonnen boven een oude stad, lichtgevende kwallen in de diepzee. Een AI schreef ze met de prompt van de app, en ze draaien op de tv.
+
+<p align="center"><img src="../screensavers-own-6.0.jpg" alt="Drie screensavers geschreven door een AI: noorderlicht, wensballonnen en kwallen" width="640"></p>
 
 ### 🌏 Twintig talen
 
@@ -152,7 +192,7 @@ Weet je niet welke? Open "Draadloze foutopsporing": zie je "Apparaat koppelen me
 
 ### Rechten die worden aangezet
 
-- Toegankelijkheidsservice: Home gaat terug naar Glass Pro Launcher en bij inactiviteit verschijnt de koivijver
+- Toegankelijkheidsservice: Home gaat terug naar Glass Pro Launcher en bij inactiviteit verschijnt de screensaver
 - Toegang tot meldingen: Speelt nu toont het nummer en bedient het afspelen
 - `WRITE_SECURE_SETTINGS`: houdt de service voor de Home-knop aan
 - `ACCESS_FINE_LOCATION`: leest de naam van de wifi (je locatie wordt nooit gelezen)
@@ -197,6 +237,14 @@ Glass Pro Launcher bouwt voort op deze opensourceprojecten (details in de [Engel
 [Glass TV](https://github.com/R4maa/glass-tv-launcher) (R4maa),
 [Fire TV Glass](https://github.com/ivantrj/firetv-glass-launcher) (ivantrj),
 [nagomi](https://github.com/msk1039/nagomi) (de vijver, alleen voor niet-commercieel gebruik),
+[WebGL-Fluid-Simulation](https://github.com/PavelDoGreat/WebGL-Fluid-Simulation),
+[pipes](https://github.com/1j01/pipes),
+[matrix](https://github.com/Rezmason/matrix),
+[vanta](https://github.com/tengbao/vanta),
+[particles.js](https://github.com/VincentGarreau/particles.js),
+[fireworks-js](https://github.com/crashmax-dev/fireworks-js),
+[FlipClock](https://github.com/objectivehtml/FlipClock),
+[three.js](https://github.com/mrdoob/three.js) (de andere negen screensavers),
 [Stickman](https://github.com/MohamedNofal/stickman) (adb zonder computer).
 
 Gemaakt door Kenneth samen met **[Claude Code](https://claude.com/claude-code)** van Anthropic.

@@ -40,7 +40,7 @@ public class PondDream extends DreamService {
         registerReceiver(close, new IntentFilter(CLOSE), Context.RECEIVER_NOT_EXPORTED);
         listening = true;
         try {
-            pond = new Pond(this, null, null, true);
+            pond = new Pond(this, null, null, true, false, this::finish);
             setContentView(pond.view);
         } catch (RuntimeException e) { // no WebView just now (it is being updated)
             Log.w("Screensaver", "no pond", e);

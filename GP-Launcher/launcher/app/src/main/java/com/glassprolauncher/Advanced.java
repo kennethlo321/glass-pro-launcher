@@ -21,6 +21,8 @@ final class Advanced {
     static final int DOCK_MIN = 60, DOCK_MAX = 100, DOCK_STEP = 5, DOCK_OLD_COMPACT = 75;
     /** Clock and date size in percent: 60 to 100 in steps of 5 (the same steps as the dock). */
     static final int CLOCK_MIN = 60, CLOCK_MAX = 100;
+    /** The widgets' height in percent of what there is room for, in the same steps. */
+    static final int CARDS_MIN = 60, CARDS_MAX = 100;
     /** Apps in the dock, and so in each row of the app grid below it: 4 to 6. */
     static final int DOCK_APPS_MIN = 4, DOCK_APPS_MAX = 6;
     static final String HIDE_OFF = "off", HIDE_IDLE = "idle";
@@ -41,6 +43,12 @@ final class Advanced {
     int dockSize = DOCK_MAX;
     /** Clock and date size in percent (100 = full size); smaller keeps their top-left corner where it is. */
     int clockSize = CLOCK_MAX;
+    /** The widgets' height in percent (100 = as high as there is room for); lower ones write smaller rather than leave something out. */
+    int cardsHeight = CARDS_MAX;
+    /** With the idle fade: the widgets show only while the dock is away. */
+    boolean cardsIdle;
+    /** With the idle fade: the widgets fade away too (otherwise they stay, unless they only show then). */
+    boolean cardsFade;
     /** Apps in the dock; each row of the app grid has as many, so the columns line up. */
     int dockApps = DOCK_APPS_MIN;
     /** idle: the dock fades away after a while without a key press (the clock stays); any key brings it back. */
@@ -70,8 +78,11 @@ final class Advanced {
         a.dockSize = dockSize(p);
         a.dockHide = pick(p.getProperty("dockHide"), a.dockHide, HIDE_OFF, HIDE_IDLE);
         a.clockSize = number(p.getProperty("clockSize"), CLOCK_MAX, Advanced::validClockSize);
+        a.cardsHeight = number(p.getProperty("cardsHeight"), CARDS_MAX, Advanced::validCardsHeight);
         a.dockApps = number(p.getProperty("dockApps"), DOCK_APPS_MIN, Advanced::validDockApps);
         a.fadeSeconds = number(p.getProperty("fadeSeconds"), FADE_DEFAULT, Advanced::validFadeSeconds);
+        a.cardsIdle = "on".equals(trim(p.getProperty("cardsIdle")));
+        a.cardsFade = "on".equals(trim(p.getProperty("cardsFade")));
         a.fadeClock = "on".equals(trim(p.getProperty("fadeClock")));
         a.compact = "on".equals(trim(p.getProperty("compact")));
         a.foldSeconds = number(p.getProperty("foldSeconds"), FADE_DEFAULT, Advanced::validFadeSeconds);
@@ -98,8 +109,11 @@ final class Advanced {
         p.setProperty("dockSize", String.valueOf(dockSize));
         p.setProperty("dockHide", dockHide);
         p.setProperty("clockSize", String.valueOf(clockSize));
+        p.setProperty("cardsHeight", String.valueOf(cardsHeight));
         p.setProperty("dockApps", String.valueOf(dockApps));
         p.setProperty("fadeSeconds", String.valueOf(fadeSeconds));
+        p.setProperty("cardsIdle", cardsIdle ? "on" : "off");
+        p.setProperty("cardsFade", cardsFade ? "on" : "off");
         p.setProperty("fadeClock", fadeClock ? "on" : "off");
         p.setProperty("compact", compact ? "on" : "off");
         p.setProperty("foldSeconds", String.valueOf(foldSeconds));
@@ -138,6 +152,10 @@ final class Advanced {
     /** Whether a percent is one the phone page offers for the clock (60, 65 ... 100). */
     static boolean validClockSize(int percent) {
         return percent >= CLOCK_MIN && percent <= CLOCK_MAX && percent % DOCK_STEP == 0;
+    }
+
+    static boolean validCardsHeight(int percent) {
+        return percent >= CARDS_MIN && percent <= CARDS_MAX && percent % DOCK_STEP == 0;
     }
 
     static boolean validFadeSeconds(int n) {

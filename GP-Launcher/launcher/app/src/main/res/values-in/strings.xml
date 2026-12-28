@@ -69,11 +69,12 @@
     <string name="menu_language">"Bahasa  ›"</string>
     <string name="screensaver_caption">"Screensaver"</string>
     <string name="screensaver_off">"Nonaktif"</string>
-    <string name="screensaver_idle">"Kolam koi setelah %d menit tanpa aktivitas"</string>
     <string name="screensaver_after">"Setelah %d menit"</string>
     <string name="screensaver_custom">"Kustom"</string>
     <string name="screensaver_preview">"▶  Pratinjau sekarang"</string>
+    <string name="screensaver_not_here">"%s (belum diunduh)"</string>
     <string name="notice_screensaver_off">"✓  Screensaver nonaktif"</string>
+    <string name="notice_screensaver_downloading">"Mengunduh screensaver…"</string>
     <string name="screensaver_tv_first">"Screensaver bawaan TV mulai setelah %d mnt, jadi waktu yang lebih lama tidak tersedia. Jika TV Anda mengizinkan, matikan screensaver bawaan atau tunda mulainya untuk membuka lebih banyak pilihan."</string>
     <string name="hdmi_inputs">"Input HDMI"</string>
     <string name="hdmi_hint">"%s  ·  Tekan Kembali untuk kembali"</string>
@@ -166,7 +167,7 @@
     <string name="whats_new_older">"Pembaruan sebelumnya ada di GitHub."</string>
     <string name="whats_new_ok">"OK"</string>
     <string name="whats_new_never">"Jangan tampilkan lagi"</string>
-    <string name="notice_whats_new_off">"Info pembaruan tidak akan ditampilkan lagi. Nyalakan kembali dari ponsel (Lainnya)."</string>
+    <string name="notice_whats_new_off">"Info pembaruan tidak akan ditampilkan lagi. Nyalakan kembali dari ponsel (Utama)."</string>
     <string name="gh_notes_loading">"Memuat catatan rilis…"</string>
     <string name="gh_notes_install">"Perbarui"</string>
     <string name="gh_notes_later">"Nanti saja"</string>

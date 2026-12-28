@@ -29,6 +29,9 @@ public class ApplyReceiver extends BroadcastReceiver {
                     && (custom > 0 || HomeButtonService.customSeconds(context) > 0)) {
                 HomeButtonService.setScreensaver(context, minutes, custom);
             }
+            if (intent.getBooleanExtra("screensaverRemove", false)) Savers.remove(context);
+            String saver = intent.getStringExtra("saver");
+            if (saver != null) Savers.choose(context, saver, null);
             if (intent.hasExtra("whatsNew")) ReleaseNotes.setShowAfterUpdate(context, intent.getBooleanExtra("whatsNew", true));
             if (intent.hasExtra("updates")) {
                 Updater.setEnabled(context, intent.getBooleanExtra("updates", true));

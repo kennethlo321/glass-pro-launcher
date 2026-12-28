@@ -11,10 +11,6 @@ Sin anuncios, sin desorden, sin ordenador.
 
 [English](../../README.md) · [繁體中文](README.zh-TW.md) · [简体中文](README.zh-CN.md) · [Bahasa Indonesia](README.id.md) · [Čeština](README.cs.md) · [Deutsch](README.de.md) · **Español** · [Français](README.fr.md) · [Italiano](README.it.md) · [Nederlands](README.nl.md) · [Polski](README.pl.md) · [Português (Brasil)](README.pt-BR.md) · [Tiếng Việt](README.vi.md) · [Türkçe](README.tr.md) · [Русский](README.ru.md) · [Українська](README.uk.md) · [हिन्दी](README.hi.md) · [ไทย](README.th.md) · [日本語](README.ja.md) · [한국어](README.ko.md)
 
-<br>
-
-https://github.com/user-attachments/assets/b48f2536-5b4a-4bda-ad3d-6344dcc808ce
-
 </div>
 
 ## Lo más destacado
@@ -30,11 +26,45 @@ Funciona desde **Android 7 hasta los últimos Android TV, Google TV y Fire TV**.
 
 Si la configuración falla, siempre puedes [dar los permisos desde un ordenador](../../README.md#get-it).
 
-<p align="center"><img src="../settings-5.2.jpg" alt="Menú Ajustes con un punto verde junto a ADB Shell" width="640"></p>
+<p align="center"><img src="../setup-6.0.jpg" alt="Los cinco pasos de configuración en la TV y el móvil" width="720"><br><b>1</b> Elige el idioma · <b>2</b> Elige cómo conectar · <b>3</b> Escanea el código QR · <b>4</b> Configura los permisos en el móvil · <b>5</b> Luz verde: listo</p>
 
-### 🪶 Solo 966 KB
+### 🪶 Solo 880 KB
 
 Ocupa menos que la mayoría de las fotos de tu móvil: se descarga enseguida y deja el almacenamiento de la TV para tus apps. Código abierto, sin rastreadores ni anuncios.
+
+### 🧩 Crea tus widgets
+
+Di qué quieres ver: tu parada de autobús, el precio de una acción, el tiempo. Cualquier IA escribe el widget por ti, y los números de la pantalla de inicio se mantienen al día.
+
+<p align="center"><img src="../widgets-6.0.jpg" alt="Widgets sobre el dock: RAM libre, el próximo festivo, el dólar y el tiempo" width="640"></p>
+
+1. En la página del móvil, abre **Más › Crea tus widgets** y escribe qué quieres ver.
+2. Toca **Copiar el prompt** y pégalo en un chat con la IA que prefieras. No hace falta ninguna API KEY.
+3. Pega su respuesta, comprueba la vista previa y añade el widget a la TV.
+
+<p align="center"><img src="../make-widget-6.0.jpg" alt="Crea tus widgets" width="640"></p>
+
+**¿Qué pondrás tú?** Si hay una fuente pública, tu TV puede mostrarlo. Dilo con tus propias palabras:
+
+- Los próximos tres lanzamientos de cohetes
+- La intensidad de la aurora boreal ahora, en un medidor
+- A qué velocidad vuela la estación espacial
+- El dólar en mi moneda, con la línea del mes
+- Días que faltan para el próximo festivo
+- Cuánta gente está jugando a mi juego favorito
+- Los últimos terremotos del mundo
+
+<p align="center"><img src="../widgets-space-6.0.jpg" alt="Widgets sobre el espacio: lanzamientos de cohetes, la estación espacial y la aurora boreal" width="640"></p>
+
+<p align="center"><img src="../widgets-world-6.0.jpg" alt="Widgets sobre el dock: la temperatura en Banff, los últimos terremotos y el bitcoin este mes" width="640"></p>
+
+Los widgets se colocan en fila justo encima del dock, que tiene cuatro huecos (tres con el reloj compacto y un dock pequeño): uno cuadrado ocupa uno y uno ancho, dos. La forma, el orden y la altura se eligen en la página del móvil; en un widget bajo, el contenido se recoloca y se reduce. Con el reloj compacto, la fila empieza por el lado del reloj. Se aparta cuando abres un menú y, cuando el dock se desvanece, baja a su lugar. Con widgets, no se muestra el nombre de la app seleccionada. En la página del móvil puedes hacer que desaparezcan con el Dock o que se muestren solo cuando el Dock ha desaparecido.
+
+**Sobre la propia TV:** diez widgets muestran la RAM libre, el espacio libre y cuánto tiempo lleva encendida, en forma de anillo, indicador, bloques, agua o simples números. Abre **Estado del televisor** en la misma página y toca uno. La lista solo se descarga de GitHub cuando la abres; los datos nunca salen de la TV. Una IA puede crear otros a partir de ellos.
+
+<p align="center"><img src="../widgets-tv-6.0.jpg" alt="Almacenamiento y RAM libres como agua, barra, medidor y bloques" width="640"></p>
+
+La TV obtiene los datos por sí misma, directamente de la fuente pública; la IA solo hace falta para crear el widget. Los datos que requieren iniciar sesión no se pueden mostrar.
 
 ### ✨ Limpio, como Apple TV
 
@@ -76,7 +106,7 @@ Todo se queda en tu red doméstica.
 
 **ADB Shell** · *¿Permitir que este teléfono ejecute comandos?* La TV pregunta solo una vez cuando se conecta un teléfono. Permite solo el tuyo.
 
-<p align="center"><img src="../phone-background-5.2.jpg" alt="Elegir un fondo en la página del móvil" width="160"> <img src="../phone-reorder-5.2.jpg" alt="Ordenar las apps arrastrándolas en la página del móvil" width="160"> <img src="../phone-setup-5.2.jpg" alt="Conexión directa y conexión por código en la página del móvil" width="160"> <img src="../phone-inputs-5.2.jpg" alt="Poner nombre y ocultar entradas HDMI en la página del móvil" width="160"></p>
+<p align="center"><img src="../phone-tabs-6.0.jpg" alt="Todas las pestañas de la página del móvil" width="720"></p>
 
 ### 📦 Instala y actualiza apps desde el móvil
 
@@ -93,7 +123,7 @@ En la página del móvil, **Más › Entradas HDMI** las coloca en el botón de 
 
 Para TVs con puertos HDMI que permiten que otras apps los muestren; los reproductores y sticks no tienen.
 
-<p align="center"><img src="../hdmi-5.2.jpg" alt="El menú HDMI en el inicio, con la primera entrada llamada Nintendo Switch" width="640"></p>
+<p align="center"><img src="../hdmi-5.2.jpg" alt="El menú HDMI en el inicio, con la primera entrada llamada Nintendo Switch" width="480"> <img src="../phone-inputs-5.2.jpg" alt="Poner nombre y ocultar entradas HDMI en la página del móvil" width="160"></p>
 
 ### 🎨 A tu gusto
 
@@ -101,11 +131,21 @@ Pulsa Menú sobre una app para **moverla**, **ocultarla**, **cambiarle el nombre
 
 <p align="center"><img src="../app-menu-5.2.jpg" alt="El menú de una app, justo a su lado: información, mover, ocultar, cambiar nombre y más" width="640"></p>
 
-### 🎏 Salvapantallas de estanque de kois
+### 🎏 Diez salvapantallas
 
-El estanque sigue el cielo real de donde vives: sol, atardecer, niebla, lluvia y noche.
+Estanque koi, Colores fluidos, Tuberías 3D, Lluvia digital, Aves al atardecer, Olas, Líneas de estrellas, Fuegos artificiales, Reloj de paletas, Atardecer en el mar. Elige uno en **Ajustes › Salvapantallas** o en el móvil, y decide cuándo empieza. En Android 14 y versiones posteriores se convierte en el salvapantallas de la propia TV.
 
-<p align="center"><img src="../pond-5.2.jpg" alt="El estanque de kois en una noche de lluvia" width="640"></p>
+<p align="center"><img src="../screensavers-6.0.jpg" alt="Los diez salvapantallas" width="720"></p>
+
+El que elijas se descarga una vez y después funciona sin conexión. Solo ese se queda en la TV, y **Quitar de este televisor** en la página del móvil no deja rastro. El estanque koi, el que viene al principio, sigue el cielo real de donde vives: sol, atardecer, niebla, lluvia y noche.
+
+**O crea el tuyo:** en la página del móvil, **Principal › Crea tu salvapantallas**. Escribe qué quieres ver, pega el prompt en un chat con cualquier IA, pega su respuesta y míralo en la TV. Si tiene un error o no va fluido, la página te da el texto para enviárselo a la IA. El tuyo se queda en la TV aunque elijas otro, y no puede conectarse a la red. **Más › Copia de seguridad** lo guarda, junto con tus widgets, en el mismo archivo.
+
+<p align="center"><img src="../make-screensaver-6.0.jpg" alt="Crea tu salvapantallas" width="640"></p>
+
+**Estos tres empezaron con una sola frase cada uno:** auroras sobre un lago nevado, farolillos voladores sobre un pueblo antiguo, medusas luminosas en el fondo del mar. Los escribió una IA con el prompt de la app y funcionan en la TV.
+
+<p align="center"><img src="../screensavers-own-6.0.jpg" alt="Tres salvapantallas escritos por una IA: auroras, farolillos voladores y medusas" width="640"></p>
 
 ### 🌏 Veinte idiomas
 
@@ -152,7 +192,7 @@ Pulsa Inicio en el mando para salir y abre los ajustes del televisor:
 
 ### Permisos que se activan
 
-- Accesibilidad: redirige Inicio y detecta inactividad (estanque koi)
+- Accesibilidad: redirige Inicio y detecta inactividad (salvapantallas)
 - Acceso a notificaciones: muestra y controla «Reproduciendo ahora»
 - `WRITE_SECURE_SETTINGS`: mantiene activo el servicio del botón Inicio
 - `ACCESS_FINE_LOCATION`: lee el nombre del Wi-Fi (nunca tu ubicación)
@@ -197,6 +237,14 @@ Glass Pro Launcher se apoya en estos proyectos de código abierto (detalles en l
 [Glass TV](https://github.com/R4maa/glass-tv-launcher) (R4maa),
 [Fire TV Glass](https://github.com/ivantrj/firetv-glass-launcher) (ivantrj),
 [nagomi](https://github.com/msk1039/nagomi) (el estanque, solo para uso no comercial),
+[WebGL-Fluid-Simulation](https://github.com/PavelDoGreat/WebGL-Fluid-Simulation),
+[pipes](https://github.com/1j01/pipes),
+[matrix](https://github.com/Rezmason/matrix),
+[vanta](https://github.com/tengbao/vanta),
+[particles.js](https://github.com/VincentGarreau/particles.js),
+[fireworks-js](https://github.com/crashmax-dev/fireworks-js),
+[FlipClock](https://github.com/objectivehtml/FlipClock),
+[three.js](https://github.com/mrdoob/three.js) (los otros nueve salvapantallas),
 [Stickman](https://github.com/MohamedNofal/stickman) (adb sin ordenador).
 
 Creado por Kenneth junto con **[Claude Code](https://claude.com/claude-code)** de Anthropic.

@@ -83,6 +83,7 @@
         android:banner="@drawable/banner"
         android:allowBackup="false"
         android:supportsRtl="false"
+        android:usesCleartextTraffic="${cleartext}"
         android:theme="@style/Theme.Glass">
 
         <activity
