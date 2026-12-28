@@ -19,14 +19,21 @@ Keine Werbung, kein Durcheinander, kein Computer nötig.
 
 Läuft von **Android 7 bis zum neuesten Android TV, Google TV und Fire TV**. Berechtigungen einrichten und ADB-Befehle ausführen, direkt am Fernseher oder vom Handy:
 
-- **Direktverbindung:** nutzt Port 5555. Ein lokales VPN läuft nur während der Einrichtung, nichts verlässt den Fernseher.
+- **Direktverbindung:** nutzt Port 5555. Ein lokales VPN öffnet sich nur kurz, allein um den Fernseher selbst zu erreichen, und schließt sich von selbst.
 - **Kopplungscode-Verbindung:** 6 Ziffern aus „Debugging über WLAN“ (Android 11+), über verschlüsseltes TLS ganz ohne VPN.
+- **Nichts bleibt verbunden:** Glass Pro Launcher nutzt ADB nur für die Einrichtung oder einen Befehl, den du ausführst, und trennt danach die Verbindung. Nach der Einrichtung kannst du das Debugging ausschalten, die Home-Taste funktioniert weiter.
 - **Grünes Licht:** Leuchtet **Einstellungen › ADB Shell** grün 🟢, ist alles fertig.
 - **Home-Taste:** Ab Android 13 kann ein Update sie abschalten. Ein per Kopplungscode eingerichteter Fernseher repariert das selbst oder bietet **Jetzt beheben** an.
 
 Klappt die Einrichtung nicht, kannst du die [Berechtigungen am Computer erteilen](../../README.md#get-it).
 
-<p align="center"><img src="../setup-6.0.jpg" alt="Die fünf Einrichtungsschritte auf Fernseher und Handy" width="720"><br><b>1</b> Sprache wählen · <b>2</b> Verbindungsart wählen · <b>3</b> QR-Code scannen · <b>4</b> Berechtigungen auf dem Handy einrichten · <b>5</b> Grünes Licht: fertig</p>
+<p align="center"><img src="../setup-6.0.jpg" alt="Die fünf Einrichtungsschritte auf Fernseher und Handy" width="720"></p>
+
+1. <sub>Sprache wählen</sub>
+2. <sub>Verbindungsart wählen</sub>
+3. <sub>QR-Code scannen</sub>
+4. <sub>Berechtigungen auf dem Handy einrichten</sub>
+5. <sub>Grünes Licht: fertig</sub>
 
 ### 🪶 Nur 880 KB
 
@@ -127,7 +134,7 @@ Für Fernseher mit HDMI-Anschlüssen, die andere Apps anzeigen dürfen; Boxen un
 
 ### 🎨 Ganz nach deinem Geschmack
 
-Drücke bei einer App auf Menü, um sie zu **verschieben**, **auszublenden**, **umzubenennen** oder ihr ein eigenes **Symbol** zu geben. Apps, die du nur ab und zu brauchst, kommen in die **Verknüpfungen** hinter der 🔗-Taste.
+Drücke bei einer App auf Menü oder **halte OK gedrückt**, um sie zu **verschieben**, **auszublenden**, **umzubenennen** oder ihr ein eigenes **Symbol** zu geben. Apps, die du nur ab und zu brauchst, kommen in die **Verknüpfungen** hinter der 🔗-Taste.
 
 <p align="center"><img src="../app-menu-5.2.jpg" alt="Das Menü einer App direkt daneben: Info, Verschieben, Ausblenden, Umbenennen und mehr" width="640"></p>
 

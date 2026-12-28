@@ -19,14 +19,21 @@ Reklam yok, karmaşa yok, bilgisayar gerekmez.
 
 **Android 7'den en yeni Android TV, Google TV ve Fire TV'ye** kadar çalışır. İzinleri ayarlayın ve ADB komutlarını doğrudan TV'den veya telefonunuzdan çalıştırın:
 
-- **Doğrudan bağlantı:** 5555 numaralı bağlantı noktasını kullanır. Yerel VPN yalnızca kurulum sırasında çalışır, TV'den dışarı hiçbir şey çıkmaz.
+- **Doğrudan bağlantı:** 5555 numaralı bağlantı noktasını kullanır. Yerel VPN yalnızca TV'nin kendisine ulaşmak için kısa bir süre açılır ve kendiliğinden kapanır.
 - **Eşleme kodu:** Kablosuz hata ayıklamadan alınan 6 hane (Android 11+), VPN olmadan şifreli TLS üzerinden.
+- **Hiçbir bağlantı açık kalmaz:** Glass Pro Launcher, ADB'yi yalnızca kurulum için veya sizin çalıştırdığınız bir komut için kullanır, ardından bağlantıyı keser. Kurulumdan sonra hata ayıklamayı kapatabilirsiniz; Ana Ekran tuşu çalışmaya devam eder.
 - **Yeşil ışık:** **Ayarlar › ADB Shell** yeşile döndüğünde 🟢 her şey hazırdır.
 - **Ana Ekran tuşu:** Android 13 ve sonrasında bir güncelleme bu tuşu kapatabilir. Eşleme koduyla ayarlanan TV bunu kendisi onarır veya **Şimdi düzelt** seçeneğini sunar.
 
 Kurulum başarısız olursa [izinleri bilgisayardan verebilirsiniz](../../README.md#get-it).
 
-<p align="center"><img src="../setup-6.0.jpg" alt="TV'de ve telefonda beş kurulum adımı" width="720"><br><b>1</b> Dilinizi seçin · <b>2</b> Bağlantı yöntemini seçin · <b>3</b> QR kodunu tarayın · <b>4</b> İzinleri telefonunuzda ayarlayın · <b>5</b> Yeşil ışık: tamamlandı</p>
+<p align="center"><img src="../setup-6.0.jpg" alt="TV'de ve telefonda beş kurulum adımı" width="720"></p>
+
+1. <sub>Dilinizi seçin</sub>
+2. <sub>Bağlantı yöntemini seçin</sub>
+3. <sub>QR kodunu tarayın</sub>
+4. <sub>İzinleri telefonunuzda ayarlayın</sub>
+5. <sub>Yeşil ışık: tamamlandı</sub>
 
 ### 🪶 Yalnızca 880 KB
 
@@ -127,7 +134,7 @@ Diğer uygulamaların göstermesine izin veren HDMI bağlantı noktalı TV'ler i
 
 ### 🎨 Kendinize göre ayarlayın
 
-Bir uygulamanın üzerinde Menü tuşuna basarak onu **taşıyın**, **gizleyin**, **yeniden adlandırın** veya kendi **simgenizi** verin. Ara sıra kullandığınız uygulamalar 🔗 düğmesinin arkasındaki **Kısayollar**'a gider.
+Bir uygulamanın üzerinde Menü tuşuna basarak veya **OK tuşunu basılı tutarak** onu **taşıyın**, **gizleyin**, **yeniden adlandırın** veya ona kendi **simgenizi** verin. Ara sıra kullandığınız uygulamalar 🔗 düğmesinin arkasındaki **Kısayollar**'a gider.
 
 <p align="center"><img src="../app-menu-5.2.jpg" alt="Uygulamanın hemen yanındaki menüsü: bilgi, taşı, gizle, yeniden adlandır ve daha fazlası" width="640"></p>
 

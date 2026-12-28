@@ -19,14 +19,21 @@ Niente pubblicità, niente confusione, niente computer.
 
 Funziona da **Android 7 fino alle ultime Android TV, Google TV e Fire TV**. Configura i permessi ed esegui comandi ADB dalla TV o dal telefono:
 
-- **Connessione diretta:** usa la porta 5555. Una VPN locale resta attiva solo durante la configurazione, quindi nulla esce dalla TV.
+- **Connessione diretta:** usa la porta 5555. Una VPN locale si apre solo per un momento, unicamente per raggiungere la TV stessa, e si chiude da sola.
 - **Connessione con codice:** 6 cifre da Debug wireless (Android 11+), tramite TLS cifrato e senza VPN.
+- **Niente resta connesso:** Glass Pro Launcher usa ADB solo per la configurazione o per un comando che esegui, poi si disconnette. Dopo la configurazione puoi disattivare il debug e il tasto Home continua a funzionare.
 - **Spia verde:** quando **Impostazioni › ADB Shell** diventa verde 🟢, è tutto pronto.
 - **Tasto Home:** da Android 13 in poi un aggiornamento può disattivarlo. Una TV configurata con il codice si ripara da sola, oppure propone **Risolvi ora**.
 
 Se la configurazione non riesce, puoi sempre [dare i permessi da un computer](../../README.md#get-it).
 
-<p align="center"><img src="../setup-6.0.jpg" alt="I cinque passaggi di configurazione su TV e telefono" width="720"><br><b>1</b> Scegli la lingua · <b>2</b> Scegli come collegarti · <b>3</b> Scansiona il codice QR · <b>4</b> Configura i permessi sul telefono · <b>5</b> Luce verde: fatto</p>
+<p align="center"><img src="../setup-6.0.jpg" alt="I cinque passaggi di configurazione su TV e telefono" width="720"></p>
+
+1. <sub>Scegli la lingua</sub>
+2. <sub>Scegli come collegarti</sub>
+3. <sub>Scansiona il codice QR</sub>
+4. <sub>Configura i permessi sul telefono</sub>
+5. <sub>Luce verde: fatto</sub>
 
 ### 🪶 Solo 880 KB
 
@@ -127,7 +134,7 @@ Per TV con porte HDMI che le altre app possono mostrare; box e stick non ne hann
 
 ### 🎨 Fallo tuo
 
-Premi Menu su un'app per **spostarla**, **nasconderla**, **rinominarla** o darle una tua **icona**. Le app che usi ogni tanto vanno nelle **Scorciatoie**, dietro il pulsante 🔗.
+Premi Menu o **tieni premuto OK** su un'app per **spostarla**, **nasconderla**, **rinominarla** o darle una tua **icona**. Le app che usi ogni tanto vanno nelle **Scorciatoie**, dietro il pulsante 🔗.
 
 <p align="center"><img src="../app-menu-5.2.jpg" alt="Il menu di un'app, proprio accanto: informazioni, sposta, nascondi, rinomina e altro" width="640"></p>
 

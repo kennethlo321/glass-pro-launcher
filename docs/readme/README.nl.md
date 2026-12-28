@@ -19,14 +19,21 @@ Geen reclame, geen rommel, geen computer nodig.
 
 Werkt van **Android 7 tot de nieuwste Android TV, Google TV en Fire TV**. Stel rechten in en voer ADB-opdrachten uit vanaf de tv of je telefoon:
 
-- **Directe verbinding:** gebruikt poort 5555. Een lokale VPN draait alleen tijdens het instellen, dus er verlaat niets de tv.
+- **Directe verbinding:** gebruikt poort 5555. Een lokale VPN gaat maar even open, alleen om de tv zelf te bereiken, en sluit vanzelf.
 - **Koppelingscode:** 6 cijfers van Draadloze foutopsporing (Android 11+), via versleutelde TLS en zonder VPN.
+- **Niets blijft verbonden:** Glass Pro Launcher gebruikt ADB alleen voor het instellen of voor een opdracht die je uitvoert, en verbreekt daarna de verbinding. Na het instellen kun je foutopsporing uitzetten en blijft de Home-knop werken.
 - **Groen lampje:** zodra **Instellingen › ADB Shell** groen wordt 🟢, is alles klaar.
 - **Home-knop:** op Android 13 en later kan een update die uitschakelen. Een tv die met een koppelingscode is ingesteld herstelt dat zelf, of biedt **Nu oplossen** aan.
 
 Lukt het instellen niet, dan kun je de [rechten vanaf een computer geven](../../README.md#get-it).
 
-<p align="center"><img src="../setup-6.0.jpg" alt="De vijf installatiestappen op de tv en de telefoon" width="720"><br><b>1</b> Kies je taal · <b>2</b> Kies hoe je verbinding maakt · <b>3</b> Scan de QR-code · <b>4</b> Stel de machtigingen in op je telefoon · <b>5</b> Groen lampje: klaar</p>
+<p align="center"><img src="../setup-6.0.jpg" alt="De vijf installatiestappen op de tv en de telefoon" width="720"></p>
+
+1. <sub>Kies je taal</sub>
+2. <sub>Kies hoe je verbinding maakt</sub>
+3. <sub>Scan de QR-code</sub>
+4. <sub>Stel de machtigingen in op je telefoon</sub>
+5. <sub>Groen lampje: klaar</sub>
 
 ### 🪶 Slechts 880 KB
 
@@ -127,7 +134,7 @@ Voor tv's met HDMI-poorten die andere apps mogen tonen; kastjes en sticks hebben
 
 ### 🎨 Maak hem van jezelf
 
-Druk op Menu bij een app om die te **verplaatsen**, te **verbergen**, te **hernoemen** of een eigen **pictogram** te geven. Apps die je maar af en toe nodig hebt, zet je in **Snelkoppelingen**, achter de 🔗-knop.
+Druk op Menu of **houd OK ingedrukt** bij een app om die te **verplaatsen**, te **verbergen**, te **hernoemen** of een eigen **pictogram** te geven. Apps die je maar af en toe nodig hebt, zet je in **Snelkoppelingen**, achter de 🔗-knop.
 
 <p align="center"><img src="../app-menu-5.2.jpg" alt="Het menu van een app, er vlak naast: info, verplaatsen, verbergen, naam wijzigen en meer" width="640"></p>
 

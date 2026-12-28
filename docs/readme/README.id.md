@@ -19,14 +19,21 @@ Tanpa iklan, tanpa keruwetan, tanpa komputer.
 
 Berfungsi di **Android 7 hingga Android TV, Google TV, dan Fire TV terbaru**. Siapkan izin dan jalankan perintah ADB langsung dari TV atau ponsel:
 
-- **Koneksi langsung:** memakai port 5555. VPN lokal hanya aktif selama penyiapan, jadi tidak ada data yang keluar dari TV.
+- **Koneksi langsung:** memakai port 5555. VPN lokal hanya terbuka sebentar, khusus untuk terhubung ke TV itu sendiri, lalu tertutup otomatis.
 - **Kode penyambungan:** 6 digit dari Proses debug nirkabel (Android 11+), lewat TLS terenkripsi tanpa VPN.
+- **Tidak ada yang tetap terhubung:** Glass Pro Launcher memakai ADB hanya untuk penyiapan atau perintah yang Anda jalankan, lalu memutus koneksi. Setelah penyiapan, Anda bisa mematikan proses debug dan tombol Beranda tetap berfungsi.
 - **Lampu hijau:** begitu **Setelan › ADB Shell** menyala hijau 🟢, semuanya siap.
 - **Tombol Beranda:** di Android 13 dan yang lebih baru, pembaruan bisa mematikannya. TV yang disiapkan dengan kode penyambungan memperbaikinya sendiri, atau menawarkan **Perbaiki sekarang**.
 
 Jika penyiapan gagal, Anda tetap bisa [memberikan izin dari komputer](../../README.md#get-it).
 
-<p align="center"><img src="../setup-6.0.jpg" alt="Lima langkah penyiapan di TV dan ponsel" width="720"><br><b>1</b> Pilih bahasa · <b>2</b> Pilih cara menghubungkan · <b>3</b> Pindai kode QR · <b>4</b> Atur izin di ponsel · <b>5</b> Lampu hijau: selesai</p>
+<p align="center"><img src="../setup-6.0.jpg" alt="Lima langkah penyiapan di TV dan ponsel" width="720"></p>
+
+1. <sub>Pilih bahasa</sub>
+2. <sub>Pilih cara menghubungkan</sub>
+3. <sub>Pindai kode QR</sub>
+4. <sub>Atur izin di ponsel</sub>
+5. <sub>Lampu hijau: selesai</sub>
 
 ### 🪶 Hanya 880 KB
 
@@ -127,7 +134,7 @@ Untuk TV dengan port HDMI yang mengizinkan aplikasi lain menampilkannya; TV box 
 
 ### 🎨 Sesuaikan selera Anda
 
-Tekan Menu pada aplikasi mana pun untuk **memindahkan**, **menyembunyikan**, **mengganti nama**, atau memberinya **ikon** sendiri. Aplikasi yang jarang dipakai bisa masuk ke **Pintasan**, di balik tombol 🔗.
+Tekan Menu atau **tahan OK** pada aplikasi mana pun untuk **memindahkan**, **menyembunyikan**, **mengganti nama**, atau memberinya **ikon** sendiri. Aplikasi yang jarang dipakai bisa masuk ke **Pintasan**, di balik tombol 🔗.
 
 <p align="center"><img src="../app-menu-5.2.jpg" alt="Menu aplikasi tepat di sampingnya: info, pindahkan, sembunyikan, ganti nama, dan lainnya" width="640"></p>
 

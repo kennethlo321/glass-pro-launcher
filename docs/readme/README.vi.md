@@ -19,14 +19,21 @@ Không quảng cáo, không rối mắt, không cần máy tính.
 
 Hoạt động từ **Android 7 đến các bản Android TV, Google TV và Fire TV mới nhất**. Thiết lập quyền và chạy lệnh ADB ngay trên TV hoặc điện thoại:
 
-- **Kết nối trực tiếp:** dùng cổng 5555. VPN cục bộ chỉ chạy trong lúc thiết lập nên không có gì rời khỏi TV.
+- **Kết nối trực tiếp:** dùng cổng 5555. VPN cục bộ chỉ mở trong chốc lát, chỉ để kết nối với chính TV, rồi tự đóng.
 - **Mã ghép nối:** 6 chữ số của Gỡ lỗi qua Wi-Fi (Android 11+), qua TLS được mã hóa, không cần VPN.
+- **Không giữ kết nối nào:** Glass Pro Launcher chỉ dùng ADB khi thiết lập hoặc khi bạn chạy một lệnh, sau đó ngắt kết nối. Thiết lập xong, bạn có thể tắt gỡ lỗi mà nút Home vẫn hoạt động.
 - **Đèn xanh:** khi **Cài đặt › ADB Shell** chuyển sang màu xanh 🟢 là xong.
 - **Nút Home:** trên Android 13 trở lên, một bản cập nhật có thể tắt nút này. TV đã thiết lập bằng mã ghép nối sẽ tự sửa, hoặc đề nghị **Khắc phục ngay**.
 
 Nếu thiết lập không thành công, bạn vẫn có thể [cấp quyền từ máy tính](../../README.md#get-it).
 
-<p align="center"><img src="../setup-6.0.jpg" alt="Năm bước thiết lập trên TV và điện thoại" width="720"><br><b>1</b> Chọn ngôn ngữ · <b>2</b> Chọn cách kết nối · <b>3</b> Quét mã QR · <b>4</b> Thiết lập quyền trên điện thoại · <b>5</b> Đèn xanh: hoàn tất</p>
+<p align="center"><img src="../setup-6.0.jpg" alt="Năm bước thiết lập trên TV và điện thoại" width="720"></p>
+
+1. <sub>Chọn ngôn ngữ</sub>
+2. <sub>Chọn cách kết nối</sub>
+3. <sub>Quét mã QR</sub>
+4. <sub>Thiết lập quyền trên điện thoại</sub>
+5. <sub>Đèn xanh: hoàn tất</sub>
 
 ### 🪶 Chỉ 880 KB
 
@@ -127,7 +134,7 @@ Dành cho TV có cổng HDMI cho phép ứng dụng khác hiển thị; TV box v
 
 ### 🎨 Theo ý bạn
 
-Nhấn Menu trên ứng dụng bất kỳ để **di chuyển**, **ẩn**, **đổi tên** hoặc đặt **biểu tượng** riêng. Ứng dụng thỉnh thoảng mới dùng thì để trong **Lối tắt**, sau nút 🔗.
+Nhấn Menu hoặc **giữ OK** trên ứng dụng bất kỳ để **di chuyển**, **ẩn**, **đổi tên** hoặc đặt **biểu tượng** riêng. Ứng dụng thỉnh thoảng mới dùng thì để trong **Lối tắt**, sau nút 🔗.
 
 <p align="center"><img src="../app-menu-5.2.jpg" alt="Menu của ứng dụng ngay bên cạnh: thông tin, di chuyển, ẩn, đổi tên và nhiều mục khác" width="640"></p>
 

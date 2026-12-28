@@ -19,14 +19,21 @@ Bez reklam, bez nepořádku, bez počítače.
 
 Funguje od **Androidu 7 až po nejnovější Android TV, Google TV a Fire TV**. Oprávnění nastavíte a příkazy ADB spustíte přímo z TV nebo z telefonu:
 
-- **Přímé připojení:** používá port 5555. Místní VPN běží jen během nastavení, takže nic neopustí TV.
+- **Přímé připojení:** používá port 5555. Místní VPN se otevře jen na chvíli, pouze pro spojení se samotnou TV, a sama se zavře.
 - **Párovací kód:** 6 číslic z bezdrátového ladění (Android 11+), přes šifrované TLS bez VPN.
+- **Nic nezůstává připojené:** Glass Pro Launcher používá ADB jen k nastavení nebo pro příkaz, který spustíte, a pak se odpojí. Po nastavení můžete ladění vypnout a tlačítko Domů bude dál fungovat.
 - **Zelené světlo:** jakmile **Nastavení › ADB Shell** svítí zeleně 🟢, je hotovo.
 - **Tlačítko Domů:** na Androidu 13 a novějším ho může aktualizace vypnout. TV nastavená párovacím kódem se opraví sama, nebo nabídne **Opravit teď**.
 
 Kdyby se nastavení nepovedlo, můžete [oprávnění udělit z počítače](../../README.md#get-it).
 
-<p align="center"><img src="../setup-6.0.jpg" alt="Pět kroků nastavení na televizi a v telefonu" width="720"><br><b>1</b> Vyberte jazyk · <b>2</b> Vyberte způsob připojení · <b>3</b> Naskenujte QR kód · <b>4</b> Nastavte oprávnění v telefonu · <b>5</b> Zelená kontrolka: hotovo</p>
+<p align="center"><img src="../setup-6.0.jpg" alt="Pět kroků nastavení na televizi a v telefonu" width="720"></p>
+
+1. <sub>Vyberte jazyk</sub>
+2. <sub>Vyberte způsob připojení</sub>
+3. <sub>Naskenujte QR kód</sub>
+4. <sub>Nastavte oprávnění v telefonu</sub>
+5. <sub>Zelená kontrolka: hotovo</sub>
 
 ### 🪶 Jen 880 kB
 
@@ -127,7 +134,7 @@ Pro TV s porty HDMI, které je dovolí zobrazit jiným aplikacím; boxy a sticky
 
 ### 🎨 Přizpůsobte si ho
 
-Stiskněte Menu na libovolné aplikaci a můžete ji **přesunout**, **skrýt**, **přejmenovat** nebo jí dát vlastní **ikonu**. Aplikace, které potřebujete jen občas, patří do **Zkratek** pod tlačítkem 🔗.
+Stiskněte Menu nebo **podržte OK** na libovolné aplikaci a můžete ji **přesunout**, **skrýt**, **přejmenovat** nebo jí dát vlastní **ikonu**. Aplikace, které potřebujete jen občas, patří do **Zkratek** pod tlačítkem 🔗.
 
 <p align="center"><img src="../app-menu-5.2.jpg" alt="Nabídka aplikace hned vedle ní: informace, přesunout, skrýt, přejmenovat a další" width="640"></p>
 

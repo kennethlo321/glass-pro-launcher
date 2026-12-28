@@ -26,14 +26,15 @@ No ads, no clutter, no computer needed.
 
 Works from **Android 7 to the latest Android TV, Google TV and Fire TV**. Set up permissions and run ADB commands right from the TV or your phone:
 
-- **Direct connection:** uses port 5555. A local VPN runs only during setup, so nothing leaves the TV.
+- **Direct connection:** uses port 5555. A local VPN opens for a moment, only to reach the TV itself, and closes by itself.
 - **Pairing code:** 6 digits from Wireless debugging (Android 11+), over encrypted TLS with no VPN.
+- **Nothing stays connected:** Glass Pro Launcher uses ADB only for setup or a command you run, then disconnects. After setup you can turn debugging off, and the Home button keeps working.
 - **Green light:** once **Settings › ADB Shell** turns green 🟢, you're all set.
 - **Home button:** on Android 13 and later an update can switch it off. A TV set up with a pairing code repairs itself, or offers **Fix now**.
 
 If setup ever fails, you can still give permissions [from a computer](#get-it).
 
-<p align="center"><img src="docs/setup-6.0.jpg" alt="The five setup steps on the TV and the phone" width="720"><br><b>1</b> Choose your language · <b>2</b> Choose how to connect · <b>3</b> Scan the QR code · <b>4</b> Set up the permissions on your phone · <b>5</b> Green light: all done</p>
+<p align="center"><img src="docs/setup-6.0.jpg" alt="The five setup steps on the TV and the phone" width="720"></p>
 
 ### 🪶 Only 880 KB
 
@@ -141,7 +142,7 @@ For TVs with HDMI ports that let other apps show them; boxes and sticks have non
 
 ### 🎨 Make it yours
 
-Press Menu on any app to **move** it, **hide** it, **rename** it or give it your own **icon**. Apps you only need now and then go in **Shortcuts**, behind the 🔗 button.
+Press Menu, or **hold OK**, on any app to **move** it, **hide** it, **rename** it or give it your own **icon**. Apps you only need now and then go in **Shortcuts**, behind the 🔗 button.
 
 <p align="center"><img src="docs/app-menu-5.2.jpg" alt="An app's menu, right against the app: App Info, Move, Hide, Rename and more below" width="640"></p>
 

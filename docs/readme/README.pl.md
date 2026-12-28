@@ -19,14 +19,21 @@ Bez reklam, bez bałaganu, bez komputera.
 
 Działa od **Androida 7 po najnowsze Android TV, Google TV i Fire TV**. Skonfigurujesz uprawnienia i uruchomisz polecenia ADB prosto z telewizora lub telefonu:
 
-- **Połączenie bezpośrednie:** używa portu 5555. Lokalny VPN działa tylko podczas konfiguracji, więc nic nie opuszcza telewizora.
+- **Połączenie bezpośrednie:** używa portu 5555. Lokalny VPN otwiera się tylko na chwilę, wyłącznie po to, by połączyć się z samym telewizorem, i sam się zamyka.
 - **Kod parowania:** 6 cyfr z Debugowania bezprzewodowego (Android 11+), przez szyfrowane TLS i bez VPN.
+- **Nic nie pozostaje połączone:** Glass Pro Launcher używa ADB tylko do konfiguracji lub polecenia, które uruchomisz, a potem się rozłącza. Po konfiguracji możesz wyłączyć debugowanie, a przycisk Home nadal będzie działać.
 - **Zielone światło:** gdy **Ustawienia › ADB Shell** zaświeci się na zielono 🟢, wszystko gotowe.
 - **Przycisk Home:** na Androidzie 13 i nowszych aktualizacja może go wyłączyć. Telewizor skonfigurowany kodem parowania naprawi to sam albo zaproponuje **Napraw teraz**.
 
 Jeśli konfiguracja się nie uda, możesz [nadać uprawnienia z komputera](../../README.md#get-it).
 
-<p align="center"><img src="../setup-6.0.jpg" alt="Pięć kroków konfiguracji na telewizorze i w telefonie" width="720"><br><b>1</b> Wybierz język · <b>2</b> Wybierz sposób połączenia · <b>3</b> Zeskanuj kod QR · <b>4</b> Skonfiguruj uprawnienia w telefonie · <b>5</b> Zielona lampka: gotowe</p>
+<p align="center"><img src="../setup-6.0.jpg" alt="Pięć kroków konfiguracji na telewizorze i w telefonie" width="720"></p>
+
+1. <sub>Wybierz język</sub>
+2. <sub>Wybierz sposób połączenia</sub>
+3. <sub>Zeskanuj kod QR</sub>
+4. <sub>Skonfiguruj uprawnienia w telefonie</sub>
+5. <sub>Zielona lampka: gotowe</sub>
 
 ### 🪶 Tylko 880 KB
 
@@ -127,7 +134,7 @@ Dla telewizorów z portami HDMI, które pozwalają innym aplikacjom je wyświetl
 
 ### 🎨 Po swojemu
 
-Naciśnij Menu na dowolnej aplikacji, aby ją **przenieść**, **ukryć**, **zmienić jej nazwę** lub nadać własną **ikonę**. Aplikacje potrzebne tylko od czasu do czasu trafiają do **Skrótów** pod przyciskiem 🔗.
+Naciśnij Menu lub **przytrzymaj OK** na dowolnej aplikacji, aby ją **przenieść**, **ukryć**, **zmienić jej nazwę** lub nadać własną **ikonę**. Aplikacje potrzebne tylko od czasu do czasu trafiają do **Skrótów** pod przyciskiem 🔗.
 
 <p align="center"><img src="../app-menu-5.2.jpg" alt="Menu aplikacji tuż obok niej: informacje, przenieś, ukryj, zmień nazwę i więcej" width="640"></p>
 

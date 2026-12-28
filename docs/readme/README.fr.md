@@ -19,14 +19,21 @@ Sans pubs, sans encombrement, sans ordinateur.
 
 Fonctionne d'**Android 7 aux derniers Android TV, Google TV et Fire TV**. Configurez les autorisations et exécutez des commandes ADB depuis la TV ou votre téléphone :
 
-- **Connexion directe :** utilise le port 5555. Un VPN local n'est actif que pendant la configuration, donc rien ne quitte la TV.
+- **Connexion directe :** utilise le port 5555. Un VPN local s'ouvre un court instant, uniquement pour joindre la TV elle-même, puis se ferme tout seul.
 - **Connexion par code :** 6 chiffres fournis par Débogage sans fil (Android 11+), via TLS chiffré, sans VPN.
+- **Rien ne reste connecté :** Glass Pro Launcher n'utilise ADB que pour la configuration ou une commande que vous lancez, puis se déconnecte. Après la configuration, vous pouvez désactiver le débogage : le bouton Accueil continue de fonctionner.
 - **Voyant vert :** dès que **Paramètres › ADB Shell** passe au vert 🟢, tout est prêt.
 - **Bouton Accueil :** sous Android 13 et plus, une mise à jour peut le désactiver. Une TV configurée par code se répare toute seule, ou vous propose **Corriger maintenant**.
 
 Si la configuration échoue, vous pouvez toujours [donner les autorisations depuis un ordinateur](../../README.md#get-it).
 
-<p align="center"><img src="../setup-6.0.jpg" alt="Les cinq étapes de configuration sur la TV et le téléphone" width="720"><br><b>1</b> Choisissez la langue · <b>2</b> Choisissez le mode de connexion · <b>3</b> Scannez le code QR · <b>4</b> Configurez les autorisations sur le téléphone · <b>5</b> Voyant vert : c'est terminé</p>
+<p align="center"><img src="../setup-6.0.jpg" alt="Les cinq étapes de configuration sur la TV et le téléphone" width="720"></p>
+
+1. <sub>Choisissez la langue</sub>
+2. <sub>Choisissez le mode de connexion</sub>
+3. <sub>Scannez le code QR</sub>
+4. <sub>Configurez les autorisations sur le téléphone</sub>
+5. <sub>Voyant vert : c'est terminé</sub>
 
 ### 🪶 Seulement 880 Ko
 
@@ -127,7 +134,7 @@ Pour les TV dotées de ports HDMI qui laissent les autres apps les afficher ; le
 
 ### 🎨 À votre goût
 
-Appuyez sur Menu sur une app pour la **déplacer**, la **masquer**, la **renommer** ou lui donner votre propre **icône**. Les apps dont vous avez rarement besoin vont dans les **Raccourcis**, derrière le bouton 🔗.
+Appuyez sur Menu ou **maintenez OK** sur une app pour la **déplacer**, la **masquer**, la **renommer** ou lui donner votre propre **icône**. Les apps dont vous avez rarement besoin vont dans les **Raccourcis**, derrière le bouton 🔗.
 
 <p align="center"><img src="../app-menu-5.2.jpg" alt="Le menu d'une app, juste à côté d'elle : infos, déplacer, masquer, renommer, et plus" width="640"></p>
 

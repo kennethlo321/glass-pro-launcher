@@ -19,14 +19,21 @@ Sem anúncios, sem bagunça, sem computador.
 
 Funciona do **Android 7 até as versões mais novas de Android TV, Google TV e Fire TV**. Configure as permissões e execute comandos ADB direto da TV ou do celular:
 
-- **Conexão direta:** usa a porta 5555. Uma VPN local funciona só durante a configuração, então nada sai da TV.
+- **Conexão direta:** usa a porta 5555. Uma VPN local abre só por um instante, apenas para acessar a própria TV, e fecha sozinha.
 - **Conexão por código:** 6 dígitos da Depuração por Wi-Fi (Android 11+), por TLS criptografado e sem VPN.
+- **Nada fica conectado:** o Glass Pro Launcher usa o ADB só para a configuração ou para um comando que você executar, e depois se desconecta. Após a configuração, você pode desligar a depuração, e o botão Início continua funcionando.
 - **Luz verde:** quando **Configurações › ADB Shell** ficar verde 🟢, está tudo pronto.
 - **Botão Início:** no Android 13 e posteriores, uma atualização pode desligá-lo. Uma TV configurada por código se conserta sozinha ou oferece **Resolver agora**.
 
 Se a configuração falhar, você ainda pode [dar as permissões por um computador](../../README.md#get-it).
 
-<p align="center"><img src="../setup-6.0.jpg" alt="Os cinco passos de configuração na TV e no celular" width="720"><br><b>1</b> Escolha o idioma · <b>2</b> Escolha como conectar · <b>3</b> Escaneie o código QR · <b>4</b> Configure as permissões no celular · <b>5</b> Luz verde: tudo pronto</p>
+<p align="center"><img src="../setup-6.0.jpg" alt="Os cinco passos de configuração na TV e no celular" width="720"></p>
+
+1. <sub>Escolha o idioma</sub>
+2. <sub>Escolha como conectar</sub>
+3. <sub>Escaneie o código QR</sub>
+4. <sub>Configure as permissões no celular</sub>
+5. <sub>Luz verde: tudo pronto</sub>
 
 ### 🪶 Só 880 KB
 
@@ -127,7 +134,7 @@ Para TVs com portas HDMI que deixam outros apps mostrá-las; TV boxes e sticks n
 
 ### 🎨 Do seu jeito
 
-Aperte Menu em qualquer app para **mover**, **ocultar**, **renomear** ou dar a ele seu próprio **ícone**. Os apps que você usa só de vez em quando ficam em **Atalhos**, atrás do botão 🔗.
+Aperte Menu ou **segure OK** em qualquer app para **mover**, **ocultar**, **renomear** ou dar a ele seu próprio **ícone**. Os apps que você usa só de vez em quando ficam em **Atalhos**, atrás do botão 🔗.
 
 <p align="center"><img src="../app-menu-5.2.jpg" alt="O menu de um app, bem ao lado dele: informações, mover, ocultar, renomear e mais" width="640"></p>
 

@@ -19,14 +19,21 @@ Sin anuncios, sin desorden, sin ordenador.
 
 Funciona desde **Android 7 hasta los últimos Android TV, Google TV y Fire TV**. Configura los permisos y ejecuta comandos ADB desde la TV o el móvil:
 
-- **Conexión directa:** usa el puerto 5555. Una VPN local funciona solo durante la configuración, así que nada sale de la TV.
+- **Conexión directa:** usa el puerto 5555. Una VPN local se abre solo un momento, únicamente para llegar a la propia TV, y se cierra sola.
 - **Conexión por código:** 6 dígitos de Depuración inalámbrica (Android 11+), por TLS cifrado y sin VPN.
+- **Nada queda conectado:** Glass Pro Launcher usa ADB solo para la configuración o para un comando que ejecutes, y luego se desconecta. Después de la configuración puedes desactivar la depuración y el botón Inicio seguirá funcionando.
 - **Luz verde:** cuando **Ajustes › ADB Shell** se pone en verde 🟢, ya está todo listo.
 - **Botón Inicio:** en Android 13 y posteriores, una actualización puede desactivarlo. Una TV configurada por código se repara sola o te ofrece **Arreglar ahora**.
 
 Si la configuración falla, siempre puedes [dar los permisos desde un ordenador](../../README.md#get-it).
 
-<p align="center"><img src="../setup-6.0.jpg" alt="Los cinco pasos de configuración en la TV y el móvil" width="720"><br><b>1</b> Elige el idioma · <b>2</b> Elige cómo conectar · <b>3</b> Escanea el código QR · <b>4</b> Configura los permisos en el móvil · <b>5</b> Luz verde: listo</p>
+<p align="center"><img src="../setup-6.0.jpg" alt="Los cinco pasos de configuración en la TV y el móvil" width="720"></p>
+
+1. <sub>Elige el idioma</sub>
+2. <sub>Elige cómo conectar</sub>
+3. <sub>Escanea el código QR</sub>
+4. <sub>Configura los permisos en el móvil</sub>
+5. <sub>Luz verde: listo</sub>
 
 ### 🪶 Solo 880 KB
 
@@ -127,7 +134,7 @@ Para TVs con puertos HDMI que permiten que otras apps los muestren; los reproduc
 
 ### 🎨 A tu gusto
 
-Pulsa Menú sobre una app para **moverla**, **ocultarla**, **cambiarle el nombre** o ponerle tu propio **icono**. Las apps que usas de vez en cuando van en **Accesos directos**, tras el botón 🔗.
+Pulsa Menú o **mantén pulsado OK** sobre una app para **moverla**, **ocultarla**, **cambiarle el nombre** o ponerle tu propio **icono**. Las apps que usas de vez en cuando van en **Accesos directos**, tras el botón 🔗.
 
 <p align="center"><img src="../app-menu-5.2.jpg" alt="El menú de una app, justo a su lado: información, mover, ocultar, cambiar nombre y más" width="640"></p>
 
