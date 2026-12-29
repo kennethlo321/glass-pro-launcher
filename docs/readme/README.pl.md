@@ -154,6 +154,12 @@ Wybrany wygaszacz pobiera się raz, a potem działa bez internetu. Na telewizorz
 
 <p align="center"><img src="../screensavers-own-6.0.jpg" alt="Trzy wygaszacze ekranu napisane przez AI: zorza polarna, latające lampiony i meduzy" width="640"></p>
 
+### 🧹 Wyłącz preinstalowane aplikacje
+
+Na stronie w telefonie otwórz **Główne › ADB Shell › Wyłącz preinstalowane aplikacje**, zaznacz aplikacje, których nie używasz, i naciśnij **Zezwól** na telewizorze. Nic nie jest usuwane: aplikacje są tylko wyłączane i w każdej chwili możesz przywrócić jedną lub wszystkie.
+
+Przed odinstalowaniem Glass Pro Launcher naciśnij **Przywróć wszystko**. Niektórych aplikacji nie da się wyłączyć, bo nie pozwala na to system telewizora. Listy pochodzą z [cleanyourtv](https://github.com/Gathin23/cleanyourtv) autorstwa Gathin23.
+
 ### 🌏 Dwadzieścia języków
 
 English, 繁體中文, 简体中文, Bahasa Indonesia, Čeština, Deutsch, Español, Français, Italiano, Nederlands, Polski, Português (Brasil), Tiếng Việt, Türkçe, Русский, Українська, हिन्दी, ไทย, 日本語, 한국어, niezależnie od ustawień telewizora.

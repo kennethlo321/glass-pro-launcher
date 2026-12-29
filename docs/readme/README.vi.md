@@ -154,6 +154,12 @@ Trình bạn chọn chỉ tải về một lần rồi chạy được cả khi 
 
 <p align="center"><img src="../screensavers-own-6.0.jpg" alt="Ba trình bảo vệ màn hình do AI viết: cực quang, đèn trời và sứa" width="640"></p>
 
+### 🧹 Tắt ứng dụng cài sẵn
+
+Trên trang điện thoại, mở **Chính › ADB Shell › Tắt ứng dụng cài sẵn**, đánh dấu những ứng dụng bạn không dùng rồi bấm **Cho phép** trên TV. Không có gì bị xóa: ứng dụng chỉ bị tắt, và bạn có thể khôi phục một hoặc tất cả bất cứ lúc nào.
+
+Trước khi gỡ Glass Pro Launcher, hãy bấm **Khôi phục tất cả**. Hệ thống TV không cho phép tắt một số ứng dụng. Danh sách lấy từ [cleanyourtv](https://github.com/Gathin23/cleanyourtv) của Gathin23.
+
 ### 🌏 Hai mươi ngôn ngữ
 
 English, 繁體中文, 简体中文, Bahasa Indonesia, Čeština, Deutsch, Español, Français, Italiano, Nederlands, Polski, Português (Brasil), Tiếng Việt, Türkçe, Русский, Українська, हिन्दी, ไทย, 日本語, 한국어, dù TV đang đặt ngôn ngữ nào.

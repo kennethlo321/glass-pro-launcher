@@ -154,6 +154,12 @@ De gekozen screensaver wordt één keer gedownload en werkt daarna offline. Alle
 
 <p align="center"><img src="../screensavers-own-6.0.jpg" alt="Drie screensavers geschreven door een AI: noorderlicht, wensballonnen en kwallen" width="640"></p>
 
+### 🧹 Vooraf geïnstalleerde apps uitschakelen
+
+Open op de telefoonpagina **Algemeen › ADB Shell › Vooraf geïnstalleerde apps uitschakelen**, vink de apps aan die je niet gebruikt en druk op **Toestaan** op de tv. Er wordt niets verwijderd: apps worden alleen uitgeschakeld en je kunt ze altijd één voor één of allemaal herstellen.
+
+Druk op **Alles herstellen** voordat je Glass Pro Launcher verwijdert. Sommige apps mogen van het systeem van de tv niet worden uitgeschakeld. De lijsten komen uit [cleanyourtv](https://github.com/Gathin23/cleanyourtv) van Gathin23.
+
 ### 🌏 Twintig talen
 
 English, 繁體中文, 简体中文, Bahasa Indonesia, Čeština, Deutsch, Español, Français, Italiano, Nederlands, Polski, Português (Brasil), Tiếng Việt, Türkçe, Русский, Українська, हिन्दी, ไทย, 日本語, 한국어, hoe de tv ook is ingesteld.

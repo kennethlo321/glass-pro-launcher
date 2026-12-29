@@ -154,6 +154,12 @@ Screensaver yang dipilih cukup diunduh sekali, lalu bisa berjalan tanpa internet
 
 <p align="center"><img src="../screensavers-own-6.0.jpg" alt="Tiga screensaver yang ditulis AI: aurora, lampion terbang, dan ubur-ubur" width="640"></p>
 
+### 🧹 Nonaktifkan aplikasi bawaan
+
+Di halaman ponsel, buka **Utama › ADB Shell › Nonaktifkan aplikasi bawaan**, centang aplikasi yang tidak Anda pakai, lalu tekan **Izinkan** di TV. Tidak ada yang dihapus: aplikasi hanya dinonaktifkan, dan Anda bisa memulihkan satu atau semuanya kapan saja.
+
+Sebelum menghapus Glass Pro Launcher, tekan **Pulihkan semua**. Sistem TV tidak mengizinkan beberapa aplikasi dinonaktifkan. Daftarnya berasal dari [cleanyourtv](https://github.com/Gathin23/cleanyourtv) oleh Gathin23.
+
 ### 🌏 Dua puluh bahasa
 
 English, 繁體中文, 简体中文, Bahasa Indonesia, Čeština, Deutsch, Español, Français, Italiano, Nederlands, Polski, Português (Brasil), Tiếng Việt, Türkçe, Русский, Українська, हिन्दी, ไทย, 日本語, 한국어, apa pun bahasa TV Anda.

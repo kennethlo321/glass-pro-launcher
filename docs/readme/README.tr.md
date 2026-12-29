@@ -154,6 +154,12 @@ Seçtiğiniz ekran koruyucu bir kez indirilir, sonra internetsiz çalışır. TV
 
 <p align="center"><img src="../screensavers-own-6.0.jpg" alt="Bir yapay zekânın yazdığı üç ekran koruyucu: kuzey ışıkları, dilek fenerleri ve denizanaları" width="640"></p>
 
+### 🧹 Ön yüklü uygulamaları devre dışı bırakın
+
+Telefon sayfasında **Genel › ADB Shell › Ön yüklü uygulamaları devre dışı bırak** bölümünü açın, kullanmadığınız uygulamaları işaretleyin ve TV'de **İzin ver** düğmesine basın. Hiçbir şey silinmez: uygulamalar yalnızca devre dışı bırakılır; istediğiniz zaman birini veya tümünü geri yükleyebilirsiniz.
+
+Glass Pro Launcher'ı kaldırmadan önce **Tümünü geri yükle** düğmesine basın. TV'nin sistemi bazı uygulamaların devre dışı bırakılmasına izin vermez. Listeler Gathin23'ün [cleanyourtv](https://github.com/Gathin23/cleanyourtv) projesinden gelir.
+
 ### 🌏 Yirmi dil
 
 English, 繁體中文, 简体中文, Bahasa Indonesia, Čeština, Deutsch, Español, Français, Italiano, Nederlands, Polski, Português (Brasil), Tiếng Việt, Türkçe, Русский, Українська, हिन्दी, ไทย, 日本語, 한국어; TV hangi dile ayarlı olursa olsun.

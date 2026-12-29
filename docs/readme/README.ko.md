@@ -154,6 +154,12 @@ HDMI 단자가 있고 다른 앱의 표시를 허용하는 TV용이며, HDMI 입
 
 <p align="center"><img src="../screensavers-own-6.0.jpg" alt="AI가 만든 화면 보호기 세 가지: 오로라, 풍등, 해파리" width="640"></p>
 
+### 🧹 기본 설치 앱 사용 중지
+
+휴대폰 페이지에서 **핵심 기능 › ADB Shell › 기본 설치 앱 사용 중지**를 열고, 쓰지 않는 앱을 선택한 다음 TV에서 **허용**을 누르세요. 삭제되지 않습니다. 앱이 사용 중지될 뿐이며, 언제든지 하나씩 또는 모두 복원할 수 있습니다.
+
+Glass Pro Launcher를 제거하기 전에 **모두 복원**을 누르세요. TV 시스템에서 사용 중지를 허용하지 않는 앱도 있습니다. 목록 출처는 Gathin23의 [cleanyourtv](https://github.com/Gathin23/cleanyourtv)입니다.
+
 ### 🌏 20개 언어
 
 English, 繁體中文, 简体中文, Bahasa Indonesia, Čeština, Deutsch, Español, Français, Italiano, Nederlands, Polski, Português (Brasil), Tiếng Việt, Türkçe, Русский, Українська, हिन्दी, ไทย, 日本語, 한국어. TV 언어 설정과 상관없이 고를 수 있습니다.

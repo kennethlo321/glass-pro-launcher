@@ -154,6 +154,12 @@ Celui que vous choisissez est téléchargé une seule fois, puis fonctionne hors
 
 <p align="center"><img src="../screensavers-own-6.0.jpg" alt="Trois économiseurs d'écran écrits par une IA : aurores boréales, lanternes volantes et méduses" width="640"></p>
 
+### 🧹 Désactivez les apps préinstallées
+
+Sur la page du téléphone, ouvrez **Principal › ADB Shell › Désactiver les apps préinstallées**, cochez les apps que vous n'utilisez pas, puis appuyez sur **Autoriser** sur la TV. Rien n'est supprimé : les apps sont seulement désactivées, et vous pouvez en restaurer une ou toutes les restaurer à tout moment.
+
+Avant de désinstaller Glass Pro Launcher, appuyez sur **Tout restaurer**. Le système de la TV empêche de désactiver certaines apps. Les listes viennent de [cleanyourtv](https://github.com/Gathin23/cleanyourtv), par Gathin23.
+
 ### 🌏 Vingt langues
 
 English, 繁體中文, 简体中文, Bahasa Indonesia, Čeština, Deutsch, Español, Français, Italiano, Nederlands, Polski, Português (Brasil), Tiếng Việt, Türkçe, Русский, Українська, हिन्दी, ไทย, 日本語, 한국어, quelle que soit la langue de la TV.

@@ -154,6 +154,12 @@
 
 <p align="center"><img src="../screensavers-own-6.0.jpg" alt="AI 寫的三款螢幕保護程式：極光、天燈和水母" width="640"></p>
 
+### 🧹 停用預載的應用程式
+
+在手機頁開啟「**核心功能 › ADB Shell › 停用預載應用程式**」，勾選不需要的應用程式，再到電視上按「**允許**」。不會刪除：應用程式只是停用，隨時可以還原一個或全部。
+
+移除 Glass Pro Launcher 前，請先按「**全部還原**」。部分應用程式因電視系統限制而無法停用。清單來自 Gathin23 的 [cleanyourtv](https://github.com/Gathin23/cleanyourtv)。
+
 ### 🌏 20 種語言
 
 English, 繁體中文, 简体中文, Bahasa Indonesia, Čeština, Deutsch, Español, Français, Italiano, Nederlands, Polski, Português (Brasil), Tiếng Việt, Türkçe, Русский, Українська, हिन्दी, ไทย, 日本語, 한국어，不受電視語言影響。

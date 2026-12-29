@@ -168,6 +168,12 @@ to send back to the AI. Your own one stays on the TV when you choose another, an
 
 <p align="center"><img src="docs/screensavers-own-6.0.jpg" alt="Three screensavers written by an AI: northern lights, sky lanterns and jellyfish" width="640"></p>
 
+### 🧹 Turn off preloaded apps
+
+On the phone page, open **Main › ADB Shell › Debloat**, tick the apps you don't use, and press **Allow** on the TV. Nothing is deleted: apps are only turned off, and you can restore one or all of them anytime.
+
+Before you uninstall Glass Pro Launcher, press **Restore all**. The TV's system doesn't allow some apps to be turned off. The lists come from [cleanyourtv](https://github.com/Gathin23/cleanyourtv) by Gathin23.
+
 ### 🌏 Twenty languages
 
 English, 繁體中文, 简体中文, Bahasa Indonesia, Čeština, Deutsch, Español, Français, Italiano, Nederlands, Polski, Português (Brasil), Tiếng Việt, Türkçe, Русский, Українська, हिन्दी, ไทย, 日本語 and 한국어, whatever the TV is set to.
@@ -313,12 +319,12 @@ adb -s 192.168.1.50:5555 shell settings put secure contextual_screen_off_timeout
 </details>
 
 <details>
-<summary><b>Debloat Amazon (optional, not part of the app)</b></summary>
+<summary><b>Turn off Amazon apps from a computer instead (optional)</b></summary>
 
 <br>
 
-Glass Pro Launcher doesn't remove anything. On a Fire TV the easy way is [Stickman](https://github.com/MohamedNofal/stickman),
-right on the TV. This repo also keeps a computer script from Fire TV Glass:
+The phone page can do this without a computer: see [Turn off preloaded apps](#-turn-off-preloaded-apps). This repo also
+keeps a computer script for Fire TV, from Fire TV Glass:
 [`GP-Launcher/debloat.sh`](GP-Launcher/debloat.sh) disables the 39 packages in
 [`debloat/disable-list.txt`](GP-Launcher/debloat/disable-list.txt) (read it first). It runs from macOS, Linux or
 Git Bash and needs Python. Packages are disabled, not removed.
@@ -330,7 +336,8 @@ Git Bash and needs Python. Packages are disabled, not removed.
 - **Just for now:** the **System Home** tile opens the stock home.
 - **Turn Glass Pro Launcher off:** Settings › Accessibility › Glass Pro Launcher Home button › Off. On Fire OS 6, uninstall
   it, or over ADB: `adb shell appops set com.glassprolauncher GET_USAGE_STATS ignore`.
-- **Undo a debloat:** [`firestick-restore.ps1`](firestick-restore.ps1) (Windows) or
+- **Bring preloaded apps back:** press **Restore all** on the phone page before you uninstall Glass Pro Launcher. If you
+  used the computer script: [`firestick-restore.ps1`](firestick-restore.ps1) (Windows) or
   [`GP-Launcher/restore.sh`](GP-Launcher/restore.sh).
 
 <details>

@@ -154,6 +154,12 @@ Der gewählte wird einmal heruntergeladen und läuft danach offline. Nur dieser 
 
 <p align="center"><img src="../screensavers-own-6.0.jpg" alt="Drei von einer KI geschriebene Bildschirmschoner: Polarlichter, Himmelslaternen und Quallen" width="640"></p>
 
+### 🧹 Vorinstallierte Apps deaktivieren
+
+Öffne auf der Handy-Seite **Allgemein › ADB Shell › Vorinstallierte Apps deaktivieren**, wähle die Apps aus, die du nicht brauchst, und drücke auf dem Fernseher **Zulassen**. Nichts wird gelöscht: Apps werden nur deaktiviert. Du kannst jederzeit eine oder alle wiederherstellen.
+
+Bevor du Glass Pro Launcher deinstallierst, drücke **Alle wiederherstellen**. Manche Apps lassen sich nicht deaktivieren, weil das System des Fernsehers es nicht erlaubt. Die Listen stammen aus [cleanyourtv](https://github.com/Gathin23/cleanyourtv) von Gathin23.
+
 ### 🌏 Zwanzig Sprachen
 
 English, 繁體中文, 简体中文, Bahasa Indonesia, Čeština, Deutsch, Español, Français, Italiano, Nederlands, Polski, Português (Brasil), Tiếng Việt, Türkçe, Русский, Українська, हिन्दी, ไทย, 日本語, 한국어, egal, wie der Fernseher eingestellt ist.

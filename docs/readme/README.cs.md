@@ -154,6 +154,12 @@ Vybraný spořič se stáhne jednou a pak funguje bez internetu. Na televizi zů
 
 <p align="center"><img src="../screensavers-own-6.0.jpg" alt="Tři spořiče obrazovky napsané AI: polární záře, létající lampiony a medúzy" width="640"></p>
 
+### 🧹 Zakažte předinstalované aplikace
+
+Na stránce v telefonu otevřete **Hlavní › ADB Shell › Zakázat předinstalované aplikace**, zaškrtněte aplikace, které nepoužíváte, a na TV stiskněte **Povolit**. Nic se nemaže: aplikace se jen zakážou a kdykoli můžete obnovit jednu nebo všechny.
+
+Než Glass Pro Launcher odinstalujete, stiskněte **Obnovit vše**. Některé aplikace systém TV zakázat nedovolí. Seznamy pocházejí z [cleanyourtv](https://github.com/Gathin23/cleanyourtv) od Gathin23.
+
 ### 🌏 Dvacet jazyků
 
 English, 繁體中文, 简体中文, Bahasa Indonesia, Čeština, Deutsch, Español, Français, Italiano, Nederlands, Polski, Português (Brasil), Tiếng Việt, Türkçe, Русский, Українська, हिन्दी, ไทย, 日本語, 한국어, ať je TV nastavená jakkoli.

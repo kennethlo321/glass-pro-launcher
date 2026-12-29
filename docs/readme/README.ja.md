@@ -154,6 +154,12 @@ HDMI 端子があり、他のアプリでの表示を許可しているテレビ
 
 <p align="center"><img src="../screensavers-own-6.0.jpg" alt="AI が書いた 3 つのスクリーンセーバー：オーロラ、ランタン、クラゲ" width="640"></p>
 
+### 🧹 プリインストールアプリを無効化
+
+スマホのページで「**メイン › ADB Shell › プリインストールアプリを無効化**」を開き、使わないアプリにチェックを入れて、テレビで「**許可**」を押します。削除はしません。アプリを無効にするだけなので、いつでも 1 つずつ、またはまとめて復元できます。
+
+Glass Pro Launcher をアンインストールする前に、「**すべて復元**」を押してください。テレビのシステムの制限で無効にできないアプリもあります。リストは Gathin23 さんの [cleanyourtv](https://github.com/Gathin23/cleanyourtv) のものです。
+
 ### 🌏 20 言語
 
 English, 繁體中文, 简体中文, Bahasa Indonesia, Čeština, Deutsch, Español, Français, Italiano, Nederlands, Polski, Português (Brasil), Tiếng Việt, Türkçe, Русский, Українська, हिन्दी, ไทย, 日本語, 한국어。テレビの言語設定に関係なく選べます。

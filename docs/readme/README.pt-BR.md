@@ -154,6 +154,12 @@ O escolhido é baixado uma vez e depois funciona sem internet. Só ele fica na T
 
 <p align="center"><img src="../screensavers-own-6.0.jpg" alt="Três protetores de tela escritos por uma IA: aurora boreal, lanternas voadoras e águas-vivas" width="640"></p>
 
+### 🧹 Desative apps pré-instalados
+
+Na página do celular, abra **Principal › ADB Shell › Desativar apps pré-instalados**, marque os apps que você não usa e pressione **Permitir** na TV. Nada é apagado: os apps são apenas desativados, e você pode restaurar um ou todos quando quiser.
+
+Antes de desinstalar o Glass Pro Launcher, toque em **Restaurar tudo**. O sistema da TV não permite desativar alguns apps. As listas são do [cleanyourtv](https://github.com/Gathin23/cleanyourtv), de Gathin23.
+
 ### 🌏 Vinte idiomas
 
 English, 繁體中文, 简体中文, Bahasa Indonesia, Čeština, Deutsch, Español, Français, Italiano, Nederlands, Polski, Português (Brasil), Tiếng Việt, Türkçe, Русский, Українська, हिन्दी, ไทย, 日本語, 한국어, seja qual for o idioma da TV.
