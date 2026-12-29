@@ -3,6 +3,14 @@
 What changed in each version. From 1.3 this is a personal fork: versions are built and installed here (see
 [RELEASING.md](RELEASING.md)); 1.2.2 and earlier are upstream Glass TV releases.
 
+## 6.1.1 · 2026-12-29
+
+### Fixed
+
+- **The screensaver no longer starts right after you turn on the TV.** If the TV had been off for longer than the
+  screensaver's time and you didn't press another button, it could appear within a minute. Now the full time counts from
+  when the TV turns on.
+
 ## 6.1 · 2026-12-29
 
 ### Added

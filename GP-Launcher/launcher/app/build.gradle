@@ -21,8 +21,8 @@ android {
         applicationId 'com.glassprolauncher'
         minSdk 25          // Fire OS 6 is Android 7.1 / API 25; Fire OS 7 is API 28; Fire OS 8 is API 30
         targetSdk 34       // Google Play Protect blocks a first install of anything lower on Android 14 (Google TV)
-        versionCode 46
-        versionName '6.1.0'
+        versionCode 47
+        versionName '6.1.1'
         resourceConfigurations += ['en','cs','de','es','fr','hi','in','it','ja','ko','nl','pl','pt-rBR','ru','th','tr','uk','vi','zh-rCN','zh-rTW']
         // Where the screensavers come from; -PscreensaversUrl=http://10.0.2.2:8099/ tries new ones from this computer
         def tried = project.findProperty('screensaversUrl')

@@ -109,13 +109,31 @@ public class HomeButtonService extends AccessibilityService {
      */
     private boolean screenUnknown;
 
+    static final int SCREEN_ON_NONE = 0, SCREEN_ON_CHECK_AMAZON = 1, SCREEN_ON_OPEN_GLASS = 2;
+
+    /**
+     * What screenOn does when the TV wakes: always re-arms the screensaver from wake-up
+     * (replacing any 60 s RECHECK queued while the screen was off), then decides what to show.
+     */
+    static int onScreenOn(boolean[] screenUnknown, boolean fireHomeOnTop, boolean visitingFireHome,
+            Runnable armScreensaver) {
+        armScreensaver.run();
+        if (screenUnknown[0]) {
+            screenUnknown[0] = false;
+            return SCREEN_ON_CHECK_AMAZON;
+        }
+        return fireHomeOnTop && !visitingFireHome ? SCREEN_ON_OPEN_GLASS : SCREEN_ON_NONE;
+    }
+
     private final android.content.BroadcastReceiver screenOn = new android.content.BroadcastReceiver() {
         @Override
         public void onReceive(Context context, Intent intent) {
-            if (screenUnknown) {
-                screenUnknown = false;
+            boolean[] unknown = {screenUnknown};
+            int action = onScreenOn(unknown, fireHomeOnTop, visitingFireHome, HomeButtonService.this::armScreensaver);
+            screenUnknown = unknown[0];
+            if (action == SCREEN_ON_CHECK_AMAZON) {
                 handler.postDelayed(HomeButtonService.this::glassIfAmazonHome, 1_000L);
-            } else if (fireHomeOnTop && !visitingFireHome) {
+            } else if (action == SCREEN_ON_OPEN_GLASS) {
                 openGlass();
             }
         }

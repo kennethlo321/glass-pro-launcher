@@ -776,6 +776,34 @@ public class CoreTest {
         assertEquals(20_000, HomeButtonService.pondDelay(20_000, 15_000)); // unless that was chosen
     }
 
+    @Test public void screenOnAlwaysRearmsScreensaverAcrossAllBranches() {
+        int[] armed = {0};
+        Runnable arm = () -> armed[0]++;
+
+        // Normal wake (Glass or an app in front): still re-arms so a 60 s RECHECK from standby won't fire early
+        boolean[] unknown = {false};
+        assertEquals(HomeButtonService.SCREEN_ON_NONE,
+                HomeButtonService.onScreenOn(unknown, false, false, arm));
+        assertEquals(1, armed[0]);
+
+        // Wake after repair while screen was off: re-arms and checks Amazon's home, clearing screenUnknown
+        unknown[0] = true;
+        assertEquals(HomeButtonService.SCREEN_ON_CHECK_AMAZON,
+                HomeButtonService.onScreenOn(unknown, true, false, arm));
+        assertFalse(unknown[0]);
+        assertEquals(2, armed[0]);
+
+        // Wake with Amazon's home on top: re-arms and opens Glass
+        assertEquals(HomeButtonService.SCREEN_ON_OPEN_GLASS,
+                HomeButtonService.onScreenOn(unknown, true, false, arm));
+        assertEquals(3, armed[0]);
+
+        // Wake while visiting System Home: re-arms, leaves Amazon's home alone
+        assertEquals(HomeButtonService.SCREEN_ON_NONE,
+                HomeButtonService.onScreenOn(unknown, true, true, arm));
+        assertEquals(4, armed[0]);
+    }
+
     @Test public void powerDumpGivesLastKeyPressAndWakefulness() {
         String dump = "POWER MANAGER (dumpsys power)\n\nPower Manager State:\n  mDirty=0x0\n  mWakefulness=Awake\n"
                 + "  mLastWakeTime=1000 (5000 ms ago)\n  mLastUserActivityTime=123456 (2000 ms ago)\n";
