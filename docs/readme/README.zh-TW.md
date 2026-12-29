@@ -223,6 +223,14 @@ Glass Pro Launcher 完全免費，沒有廣告，也沒有追蹤，是我用自�
 
 [BV Pro](https://github.com/kennethlo321/bv-pro) 是同一作者的 Android TV 嗶哩嗶哩用戶端，採用同樣的玻璃風格介面，播放更穩定，並會每天自動檢查更新。
 
+## 推薦：SubOverlay
+
+<a href="https://github.com/kennethlo321/suboverlay"><img src="https://raw.githubusercontent.com/kennethlo321/suboverlay/main/docs/banner.webp" alt="SubOverlay" width="240"></a>
+
+[SubOverlay](https://github.com/kennethlo321/suboverlay)：Android TV 與 Fire TV 專用的零延遲雙語懸浮字幕助手。
+跨平台支援 Emby、Jellyfin、Kodi、Plex 與 Stremio，結合線上字幕搜尋（FFsubsync 自動對齊）與 14 大 AI 翻譯引擎。
+免費、開源、零廣告、全程免電腦設定。
+
 ## 鳴謝
 
 Glass Pro Launcher 基於以下開源專案，詳情見[英文版](../../README.md#credits-and-licences)：

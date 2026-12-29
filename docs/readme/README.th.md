@@ -238,6 +238,14 @@ Glass Pro Launcher ใช้ฟรี ไม่มีโฆษณา ไม่�
 
 [BV Pro](https://github.com/kennethlo321/bv-pro) คือแอป bilibili สำหรับ Android TV จากผู้พัฒนาคนเดียวกัน ในสไตล์กระจกแบบเดียวกัน เล่นได้เสถียรกว่า และตรวจหาอัปเดตทุกวัน
 
+## ลองใช้ด้วย: SubOverlay
+
+<a href="https://github.com/kennethlo321/suboverlay"><img src="https://raw.githubusercontent.com/kennethlo321/suboverlay/main/docs/banner.webp" alt="SubOverlay" width="240"></a>
+
+[SubOverlay](https://github.com/kennethlo321/suboverlay) — ผู้ช่วยซับไตเติลลอยสองภาษาแบบไร้ดีเลย์สำหรับ Android TV และ Fire TV
+รองรับ Emby, Jellyfin, Kodi, Plex และ Stremio — ผสานการค้นหาซับไตเติลออนไลน์ (จัดเวลาอัตโนมัติด้วย FFsubsync) กับ 14 เอ็นจิ้นแปลภาษา AI
+ฟรี โอเพนซอร์ส ไม่มีโฆษณา ตั้งค่าได้โดยไม่ต้องใช้คอมพิวเตอร์
+
 ## เครดิต
 
 Glass Pro Launcher สร้างขึ้นจากโปรเจกต์โอเพนซอร์สเหล่านี้ (รายละเอียดใน[ฉบับภาษาอังกฤษ](../../README.md#credits-and-licences)):

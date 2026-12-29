@@ -238,6 +238,14 @@ Glass Pro Launcher ücretsizdir, reklamsızdır, izleme yapmaz ve onu boş zaman
 
 [BV Pro](https://github.com/kennethlo321/bv-pro) aynı geliştiriciden, aynı cam tarzında, daha kararlı oynatma ve günlük güncelleme denetimi sunan bir Android TV bilibili istemcisidir.
 
+## Bunu da deneyin: SubOverlay
+
+<a href="https://github.com/kennethlo321/suboverlay"><img src="https://raw.githubusercontent.com/kennethlo321/suboverlay/main/docs/banner.webp" alt="SubOverlay" width="240"></a>
+
+[SubOverlay](https://github.com/kennethlo321/suboverlay) — Android TV ve Fire TV için sıfır gecikmeli çift dilli kayan altyazı yardımcısı.
+Emby, Jellyfin, Kodi, Plex ve Stremio'da çalışır — çevrimiçi altyazı aramayı (FFsubsync otomatik hizalama) ve 14 yapay zeka çeviri motorunu bir araya getirir.
+Ücretsiz, açık kaynak, reklamsız, bilgisayarsız kurulum.
+
 ## Teşekkürler
 
 Glass Pro Launcher şu açık kaynak projelerin üzerine kuruludur (ayrıntılar [İngilizce sürümde](../../README.md#credits-and-licences)):

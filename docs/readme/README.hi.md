@@ -238,6 +238,14 @@ Glass Pro Launcher मुफ़्त है, इसमें न विज्�
 
 [BV Pro](https://github.com/kennethlo321/bv-pro) इसी डेवलपर का Android TV के लिए bilibili क्लाइंट है, उसी कांच वाली शैली में, ज़्यादा स्थिर प्लेबैक और रोज़ाना अपडेट की जांच के साथ।
 
+## यह भी आज़माएं: SubOverlay
+
+<a href="https://github.com/kennethlo321/suboverlay"><img src="https://raw.githubusercontent.com/kennethlo321/suboverlay/main/docs/banner.webp" alt="SubOverlay" width="240"></a>
+
+[SubOverlay](https://github.com/kennethlo321/suboverlay) — Android TV और Fire TV के लिए ज़ीरो-लेटेंसी द्विभाषी फ़्लोटिंग सबटाइटल सहायक।
+Emby, Jellyfin, Kodi, Plex और Stremio के साथ काम करता है — ऑनलाइन सबटाइटल खोज (FFsubsync ऑटो-सिंक के साथ) और 14 AI अनुवाद इंजनों का संयोजन।
+मुफ़्त, ओपन-सोर्स, विज्ञापन-रहित, बिना कंप्यूटर सेटअप।
+
 ## आभार
 
 Glass Pro Launcher इन ओपन सोर्स प्रोजेक्ट पर बना है (पूरी जानकारी [अंग्रेज़ी वर्शन](../../README.md#credits-and-licences) में):

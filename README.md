@@ -370,6 +370,14 @@ Glass Pro Launcher is free, with no ads and no tracking, and I build it in my ow
 [BV Pro](https://github.com/kennethlo321/bv-pro) is a bilibili client for Android TV by the same author, in the same glass style, with steadier
 playback and a daily update check.
 
+## Also try: SubOverlay
+
+<a href="https://github.com/kennethlo321/suboverlay"><img src="https://raw.githubusercontent.com/kennethlo321/suboverlay/main/docs/banner.webp" alt="SubOverlay" width="240"></a>
+
+[SubOverlay](https://github.com/kennethlo321/suboverlay) — Zero-delay dual floating subtitles for Android TV & Fire TV.
+Bilingual subtitles, online search with FFsubsync alignment, and 14 AI translation engines — across Emby, Jellyfin, Kodi, Plex, and Stremio.
+Free, open-source, no ads, no computer needed.
+
 ## Credits and licences
 
 Glass Pro Launcher stands on other people's open-source work. Please go give them a star.

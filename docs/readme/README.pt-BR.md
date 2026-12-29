@@ -238,6 +238,14 @@ O Glass Pro Launcher é gratuito, sem anúncios nem rastreamento, e eu o desenvo
 
 [BV Pro](https://github.com/kennethlo321/bv-pro) é um cliente bilibili para Android TV do mesmo autor, no mesmo estilo de vidro, com reprodução mais estável e verificação diária de atualizações.
 
+## Experimente também: SubOverlay
+
+<a href="https://github.com/kennethlo321/suboverlay"><img src="https://raw.githubusercontent.com/kennethlo321/suboverlay/main/docs/banner.webp" alt="SubOverlay" width="240"></a>
+
+[SubOverlay](https://github.com/kennethlo321/suboverlay) — Legendas duplas flutuantes sem atraso para Android TV e Fire TV.
+Legendas bilíngues, busca online com alinhamento FFsubsync e 14 mecanismos de IA — no Emby, Jellyfin, Kodi, Plex e Stremio.
+Grátis, open-source, sem anúncios, sem computador.
+
 ## Créditos
 
 O Glass Pro Launcher se apoia nestes projetos de código aberto (detalhes na [versão em inglês](../../README.md#credits-and-licences)):
