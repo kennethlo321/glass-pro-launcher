@@ -232,19 +232,18 @@ Glass Pro Launcher मुफ़्त है, इसमें न विज्�
 
 <a href="https://buymeacoffee.com/kennethlo1w"><img src="https://cdn.buymeacoffee.com/buttons/v2/default-yellow.png" alt="Buy Me a Coffee" height="50"></a>
 
-## यह भी आज़माएं: BV Pro
+## इसी डेवलपर के अन्य प्रोजेक्ट
 
-<a href="https://github.com/kennethlo321/bv-pro"><img src="https://raw.githubusercontent.com/kennethlo321/bv-pro/master/icon.png" alt="BV Pro" width="120"></a>
-
-[BV Pro](https://github.com/kennethlo321/bv-pro) इसी डेवलपर का Android TV के लिए bilibili क्लाइंट है, उसी कांच वाली शैली में, ज़्यादा स्थिर प्लेबैक और रोज़ाना अपडेट की जांच के साथ।
-
-## यह भी आज़माएं: SubOverlay
-
-<a href="https://github.com/kennethlo321/suboverlay"><img src="https://raw.githubusercontent.com/kennethlo321/suboverlay/main/docs/banner.webp" alt="SubOverlay" width="240"></a>
-
-[SubOverlay](https://github.com/kennethlo321/suboverlay) — Android TV और Fire TV के लिए ज़ीरो-लेटेंसी द्विभाषी फ़्लोटिंग सबटाइटल सहायक।
-Emby, Jellyfin, Kodi, Plex और Stremio के साथ काम करता है — ऑनलाइन सबटाइटल खोज (FFsubsync ऑटो-सिंक के साथ) और 14 AI अनुवाद इंजनों का संयोजन।
-मुफ़्त, ओपन-सोर्स, विज्ञापन-रहित, बिना कंप्यूटर सेटअप।
+<table>
+<tr>
+<td width="112"><a href="https://github.com/kennethlo321/bv-pro"><img src="https://raw.githubusercontent.com/kennethlo321/suboverlay/main/docs/icons/bv-pro.png" alt="BV Pro" width="88"></a></td>
+<td><a href="https://github.com/kennethlo321/bv-pro"><b>BV Pro</b></a><br>उसी ग्लास डिज़ाइन में Android TV के लिए Bilibili क्लाइंट।</td>
+</tr>
+<tr>
+<td width="112"><a href="https://github.com/kennethlo321/suboverlay"><img src="https://raw.githubusercontent.com/kennethlo321/suboverlay/main/docs/icons/suboverlay.png" alt="SubOverlay" width="88"></a></td>
+<td><a href="https://github.com/kennethlo321/suboverlay"><b>SubOverlay</b></a><br>Android TV और Fire TV के लिए ज़ीरो-लेटेंसी द्विभाषी फ़्लोटिंग सबटाइटल सहायक।</td>
+</tr>
+</table>
 
 ## आभार
 

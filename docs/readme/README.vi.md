@@ -232,19 +232,18 @@ Glass Pro Launcher miễn phí, không quảng cáo, không theo dõi, và tôi 
 
 <a href="https://buymeacoffee.com/kennethlo1w"><img src="https://cdn.buymeacoffee.com/buttons/v2/default-yellow.png" alt="Buy Me a Coffee" height="50"></a>
 
-## Hãy thử thêm: BV Pro
+## Ứng dụng khác cùng tác giả
 
-<a href="https://github.com/kennethlo321/bv-pro"><img src="https://raw.githubusercontent.com/kennethlo321/bv-pro/master/icon.png" alt="BV Pro" width="120"></a>
-
-[BV Pro](https://github.com/kennethlo321/bv-pro) là ứng dụng xem bilibili cho Android TV của cùng tác giả, cùng phong cách kính, phát ổn định hơn và kiểm tra cập nhật hằng ngày.
-
-## Hãy thử thêm: SubOverlay
-
-<a href="https://github.com/kennethlo321/suboverlay"><img src="https://raw.githubusercontent.com/kennethlo321/suboverlay/main/docs/banner.webp" alt="SubOverlay" width="240"></a>
-
-[SubOverlay](https://github.com/kennethlo321/suboverlay) — Phụ đề nổi song ngữ không độ trễ cho Android TV & Fire TV.
-Phụ đề 2 ngôn ngữ, tìm kiếm trực tuyến với đồng bộ FFsubsync và 14 công cụ dịch AI — cho Emby, Jellyfin, Kodi, Plex và Stremio.
-Miễn phí, mã nguồn mở, không quảng cáo, không cần máy tính.
+<table>
+<tr>
+<td width="112"><a href="https://github.com/kennethlo321/bv-pro"><img src="https://raw.githubusercontent.com/kennethlo321/suboverlay/main/docs/icons/bv-pro.png" alt="BV Pro" width="88"></a></td>
+<td><a href="https://github.com/kennethlo321/bv-pro"><b>BV Pro</b></a> là ứng dụng xem bilibili cho Android TV của cùng tác giả, cùng phong cách kính, phát ổn định hơn và kiểm tra cập nhật hằng ngày.</td>
+</tr>
+<tr>
+<td width="112"><a href="https://github.com/kennethlo321/suboverlay"><img src="https://raw.githubusercontent.com/kennethlo321/suboverlay/main/docs/icons/suboverlay.png" alt="SubOverlay" width="88"></a></td>
+<td><a href="https://github.com/kennethlo321/suboverlay"><b>SubOverlay</b></a><br>Phụ đề nổi song ngữ không độ trễ cho Android TV & Fire TV.</td>
+</tr>
+</table>
 
 ## Ghi công
 

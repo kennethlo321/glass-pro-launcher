@@ -232,19 +232,18 @@ Glass Pro Launcher es gratis, sin anuncios ni rastreo, y lo hago en mi tiempo li
 
 <a href="https://buymeacoffee.com/kennethlo1w"><img src="https://cdn.buymeacoffee.com/buttons/v2/default-yellow.png" alt="Buy Me a Coffee" height="50"></a>
 
-## Prueba también: BV Pro
+## Más apps del mismo autor
 
-<a href="https://github.com/kennethlo321/bv-pro"><img src="https://raw.githubusercontent.com/kennethlo321/bv-pro/master/icon.png" alt="BV Pro" width="120"></a>
-
-[BV Pro](https://github.com/kennethlo321/bv-pro) es un cliente de bilibili para Android TV del mismo autor, con el mismo estilo de cristal, reproducción más estable y comprobación diaria de actualizaciones.
-
-## Prueba también: SubOverlay
-
-<a href="https://github.com/kennethlo321/suboverlay"><img src="https://raw.githubusercontent.com/kennethlo321/suboverlay/main/docs/banner.webp" alt="SubOverlay" width="240"></a>
-
-[SubOverlay](https://github.com/kennethlo321/suboverlay) — Subtítulos dobles flotantes sin retraso para Android TV y Fire TV.
-Subtítulos bilingües, búsqueda online con sincronización FFsubsync y 14 motores de IA — para Emby, Jellyfin, Kodi, Plex y Stremio.
-Gratis, código abierto, sin anuncios, sin ordenador.
+<table>
+<tr>
+<td width="112"><a href="https://github.com/kennethlo321/bv-pro"><img src="https://raw.githubusercontent.com/kennethlo321/suboverlay/main/docs/icons/bv-pro.png" alt="BV Pro" width="88"></a></td>
+<td><a href="https://github.com/kennethlo321/bv-pro"><b>BV Pro</b></a> es un cliente de bilibili para Android TV del mismo autor, con el mismo estilo de cristal, reproducción más estable y comprobación diaria de actualizaciones.</td>
+</tr>
+<tr>
+<td width="112"><a href="https://github.com/kennethlo321/suboverlay"><img src="https://raw.githubusercontent.com/kennethlo321/suboverlay/main/docs/icons/suboverlay.png" alt="SubOverlay" width="88"></a></td>
+<td><a href="https://github.com/kennethlo321/suboverlay"><b>SubOverlay</b></a><br>Subtítulos dobles flotantes sin retraso para Android TV y Fire TV.</td>
+</tr>
+</table>
 
 ## Créditos
 

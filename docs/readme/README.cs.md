@@ -232,19 +232,18 @@ Glass Pro Launcher je zdarma, bez reklam a sledování, a vyvíjím ho ve volné
 
 <a href="https://buymeacoffee.com/kennethlo1w"><img src="https://cdn.buymeacoffee.com/buttons/v2/default-yellow.png" alt="Buy Me a Coffee" height="50"></a>
 
-## Vyzkoušejte také: BV Pro
+## Další projekty autora
 
-<a href="https://github.com/kennethlo321/bv-pro"><img src="https://raw.githubusercontent.com/kennethlo321/bv-pro/master/icon.png" alt="BV Pro" width="120"></a>
-
-[BV Pro](https://github.com/kennethlo321/bv-pro) je klient bilibili pro Android TV od stejného autora, ve stejném skleněném stylu, se stabilnějším přehráváním a denní kontrolou aktualizací.
-
-## Vyzkoušejte také: SubOverlay
-
-<a href="https://github.com/kennethlo321/suboverlay"><img src="https://raw.githubusercontent.com/kennethlo321/suboverlay/main/docs/banner.webp" alt="SubOverlay" width="240"></a>
-
-[SubOverlay](https://github.com/kennethlo321/suboverlay) — Duální plovoucí titulky bez zpoždění pro Android TV a Fire TV.
-Dvojjazyčné titulky, online vyhledávání se synchronizací FFsubsync a 14 AI překladačů — pro Emby, Jellyfin, Kodi, Plex a Stremio.
-Zdarma, open-source, bez reklam, bez počítače.
+<table>
+<tr>
+<td width="112"><a href="https://github.com/kennethlo321/bv-pro"><img src="https://raw.githubusercontent.com/kennethlo321/suboverlay/main/docs/icons/bv-pro.png" alt="BV Pro" width="88"></a></td>
+<td><a href="https://github.com/kennethlo321/bv-pro"><b>BV Pro</b></a> je klient bilibili pro Android TV od stejného autora, ve stejném skleněném stylu, se stabilnějším přehráváním a denní kontrolou aktualizací.</td>
+</tr>
+<tr>
+<td width="112"><a href="https://github.com/kennethlo321/suboverlay"><img src="https://raw.githubusercontent.com/kennethlo321/suboverlay/main/docs/icons/suboverlay.png" alt="SubOverlay" width="88"></a></td>
+<td><a href="https://github.com/kennethlo321/suboverlay"><b>SubOverlay</b></a><br>Duální plovoucí titulky bez zpoždění pro Android TV a Fire TV.</td>
+</tr>
+</table>
 
 ## Poděkování
 

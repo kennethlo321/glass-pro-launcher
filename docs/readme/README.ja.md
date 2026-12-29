@@ -217,19 +217,18 @@ Glass Pro Launcher は無料で、広告もトラッキングもありません�
 
 <a href="https://buymeacoffee.com/kennethlo1w"><img src="https://cdn.buymeacoffee.com/buttons/v2/default-yellow.png" alt="Buy Me a Coffee" height="50"></a>
 
-## おすすめ：BV Pro
+## 同作者の他のアプリ
 
-<a href="https://github.com/kennethlo321/bv-pro"><img src="https://raw.githubusercontent.com/kennethlo321/bv-pro/master/icon.png" alt="BV Pro" width="120"></a>
-
-[BV Pro](https://github.com/kennethlo321/bv-pro) は同じ作者による Android TV 向けの bilibili クライアントです。同じガラス風デザインで再生がより安定し、毎日自動で更新を確認します。
-
-## おすすめ：SubOverlay
-
-<a href="https://github.com/kennethlo321/suboverlay"><img src="https://raw.githubusercontent.com/kennethlo321/suboverlay/main/docs/banner.webp" alt="SubOverlay" width="240"></a>
-
-[SubOverlay](https://github.com/kennethlo321/suboverlay)：Android TV・Fire TV 向けの遅延ゼロ二言語フローティング字幕アシスタント。
-Emby・Jellyfin・Kodi・Plex・Stremio に対応。オンライン字幕検索（FFsubsync 自動同期）と 14 の AI 翻訳エンジンを搭載。
-無料・オープンソース・広告なし・PC 不要でセットアップ可能。
+<table>
+<tr>
+<td width="112"><a href="https://github.com/kennethlo321/bv-pro"><img src="https://raw.githubusercontent.com/kennethlo321/suboverlay/main/docs/icons/bv-pro.png" alt="BV Pro" width="88"></a></td>
+<td><a href="https://github.com/kennethlo321/bv-pro"><b>BV Pro</b></a><br>同じガラスデザインの Android TV 用 Bilibili クライアント。</td>
+</tr>
+<tr>
+<td width="112"><a href="https://github.com/kennethlo321/suboverlay"><img src="https://raw.githubusercontent.com/kennethlo321/suboverlay/main/docs/icons/suboverlay.png" alt="SubOverlay" width="88"></a></td>
+<td><a href="https://github.com/kennethlo321/suboverlay"><b>SubOverlay</b></a><br>Android TV・Fire TV 向けの遅延ゼロ二言語フローティング字幕アシスタント。</td>
+</tr>
+</table>
 
 ## クレジット
 

@@ -232,19 +232,18 @@ Glass Pro Launcher безкоштовний, без реклами й стеже
 
 <a href="https://buymeacoffee.com/kennethlo1w"><img src="https://cdn.buymeacoffee.com/buttons/v2/default-yellow.png" alt="Buy Me a Coffee" height="50"></a>
 
-## Спробуйте також: BV Pro
+## Інші проєкти автора
 
-<a href="https://github.com/kennethlo321/bv-pro"><img src="https://raw.githubusercontent.com/kennethlo321/bv-pro/master/icon.png" alt="BV Pro" width="120"></a>
-
-[BV Pro](https://github.com/kennethlo321/bv-pro) — клієнт bilibili для Android TV від того самого автора, у тому ж скляному стилі, зі стабільнішим відтворенням і щоденною перевіркою оновлень.
-
-## Спробуйте також: SubOverlay
-
-<a href="https://github.com/kennethlo321/suboverlay"><img src="https://raw.githubusercontent.com/kennethlo321/suboverlay/main/docs/banner.webp" alt="SubOverlay" width="240"></a>
-
-[SubOverlay](https://github.com/kennethlo321/suboverlay) — Двомовні плаваючі субтитри без затримки для Android TV та Fire TV.
-Працює з Emby, Jellyfin, Kodi, Plex та Stremio — поєднує онлайн-пошук субтитрів (з автосинхронізацією FFsubsync) і 14 двигунів ШІ-перекладу.
-Безкоштовно, відкритий вихідний код, без реклами, налаштування без комп'ютера.
+<table>
+<tr>
+<td width="112"><a href="https://github.com/kennethlo321/bv-pro"><img src="https://raw.githubusercontent.com/kennethlo321/suboverlay/main/docs/icons/bv-pro.png" alt="BV Pro" width="88"></a></td>
+<td><a href="https://github.com/kennethlo321/bv-pro"><b>BV Pro</b></a><br>Клієнт Bilibili для Android TV у тому ж скляному стилі.</td>
+</tr>
+<tr>
+<td width="112"><a href="https://github.com/kennethlo321/suboverlay"><img src="https://raw.githubusercontent.com/kennethlo321/suboverlay/main/docs/icons/suboverlay.png" alt="SubOverlay" width="88"></a></td>
+<td><a href="https://github.com/kennethlo321/suboverlay"><b>SubOverlay</b></a><br>Двомовні плаваючі субтитри без затримки для Android TV та Fire TV.</td>
+</tr>
+</table>
 
 ## Подяки
 

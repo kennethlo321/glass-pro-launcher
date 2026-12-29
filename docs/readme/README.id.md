@@ -232,19 +232,18 @@ Glass Pro Launcher gratis, tanpa iklan dan tanpa pelacakan, dan saya membuatnya 
 
 <a href="https://buymeacoffee.com/kennethlo1w"><img src="https://cdn.buymeacoffee.com/buttons/v2/default-yellow.png" alt="Buy Me a Coffee" height="50"></a>
 
-## Coba juga: BV Pro
+## Karya lain penulis
 
-<a href="https://github.com/kennethlo321/bv-pro"><img src="https://raw.githubusercontent.com/kennethlo321/bv-pro/master/icon.png" alt="BV Pro" width="120"></a>
-
-[BV Pro](https://github.com/kennethlo321/bv-pro) adalah klien bilibili untuk Android TV dari pembuat yang sama, dengan gaya kaca yang sama, pemutaran lebih stabil, dan pemeriksaan pembaruan harian.
-
-## Coba juga: SubOverlay
-
-<a href="https://github.com/kennethlo321/suboverlay"><img src="https://raw.githubusercontent.com/kennethlo321/suboverlay/main/docs/banner.webp" alt="SubOverlay" width="240"></a>
-
-[SubOverlay](https://github.com/kennethlo321/suboverlay) — Subtitle mengambang ganda tanpa jeda untuk Android TV & Fire TV.
-Subtitle dua bahasa, pencarian online dengan sinkronisasi FFsubsync, dan 14 mesin terjemahan AI — untuk Emby, Jellyfin, Kodi, Plex, dan Stremio.
-Gratis, open-source, tanpa iklan, tanpa komputer.
+<table>
+<tr>
+<td width="112"><a href="https://github.com/kennethlo321/bv-pro"><img src="https://raw.githubusercontent.com/kennethlo321/suboverlay/main/docs/icons/bv-pro.png" alt="BV Pro" width="88"></a></td>
+<td><a href="https://github.com/kennethlo321/bv-pro"><b>BV Pro</b></a> adalah klien bilibili untuk Android TV dari pembuat yang sama, dengan gaya kaca yang sama, pemutaran lebih stabil, dan pemeriksaan pembaruan harian.</td>
+</tr>
+<tr>
+<td width="112"><a href="https://github.com/kennethlo321/suboverlay"><img src="https://raw.githubusercontent.com/kennethlo321/suboverlay/main/docs/icons/suboverlay.png" alt="SubOverlay" width="88"></a></td>
+<td><a href="https://github.com/kennethlo321/suboverlay"><b>SubOverlay</b></a><br>Subtitle mengambang ganda tanpa jeda untuk Android TV & Fire TV.</td>
+</tr>
+</table>
 
 ## Kredit
 

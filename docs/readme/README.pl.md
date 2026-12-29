@@ -232,19 +232,18 @@ Glass Pro Launcher jest darmowy, bez reklam i śledzenia, a tworzę go w wolnym 
 
 <a href="https://buymeacoffee.com/kennethlo1w"><img src="https://cdn.buymeacoffee.com/buttons/v2/default-yellow.png" alt="Buy Me a Coffee" height="50"></a>
 
-## Wypróbuj też: BV Pro
+## Inne aplikacje autora
 
-<a href="https://github.com/kennethlo321/bv-pro"><img src="https://raw.githubusercontent.com/kennethlo321/bv-pro/master/icon.png" alt="BV Pro" width="120"></a>
-
-[BV Pro](https://github.com/kennethlo321/bv-pro) to klient bilibili dla Android TV od tego samego autora, w tym samym szklanym stylu, ze stabilniejszym odtwarzaniem i codziennym sprawdzaniem aktualizacji.
-
-## Wypróbuj też: SubOverlay
-
-<a href="https://github.com/kennethlo321/suboverlay"><img src="https://raw.githubusercontent.com/kennethlo321/suboverlay/main/docs/banner.webp" alt="SubOverlay" width="240"></a>
-
-[SubOverlay](https://github.com/kennethlo321/suboverlay) — Podwójne pływające napisy bez opóźnień dla Android TV i Fire TV.
-Dwujęzyczne napisy, wyszukiwanie online z synchronizacją FFsubsync i 14 silników AI — dla Emby, Jellyfin, Kodi, Plex i Stremio.
-Darmowy, open-source, bez reklam, bez komputera.
+<table>
+<tr>
+<td width="112"><a href="https://github.com/kennethlo321/bv-pro"><img src="https://raw.githubusercontent.com/kennethlo321/suboverlay/main/docs/icons/bv-pro.png" alt="BV Pro" width="88"></a></td>
+<td><a href="https://github.com/kennethlo321/bv-pro"><b>BV Pro</b></a> to klient bilibili dla Android TV od tego samego autora, w tym samym szklanym stylu, ze stabilniejszym odtwarzaniem i codziennym sprawdzaniem aktualizacji.</td>
+</tr>
+<tr>
+<td width="112"><a href="https://github.com/kennethlo321/suboverlay"><img src="https://raw.githubusercontent.com/kennethlo321/suboverlay/main/docs/icons/suboverlay.png" alt="SubOverlay" width="88"></a></td>
+<td><a href="https://github.com/kennethlo321/suboverlay"><b>SubOverlay</b></a><br>Podwójne pływające napisy bez opóźnień dla Android TV i Fire TV.</td>
+</tr>
+</table>
 
 ## Podziękowania
 

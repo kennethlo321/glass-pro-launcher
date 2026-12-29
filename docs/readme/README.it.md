@@ -232,19 +232,18 @@ Glass Pro Launcher è gratuito, senza pubblicità né tracciamento, e lo svilupp
 
 <a href="https://buymeacoffee.com/kennethlo1w"><img src="https://cdn.buymeacoffee.com/buttons/v2/default-yellow.png" alt="Buy Me a Coffee" height="50"></a>
 
-## Prova anche: BV Pro
+## Altre app dello stesso autore
 
-<a href="https://github.com/kennethlo321/bv-pro"><img src="https://raw.githubusercontent.com/kennethlo321/bv-pro/master/icon.png" alt="BV Pro" width="120"></a>
-
-[BV Pro](https://github.com/kennethlo321/bv-pro) è un client bilibili per Android TV dello stesso autore, nello stesso stile di vetro, con riproduzione più stabile e controllo quotidiano degli aggiornamenti.
-
-## Prova anche: SubOverlay
-
-<a href="https://github.com/kennethlo321/suboverlay"><img src="https://raw.githubusercontent.com/kennethlo321/suboverlay/main/docs/banner.webp" alt="SubOverlay" width="240"></a>
-
-[SubOverlay](https://github.com/kennethlo321/suboverlay) — Doppi sottotitoli mobili senza ritardo per Android TV e Fire TV.
-Sottotitoli bilingue, ricerca online con sincronizzazione FFsubsync e 14 motori AI — per Emby, Jellyfin, Kodi, Plex e Stremio.
-Gratuito, open-source, senza pubblicità, senza computer.
+<table>
+<tr>
+<td width="112"><a href="https://github.com/kennethlo321/bv-pro"><img src="https://raw.githubusercontent.com/kennethlo321/suboverlay/main/docs/icons/bv-pro.png" alt="BV Pro" width="88"></a></td>
+<td><a href="https://github.com/kennethlo321/bv-pro"><b>BV Pro</b></a> è un client bilibili per Android TV dello stesso autore, nello stesso stile di vetro, con riproduzione più stabile e controllo quotidiano degli aggiornamenti.</td>
+</tr>
+<tr>
+<td width="112"><a href="https://github.com/kennethlo321/suboverlay"><img src="https://raw.githubusercontent.com/kennethlo321/suboverlay/main/docs/icons/suboverlay.png" alt="SubOverlay" width="88"></a></td>
+<td><a href="https://github.com/kennethlo321/suboverlay"><b>SubOverlay</b></a><br>Doppi sottotitoli mobili senza ritardo per Android TV e Fire TV.</td>
+</tr>
+</table>
 
 ## Crediti
 

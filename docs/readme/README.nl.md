@@ -232,19 +232,18 @@ Glass Pro Launcher is gratis, zonder reclame of tracking, en ik maak het in mijn
 
 <a href="https://buymeacoffee.com/kennethlo1w"><img src="https://cdn.buymeacoffee.com/buttons/v2/default-yellow.png" alt="Buy Me a Coffee" height="50"></a>
 
-## Probeer ook: BV Pro
+## Meer van dezelfde maker
 
-<a href="https://github.com/kennethlo321/bv-pro"><img src="https://raw.githubusercontent.com/kennethlo321/bv-pro/master/icon.png" alt="BV Pro" width="120"></a>
-
-[BV Pro](https://github.com/kennethlo321/bv-pro) is een bilibili-client voor Android TV van dezelfde maker, in dezelfde glasstijl, met stabielere weergave en een dagelijkse controle op updates.
-
-## Probeer ook: SubOverlay
-
-<a href="https://github.com/kennethlo321/suboverlay"><img src="https://raw.githubusercontent.com/kennethlo321/suboverlay/main/docs/banner.webp" alt="SubOverlay" width="240"></a>
-
-[SubOverlay](https://github.com/kennethlo321/suboverlay) — Dubbele zwevende ondertitels zonder vertraging voor Android TV & Fire TV.
-Tweetalige ondertitels, online zoeken met FFsubsync-synchronisatie en 14 AI-vertaalengines — voor Emby, Jellyfin, Kodi, Plex en Stremio.
-Gratis, open-source, geen reclame, geen computer nodig.
+<table>
+<tr>
+<td width="112"><a href="https://github.com/kennethlo321/bv-pro"><img src="https://raw.githubusercontent.com/kennethlo321/suboverlay/main/docs/icons/bv-pro.png" alt="BV Pro" width="88"></a></td>
+<td><a href="https://github.com/kennethlo321/bv-pro"><b>BV Pro</b></a> is een bilibili-client voor Android TV van dezelfde maker, in dezelfde glasstijl, met stabielere weergave en een dagelijkse controle op updates.</td>
+</tr>
+<tr>
+<td width="112"><a href="https://github.com/kennethlo321/suboverlay"><img src="https://raw.githubusercontent.com/kennethlo321/suboverlay/main/docs/icons/suboverlay.png" alt="SubOverlay" width="88"></a></td>
+<td><a href="https://github.com/kennethlo321/suboverlay"><b>SubOverlay</b></a><br>Dubbele zwevende ondertitels zonder vertraging voor Android TV & Fire TV.</td>
+</tr>
+</table>
 
 ## Met dank aan
 

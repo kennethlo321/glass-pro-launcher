@@ -232,19 +232,18 @@ O Glass Pro Launcher é gratuito, sem anúncios nem rastreamento, e eu o desenvo
 
 <a href="https://buymeacoffee.com/kennethlo1w"><img src="https://cdn.buymeacoffee.com/buttons/v2/default-yellow.png" alt="Buy Me a Coffee" height="50"></a>
 
-## Experimente também: BV Pro
+## Outros apps do mesmo autor
 
-<a href="https://github.com/kennethlo321/bv-pro"><img src="https://raw.githubusercontent.com/kennethlo321/bv-pro/master/icon.png" alt="BV Pro" width="120"></a>
-
-[BV Pro](https://github.com/kennethlo321/bv-pro) é um cliente bilibili para Android TV do mesmo autor, no mesmo estilo de vidro, com reprodução mais estável e verificação diária de atualizações.
-
-## Experimente também: SubOverlay
-
-<a href="https://github.com/kennethlo321/suboverlay"><img src="https://raw.githubusercontent.com/kennethlo321/suboverlay/main/docs/banner.webp" alt="SubOverlay" width="240"></a>
-
-[SubOverlay](https://github.com/kennethlo321/suboverlay) — Legendas duplas flutuantes sem atraso para Android TV e Fire TV.
-Legendas bilíngues, busca online com alinhamento FFsubsync e 14 mecanismos de IA — no Emby, Jellyfin, Kodi, Plex e Stremio.
-Grátis, open-source, sem anúncios, sem computador.
+<table>
+<tr>
+<td width="112"><a href="https://github.com/kennethlo321/bv-pro"><img src="https://raw.githubusercontent.com/kennethlo321/suboverlay/main/docs/icons/bv-pro.png" alt="BV Pro" width="88"></a></td>
+<td><a href="https://github.com/kennethlo321/bv-pro"><b>BV Pro</b></a> é um cliente bilibili para Android TV do mesmo autor, no mesmo estilo de vidro, com reprodução mais estável e verificação diária de atualizações.</td>
+</tr>
+<tr>
+<td width="112"><a href="https://github.com/kennethlo321/suboverlay"><img src="https://raw.githubusercontent.com/kennethlo321/suboverlay/main/docs/icons/suboverlay.png" alt="SubOverlay" width="88"></a></td>
+<td><a href="https://github.com/kennethlo321/suboverlay"><b>SubOverlay</b></a><br>Legendas duplas flutuantes sem atraso para Android TV e Fire TV.</td>
+</tr>
+</table>
 
 ## Créditos
 

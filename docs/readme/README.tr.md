@@ -232,19 +232,18 @@ Glass Pro Launcher ücretsizdir, reklamsızdır, izleme yapmaz ve onu boş zaman
 
 <a href="https://buymeacoffee.com/kennethlo1w"><img src="https://cdn.buymeacoffee.com/buttons/v2/default-yellow.png" alt="Buy Me a Coffee" height="50"></a>
 
-## Bunu da deneyin: BV Pro
+## Aynı Geliştiriciden Diğer Projeler
 
-<a href="https://github.com/kennethlo321/bv-pro"><img src="https://raw.githubusercontent.com/kennethlo321/bv-pro/master/icon.png" alt="BV Pro" width="120"></a>
-
-[BV Pro](https://github.com/kennethlo321/bv-pro) aynı geliştiriciden, aynı cam tarzında, daha kararlı oynatma ve günlük güncelleme denetimi sunan bir Android TV bilibili istemcisidir.
-
-## Bunu da deneyin: SubOverlay
-
-<a href="https://github.com/kennethlo321/suboverlay"><img src="https://raw.githubusercontent.com/kennethlo321/suboverlay/main/docs/banner.webp" alt="SubOverlay" width="240"></a>
-
-[SubOverlay](https://github.com/kennethlo321/suboverlay) — Android TV ve Fire TV için sıfır gecikmeli çift dilli kayan altyazı yardımcısı.
-Emby, Jellyfin, Kodi, Plex ve Stremio'da çalışır — çevrimiçi altyazı aramayı (FFsubsync otomatik hizalama) ve 14 yapay zeka çeviri motorunu bir araya getirir.
-Ücretsiz, açık kaynak, reklamsız, bilgisayarsız kurulum.
+<table>
+<tr>
+<td width="112"><a href="https://github.com/kennethlo321/bv-pro"><img src="https://raw.githubusercontent.com/kennethlo321/suboverlay/main/docs/icons/bv-pro.png" alt="BV Pro" width="88"></a></td>
+<td><a href="https://github.com/kennethlo321/bv-pro"><b>BV Pro</b></a><br>Aynı cam tasarıma sahip Android TV Bilibili istemcisi.</td>
+</tr>
+<tr>
+<td width="112"><a href="https://github.com/kennethlo321/suboverlay"><img src="https://raw.githubusercontent.com/kennethlo321/suboverlay/main/docs/icons/suboverlay.png" alt="SubOverlay" width="88"></a></td>
+<td><a href="https://github.com/kennethlo321/suboverlay"><b>SubOverlay</b></a><br>Android TV ve Fire TV için sıfır gecikmeli çift dilli kayan altyazı yardımcısı.</td>
+</tr>
+</table>
 
 ## Teşekkürler
 

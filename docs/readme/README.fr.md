@@ -217,20 +217,18 @@ Glass Pro Launcher est gratuit, sans pubs ni pistage, et je le développe sur mo
 
 <a href="https://buymeacoffee.com/kennethlo1w"><img src="https://cdn.buymeacoffee.com/buttons/v2/default-yellow.png" alt="Buy Me a Coffee" height="50"></a>
 
-## À essayer aussi : BV Pro
+## Autres applications du même auteur
 
-<a href="https://github.com/kennethlo321/bv-pro"><img src="https://raw.githubusercontent.com/kennethlo321/bv-pro/master/icon.png" alt="BV Pro" width="120"></a>
-
-[BV Pro](https://github.com/kennethlo321/bv-pro) est un client bilibili pour Android TV du même auteur, avec la même interface en verre, une lecture plus
-stable et une vérification quotidienne des mises à jour.
-
-## À essayer aussi : SubOverlay
-
-<a href="https://github.com/kennethlo321/suboverlay"><img src="https://raw.githubusercontent.com/kennethlo321/suboverlay/main/docs/banner.webp" alt="SubOverlay" width="240"></a>
-
-[SubOverlay](https://github.com/kennethlo321/suboverlay) — Doubles sous-titres flottants sans latence pour Android TV & Fire TV.
-Sous-titres bilingues, recherche en ligne avec alignement FFsubsync et 14 moteurs d'IA — sur Emby, Jellyfin, Kodi, Plex et Stremio.
-Gratuit, open-source, sans publicité, sans ordinateur.
+<table>
+<tr>
+<td width="112"><a href="https://github.com/kennethlo321/bv-pro"><img src="https://raw.githubusercontent.com/kennethlo321/suboverlay/main/docs/icons/bv-pro.png" alt="BV Pro" width="88"></a></td>
+<td><a href="https://github.com/kennethlo321/bv-pro"><b>BV Pro</b></a> est un client bilibili pour Android TV du même auteur, avec la même interface en verre, une lecture plus stable et une vérification quotidienne des mises à jour.</td>
+</tr>
+<tr>
+<td width="112"><a href="https://github.com/kennethlo321/suboverlay"><img src="https://raw.githubusercontent.com/kennethlo321/suboverlay/main/docs/icons/suboverlay.png" alt="SubOverlay" width="88"></a></td>
+<td><a href="https://github.com/kennethlo321/suboverlay"><b>SubOverlay</b></a><br>Doubles sous-titres flottants sans latence pour Android TV & Fire TV.</td>
+</tr>
+</table>
 
 ## Crédits
 
