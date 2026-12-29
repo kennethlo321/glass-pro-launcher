@@ -414,6 +414,7 @@ public class HomeActivity extends Activity {
         // Every glass is one material: one tint (frosted: the dark grey of basic glass, clear: black), thickest
         // on the menus (words on them), then the dock, thinnest on the small buttons
         look.addFrostPanel(band, 30, 0x40141417, 0x1FFFFFFF, 1, 0x26000000);
+        look.addFrostPanelLike(band, moveHint);
         look.addFrostPanel(inputsMenu, 20, 0x66141417, 0x33FFFFFF, 1, 0x59000000); // clear: a light tint, text gets a shadow
         for (View pill : pills) look.addFrostPanel(pill, 20, 0x26141417, 0x1FFFFFFF, 1, 0x1F000000);
         look.addFrostPanel(timePill, 20, 0x26141417, 0x1FFFFFFF, 1, 0x1F000000);
@@ -3957,21 +3958,11 @@ public class HomeActivity extends Activity {
         moveHint.setTypeface(Fonts.system(style == HINT_NOTICE ? 500 : 400));
         moveHint.setTextSize(style == HINT_NOTICE ? 20 : 17);
         if (style == HINT_CAPTION) {
-            moveHint.setBackground(null);
             moveHint.setPadding((int) dp(4), (int) dp(4), (int) dp(4), (int) dp(4));
-        } else if (look.clear()) {
-            // Clear glass: the same see-through look as the menus
-            GradientDrawable bar = new GradientDrawable();
-            bar.setCornerRadius(dp(20));
-            bar.setColor(0x59000000);
-            bar.setStroke(Math.max(1, Math.round(dp(1))), 0x40FFFFFF);
-            moveHint.setBackground(bar);
-            moveHint.setPadding((int) dp(24), (int) dp(12), (int) dp(24), (int) dp(12));
         } else {
-            moveHint.setBackgroundResource(R.drawable.menu_bg);
             moveHint.setPadding((int) dp(24), (int) dp(12), (int) dp(24), (int) dp(12));
         }
-        if (look.clear()) moveHint.setShadowLayer(dp(4), 0, dp(1), 0xB3000000);
+        if (look.clear() || look.frost()) moveHint.setShadowLayer(dp(4), 0, dp(1), 0xB3000000);
         else moveHint.setShadowLayer(0, 0, 0, 0);
         float shown = style == HINT_CAPTION ? 0.95f : 1f;
         // When the page is scrolled up (grid, or moving a tile) the bottom of the screen is empty, so

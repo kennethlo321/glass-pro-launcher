@@ -220,4 +220,10 @@
     <string name="gh_failed_older">"%s: telewizor ma już tę lub nowszą wersję"</string>
     <string name="gh_failed_space">"%s: za mało miejsca na aktualizację"</string>
     <string name="gh_failed">"%s: aktualizacja nie została zainstalowana"</string>
+    <string name="debloat_ask_disable">Wyłącz preinstalowane aplikacje · Wyłącz %d aplikacji</string>
+    <string name="debloat_ask_enable">Wyłącz preinstalowane aplikacje · Przywróć %d aplikacji</string>
+    <string name="debloat_ask_reapply">Wyłącz preinstalowane aplikacje · Wyłącz ponownie po aktualizacji (%d zapisanych)</string>
+    <string name="debloat_ask_sync">Wyłącz preinstalowane aplikacje · Sprawdź stan aplikacji TV</string>
+    <string name="debloat_ask_enable_other">Wyłącz preinstalowane aplikacje · Przywróć %s</string>
+    <string name="debloat_ask_inspect_other">Wyłącz preinstalowane aplikacje · Sprawdź aplikacje wyłączone inaczej</string>
 </resources>

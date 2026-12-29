@@ -3,6 +3,27 @@
 What changed in each version. From 1.3 this is a personal fork: versions are built and installed here (see
 [RELEASING.md](RELEASING.md)); 1.2.2 and earlier are upstream Glass TV releases.
 
+## 6.1 · 2026-12-29
+
+### Added
+
+- **Debloat preloaded TV apps from the phone page.** Once ADB is set up, **Main › ADB Shell › Debloat** matches your TV
+  against community lists from `Gathin23/cleanyourtv` (or lets you pick from 565 TV models), checks what is already
+  disabled on the TV, and disables your selection in one batch with a single **Allow** on the TV. Essential system
+  packages are blocked on the TV itself.
+- **Restore anytime, even offline.** Everything Glass Pro Launcher disables stays in the list with **Restore** and
+  **Restore all** (even if GitHub cannot be reached), is kept in your backup, and warns you if a TV update turns any of
+  them back on so you can disable them again in one tap.
+- **Restore apps disabled elsewhere.** A separate expandable section finds apps disabled outside Glass Pro Launcher
+  (excluding factory-disabled ones) and lets you restore them one at a time after confirming on both the phone and TV.
+
+### Changed
+
+- **Banners match the dock's glass.** Installing, downloading and reordering notices now use the same glass panel as the
+  dock across Basic, Frosted and Clear at every quality tier, and the HDMI screen's notice uses the same pill background.
+- **The app is 916 KB** (880 KB before). Keeping only Glass Pro Launcher's twenty languages in the APK drops unused
+  AndroidX translations.
+
 ## 6.0 · 2026-12-27
 
 ### Added

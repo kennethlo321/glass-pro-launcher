@@ -220,4 +220,10 @@
     <string name="gh_failed_older">"%s: на ТВ уже є ця або новіша версія"</string>
     <string name="gh_failed_space">"%s: недостатньо місця для оновлення"</string>
     <string name="gh_failed">"%s: оновлення не встановлено"</string>
+    <string name="debloat_ask_disable">Вимкнення вбудованих додатків · Вимкнути %d додатків</string>
+    <string name="debloat_ask_enable">Вимкнення вбудованих додатків · Відновити %d додатків</string>
+    <string name="debloat_ask_reapply">Вимкнення вбудованих додатків · Вимкнути знову після оновлення (%d у списку)</string>
+    <string name="debloat_ask_sync">Вимкнення вбудованих додатків · Перевірити стан додатків ТБ</string>
+    <string name="debloat_ask_enable_other">Вимкнення вбудованих додатків · Відновити %s</string>
+    <string name="debloat_ask_inspect_other">Вимкнення вбудованих додатків · Перевірити вимкнені інакше</string>
 </resources>

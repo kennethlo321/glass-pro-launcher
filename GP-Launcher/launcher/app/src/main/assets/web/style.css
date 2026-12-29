@@ -248,6 +248,20 @@ a.btn { text-decoration: none; }
 .ready .wide .tvcard-dial b { font-size: 18px; }
 .ready .wide .tvcard-dial small { font-size: 10px; }
 .ready .wide .tvcard-dials > div { gap: 6px; }
+
+/* TV Debloat */
+.dbl-list { display: grid; gap: 6px; }
+.dbl-item { display: flex; gap: 10px; align-items: flex-start; padding: 10px 12px; border-radius: 12px;
+  background: rgba(0, 0, 0, 0.22); cursor: pointer; }
+.dbl-item.off { opacity: 0.5; cursor: default; }
+.dbl-item input[type="checkbox"] { flex: none; width: 18px; height: 18px; margin: 2px 0 0; accent-color: var(--accent); }
+.dbl-info { min-width: 0; display: flex; flex-direction: column; gap: 2px; }
+.dbl-info .mono, .dbl-res .mono { font-size: 13px; overflow-wrap: anywhere; }
+.dbl-note { font-size: 12px; color: var(--muted); overflow-wrap: anywhere; }
+.dbl-res { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 8px 12px;
+  border-radius: 10px; background: rgba(0, 0, 0, 0.22); }
+.dbl-res .good, .dbl-res .warn { flex: none; margin: 0; font-size: 13px; }
+.dbl-end { flex: none; margin-left: auto; display: inline-flex; align-items: center; gap: 8px; font-size: 13px; }
 .ready .wide .tvcard-name { font-size: 11px; }
 .ready .tvcard { width: 100%; margin: 0; padding: 12px 14px 13px; }
 .tvcard-big { font-size: 27px; font-weight: 500; margin-top: 3px; }

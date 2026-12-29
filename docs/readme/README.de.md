@@ -35,7 +35,7 @@ Klappt die Einrichtung nicht, kannst du die [Berechtigungen am Computer erteilen
 4. <sub>Berechtigungen auf dem Handy einrichten</sub>
 5. <sub>Grünes Licht: fertig</sub>
 
-### 🪶 Nur 880 KB
+### 🪶 Nur 916 KB
 
 Kleiner als die meisten Fotos auf deinem Handy: schnell geladen, und der Speicher des Fernsehers bleibt für deine Apps frei. Open Source, keine Tracker, keine Werbung.
 

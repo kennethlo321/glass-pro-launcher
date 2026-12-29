@@ -219,4 +219,10 @@
     <string name="gh_failed_older">"%s: la TV ha già questa versione o una più recente"</string>
     <string name="gh_failed_space">"%s: spazio insufficiente per l\'aggiornamento"</string>
     <string name="gh_failed">"%s: l\'aggiornamento non è stato installato"</string>
+    <string name="debloat_ask_disable">Disattiva app preinstallate · Disattiva %d app</string>
+    <string name="debloat_ask_enable">Disattiva app preinstallate · Ripristina %d app</string>
+    <string name="debloat_ask_reapply">Disattiva app preinstallate · Disattiva di nuovo dopo l\'aggiornamento (%d registrate)</string>
+    <string name="debloat_ask_sync">Disattiva app preinstallate · Controlla stato app TV</string>
+    <string name="debloat_ask_enable_other">Disattiva app preinstallate · Ripristina %s</string>
+    <string name="debloat_ask_inspect_other">Disattiva app preinstallate · Controlla app disattivate altrove</string>
 </resources>

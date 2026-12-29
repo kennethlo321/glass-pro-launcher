@@ -217,4 +217,10 @@
     <string name="gh_failed_older">"%s: TV đã có phiên bản này hoặc mới hơn"</string>
     <string name="gh_failed_space">"%s: không đủ dung lượng cho bản cập nhật"</string>
     <string name="gh_failed">"%s: bản cập nhật chưa được cài đặt"</string>
+    <string name="debloat_ask_disable">Tắt ứng dụng cài sẵn · Tắt %d ứng dụng</string>
+    <string name="debloat_ask_enable">Tắt ứng dụng cài sẵn · Khôi phục %d ứng dụng</string>
+    <string name="debloat_ask_reapply">Tắt ứng dụng cài sẵn · Tắt lại sau cập nhật (%d đã lưu)</string>
+    <string name="debloat_ask_sync">Tắt ứng dụng cài sẵn · Kiểm tra trạng thái ứng dụng TV</string>
+    <string name="debloat_ask_enable_other">Tắt ứng dụng cài sẵn · Khôi phục %s</string>
+    <string name="debloat_ask_inspect_other">Tắt ứng dụng cài sẵn · Kiểm tra ứng dụng bị tắt bằng cách khác</string>
 </resources>

@@ -35,7 +35,7 @@ Si la configuración falla, siempre puedes [dar los permisos desde un ordenador]
 4. <sub>Configura los permisos en el móvil</sub>
 5. <sub>Luz verde: listo</sub>
 
-### 🪶 Solo 880 KB
+### 🪶 Solo 916 KB
 
 Ocupa menos que la mayoría de las fotos de tu móvil: se descarga enseguida y deja el almacenamiento de la TV para tus apps. Código abierto, sin rastreadores ni anuncios.
 

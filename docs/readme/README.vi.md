@@ -35,7 +35,7 @@ Nếu thiết lập không thành công, bạn vẫn có thể [cấp quyền t�
 4. <sub>Thiết lập quyền trên điện thoại</sub>
 5. <sub>Đèn xanh: hoàn tất</sub>
 
-### 🪶 Chỉ 880 KB
+### 🪶 Chỉ 916 KB
 
 Nhỏ hơn phần lớn ảnh trong điện thoại của bạn: tải nhanh và để dành bộ nhớ TV cho ứng dụng. Mã nguồn mở, không theo dõi, không quảng cáo.
 

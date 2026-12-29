@@ -210,4 +210,10 @@
     <string name="gh_failed_older">"%s：テレビには既にこのバージョンかそれ以降があります"</string>
     <string name="gh_failed_space">"%s：アップデートに必要な空き容量がありません"</string>
     <string name="gh_failed">"%s：アップデートをインストールできませんでした"</string>
+    <string name="debloat_ask_disable">プリインストールアプリを無効化 · %d 件のアプリを無効化</string>
+    <string name="debloat_ask_enable">プリインストールアプリを無効化 · %d 件のアプリを復元</string>
+    <string name="debloat_ask_reapply">プリインストールアプリを無効化 · 更新後に再無効化（%d 件記録）</string>
+    <string name="debloat_ask_sync">プリインストールアプリを無効化 · テレビのアプリ状態を確認</string>
+    <string name="debloat_ask_enable_other">プリインストールアプリを無効化 · %s を復元</string>
+    <string name="debloat_ask_inspect_other">プリインストールアプリを無効化 · 別の方法で無効化されたアプリを確認</string>
 </resources>

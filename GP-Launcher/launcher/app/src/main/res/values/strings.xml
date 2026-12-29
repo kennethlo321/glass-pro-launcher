@@ -226,4 +226,10 @@
     <string name="gh_failed_older">"%s: the TV already has this version or a newer one"</string>
     <string name="gh_failed_space">"%s: not enough space for the update"</string>
     <string name="gh_failed">"%s: the update didn\'t install"</string>
+    <string name="debloat_ask_disable">Debloat · Disable %d apps</string>
+    <string name="debloat_ask_enable">Debloat · Restore %d apps</string>
+    <string name="debloat_ask_reapply">Debloat · Re-disable after update (%d recorded)</string>
+    <string name="debloat_ask_sync">Debloat · Check TV app status</string>
+    <string name="debloat_ask_enable_other">Debloat · Restore %s</string>
+    <string name="debloat_ask_inspect_other">Debloat · Check apps disabled elsewhere</string>
 </resources>

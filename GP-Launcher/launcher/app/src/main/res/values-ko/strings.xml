@@ -210,4 +210,10 @@
     <string name="gh_failed_older">"%s: TV에 이미 이 버전이나 더 새로운 버전이 있습니다"</string>
     <string name="gh_failed_space">"%s: 업데이트할 공간이 부족합니다"</string>
     <string name="gh_failed">"%s: 업데이트가 설치되지 않았습니다"</string>
+    <string name="debloat_ask_disable">기본 설치 앱 사용 중지 · 앱 %d개 사용 중지</string>
+    <string name="debloat_ask_enable">기본 설치 앱 사용 중지 · 앱 %d개 복원</string>
+    <string name="debloat_ask_reapply">기본 설치 앱 사용 중지 · 업데이트 후 다시 사용 중지(%d개 기록됨)</string>
+    <string name="debloat_ask_sync">기본 설치 앱 사용 중지 · TV 앱 상태 확인</string>
+    <string name="debloat_ask_enable_other">기본 설치 앱 사용 중지 · %s 복원</string>
+    <string name="debloat_ask_inspect_other">기본 설치 앱 사용 중지 · 다른 방법으로 중지된 앱 확인</string>
 </resources>

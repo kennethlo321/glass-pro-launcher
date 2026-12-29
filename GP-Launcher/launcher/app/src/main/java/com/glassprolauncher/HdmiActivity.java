@@ -96,10 +96,7 @@ public class HdmiActivity extends Activity {
         words.setGravity(Gravity.CENTER);
         float dp = getResources().getDisplayMetrics().density;
         words.setPadding(Math.round(22 * dp), Math.round(12 * dp), Math.round(22 * dp), Math.round(12 * dp));
-        android.graphics.drawable.GradientDrawable pill = new android.graphics.drawable.GradientDrawable();
-        pill.setColor(0xB3141417);
-        pill.setCornerRadius(28 * dp);
-        words.setBackground(pill);
+        words.setBackgroundResource(R.drawable.band_bg);
         FrameLayout.LayoutParams lp = new FrameLayout.LayoutParams(FrameLayout.LayoutParams.WRAP_CONTENT,
                 FrameLayout.LayoutParams.WRAP_CONTENT, Gravity.BOTTOM | Gravity.CENTER_HORIZONTAL);
         lp.bottomMargin = Math.round(48 * dp);

@@ -218,4 +218,10 @@
     <string name="gh_failed_older">"%s: TV\'de bu sürüm veya daha yenisi zaten var"</string>
     <string name="gh_failed_space">"%s: güncelleme için yeterli alan yok"</string>
     <string name="gh_failed">"%s: güncelleme yüklenmedi"</string>
+    <string name="debloat_ask_disable">Ön yüklü uygulamaları devre dışı bırak · %d uygulamayı devre dışı bırak</string>
+    <string name="debloat_ask_enable">Ön yüklü uygulamaları devre dışı bırak · %d uygulamayı geri yükle</string>
+    <string name="debloat_ask_reapply">Ön yüklü uygulamaları devre dışı bırak · Güncelleme sonrası tekrar devre dışı bırak (%d kayıtlı)</string>
+    <string name="debloat_ask_sync">Ön yüklü uygulamaları devre dışı bırak · TV uygulama durumunu kontrol et</string>
+    <string name="debloat_ask_enable_other">Ön yüklü uygulamaları devre dışı bırak · %s geri yükle</string>
+    <string name="debloat_ask_inspect_other">Ön yüklü uygulamaları devre dışı bırak · Başka yolla devre dışı bırakılanları kontrol et</string>
 </resources>

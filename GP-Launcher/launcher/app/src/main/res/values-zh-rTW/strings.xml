@@ -210,4 +210,10 @@
     <string name="gh_failed_older">"%s：電視上已是這個版本或更新的版本"</string>
     <string name="gh_failed_space">"%s：空間不足，無法更新"</string>
     <string name="gh_failed">"%s：無法安裝更新"</string>
+    <string name="debloat_ask_disable">停用預載應用程式 · 停用 %d 個</string>
+    <string name="debloat_ask_enable">停用預載應用程式 · 還原 %d 個</string>
+    <string name="debloat_ask_reapply">停用預載應用程式 · 更新後再次停用（紀錄 %d 個）</string>
+    <string name="debloat_ask_sync">停用預載應用程式 · 檢查狀態</string>
+    <string name="debloat_ask_enable_other">停用預載應用程式 · 還原 %s</string>
+    <string name="debloat_ask_inspect_other">停用預載應用程式 · 檢查其他方式停用的項目</string>
 </resources>

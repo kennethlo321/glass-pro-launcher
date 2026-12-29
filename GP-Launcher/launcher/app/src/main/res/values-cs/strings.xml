@@ -220,4 +220,10 @@
     <string name="gh_failed_older">"%s: TV už má tuto nebo novější verzi"</string>
     <string name="gh_failed_space">"%s: na aktualizaci není dost místa"</string>
     <string name="gh_failed">"%s: aktualizace se nenainstalovala"</string>
+    <string name="debloat_ask_disable">Zakázat předinstalované aplikace · Zakázat %d aplikací</string>
+    <string name="debloat_ask_enable">Zakázat předinstalované aplikace · Obnovit %d aplikací</string>
+    <string name="debloat_ask_reapply">Zakázat předinstalované aplikace · Znovu zakázat po aktualizaci (%d zaznamenáno)</string>
+    <string name="debloat_ask_sync">Zakázat předinstalované aplikace · Zkontrolovat stav aplikací v TV</string>
+    <string name="debloat_ask_enable_other">Zakázat předinstalované aplikace · Obnovit %s</string>
+    <string name="debloat_ask_inspect_other">Zakázat předinstalované aplikace · Zkontrolovat jinak zakázané aplikace</string>
 </resources>

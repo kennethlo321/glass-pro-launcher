@@ -221,4 +221,10 @@
     <string name="gh_failed_older">"%s: на телевизоре уже эта или более новая версия"</string>
     <string name="gh_failed_space">"%s: недостаточно места для обновления"</string>
     <string name="gh_failed">"%s: обновление не установлено"</string>
+    <string name="debloat_ask_disable">Отключение встроенных приложений · Отключить приложений: %d</string>
+    <string name="debloat_ask_enable">Отключение встроенных приложений · Восстановить приложений: %d</string>
+    <string name="debloat_ask_reapply">Отключение встроенных приложений · Отключить снова после обновления (%d в списке)</string>
+    <string name="debloat_ask_sync">Отключение встроенных приложений · Проверить статус приложений ТВ</string>
+    <string name="debloat_ask_enable_other">Отключение встроенных приложений · Восстановить %s</string>
+    <string name="debloat_ask_inspect_other">Отключение встроенных приложений · Проверить отключённые иначе</string>
 </resources>

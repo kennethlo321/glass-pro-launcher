@@ -188,6 +188,7 @@
     else if (page === 'hdmi') renderHdmiPage(main);
     else if (page === 'cards') renderCardsPage(main);
     else if (page === 'saver') renderSaverPage(main);
+    else if (page === 'debloat') renderDebloatPage(main);
     else if (tab === 'apps') renderApps(main);
     else if (tab === 'background') renderBackground(main);
     else if (tab === 'display') renderDisplay(main);
@@ -1023,6 +1024,402 @@
     main.append(cardsCard(), pushCard(), githubCard());
     if (p.hdmi) main.append(hdmiCard(p.hdmi));
     main.append(aboutCard(p), backupCard());
+  }
+
+  // ---------------------------------------------------------------- Core tab: Debloat subpage
+
+  const DEBLOAT_RAW = 'https://raw.githubusercontent.com' + '/Gathin23/cleanyourtv/main/examples/';
+  const DEBLOAT_PKG_RE = /^[A-Za-z][A-Za-z0-9_]*(\.[A-Za-z0-9_]+)+$/;
+  const DEBLOAT_FOLDER_RE = /^[A-Za-z0-9._-]+$/;
+  const debloat = {
+    loaded: false, synced: false,
+    state: { device: '', disabled: [], pendingDisable: [], pendingEnable: [] },
+    prot: new Set(),
+    model: '',
+    index: null, indexLoading: false, indexError: null,
+    lists: new Map(), listLoading: false, listError: null,
+    folder: '', search: '', autoMatched: false, showPicker: false,
+    selected: new Set(),
+    running: false, ask: false, lastError: null, lastAction: null,
+    results: new Map(),
+    tvEnabled: null, tvDisabled: null, reenabled: [],
+    otherOpen: false, otherLoaded: false, otherList: [],
+  };
+
+  function applyDebloatInfo(data) {
+    debloat.loaded = true;
+    debloat.state = data.state || { device: '', disabled: [], pendingDisable: [], pendingEnable: [] };
+    debloat.prot = new Set(data.protected || []);
+    debloat.model = data.model || (S.device && S.device.model) || '';
+  }
+
+  async function fetchRawText(url) {
+    const ctrl = new AbortController();
+    const timer = setTimeout(() => ctrl.abort(), 12000);
+    try {
+      const r = await fetch(url, { signal: ctrl.signal, cache: 'no-store' });
+      if (!r.ok) throw new Error('HTTP ' + r.status);
+      return await r.text();
+    } finally { clearTimeout(timer); }
+  }
+
+  function parseDebloatIndex(readme) {
+    const out = [];
+    const rowRe = /^\|\s*`([A-Za-z0-9._-]+)\/`\s*\|\s*([^|]+?)\s*\|\s*([^|]+?)\s*\|\s*(.*?)\s*\|\s*$/;
+    for (const raw of (readme || '').split(/\r?\n/)) {
+      const m = rowRe.exec(raw.trim());
+      if (!m) continue;
+      const folder = m[1].trim();
+      if (!DEBLOAT_FOLDER_RE.test(folder) || folder.includes('..') || folder === '.') continue;
+      const tv = m[2].trim(), os = m[3].trim(), notes = m[4].trim();
+      const tokens = [];
+      const pm = /\(([^)]+)\)/g;
+      let g;
+      while ((g = pm.exec(tv)) !== null) {
+        for (const part of g[1].split(/[,/]/)) {
+          const tok = part.trim();
+          if (tok) tokens.push(tok);
+        }
+      }
+      out.push({ folder, tv, os, notes, tokens });
+    }
+    return out;
+  }
+
+  function findExactDebloatMatch(entries, model) {
+    const target = (model || '').trim().toLowerCase();
+    if (!target || !entries) return null;
+    let hit = null;
+    for (const e of entries) {
+      const ok = e.tv.toLowerCase() === target || e.tokens.some(x => x.toLowerCase() === target);
+      if (ok) { if (hit) return null; hit = e; }
+    }
+    return hit;
+  }
+
+  function parseDebloatFile(text) {
+    const out = [], seen = new Set();
+    let group = '';
+    const splitPkg = s => {
+      const hash = s.indexOf('#');
+      const head = (hash >= 0 ? s.slice(0, hash) : s).trim();
+      let note = hash >= 0 ? s.slice(hash + 1).trim() : '';
+      const m = /^(\S+)(?:\s+(.*))?$/.exec(head);
+      if (!m) return null;
+      const pkg = m[1];
+      if (!DEBLOAT_PKG_RE.test(pkg) || pkg.length > 128) return null;
+      if (m[2] && m[2].trim()) note = note ? m[2].trim() + ' · ' + note : m[2].trim();
+      return { pkg, note };
+    };
+    for (const raw of (text || '').split(/\r?\n/)) {
+      const line = raw.trim();
+      if (!line) continue;
+      if (line.startsWith('#')) {
+        const body = line.replace(/^#+\s*/, '').trim();
+        if (!body || body.startsWith('===') || body.startsWith('---')) continue;
+        const p = splitPkg(body);
+        if (p) { if (!seen.has(p.pkg)) { seen.add(p.pkg); out.push({ pkg: p.pkg, group, note: p.note, optional: true }); } }
+        else if (!/^https?:/i.test(body) && body.length <= 80) group = body;
+        continue;
+      }
+      const p = splitPkg(line);
+      if (p && !seen.has(p.pkg)) { seen.add(p.pkg); out.push({ pkg: p.pkg, group, note: p.note, optional: false }); }
+    }
+    return out;
+  }
+
+  async function loadDebloatIndex(force) {
+    if (debloat.indexLoading) return;
+    if (debloat.index && !force) return;
+    debloat.indexLoading = true; debloat.indexError = null;
+    if (page === 'debloat') render();
+    try {
+      const text = await fetchRawText(DEBLOAT_RAW + 'README.md');
+      debloat.index = parseDebloatIndex(text);
+      if (!debloat.folder) {
+        const exact = findExactDebloatMatch(debloat.index, debloat.model);
+        if (exact) { debloat.folder = exact.folder; debloat.autoMatched = true; debloat.showPicker = false; loadDebloatList(exact.folder); }
+        else { debloat.autoMatched = false; debloat.showPicker = true; }
+      }
+    } catch (err) {
+      debloat.indexError = err && err.name === 'AbortError' ? t('debloat_err_timeout') : t('debloat_err_network');
+    } finally {
+      debloat.indexLoading = false;
+      if (page === 'debloat') render();
+    }
+  }
+
+  async function loadDebloatList(folder, force) {
+    if (!DEBLOAT_FOLDER_RE.test(folder) || folder.includes('..')) return;
+    if (debloat.lists.has(folder) && !force) return;
+    debloat.listLoading = true; debloat.listError = null;
+    if (page === 'debloat') render();
+    try {
+      const text = await fetchRawText(DEBLOAT_RAW + folder + '/debloat.txt');
+      debloat.lists.set(folder, parseDebloatFile(text));
+    } catch (err) {
+      debloat.listError = err && err.name === 'AbortError' ? t('debloat_err_timeout') : t('debloat_err_network');
+    } finally {
+      debloat.listLoading = false;
+      if (page === 'debloat') render();
+    }
+  }
+
+  function debloatStatusText(status) {
+    const map = {
+      ok: 'debloat_st_ok',
+      already_disabled: 'debloat_st_already_disabled',
+      already_enabled: 'debloat_st_already_enabled',
+      protected: 'debloat_st_protected',
+      system_protected: 'debloat_st_system_protected',
+      not_found: 'debloat_st_not_found',
+      timeout: 'debloat_st_timeout',
+      disconnected: 'debloat_st_disconnected',
+      invalid: 'debloat_st_invalid',
+      not_managed: 'debloat_st_not_managed',
+      not_user_disabled: 'debloat_st_not_user_disabled',
+      only_one: 'debloat_st_only_one',
+    };
+    return map[status] ? t(map[status]) : status;
+  }
+
+  async function runDebloatAction(action, packages) {
+    if (debloat.running) return;
+    debloat.running = true; debloat.ask = false; debloat.lastError = null;
+    debloat.lastAction = { action, packages };
+    if (page === 'debloat') render();
+    try {
+      const body = packages ? { action, packages } : { action };
+      const { id, ask } = await onTv('/api/debloat/run', body);
+      if (ask) { debloat.ask = true; if (page === 'debloat') render(); }
+      const r = await outcome('/api/debloat/result', id, ask ? 210 : 180);
+      if (!r) {
+        debloat.lastError = t('debloat_err_timeout');
+      } else {
+        if (r.state) debloat.state = r.state;
+        if (r.tvEnabled) debloat.tvEnabled = new Set(r.tvEnabled);
+        if (r.tvDisabled) debloat.tvDisabled = new Set(r.tvDisabled);
+        debloat.reenabled = r.reenabled || [];
+        if (r.otherInspected) {
+          debloat.otherLoaded = true;
+          debloat.otherList = r.otherDisabled || [];
+          debloat.otherOpen = debloat.otherList.length > 0;
+        }
+        if (r.items) {
+          for (const it of r.items) {
+            debloat.results.set(it.pkg, it.status);
+            if (action === 'disable' && (it.status === 'ok' || it.status === 'already_disabled')) debloat.selected.delete(it.pkg);
+            if (action === 'enable_other' && (it.status === 'ok' || it.status === 'already_enabled')) {
+              debloat.otherList = debloat.otherList.filter(p => p !== it.pkg);
+            }
+          }
+        }
+        if (debloat.otherLoaded && debloat.tvDisabled) {
+          const rec = new Set([...(debloat.state.disabled || []), ...(debloat.state.pendingDisable || []), ...(debloat.state.pendingEnable || [])]);
+          debloat.otherList = debloat.otherList.filter(p => debloat.tvDisabled.has(p) && !rec.has(p));
+        }
+        if (r.error) {
+          debloat.lastError = debloatStatusText(r.error);
+        } else {
+          debloat.synced = true;
+          if (action !== 'sync' && action !== 'inspect_other') toast('✓ ' + t('debloat_done'));
+        }
+      }
+    } catch (err) {
+      debloat.lastError = err.code === 'busy' ? t('adb_running') : errorText(err);
+    } finally {
+      debloat.running = false; debloat.ask = false;
+      if (page === 'debloat') render();
+    }
+  }
+
+  function renderDebloatPage(main) {
+    if (!debloat.loaded) api('/api/debloat').then(d => { applyDebloatInfo(d); if (page === 'debloat') render(); }).catch(() => {});
+    if (!debloat.synced && !debloat.running && !debloat.lastError) runDebloatAction('sync');
+    if (!debloat.index && !debloat.indexLoading && !debloat.indexError) loadDebloatIndex(false);
+
+    const card = el('section', { class: 'card' },
+      el('button', { class: 'back-link', text: '‹ ' + t('back'), onclick: () => { closePage(); render(); scrollTo(0, 0); } }),
+      el('h2', { text: t('debloat_title') }));
+    if (debloat.model) card.append(el('p', { class: 'desc', text: t('debloat_your_tv', { model: debloat.model }) }));
+
+    if (debloat.running) {
+      card.append(el('p', { class: debloat.ask ? 'warn' : 'note', style: 'margin:0 0 8px', text: t(debloat.ask ? 'debloat_ask_tv' : 'debloat_running') }),
+        el('div', { class: 'progress busy', style: 'margin:0 0 12px' }, el('div')));
+    } else if (debloat.lastError) {
+      const retryAct = debloat.lastAction || { action: 'sync' };
+      card.append(el('p', { class: 'warn', style: 'margin:0 0 8px', text: debloat.lastError }),
+        el('div', { class: 'row', style: 'margin-bottom:12px' },
+          el('button', { class: 'btn', text: t('debloat_retry'), onclick: () => runDebloatAction(retryAct.action, retryAct.packages) })));
+    }
+
+    if (debloat.reenabled.length) {
+      card.append(el('p', { class: 'warn', style: 'margin:0 0 8px', text: t('debloat_reenabled_warn', { n: debloat.reenabled.length }) }),
+        el('div', { class: 'row', style: 'margin-bottom:12px' },
+          el('button', { class: 'btn', disabled: debloat.running, text: t('debloat_reapply'), onclick: () => runDebloatAction('reapply') })));
+    }
+
+    const managed = debloat.state.disabled || [];
+    const managedSet = new Set(managed);
+    const listItems = debloat.folder && debloat.lists.has(debloat.folder) ? debloat.lists.get(debloat.folder) : [];
+    const listedPkgs = new Set(listItems.map(it => it.pkg));
+    const extraManaged = managed.filter(pkg => !listedPkgs.has(pkg)).map(pkg => ({ pkg, group: '', note: '', optional: false }));
+    const allItems = [...extraManaged, ...listItems];
+
+    const canPick = it => !managedSet.has(it.pkg)
+      && !debloat.prot.has(it.pkg)
+      && !(debloat.tvDisabled && debloat.tvDisabled.has(it.pkg))
+      && !(debloat.tvEnabled && !debloat.tvEnabled.has(it.pkg) && !debloat.tvDisabled.has(it.pkg));
+
+    if (debloat.indexLoading) {
+      card.append(el('p', { class: 'note', text: t('debloat_loading_index') }));
+    } else if (debloat.indexError) {
+      card.append(el('p', { class: 'warn', text: debloat.indexError }),
+        el('div', { class: 'row', style: 'margin:8px 0 12px' },
+          el('button', { class: 'btn', text: t('debloat_retry'), onclick: () => loadDebloatIndex(true) })));
+    }
+
+    if (debloat.listLoading) {
+      card.append(el('p', { class: 'note', text: t('debloat_loading_list') }));
+    } else if (debloat.listError) {
+      card.append(el('p', { class: 'warn', text: debloat.listError }),
+        el('div', { class: 'row', style: 'margin:8px 0 12px' },
+          el('button', { class: 'btn', text: t('debloat_retry'), onclick: () => loadDebloatList(debloat.folder, true) })));
+    }
+
+    if (allItems.length) {
+      const groups = new Map();
+      for (const it of allItems) {
+        const g = it.group || t('debloat_group_other');
+        if (!groups.has(g)) groups.set(g, []);
+        groups.get(g).push(it);
+      }
+      for (const [gName, gItems] of groups) {
+        card.append(el('h3', { text: gName }));
+        const box = el('div', { class: 'dbl-list' });
+        for (const it of gItems) {
+          const isManaged = managedSet.has(it.pkg);
+          const isProt = debloat.prot.has(it.pkg);
+          const isDis = isManaged || (debloat.tvDisabled && debloat.tvDisabled.has(it.pkg));
+          const isMiss = !isManaged && debloat.tvEnabled && !debloat.tvEnabled.has(it.pkg) && !isDis;
+          const resStatus = debloat.results.get(it.pkg);
+          const resOk = resStatus === 'ok' || resStatus === 'already_disabled' || resStatus === 'already_enabled';
+          const tags = [];
+          if (isProt) tags.push(t('debloat_tag_protected'));
+          if (it.optional) tags.push(t('debloat_tag_optional'));
+          if (isMiss) tags.push(t('debloat_st_not_found'));
+          const meta = [tags.join(' · '), it.note].filter(Boolean).join(' — ');
+          if (isManaged) {
+            const end = el('span', { class: 'dbl-end' },
+              el('span', { class: resStatus && !resOk ? 'warn' : 'good', text: resStatus && !resOk ? debloatStatusText(resStatus) : t('debloat_st_disabled') }),
+              el('button', { class: 'btn', style: 'min-height:32px;padding:0 10px;font-size:13px', disabled: debloat.running,
+                text: t('debloat_restore_one'), onclick: () => runDebloatAction('enable', [it.pkg]) }));
+            box.append(el('div', { class: 'dbl-res' },
+              el('span', { class: 'dbl-info' },
+                el('span', { class: 'mono', text: it.pkg }),
+                meta ? el('span', { class: 'dbl-note', text: meta }) : null),
+              end));
+          } else if (isDis) {
+            box.append(el('div', { class: 'dbl-res' },
+              el('span', { class: 'dbl-info' },
+                el('span', { class: 'mono', text: it.pkg }),
+                meta ? el('span', { class: 'dbl-note', text: meta }) : null),
+              el('span', { class: 'dbl-end ' + (resStatus && !resOk ? 'warn' : 'good'), text: resStatus && !resOk ? debloatStatusText(resStatus) : t('debloat_st_disabled') })));
+          } else {
+            const disabled = isProt || isMiss || debloat.running;
+            const cb = el('input', { type: 'checkbox', checked: !disabled && debloat.selected.has(it.pkg), disabled,
+              onchange: e => { if (e.target.checked) debloat.selected.add(it.pkg); else debloat.selected.delete(it.pkg); render(); } });
+            box.append(el('label', { class: 'dbl-item' + (disabled ? ' off' : '') }, cb,
+              el('span', { class: 'dbl-info' },
+                el('span', { class: 'mono', text: it.pkg }),
+                meta ? el('span', { class: 'dbl-note', text: meta }) : null),
+              resStatus ? el('span', { class: 'dbl-end ' + (resOk ? 'good' : 'warn'), text: debloatStatusText(resStatus) }) : null));
+          }
+        }
+        card.append(box);
+      }
+    }
+
+    if (listItems.length) {
+      card.append(el('div', { class: 'row', style: 'margin-top:14px' },
+        el('button', { class: 'btn', disabled: debloat.running, text: t('debloat_select_rec'), onclick: () => {
+          for (const it of listItems) if (!it.optional && canPick(it)) debloat.selected.add(it.pkg);
+          render();
+        } }),
+        el('button', { class: 'btn primary', disabled: debloat.running || !debloat.selected.size,
+          text: t('debloat_apply', { n: debloat.selected.size }),
+          onclick: () => runDebloatAction('disable', Array.from(debloat.selected)) })));
+    }
+
+    const allRecorded = new Set([...managed, ...(debloat.state.pendingDisable || []), ...(debloat.state.pendingEnable || [])]);
+    const otherCandidates = debloat.tvDisabled ? Array.from(debloat.tvDisabled).filter(p => !allRecorded.has(p)) : [];
+    const showOtherRow = (!debloat.otherLoaded && otherCandidates.length > 0) || (debloat.otherLoaded && debloat.otherList.length > 0);
+    if (showOtherRow) {
+      const label = debloat.otherLoaded
+        ? t('debloat_other_disabled_n', { n: debloat.otherList.length }) + (debloat.otherOpen ? ' ▾' : ' ›')
+        : t('debloat_other_disabled') + ' ›';
+      card.append(el('div', { class: 'row', style: 'margin-top:14px' },
+        el('button', { class: 'btn', disabled: debloat.running, text: label, onclick: () => {
+          if (!debloat.otherLoaded) { runDebloatAction('inspect_other'); return; }
+          debloat.otherOpen = !debloat.otherOpen; render();
+        } })));
+      if (debloat.otherLoaded && debloat.otherOpen && debloat.otherList.length) {
+        const obox = el('div', { class: 'dbl-list', style: 'margin-top:8px' });
+        for (const pkg of debloat.otherList) {
+          const resStatus = debloat.results.get(pkg);
+          const resOk = resStatus === 'ok' || resStatus === 'already_enabled';
+          const end = el('span', { class: 'dbl-end' },
+            resStatus && !resOk ? el('span', { class: 'warn', text: debloatStatusText(resStatus) }) : null,
+            el('button', { class: 'btn', style: 'min-height:32px;padding:0 10px;font-size:13px', disabled: debloat.running,
+              text: t('debloat_restore_one'), onclick: () => {
+                if (!confirm(t('debloat_other_confirm'))) return;
+                runDebloatAction('enable_other', [pkg]);
+              } }));
+          obox.append(el('div', { class: 'dbl-res' },
+            el('span', { class: 'dbl-info' }, el('span', { class: 'mono', text: pkg })),
+            end));
+        }
+        card.append(obox);
+      }
+    }
+
+    if (debloat.index) {
+      const pickerOpen = debloat.showPicker || !debloat.autoMatched || !debloat.folder;
+      if (!pickerOpen) {
+        card.append(el('div', { class: 'row', style: 'margin-top:14px' },
+          el('button', { class: 'btn', text: t('debloat_other_model') + ' ›', onclick: () => { debloat.showPicker = true; render(); } })));
+      } else {
+        const sel = el('select', { onchange: e => {
+          debloat.folder = e.target.value; debloat.selected.clear(); debloat.autoMatched = false;
+          if (debloat.folder) loadDebloatList(debloat.folder);
+          render();
+        } });
+        const fillSelect = () => {
+          const q = debloat.search.trim().toLowerCase();
+          const filtered = q ? debloat.index.filter(e => (e.tv + ' ' + e.os + ' ' + e.folder).toLowerCase().includes(q)) : debloat.index;
+          sel.innerHTML = '';
+          sel.append(el('option', { value: '', text: t('debloat_pick_model', { n: filtered.length }) }));
+          for (const e of filtered) {
+            const opt = el('option', { value: e.folder, text: e.tv + ' (' + e.os + ')' });
+            if (e.folder === debloat.folder) opt.selected = true;
+            sel.append(opt);
+          }
+        };
+        const searchIn = el('input', { type: 'search', class: 'search', style: 'margin-top:14px', value: debloat.search, placeholder: t('debloat_search_ph'),
+          oninput: e => { debloat.search = e.target.value; fillSelect(); } });
+        fillSelect();
+        card.append(searchIn, sel);
+      }
+    }
+
+    if (managed.length) {
+      card.append(el('div', { class: 'row', style: 'margin-top:14px' },
+        el('button', { class: 'btn danger', disabled: debloat.running, text: t('debloat_restore_all'), onclick: () => runDebloatAction('enable', []) })), 
+        el('p', { class: 'warn', text: t('debloat_uninstall_warn') }));
+    }
+
+    card.append(el('p', { class: 'note', style: 'margin-top:14px', text: t('debloat_source_note') }));
+    main.append(card);
   }
 
   // ---------------------------------------------------------------- make your own widgets (cards, in the code)
@@ -2119,11 +2516,13 @@ ANSWER with the whole file as one code block and nothing else.`;
       runBtn.disabled = false; out.textContent = adb.output;
       if (!out.isConnected && tab === 'main') render(); // the page was redrawn meanwhile
     }
-    const done = p.adbSetUp && !p.adbStopped && !adbAgain && ![setup, pairing].some(x => x.running || x.text != null);
+    const ready = p.adbSetUp && !p.adbStopped;
+    const done = ready && !adbAgain && ![setup, pairing].some(x => x.running || x.text != null);
     return el('section', { class: 'card' },
-      el('h2', { text: t('adb_title') }), el('p', { class: 'desc', text: t('adb_desc') }),
-      el('p', { class: p.adbSetUp && !p.adbStopped ? 'good' : 'warn', style: 'margin:0 0 10px', text: p.adbStopped ? t('adb_stopped') : p.adbSetUp ? '✓ ' + t('adb_ready') : t('adb_not_ready') }),
-      p.adbSetUp && !p.adbStopped && p.adbExtrasOff ? el('p', { class: 'desc', style: 'margin:-4px 0 10px', text: p.adbExtrasOff }) : null,
+      el('h2', { text: t('adb_title') }),
+      el('p', { class: 'desc', text: ready ? t('adb_desc') : t('adb_desc') + ' ' + t('debloat_adb_hint') }),
+      el('p', { class: ready ? 'good' : 'warn', style: 'margin:0 0 10px', text: p.adbStopped ? t('adb_stopped') : p.adbSetUp ? '✓ ' + t('adb_ready') : t('adb_not_ready') }),
+      ready && p.adbExtrasOff ? el('p', { class: 'desc', style: 'margin:-4px 0 10px', text: p.adbExtrasOff }) : null,
       // Not running: only the service has to be restarted, whichever way the TV was set up
       ...(p.adbStopped ? [el('div', { class: 'row' }, setupBtn), setupOut] : done ? [] : [
         el('div', { style: 'border-top:1px solid rgba(255,255,255,.10);margin:16px 0 0;padding:16px 0 0' }),
@@ -2144,7 +2543,11 @@ ANSWER with the whole file as one code block and nothing else.`;
       el('div', { style: 'border-top:1px solid rgba(255,255,255,.10);margin:16px 0 0;padding:16px 0 0' }),
       el('h3', { style: 'margin-top:0', text: t('adb_command') }),
       el('div', { class: 'cmd-row' }, input, runBtn),
-      out);
+      out,
+      ...(ready ? [
+        el('div', { style: 'border-top:1px solid rgba(255,255,255,.10);margin:16px 0 0;padding:16px 0 0' }),
+        el('div', { class: 'row' }, el('button', { class: 'btn', text: t('debloat_title') + ' ›', onclick: () => openPage('debloat') })),
+      ] : []));
   }
 
   function aboutCard(p) {

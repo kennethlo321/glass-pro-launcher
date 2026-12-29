@@ -211,4 +211,10 @@
     <string name="gh_failed_older">"%s : la TV a déjà cette version ou une plus récente"</string>
     <string name="gh_failed_space">"%s : pas assez d\'espace pour la mise à jour"</string>
     <string name="gh_failed">"%s : la mise à jour ne s\'est pas installée"</string>
+    <string name="debloat_ask_disable">Désactiver les apps préinstallées · Désactiver %d apps</string>
+    <string name="debloat_ask_enable">Désactiver les apps préinstallées · Restaurer %d apps</string>
+    <string name="debloat_ask_reapply">Désactiver les apps préinstallées · Re-désactiver après mise à jour (%d enregistrées)</string>
+    <string name="debloat_ask_sync">Désactiver les apps préinstallées · Vérifier l\'état des apps TV</string>
+    <string name="debloat_ask_enable_other">Désactiver les apps préinstallées · Restaurer %s</string>
+    <string name="debloat_ask_inspect_other">Désactiver les apps préinstallées · Vérifier les apps désactivées ailleurs</string>
 </resources>

@@ -35,7 +35,7 @@ Jeśli konfiguracja się nie uda, możesz [nadać uprawnienia z komputera](../..
 4. <sub>Skonfiguruj uprawnienia w telefonie</sub>
 5. <sub>Zielona lampka: gotowe</sub>
 
-### 🪶 Tylko 880 KB
+### 🪶 Tylko 916 KB
 
 Mniej niż większość zdjęć w Twoim telefonie: szybko się pobiera i zostawia pamięć telewizora na Twoje aplikacje. Open source, bez śledzenia, bez reklam.
 

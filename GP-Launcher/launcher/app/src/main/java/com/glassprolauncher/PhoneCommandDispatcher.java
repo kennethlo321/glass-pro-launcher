@@ -122,6 +122,55 @@ final class PhoneCommandDispatcher {
                                 writeResult(out, () -> new JSONObject().put("id", id).put("allowed", true).put("output", output))));
                 break;
             }
+            case "debloatRun": {
+                String id = intent.getStringExtra("id"), action = intent.getStringExtra("action");
+                if (id == null || action == null) break;
+                String[] rawPkgs = intent.getStringArrayExtra("packages");
+                java.util.List<String> pkgs = rawPkgs == null ? java.util.Collections.emptyList()
+                        : java.util.Arrays.asList(rawPkgs);
+                File filesDir = context.getFilesDir();
+                File out = new File(filesDir, WebApi.DEBLOAT_RESULT);
+                int count = pkgs.size();
+                if (count == 0 && (Debloat.ACTION_ENABLE.equals(action) || Debloat.ACTION_REAPPLY.equals(action))) {
+                    count = Debloat.load(filesDir).disabled.size();
+                }
+                String prompt;
+                if (Debloat.ACTION_DISABLE.equals(action)) {
+                    prompt = context.getString(R.string.debloat_ask_disable, count);
+                } else if (Debloat.ACTION_ENABLE.equals(action)) {
+                    prompt = context.getString(R.string.debloat_ask_enable, count);
+                } else if (Debloat.ACTION_REAPPLY.equals(action)) {
+                    prompt = context.getString(R.string.debloat_ask_reapply, count);
+                } else if (Debloat.ACTION_INSPECT_OTHER.equals(action)) {
+                    prompt = context.getString(R.string.debloat_ask_inspect_other);
+                } else if (Debloat.ACTION_ENABLE_OTHER.equals(action)) {
+                    String targetPkg = pkgs.isEmpty() ? "" : pkgs.get(0);
+                    prompt = context.getString(R.string.debloat_ask_enable_other, targetPkg);
+                } else {
+                    prompt = context.getString(R.string.debloat_ask_sync);
+                }
+                Context app = context.getApplicationContext();
+                host.adb().askForPhone(intent.getStringExtra("phone"), prompt, no ->
+                        writeResult(out, () -> new JSONObject().put("id", id).put("allowed", false).put("error", no)
+                                .put("state", Debloat.load(filesDir).toJson())), () -> {
+                    java.util.Set<String> protectedSet = Debloat.protectedPackages(app);
+                    Debloat.Persistence persistence = Debloat.filePersistence(filesDir, android.os.Build.MODEL);
+                    Debloat.BatchResult[] holder = new Debloat.BatchResult[1];
+                    host.adb().runSessionForPhone(exec -> {
+                        holder[0] = Debloat.runBatch(action, pkgs, protectedSet, exec::exec, persistence);
+                    }, transportErr -> writeResult(out, () -> {
+                        Debloat.BatchResult br = holder[0];
+                        if (br != null) {
+                            if (transportErr != null && br.error == null && br.items.isEmpty()) br.error = transportErr;
+                            return br.toJson(id, true);
+                        }
+                        return new JSONObject().put("id", id).put("allowed", true)
+                                .put("error", transportErr != null ? transportErr : Debloat.STATUS_DISCONNECTED)
+                                .put("state", Debloat.load(filesDir).toJson());
+                    }));
+                });
+                break;
+            }
             default:
                 break;
         }

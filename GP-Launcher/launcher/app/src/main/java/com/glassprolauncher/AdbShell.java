@@ -474,6 +474,85 @@ final class AdbShell {
         runWithTlsFallback(cmd, done, () -> done.accept(activity.getString(R.string.notice_adb_vpn_denied)));
     }
 
+    /**
+     * Runs a multi-command ADB session (e.g. Debloat batch) over a single connection, preferring
+     * Android 11+ Wireless Debugging (TLS) and falling back to the VPN / port 5555 path.
+     * done receives null on success, or an error string if the connection could not be established / broke.
+     */
+    void runSessionForPhone(AdbVpnService.SessionJob job, java.util.function.Consumer<String> done) {
+        Runnable runViaVpn = () -> withVpn(() -> {
+            if (!AdbVpnService.runSession(activity, job, error ->
+                    done.accept(AdbVpnService.portClosed(error) ? activity.getString(portClosedText()) : error))) {
+                host.notice(activity.getString(R.string.notice_adb_busy));
+                done.accept(activity.getString(R.string.notice_adb_busy));
+            } else {
+                host.notice(activity.getString(R.string.notice_adb_running));
+            }
+        }, () -> done.accept(activity.getString(R.string.notice_adb_vpn_denied)));
+
+        if (android.os.Build.VERSION.SDK_INT < 30 || !com.glassprolauncher.adb.AdbTlsIdentity.exists(activity)) {
+            runViaVpn.run();
+            return;
+        }
+        if (!tlsBusy.compareAndSet(false, true)) {
+            host.notice(activity.getString(R.string.notice_adb_busy));
+            done.accept(activity.getString(R.string.notice_adb_busy));
+            return;
+        }
+        host.notice(activity.getString(R.string.notice_adb_running));
+        new Thread(() -> {
+            boolean ranTls = false;
+            String tlsError = null;
+            try {
+                int connectPort = com.glassprolauncher.adb.AdbMdns.findLocalPort(
+                        activity, com.glassprolauncher.adb.AdbMdns.CONNECT, 4000);
+                if (connectPort > 0) {
+                    com.glassprolauncher.adb.AdbTlsIdentity id = com.glassprolauncher.adb.AdbTlsIdentity.loadOrCreate(activity);
+                    String[] hosts = new String[]{"127.0.0.1", "::1", localWifiIp()};
+                    com.glassprolauncher.adb.AdbTlsClient client = null;
+                    for (String h : hosts) {
+                        if (h == null || h.isEmpty()) continue;
+                        try {
+                            com.glassprolauncher.adb.AdbTlsClient c2 = new com.glassprolauncher.adb.AdbTlsClient();
+                            c2.tls = true;
+                            c2.setClientCert(id.privateKey, id.certPem);
+                            if (c2.connect(h, connectPort, id.privateKey)) {
+                                client = c2;
+                                break;
+                            }
+                            c2.close();
+                        } catch (Throwable ignored) {
+                        }
+                    }
+                    if (client != null) {
+                        try {
+                            ranTls = true;
+                            com.glassprolauncher.adb.AdbTlsClient live = client;
+                            job.run(live::shell);
+                        } catch (Throwable ex) {
+                            tlsError = ex.getMessage() != null ? ex.getMessage() : ex.getClass().getSimpleName();
+                        } finally {
+                            client.close();
+                        }
+                    }
+                }
+            } catch (Throwable ex) {
+                android.util.Log.w("AdbTls", "TLS session failed, falling back to VPN: " + ex.getMessage());
+            } finally {
+                tlsBusy.set(false);
+            }
+            if (ranTls) {
+                String finalErr = tlsError;
+                activity.runOnUiThread(() -> done.accept(finalErr));
+            } else {
+                activity.runOnUiThread(() -> {
+                    if (!activity.isFinishing() && !activity.isDestroyed()) runViaVpn.run();
+                    else done.accept(closedMeanwhile());
+                });
+            }
+        }, "adb-tls-debloat").start();
+    }
+
     private void runWithTlsFallback(String cmd, java.util.function.Consumer<String> done, Runnable vpnDenied) {
         Runnable runViaVpn = () -> withVpn(() -> {
             boolean started = start(Collections.singletonList(cmd), activity.getString(R.string.notice_adb_running),

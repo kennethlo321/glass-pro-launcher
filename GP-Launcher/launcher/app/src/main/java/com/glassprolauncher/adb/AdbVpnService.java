@@ -37,6 +37,21 @@ public class AdbVpnService extends VpnService {
         void done(List<String> outputs, String error);
     }
 
+    /** Runs one command over the already-open ADB connection, returning untruncated output. */
+    public interface ShellExec {
+        String exec(String cmd) throws Exception;
+    }
+
+    /** Multi-step work inside a single ADB connection (runs on the service's worker thread). */
+    public interface SessionJob {
+        void run(ShellExec exec) throws Exception;
+    }
+
+    public interface SessionDone {
+        /** On the main thread. error is null when the session completed without a transport error. */
+        void done(String error);
+    }
+
     private static final String TAG = "GlassAdb";
     private static final String CHANNEL = "adb";
     /** How long to wait for "Allow USB debugging?" to be accepted on the TV. */
@@ -46,6 +61,8 @@ public class AdbVpnService extends VpnService {
     private static final Object lock = new Object();
     private static List<String> jobCommands;
     private static Callback jobCallback;
+    private static SessionJob jobSession;
+    private static SessionDone jobSessionDone;
     private static boolean busy;
 
     static volatile boolean revoked;
@@ -59,7 +76,27 @@ public class AdbVpnService extends VpnService {
             busy = true;
             jobCommands = new ArrayList<>(commands);
             jobCallback = callback;
+            jobSession = null;
+            jobSessionDone = null;
         }
+        return startJobService(context);
+    }
+
+    /** Starts a single-connection interactive ADB session. Shares the same busy lock as run(). */
+    public static boolean runSession(Context context, SessionJob job, SessionDone done) {
+        if (VpnService.prepare(context) != null) return false;
+        synchronized (lock) {
+            if (busy) return false;
+            busy = true;
+            jobCommands = null;
+            jobCallback = null;
+            jobSession = job;
+            jobSessionDone = done;
+        }
+        return startJobService(context);
+    }
+
+    private static boolean startJobService(Context context) {
         try {
             context.startService(new Intent(context, AdbVpnService.class));
             return true;
@@ -68,6 +105,8 @@ public class AdbVpnService extends VpnService {
                 busy = false;
                 jobCommands = null;
                 jobCallback = null;
+                jobSession = null;
+                jobSessionDone = null;
             }
             Log.w(TAG, "couldn't start AdbVpnService", e);
             return false;
@@ -101,17 +140,23 @@ public class AdbVpnService extends VpnService {
         }
         List<String> commands;
         Callback callback;
+        SessionJob session;
+        SessionDone sessionDone;
         synchronized (lock) {
             commands = jobCommands;
             callback = jobCallback;
+            session = jobSession;
+            sessionDone = jobSessionDone;
             jobCommands = null;
             jobCallback = null;
+            jobSession = null;
+            jobSessionDone = null;
         }
-        if (commands == null) { // restarted without a job
+        if (commands == null && session == null) { // restarted without a job
             finish();
             return START_NOT_STICKY;
         }
-        new Thread(() -> work(commands, callback), "glass-adb").start();
+        new Thread(() -> work(commands, callback, session, sessionDone), "glass-adb").start();
         return START_NOT_STICKY;
     }
 
@@ -120,7 +165,7 @@ public class AdbVpnService extends VpnService {
         return error != null && (error.startsWith(MiniTcp.REFUSED) || error.startsWith(MiniTcp.NO_REPLY));
     }
 
-    private void work(List<String> commands, Callback callback) {
+    private void work(List<String> commands, Callback callback, SessionJob session, SessionDone sessionDone) {
         List<String> outputs = new ArrayList<>();
         String error = null;
         ParcelFileDescriptor tun = null;
@@ -160,7 +205,11 @@ public class AdbVpnService extends VpnService {
             }
             AdbClient adb = new AdbClient(tcp);
             adb.connect(AdbKey.loadOrCreate(getFilesDir()), AUTH_WAIT_MS);
-            for (String cmd : commands) outputs.add(adb.exec(cmd, COMMAND_TIMEOUT_MS).trim());
+            if (session != null) {
+                session.run(cmd -> adb.exec(cmd, COMMAND_TIMEOUT_MS));
+            } else if (commands != null) {
+                for (String cmd : commands) outputs.add(adb.exec(cmd, COMMAND_TIMEOUT_MS).trim());
+            }
         } catch (Throwable e) {
             error = revoked ? "another VPN took over" : String.valueOf(e.getMessage());
             Log.w(TAG, "adb job failed", e);
@@ -175,7 +224,8 @@ public class AdbVpnService extends VpnService {
         String err = error;
         synchronized (lock) { busy = false; }
         finish();
-        if (callback != null) new Handler(Looper.getMainLooper()).post(() -> callback.done(outputs, err));
+        if (sessionDone != null) new Handler(Looper.getMainLooper()).post(() -> sessionDone.done(err));
+        else if (callback != null) new Handler(Looper.getMainLooper()).post(() -> callback.done(outputs, err));
     }
 
     private ParcelFileDescriptor establishTun(boolean wide, boolean prepare) throws Exception {

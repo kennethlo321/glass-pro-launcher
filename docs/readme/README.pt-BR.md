@@ -35,7 +35,7 @@ Se a configuração falhar, você ainda pode [dar as permissões por um computad
 4. <sub>Configure as permissões no celular</sub>
 5. <sub>Luz verde: tudo pronto</sub>
 
-### 🪶 Só 880 KB
+### 🪶 Só 916 KB
 
 Menor que a maioria das fotos do seu celular: baixa rápido e deixa o armazenamento da TV para os seus apps. Código aberto, sem rastreadores, sem anúncios.
 

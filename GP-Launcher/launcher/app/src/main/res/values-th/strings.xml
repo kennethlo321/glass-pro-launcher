@@ -217,4 +217,10 @@
     <string name="gh_failed_older">"%s: ทีวีมีเวอร์ชันนี้หรือใหม่กว่าอยู่แล้ว"</string>
     <string name="gh_failed_space">"%s: พื้นที่ไม่พอสำหรับการอัปเดต"</string>
     <string name="gh_failed">"%s: การอัปเดตไม่ได้ติดตั้ง"</string>
+    <string name="debloat_ask_disable">ปิดแอปที่ติดตั้งมาพร้อมเครื่อง · ปิดใช้งาน %d แอป</string>
+    <string name="debloat_ask_enable">ปิดแอปที่ติดตั้งมาพร้อมเครื่อง · คืนค่า %d แอป</string>
+    <string name="debloat_ask_reapply">ปิดแอปที่ติดตั้งมาพร้อมเครื่อง · ปิดใช้งานอีกครั้งหลังอัปเดต (%d รายการ)</string>
+    <string name="debloat_ask_sync">ปิดแอปที่ติดตั้งมาพร้อมเครื่อง · ตรวจสอบสถานะแอปบนทีวี</string>
+    <string name="debloat_ask_enable_other">ปิดแอปที่ติดตั้งมาพร้อมเครื่อง · คืนค่า %s</string>
+    <string name="debloat_ask_inspect_other">ปิดแอปที่ติดตั้งมาพร้อมเครื่อง · ตรวจสอบแอปที่ปิดด้วยวิธีอื่น</string>
 </resources>

@@ -218,4 +218,10 @@
     <string name="gh_failed_older">"%s: de tv heeft deze of een nieuwere versie al"</string>
     <string name="gh_failed_space">"%s: niet genoeg ruimte voor de update"</string>
     <string name="gh_failed">"%s: de update is niet geïnstalleerd"</string>
+    <string name="debloat_ask_disable">Vooraf geïnstalleerde apps uitschakelen · %d apps uitschakelen</string>
+    <string name="debloat_ask_enable">Vooraf geïnstalleerde apps uitschakelen · %d apps herstellen</string>
+    <string name="debloat_ask_reapply">Vooraf geïnstalleerde apps uitschakelen · Opnieuw uitschakelen na update (%d opgeslagen)</string>
+    <string name="debloat_ask_sync">Vooraf geïnstalleerde apps uitschakelen · Status van tv-apps controleren</string>
+    <string name="debloat_ask_enable_other">Vooraf geïnstalleerde apps uitschakelen · %s herstellen</string>
+    <string name="debloat_ask_inspect_other">Vooraf geïnstalleerde apps uitschakelen · Elders uitgeschakelde apps controleren</string>
 </resources>

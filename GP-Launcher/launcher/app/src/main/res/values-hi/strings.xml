@@ -218,4 +218,10 @@
     <string name="gh_failed_older">"%s: टीवी पर यही या इससे नया वर्शन पहले से है"</string>
     <string name="gh_failed_space">"%s: अपडेट के लिए जगह कम है"</string>
     <string name="gh_failed">"%s: अपडेट इंस्टॉल नहीं हुआ"</string>
+    <string name="debloat_ask_disable">प्री-इंस्टॉल ऐप्लिकेशन बंद करें · %d ऐप्लिकेशन बंद करें</string>
+    <string name="debloat_ask_enable">प्री-इंस्टॉल ऐप्लिकेशन बंद करें · %d ऐप्लिकेशन बहाल करें</string>
+    <string name="debloat_ask_reapply">प्री-इंस्टॉल ऐप्लिकेशन बंद करें · अपडेट के बाद फिर बंद करें (%d दर्ज)</string>
+    <string name="debloat_ask_sync">प्री-इंस्टॉल ऐप्लिकेशन बंद करें · टीवी ऐप्लिकेशन स्थिति जांचें</string>
+    <string name="debloat_ask_enable_other">प्री-इंस्टॉल ऐप्लिकेशन बंद करें · %s बहाल करें</string>
+    <string name="debloat_ask_inspect_other">प्री-इंस्टॉल ऐप्लिकेशन बंद करें · अन्य तरीके से बंद ऐप्लिकेशन जांचें</string>
 </resources>

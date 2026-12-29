@@ -191,4 +191,65 @@ public class TranslationsTest {
             assertTrue(a + " before " + b, byName.compare(a, b) < 0);
         }
     }
+
+    /** Debloat TV confirmation strings match the phone page title, no unused debloat keys, no "您" in Chinese, and consistent terminology. */
+    @Test public void debloatStringsConsistent() throws Exception {
+        JSONObject all = new JSONObject(new String(Files.readAllBytes(I18N.toPath()), StandardCharsets.UTF_8));
+        String js = new String(Files.readAllBytes(new File("src/main/assets/web/app.js").toPath()), StandardCharsets.UTF_8);
+        JSONObject en = all.getJSONObject("en");
+        for (Iterator<String> it = en.keys(); it.hasNext(); ) {
+            String k = it.next();
+            if (k.startsWith("debloat_")) assertTrue("unused key in i18n.json: " + k, js.contains(k));
+        }
+        String[] tvKeys = {"debloat_ask_disable", "debloat_ask_enable", "debloat_ask_reapply", "debloat_ask_sync",
+                "debloat_ask_inspect_other", "debloat_ask_enable_other"};
+        Pattern zhApp = Pattern.compile("(?i)app");
+        Pattern idApp = Pattern.compile("(?i)\\bapp\\b");
+        Pattern hiApp = Pattern.compile("ऐप(?!्लिकेशन)");
+        Pattern frAppli = Pattern.compile("(?i)appli");
+        Pattern ruAbbr = Pattern.compile("(?iu)прилож\\.");
+        List<String> termProblems = new ArrayList<>();
+        for (String lang : LANGS) {
+            JSONObject web = all.getJSONObject(lang);
+            String title = web.getString("debloat_title");
+            assertTrue(lang + ": debloat_st_not_managed should name Glass Pro Launcher",
+                    web.getString("debloat_st_not_managed").contains("Glass Pro Launcher"));
+            Map<String, String> tv = strings(new File(folder(lang), "strings.xml"));
+            for (String k : tvKeys) {
+                String v = tv.get(k);
+                assertNotNull(lang + ": missing " + k, v);
+                assertTrue(lang + ": " + k + " should start with " + title, v.startsWith(title));
+                if (lang.startsWith("zh-")) assertFalse(lang + ": no 您 in " + k, v.contains("您"));
+                checkDebloatTerm(lang, "strings.xml/" + k, v, zhApp, idApp, hiApp, frAppli, ruAbbr, termProblems);
+            }
+            for (Iterator<String> it = web.keys(); it.hasNext(); ) {
+                String k = it.next();
+                if (!k.startsWith("debloat_")) continue;
+                String v = web.getString(k);
+                if (lang.startsWith("zh-")) assertFalse(lang + ": no 您 in " + k, v.contains("您"));
+                checkDebloatTerm(lang, "i18n.json/" + k, v, zhApp, idApp, hiApp, frAppli, ruAbbr, termProblems);
+            }
+        }
+        assertTrue(String.join("\n", termProblems), termProblems.isEmpty());
+    }
+
+    private static void checkDebloatTerm(String lang, String loc, String raw,
+            Pattern zhApp, Pattern idApp, Pattern hiApp, Pattern frAppli, Pattern ruAbbr, List<String> problems) {
+        String s = raw.replaceAll("https?://\\S+", "").replaceAll("\\{[a-zA-Z0-9_]+\\}", "");
+        if (lang.startsWith("zh-") && zhApp.matcher(s).find()) problems.add(lang + " " + loc + ": contains App -> " + raw);
+        if (lang.equals("id") && idApp.matcher(s).find()) problems.add(lang + " " + loc + ": contains app -> " + raw);
+        if (lang.equals("hi") && hiApp.matcher(s).find()) problems.add(lang + " " + loc + ": contains ऐप -> " + raw);
+        if (lang.equals("fr") && frAppli.matcher(s).find()) problems.add(lang + " " + loc + ": contains appli -> " + raw);
+        if (lang.equals("ru") && ruAbbr.matcher(s).find()) problems.add(lang + " " + loc + ": contains прилож. -> " + raw);
+    }
+
+    /** APK resourceConfigurations keeps every supported language in Lang.LANGUAGES. */
+    @Test public void resourceConfigurationsComplete() throws Exception {
+        String gradle = new String(Files.readAllBytes(new File("build.gradle").toPath()), StandardCharsets.UTF_8);
+        assertTrue("resourceConfigurations present", gradle.contains("resourceConfigurations"));
+        for (String lang : LANGS) {
+            String cfg = lang.equals("id") ? "in" : lang.replace("-", "-r");
+            assertTrue("resourceConfigurations includes " + cfg, gradle.contains("'" + cfg + "'"));
+        }
+    }
 }

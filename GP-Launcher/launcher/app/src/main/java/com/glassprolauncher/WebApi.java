@@ -63,7 +63,7 @@ final class WebApi implements HttpServer.Handler {
     private final Object writeLock = new Object();
     private static final long ADB_BUSY_TIMEOUT_MS = 195_000L; // with the TV's question (AdbShell.ASK_MS)
     private final Object adbLock = new Object();
-    private String adbActiveId;
+    private String adbActiveId, adbActiveFile;
     private long adbActiveSince;
     /** The phone (see phone()) whose command that is, and the one the TV's owner allowed to run them. */
     private String adbActivePhone, adbAllowedPhone;
@@ -150,6 +150,9 @@ final class WebApi implements HttpServer.Handler {
             case "/api/adb/pair/result": return get ? adbSetupResult(ADB_PAIR_RESULT, r.query.get("id")) : notAllowed();
             case "/api/adb/run": return post ? adbRun(json(r), phone(r)) : notAllowed();
             case "/api/adb/result": return get ? adbResult(r.query.get("id")) : notAllowed();
+            case "/api/debloat": return get ? debloatState() : notAllowed();
+            case "/api/debloat/run": return post ? debloatRun(json(r), phone(r)) : notAllowed();
+            case "/api/debloat/result": return get ? debloatResult(r.query.get("id")) : notAllowed();
             case "/api/hdmi": return post ? hdmi(json(r)) : notAllowed();
             case "/api/hdmi/result": return get ? adbSetupResult(HDMI_RESULT, r.query.get("id")) : notAllowed();
             case "/api/hdmi/input": return post ? hdmiInput(json(r)) : notAllowed();
@@ -193,7 +196,7 @@ final class WebApi implements HttpServer.Handler {
             Response res = Response.bytes(200, type, Store.readAll(in, 2 * Limits.MB));
             if (name.equals("index.html")) {
                 res.header("Content-Security-Policy", "default-src 'self'; img-src 'self' blob: data:; media-src 'self' blob:; "
-                        + "style-src 'self' 'unsafe-inline'; script-src 'self'; connect-src 'self'; frame-ancestors 'none'");
+                        + "style-src 'self' 'unsafe-inline'; script-src 'self'; connect-src 'self' https://raw.githubusercontent.com; frame-ancestors 'none'");
             }
             return res;
         }
@@ -218,6 +221,9 @@ final class WebApi implements HttpServer.Handler {
         boolean isTv = context.getPackageManager().hasSystemFeature(android.content.pm.PackageManager.FEATURE_LEANBACK);
         String rel = android.os.Build.VERSION.RELEASE;
         device.put("os", (isTv ? "Android TV" : "Android") + (rel != null && !rel.isEmpty() ? " " + rel : ""));
+        device.put("model", android.os.Build.MODEL == null ? "" : android.os.Build.MODEL);
+        device.put("brand", android.os.Build.BRAND == null ? "" : android.os.Build.BRAND);
+        device.put("manufacturer", android.os.Build.MANUFACTURER == null ? "" : android.os.Build.MANUFACTURER);
         device.put("ramMb", specs.ramMb);
         device.put("uiWidth", specs.uiWidth);
         device.put("uiHeight", specs.uiHeight);
@@ -669,6 +675,7 @@ final class WebApi implements HttpServer.Handler {
     static final String ADB_RESULT = "adb_result.json";
     /** The same for how setting up over port 5555, and pairing with a code, ended. */
     static final String ADB_SETUP_RESULT = "adb_setup_result.json", ADB_PAIR_RESULT = "adb_pair_result.json";
+    static final String DEBLOAT_RESULT = "debloat_result.json";
     /** And for whether the TV's HDMI inputs could be shown (HdmiActivity.test). */
     static final String HDMI_RESULT = "hdmi_result.json";
     private static final int ADB_COMMAND_MAX = 2000, ADB_OUTPUT_MAX = 20000;
@@ -778,11 +785,12 @@ final class WebApi implements HttpServer.Handler {
         boolean ask;
         synchronized (adbLock) {
             long now = System.currentTimeMillis();
-            if (adbActiveId != null && !adbResultMatches(adbActiveId) && now - adbActiveSince < ADB_BUSY_TIMEOUT_MS) {
+            if (adbActiveId != null && !adbResultMatches(adbActiveId, adbActiveFile) && now - adbActiveSince < ADB_BUSY_TIMEOUT_MS) {
                 return error(409, "busy");
             }
             id = Long.toHexString(new java.security.SecureRandom().nextLong());
             adbActiveId = id;
+            adbActiveFile = ADB_RESULT;
             adbActiveSince = now;
             adbActivePhone = phone;
             ask = !phone.equals(adbAllowedPhone);
@@ -792,9 +800,9 @@ final class WebApi implements HttpServer.Handler {
         return ok(new JSONObject().put("id", id).put("ask", ask));
     }
 
-    private boolean adbResultMatches(String id) {
-        if (id == null) return false;
-        byte[] bytes = Store.read(new File(files, ADB_RESULT), 1 << 20);
+    private boolean adbResultMatches(String id, String file) {
+        if (id == null || file == null) return false;
+        byte[] bytes = Store.read(new File(files, file), 2 << 20);
         if (bytes == null) return false;
         try {
             return id.equals(new JSONObject(new String(bytes, java.nio.charset.StandardCharsets.UTF_8)).optString("id"));
@@ -815,6 +823,7 @@ final class WebApi implements HttpServer.Handler {
                 synchronized (adbLock) {
                     if (id.equals(adbActiveId)) {
                         adbActiveId = null;
+                        adbActiveFile = null;
                         if (saved.optBoolean("allowed")) adbAllowedPhone = adbActivePhone;
                     }
                 }
@@ -823,6 +832,87 @@ final class WebApi implements HttpServer.Handler {
                 o.put("done", true).put("output", output);
             }
         } catch (JSONException ignored) { // the old command's file, or half written: asked again in a moment
+        }
+        return ok(o);
+    }
+
+    // ---------------------------------------------------------------- More tab: TV Debloat
+
+    private Response debloatState() throws JSONException {
+        JSONObject o = new JSONObject();
+        o.put("state", Debloat.load(files).toJson());
+        JSONArray prot = new JSONArray();
+        for (String p : Debloat.protectedPackages(context)) prot.put(p);
+        o.put("protected", prot);
+        o.put("model", android.os.Build.MODEL == null ? "" : android.os.Build.MODEL);
+        o.put("brand", android.os.Build.BRAND == null ? "" : android.os.Build.BRAND);
+        o.put("manufacturer", android.os.Build.MANUFACTURER == null ? "" : android.os.Build.MANUFACTURER);
+        return ok(o);
+    }
+
+    private Response debloatRun(JSONObject body, String phone) throws JSONException {
+        String action = body.optString("action", "").trim();
+        if (!Debloat.ACTION_SYNC.equals(action) && !Debloat.ACTION_DISABLE.equals(action)
+                && !Debloat.ACTION_ENABLE.equals(action) && !Debloat.ACTION_REAPPLY.equals(action)
+                && !Debloat.ACTION_INSPECT_OTHER.equals(action) && !Debloat.ACTION_ENABLE_OTHER.equals(action)) {
+            return error(422, "action");
+        }
+        JSONArray arr = body.optJSONArray("packages");
+        java.util.List<String> pkgs = new java.util.ArrayList<>();
+        if (arr != null) {
+            if (arr.length() > Debloat.MAX_BATCH_PACKAGES) return error(422, "packages");
+            for (int i = 0; i < arr.length(); i++) {
+                String p = arr.optString(i, "").trim();
+                if (!Debloat.isValidPackage(p)) return error(422, "package");
+                pkgs.add(p);
+            }
+        }
+        if (Debloat.ACTION_DISABLE.equals(action) && pkgs.isEmpty()) return error(422, "packages");
+        if (Debloat.ACTION_ENABLE_OTHER.equals(action) && pkgs.size() != 1) return error(422, "packages");
+        String id;
+        boolean ask;
+        synchronized (adbLock) {
+            long now = System.currentTimeMillis();
+            if (adbActiveId != null && !adbResultMatches(adbActiveId, adbActiveFile) && now - adbActiveSince < ADB_BUSY_TIMEOUT_MS) {
+                return error(409, "busy");
+            }
+            id = Long.toHexString(new java.security.SecureRandom().nextLong());
+            adbActiveId = id;
+            adbActiveFile = DEBLOAT_RESULT;
+            adbActiveSince = now;
+            adbActivePhone = phone;
+            ask = !phone.equals(adbAllowedPhone);
+            Store.delete(new File(files, DEBLOAT_RESULT));
+        }
+        Intent intent = new Intent(WebService.ACTION_DO)
+                .putExtra("do", "debloatRun")
+                .putExtra("id", id)
+                .putExtra("action", action)
+                .putExtra("packages", pkgs.toArray(new String[0]))
+                .putExtra("phone", phone);
+        onTv(intent);
+        return ok(new JSONObject().put("id", id).put("ask", ask));
+    }
+
+    private Response debloatResult(String id) throws JSONException {
+        JSONObject o = new JSONObject().put("done", false);
+        if (id == null) return ok(o);
+        byte[] bytes = Store.read(new File(files, DEBLOAT_RESULT), 2 << 20);
+        if (bytes == null) return ok(o);
+        try {
+            JSONObject saved = new JSONObject(new String(bytes, java.nio.charset.StandardCharsets.UTF_8));
+            if (id.equals(saved.optString("id"))) {
+                synchronized (adbLock) {
+                    if (id.equals(adbActiveId)) {
+                        adbActiveId = null;
+                        adbActiveFile = null;
+                        if (saved.optBoolean("allowed")) adbAllowedPhone = adbActivePhone;
+                    }
+                }
+                saved.put("done", true);
+                return ok(saved);
+            }
+        } catch (JSONException ignored) {
         }
         return ok(o);
     }
@@ -1142,6 +1232,8 @@ final class WebApi implements HttpServer.Handler {
         prefs.setProperty("saver", shared.saver);
         String subs = GitHubApps.forBackup(context);
         if (subs != null) prefs.setProperty("github", subs);
+        String debloat = Debloat.forBackup(files);
+        if (debloat != null) prefs.setProperty("debloat", packed(debloat));
         prefs.setProperty("cards", packed(new JSONArray(Cards.load(files)).toString())); // here, not files of their own: older versions refuse a backup with files they don't know
         prefs.setProperty("cardSources", packed(Cards.ownSources(files)));
         synchronized (writeLock) {
@@ -1217,6 +1309,8 @@ final class WebApi implements HttpServer.Handler {
             context.sendBroadcast(apply); // ApplyReceiver checks both values again
             String subs = staged.prefs.getProperty("github"); // not in backups from before 5.4
             if (subs != null) onTv(new Intent(WebService.ACTION_DO).putExtra("do", "ghRestore").putExtra("value", subs));
+            String debloat = unpacked(staged.prefs.getProperty("debloat")); // record only, never auto-executes ADB
+            if (debloat != null) Debloat.fromBackup(files, debloat);
         }
         changed("all");
         return ok(new JSONObject());

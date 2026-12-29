@@ -217,4 +217,10 @@
     <string name="gh_failed_older">"%s: TV sudah punya versi ini atau yang lebih baru"</string>
     <string name="gh_failed_space">"%s: ruang tidak cukup untuk pembaruan"</string>
     <string name="gh_failed">"%s: pembaruan tidak terinstal"</string>
+    <string name="debloat_ask_disable">Nonaktifkan aplikasi bawaan · Nonaktifkan %d aplikasi</string>
+    <string name="debloat_ask_enable">Nonaktifkan aplikasi bawaan · Pulihkan %d aplikasi</string>
+    <string name="debloat_ask_reapply">Nonaktifkan aplikasi bawaan · Nonaktifkan lagi setelah pembaruan (%d tercatat)</string>
+    <string name="debloat_ask_sync">Nonaktifkan aplikasi bawaan · Periksa status aplikasi TV</string>
+    <string name="debloat_ask_enable_other">Nonaktifkan aplikasi bawaan · Pulihkan %s</string>
+    <string name="debloat_ask_inspect_other">Nonaktifkan aplikasi bawaan · Periksa aplikasi yang dinonaktifkan di tempat lain</string>
 </resources>

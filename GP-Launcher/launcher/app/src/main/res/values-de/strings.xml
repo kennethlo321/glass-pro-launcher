@@ -219,4 +219,10 @@
     <string name="gh_failed_older">"%s: Auf dem Fernseher ist bereits diese oder eine neuere Version"</string>
     <string name="gh_failed_space">"%s: Nicht genug Speicher für das Update"</string>
     <string name="gh_failed">"%s: Das Update wurde nicht installiert"</string>
+    <string name="debloat_ask_disable">Vorinstallierte Apps deaktivieren · %d Apps deaktivieren</string>
+    <string name="debloat_ask_enable">Vorinstallierte Apps deaktivieren · %d Apps wiederherstellen</string>
+    <string name="debloat_ask_reapply">Vorinstallierte Apps deaktivieren · Nach Update erneut deaktivieren (%d erfasst)</string>
+    <string name="debloat_ask_sync">Vorinstallierte Apps deaktivieren · TV-App-Status prüfen</string>
+    <string name="debloat_ask_enable_other">Vorinstallierte Apps deaktivieren · %s wiederherstellen</string>
+    <string name="debloat_ask_inspect_other">Vorinstallierte Apps deaktivieren · Anderswo deaktivierte Apps prüfen</string>
 </resources>
