@@ -234,7 +234,7 @@ Glass Pro Launcher는 무료이며 광고도 추적도 없습니다. 제 시간�
 </tr>
 <tr>
 <td width="112"><a href="https://github.com/kennethlo321/suboverlay"><img src="https://raw.githubusercontent.com/kennethlo321/suboverlay/main/docs/icons/suboverlay.png" alt="SubOverlay" width="88"></a></td>
-<td><a href="https://github.com/kennethlo321/suboverlay"><b>SubOverlay</b></a><br>Android TV 및 Fire TV용 무지연 이중 플로팅 자막 도우미.</td>
+<td><a href="https://github.com/kennethlo321/suboverlay"><b>SubOverlay</b></a><br>Android 휴대전화, 태블릿, TV(Fire TV 포함)용 무지연 이중 플로팅 자막 도우미.</td>
 </tr>
 </table>
 

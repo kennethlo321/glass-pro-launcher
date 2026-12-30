@@ -249,7 +249,7 @@ Glass Pro Launcher मुफ़्त है, इसमें न विज्�
 </tr>
 <tr>
 <td width="112"><a href="https://github.com/kennethlo321/suboverlay"><img src="https://raw.githubusercontent.com/kennethlo321/suboverlay/main/docs/icons/suboverlay.png" alt="SubOverlay" width="88"></a></td>
-<td><a href="https://github.com/kennethlo321/suboverlay"><b>SubOverlay</b></a><br>Android TV और Fire TV के लिए ज़ीरो-लेटेंसी द्विभाषी फ़्लोटिंग सबटाइटल सहायक।</td>
+<td><a href="https://github.com/kennethlo321/suboverlay"><b>SubOverlay</b></a><br>Android फ़ोन, टैबलेट और टीवी (Fire TV सहित) के लिए ज़ीरो-लेटेंसी द्विभाषी फ़्लोटिंग सबटाइटल सहायक।</td>
 </tr>
 </table>
 

@@ -249,7 +249,7 @@ Glass Pro Launcher is gratis, zonder reclame of tracking, en ik maak het in mijn
 </tr>
 <tr>
 <td width="112"><a href="https://github.com/kennethlo321/suboverlay"><img src="https://raw.githubusercontent.com/kennethlo321/suboverlay/main/docs/icons/suboverlay.png" alt="SubOverlay" width="88"></a></td>
-<td><a href="https://github.com/kennethlo321/suboverlay"><b>SubOverlay</b></a><br>Dubbele zwevende ondertitels zonder vertraging voor Android TV & Fire TV.</td>
+<td><a href="https://github.com/kennethlo321/suboverlay"><b>SubOverlay</b></a><br>Dubbele zwevende ondertitels zonder vertraging voor Android-telefoons, -tablets en -tv's, inclusief Fire TV.</td>
 </tr>
 </table>
 

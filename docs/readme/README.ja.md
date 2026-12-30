@@ -234,7 +234,7 @@ Glass Pro Launcher は無料で、広告もトラッキングもありません�
 </tr>
 <tr>
 <td width="112"><a href="https://github.com/kennethlo321/suboverlay"><img src="https://raw.githubusercontent.com/kennethlo321/suboverlay/main/docs/icons/suboverlay.png" alt="SubOverlay" width="88"></a></td>
-<td><a href="https://github.com/kennethlo321/suboverlay"><b>SubOverlay</b></a><br>Android TV・Fire TV 向けの遅延ゼロ二言語フローティング字幕アシスタント。</td>
+<td><a href="https://github.com/kennethlo321/suboverlay"><b>SubOverlay</b></a><br>Android スマートフォン・タブレット・テレビ（Fire TV を含む）向けの遅延ゼロ二言語フローティング字幕アシスタント。</td>
 </tr>
 </table>
 

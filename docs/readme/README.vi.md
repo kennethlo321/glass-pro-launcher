@@ -249,7 +249,7 @@ Glass Pro Launcher miễn phí, không quảng cáo, không theo dõi, và tôi 
 </tr>
 <tr>
 <td width="112"><a href="https://github.com/kennethlo321/suboverlay"><img src="https://raw.githubusercontent.com/kennethlo321/suboverlay/main/docs/icons/suboverlay.png" alt="SubOverlay" width="88"></a></td>
-<td><a href="https://github.com/kennethlo321/suboverlay"><b>SubOverlay</b></a><br>Phụ đề nổi song ngữ không độ trễ cho Android TV & Fire TV.</td>
+<td><a href="https://github.com/kennethlo321/suboverlay"><b>SubOverlay</b></a><br>Phụ đề nổi song ngữ không độ trễ cho điện thoại, máy tính bảng và TV Android, bao gồm Fire TV.</td>
 </tr>
 </table>
 

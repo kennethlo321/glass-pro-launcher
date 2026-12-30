@@ -249,7 +249,7 @@ Glass Pro Launcher gratis, tanpa iklan dan tanpa pelacakan, dan saya membuatnya 
 </tr>
 <tr>
 <td width="112"><a href="https://github.com/kennethlo321/suboverlay"><img src="https://raw.githubusercontent.com/kennethlo321/suboverlay/main/docs/icons/suboverlay.png" alt="SubOverlay" width="88"></a></td>
-<td><a href="https://github.com/kennethlo321/suboverlay"><b>SubOverlay</b></a><br>Subtitle mengambang ganda tanpa jeda untuk Android TV & Fire TV.</td>
+<td><a href="https://github.com/kennethlo321/suboverlay"><b>SubOverlay</b></a><br>Subtitle mengambang ganda tanpa jeda untuk ponsel, tablet, dan TV Android, termasuk Fire TV.</td>
 </tr>
 </table>
 

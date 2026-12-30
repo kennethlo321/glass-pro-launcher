@@ -249,7 +249,7 @@ O Glass Pro Launcher é gratuito, sem anúncios nem rastreamento, e eu o desenvo
 </tr>
 <tr>
 <td width="112"><a href="https://github.com/kennethlo321/suboverlay"><img src="https://raw.githubusercontent.com/kennethlo321/suboverlay/main/docs/icons/suboverlay.png" alt="SubOverlay" width="88"></a></td>
-<td><a href="https://github.com/kennethlo321/suboverlay"><b>SubOverlay</b></a><br>Legendas duplas flutuantes sem atraso para Android TV e Fire TV.</td>
+<td><a href="https://github.com/kennethlo321/suboverlay"><b>SubOverlay</b></a><br>Legendas duplas flutuantes sem atraso para celulares, tablets e TVs Android, incluindo Fire TV.</td>
 </tr>
 </table>
 

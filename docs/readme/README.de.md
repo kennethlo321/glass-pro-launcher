@@ -249,7 +249,7 @@ Glass Pro Launcher ist kostenlos, ohne Werbung und Tracking, und entsteht in mei
 </tr>
 <tr>
 <td width="112"><a href="https://github.com/kennethlo321/suboverlay"><img src="https://raw.githubusercontent.com/kennethlo321/suboverlay/main/docs/icons/suboverlay.png" alt="SubOverlay" width="88"></a></td>
-<td><a href="https://github.com/kennethlo321/suboverlay"><b>SubOverlay</b></a><br>Verzögerungsfreie zweisprachige Untertitel für Android TV & Fire TV.</td>
+<td><a href="https://github.com/kennethlo321/suboverlay"><b>SubOverlay</b></a><br>Verzögerungsfreie zweisprachige Untertitel für Android-Smartphones, -Tablets und -Fernseher, auch für Fire TV.</td>
 </tr>
 </table>
 

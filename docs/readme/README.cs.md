@@ -249,7 +249,7 @@ Glass Pro Launcher je zdarma, bez reklam a sledování, a vyvíjím ho ve volné
 </tr>
 <tr>
 <td width="112"><a href="https://github.com/kennethlo321/suboverlay"><img src="https://raw.githubusercontent.com/kennethlo321/suboverlay/main/docs/icons/suboverlay.png" alt="SubOverlay" width="88"></a></td>
-<td><a href="https://github.com/kennethlo321/suboverlay"><b>SubOverlay</b></a><br>Duální plovoucí titulky bez zpoždění pro Android TV a Fire TV.</td>
+<td><a href="https://github.com/kennethlo321/suboverlay"><b>SubOverlay</b></a><br>Duální plovoucí titulky bez zpoždění pro telefony, tablety a televizory s Androidem včetně Fire TV.</td>
 </tr>
 </table>
 

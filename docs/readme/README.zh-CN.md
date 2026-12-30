@@ -234,7 +234,7 @@ Glass Pro Launcher 完全免费，没有广告，也没有跟踪，是我用自�
 </tr>
 <tr>
 <td width="112"><a href="https://github.com/kennethlo321/suboverlay"><img src="https://raw.githubusercontent.com/kennethlo321/suboverlay/main/docs/icons/suboverlay.png" alt="SubOverlay" width="88"></a></td>
-<td><a href="https://github.com/kennethlo321/suboverlay"><b>SubOverlay</b></a><br>Android TV 与 Fire TV 专用的零延迟双语悬浮字幕助手。</td>
+<td><a href="https://github.com/kennethlo321/suboverlay"><b>SubOverlay</b></a><br>适用于 Android 手机、平板和电视（含 Fire TV）的零延迟双语悬浮字幕助手。</td>
 </tr>
 </table>
 

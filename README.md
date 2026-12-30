@@ -381,7 +381,7 @@ Glass Pro Launcher is free, with no ads and no tracking, and I build it in my ow
 </tr>
 <tr>
 <td width="112"><a href="https://github.com/kennethlo321/suboverlay"><img src="https://raw.githubusercontent.com/kennethlo321/suboverlay/main/docs/icons/suboverlay.png" alt="SubOverlay" width="88"></a></td>
-<td><a href="https://github.com/kennethlo321/suboverlay"><b>SubOverlay</b></a><br>Zero-delay dual floating subtitles for Android TV & Fire TV.</td>
+<td><a href="https://github.com/kennethlo321/suboverlay"><b>SubOverlay</b></a><br>Zero-delay dual floating subtitles for Android phones, tablets & TVs, including Fire TV.</td>
 </tr>
 </table>
 

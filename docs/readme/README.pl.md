@@ -249,7 +249,7 @@ Glass Pro Launcher jest darmowy, bez reklam i śledzenia, a tworzę go w wolnym 
 </tr>
 <tr>
 <td width="112"><a href="https://github.com/kennethlo321/suboverlay"><img src="https://raw.githubusercontent.com/kennethlo321/suboverlay/main/docs/icons/suboverlay.png" alt="SubOverlay" width="88"></a></td>
-<td><a href="https://github.com/kennethlo321/suboverlay"><b>SubOverlay</b></a><br>Podwójne pływające napisy bez opóźnień dla Android TV i Fire TV.</td>
+<td><a href="https://github.com/kennethlo321/suboverlay"><b>SubOverlay</b></a><br>Podwójne pływające napisy bez opóźnień dla telefonów, tabletów i telewizorów z Androidem, w tym Fire TV.</td>
 </tr>
 </table>
 

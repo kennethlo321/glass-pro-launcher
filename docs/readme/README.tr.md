@@ -249,7 +249,7 @@ Glass Pro Launcher ücretsizdir, reklamsızdır, izleme yapmaz ve onu boş zaman
 </tr>
 <tr>
 <td width="112"><a href="https://github.com/kennethlo321/suboverlay"><img src="https://raw.githubusercontent.com/kennethlo321/suboverlay/main/docs/icons/suboverlay.png" alt="SubOverlay" width="88"></a></td>
-<td><a href="https://github.com/kennethlo321/suboverlay"><b>SubOverlay</b></a><br>Android TV ve Fire TV için sıfır gecikmeli çift dilli kayan altyazı yardımcısı.</td>
+<td><a href="https://github.com/kennethlo321/suboverlay"><b>SubOverlay</b></a><br>Fire TV dahil Android telefon, tablet ve TV'ler için sıfır gecikmeli çift dilli kayan altyazı yardımcısı.</td>
 </tr>
 </table>
 
