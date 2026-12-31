@@ -3,6 +3,13 @@
 What changed in each version. From 1.3 this is a personal fork: versions are built and installed here (see
 [RELEASING.md](RELEASING.md)); 1.2.2 and earlier are upstream Glass TV releases.
 
+## 6.1.3 · 2026-12-31
+
+### Fixed
+
+- **Debloat headings match the apps below them.** In some lists a heading such as "Streaming preloads" was missing, or
+  apps appeared under the heading of another section.
+
 ## 6.1.2 · 2026-12-31
 
 ### Fixed

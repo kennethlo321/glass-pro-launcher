@@ -1146,11 +1146,11 @@
     return s;
   }
 
-  const DEBLOAT_CHOICE_LABEL_RE = /^(?:(?:the\s+)?(?:owner['’]?s|personal|user['’]?s|user)\s+(?:checklist\s+)?choices?|by\s+(?:the\s+)?(?:owner['’]?s|personal|user['’]?s)?\s*choice)$/i;
+  const DEBLOAT_CHOICE_LABEL_RE = /^(?:(?:the\s+)?(?:owner['’]?s|personal|user['’]?s|user|family['’]?s)\s+(?:checklist\s+)?choices?|by\s+(?:the\s+|its\s+)?(?:owner['’]?s|personal|user['’]?s|family['’]?s)?\s*choice)$/i;
   const DEBLOAT_CHOICE_PREFIX_RE = /^(?:(?:the\s+)?(?:owner['’]?s|personal|user['’]?s|user)\s+(?:checklist\s+)?choices?)\s*(?::|\s+[—–-]\s+)\s*/i;
-  const DEBLOAT_UNIT_SUBJECT_RE = /(?:^|\b)(?:this|the|that|my|our|tested|second|third|other|same)\s+(?:set|unit|tv|device|box|stick|projector)(?:['’]s\s+owner)?\s+(?:has|had|have|keeps?|kept|left|leaves?|turned|puts?|sets?)\b|\b(?:unit|set|tv|device)\s+(?:has|had|have|left|kept)\s+(?:these|them|this|those)\s+(?:off|disabled|on|enabled|kept)\b|^(?:the\s+)?owner\s+(?:left|kept|has|had|turned)\s+(?:these|them|this|those)\b/i;
+  const DEBLOAT_UNIT_SUBJECT_RE = /^(?:(?:(?:this|the|that|my|our|a)\s+(?:tested\s+|second\s+|third\s+|other\s+|same\s+)?|(?:tested|second|third|other|same)\s+)(?:set|unit|tv|device|box|stick|projector)(?:['’]s\s+owner)?\s+(?:has|had|have|keeps?|kept|left|leaves?|turned|puts?|sets?)\b|[^:;,(]+?\b(?:unit|set|tv|device)\s+(?:has|had|have|left|kept)\s+(?:these|them|this|those|it|both|all|none)\b|(?:the\s+)?owner\s+(?:left|kept|has|had|turned)\s+(?:these|them|this|those|it|both|all)\b)/i;
   const DEBLOAT_STATUS_LEAD_RE = /^(?:(?:also|already)\s+)?(?:(?:turned|left|kept|set|still|not)\s+)?(?:off|disabled|enabled|kept|on|untouched|alone|installed)(?:\s+yet)?\b/i;
-  const DEBLOAT_STATUS_QUAL_RE = /\b(?:by\s+(?:the\s+)?(?:owner['’]?s|personal|user['’]?s)?\s*choice|(?:the\s+)?(?:owner['’]?s|personal|user['’]?s)\s+choice|on\s+purpose|on\s+(?:(?:this|the|that|my|our|a)\s+)?(?:tested\s+|second\s+|third\s+|other\s+|same\s+)?(?:set|unit|tv|device|box|stick|projector)|by\s+the\s+owner)\b/i;
+  const DEBLOAT_STATUS_QUAL_RE = /\b(?:by\s+(?:the\s+|its\s+)?(?:owner['’]?s|personal|user['’]?s|family['’]?s)?\s*choice|(?:the\s+|its\s+)?(?:owner['’]?s|personal|user['’]?s|family['’]?s)\s+choice|on\s+purpose|here|on\s+(?:(?:this|the|that|my|our|a)\s+)?(?:tested\s+|second\s+|third\s+|other\s+|same\s+)?(?:set|unit|tv|device|box|stick|projector)|by\s+the\s+owner)\b/i;
 
   function firstDebloatClause(s) {
     let depth = 0;
@@ -1187,7 +1187,7 @@
       hadPrefix = true;
     }
     if (!s) return '';
-    if (isDebloatUnitStatus(s) || isDebloatUnitStatus(firstDebloatClause(s))) return '';
+    if (isDebloatUnitStatus(firstDebloatClause(s))) return '';
 
     let depth = 0;
     for (let i = 0; i < s.length; i++) {
@@ -1204,7 +1204,7 @@
       }
       if (sepLen > 0) {
         const tail = s.slice(i + sepLen).trim();
-        if (tail && (isDebloatUnitStatus(tail) || isDebloatUnitStatus(firstDebloatClause(tail)))) {
+        if (tail && isDebloatUnitStatus(firstDebloatClause(tail))) {
           s = s.slice(0, i).trim();
           break;
         }
@@ -1215,7 +1215,7 @@
       const m = /\s*\(([^()]+)\)\s*$/.exec(s);
       if (!m) break;
       const inner = m[1].trim();
-      if (isDebloatUnitStatus(inner) || isDebloatUnitStatus(firstDebloatClause(inner))) {
+      if (isDebloatUnitStatus(firstDebloatClause(inner))) {
         s = s.slice(0, m.index).trim();
       } else {
         break;
@@ -1223,14 +1223,14 @@
     }
 
     s = s.replace(/[\s:;,\-—–]+$/, '').trim();
-    if (!s || isDebloatUnitStatus(s)) return '';
+    if (!s || isDebloatUnitStatus(firstDebloatClause(s))) return '';
     if (hadPrefix && /^[a-z](?![A-Z])/.test(s)) {
       s = s[0].toUpperCase() + s.slice(1);
     }
     return s;
   }
 
-  function cleanDebloatTitle(rawBody) {
+  function normalizeDebloatTitleBase(rawBody) {
     let s = stripDebloatDecor(rawBody);
     s = s.replace(/^\d+[.)]\s+/, '').trim();
     s = stripDebloatDecor(s);
@@ -1253,7 +1253,16 @@
         }
       }
     }
-    s = s.replace(/[\s:;,\-—–]+$/, '').trim();
+    return s.replace(/[\s:;,\-—–]+$/, '').trim();
+  }
+
+  function isDebloatUnitStatusTitle(rawBody) {
+    const s = normalizeDebloatTitleBase(rawBody);
+    return Boolean(s && !isDebloatHeaderMeta(s) && !stripDebloatUnitStatus(s));
+  }
+
+  function cleanDebloatTitle(rawBody) {
+    let s = normalizeDebloatTitleBase(rawBody);
     if (!s || isDebloatHeaderMeta(s)) return '';
     s = stripDebloatUnitStatus(s);
     if (!s || isDebloatHeaderMeta(s)) return '';
@@ -1451,7 +1460,7 @@
           }
         } else {
           const title = cleanDebloatTitle(firstRaw);
-          if (title || groupHadItems) {
+          if (title || groupHadItems || isDebloatUnitStatusTitle(firstRaw)) {
             group = title;
             groupHadItems = false;
           }
