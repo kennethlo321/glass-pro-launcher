@@ -1097,9 +1097,248 @@
     return hit;
   }
 
+  const DEBLOAT_DECOR_ONLY_RE = /^[-=─━═—–―*_~+#·\s]+$/;
+  const DEBLOAT_DECOR_LEAD_RE = /^(?:[-=─━═—–―*_~#]{2,}|[─━═]+)\s*/;
+  const DEBLOAT_DECOR_TRAIL_RE = /\s*(?:[-=─━═—–―*_~#]{2,}|[─━═]+)$/;
+  const DEBLOAT_FILE_EXT_RE = /\.(?:sh|ps1|txt|md|xml|json|apk|apks|xapk|html|htm|js|css|java|kt|py|log|prop|cfg|conf|ini|zip|tar|gz|png|jpg|jpeg|webp|mp4|pdf|csv|yaml|yml)$/i;
+  const DEBLOAT_EDIT_INSTR_RE = /\b(?:uncomment|comment(?:ed)?\s+out)\b/i;
+  const DEBLOAT_HARD_KEEP_RE = /\b(?:do\s+not|don['’]?t|never)\s+(?:disable|remove|touch|uninstall|launch)\b|\bload[- ]?bearing\b|\bmust\s+(?:stay|remain|be\s+kept|keep)\b/i;
+  const DEBLOAT_STRONG_OPT_RE = /\buncomment\b|\boptional(?:ly)?\b|\bnot\s+disabled\s+yet\b|\bif\s+you\s+don['’]?t\s+use\b|\bdisable\s+if\s+(?:unused|not\s+used|you\s+don['’]?t)\b/i;
+  const DEBLOAT_SOFT_KEEP_RE = /\b(?:keep|kept)\b|\bleft\s+alone\b|\bpurpose\s+unclear\b|\bunclear\b|\bunknown[- ]benefit\b|\bleave\s+(?:enabled|alone|intact|on)\b|\bleft\s+(?:enabled|on)\b|\bstay(?:s)?\s+enabled\b|\bdisabled\s+(?:or\s+left\s+alone\s+)?at\s+(?:the\s+)?factory\b|\bfactory[- ]disabled\b|\bwarning(?:\s*:|\s+[—–-]\s+)|\bcaution(?:\s*:|\s+[—–-]\s+)/i;
+  const DEBLOAT_WEAK_OPT_RE = /\b(?:owner['’]?s|personal|user['’]?s|your)\s+choice\b|\bby\s+choice\b|\bnot\s+used\b|\bthis\s+(?:set|unit|tv|device)\s+has\s+these\s+off\b|\bleft\s+commented\b|\bcommented\s+out\s+(?:for\s+now|by\s+default)\b|\bup\s+to\s+(?:you|the\s+owner|the\s+user)\b|\bif\s+you\s+want\s+to\s+disable\b/i;
+  const DEBLOAT_KEEP_LEAD_RE = /^(?:kept\b|keep\b|left\s+alone\b|leave\s+enabled\b|disabled\s+(?:or\s+left\s+alone\s+)?at\s+(?:the\s+)?factory\b|factory\s+packages?\b|do\s+not\b|don['’]?t\b|never\s+disable\b|protected\b)/i;
+
+  function isDebloatCommentPkg(tok) {
+    if (!DEBLOAT_PKG_RE.test(tok) || tok.length > 128) return false;
+    if (DEBLOAT_FILE_EXT_RE.test(tok)) return false;
+    const parts = tok.split('.');
+    if (parts.every(seg => seg.length === 1)) return false;
+    return parts.slice(1).some(seg => /[A-Za-z]/.test(seg));
+  }
+
+  function isDebloatHeaderMeta(line) {
+    if (!line) return true;
+    if (/^https?:\/\//i.test(line) || /^www\./i.test(line)) return true;
+    if (/^-\s+/.test(line)) return true;
+    if (/\b(?:tools[/\\](?:disable|restore)\.|TV_HOST=|adb\s+(?:shell|connect|devices)|pm\s+(?:disable|enable|uninstall|list|trim)|dumpsys\s+|settings\s+put\b|cmd\s+appops\b)/i.test(line)) return true;
+    if (/^(?:fire\s+os|google\s+tv|android\s+tv|stock\s+launcher|new\s+launcher|replacement\s+launcher|live\s+tv|hdmi(?:\/av)?|tuner|netflix|quirks?|warnings?|caution|important|notes?|disclaimer|source|based\s+on|model|device|build|fingerprint|firmware|os|rom|board|soc|chip|ram|tested|status|summary|overview|caveats?|limitations?|prerequisites?|known\s+issues?|apply|undo|restore|revert|usage|run|commands?)\s*:/i.test(line)) return true;
+    if (/^(?:warnings?|caution|important|notes?)\s+[—–-]\s+/i.test(line)) return true;
+    if (/^(?:everything\s+is\s+disabled\b|all\s+(?:packages|lines|apps|items)\s+(?:are|here\s+are)\s+disabled\b|comment\s+out\s+any\b|tested\s+(?:on|with|in|by)\b|applied\s+(?:on|and)\b|verified\s+on\b|second\s+unit\b|third\s+unit\b|divergence\s+from\b|differences?\s+from\b|quirks?\s+on\b|preferences?\s+on\b|install\s+the\s+launcher\b|before\s+(?:running|applying|disabling)\b|remote\s+global\s+keys\b|default\s+ime\s+is\b|contributed\s+by\b|submitted\s+by\b|fingerprint\s+[A-Z0-9])/i.test(line)) return true;
+    if (/\b(?:sdk\s+\d+|api\s+\d+|codename\s+\w+|chassis\s+\w+|ro\.build\.|build\s+[A-Z0-9]{2,}|\d+\s*(?:gb|mb)\s+ram)\b/i.test(line)) return true;
+    if (/\b(?:android(?:\s+tv)?|fire\s+os|google\s+tv)\b/i.test(line) && /\b(?:model|device|board|product|ram|build|codename|chassis|fingerprint)\b/i.test(line)) return true;
+    if (/\bmodel\s+[A-Za-z0-9_-]{3,}/i.test(line) && /\b(?:device|board|tv|projector|stick|box|cube|android|fire|build|sdk|api)\b/i.test(line)) return true;
+    return false;
+  }
+
+  function classifyDebloatText(text) {
+    if (!text) return 'normal';
+    if (DEBLOAT_HARD_KEEP_RE.test(text)) return 'keep';
+    if (DEBLOAT_STRONG_OPT_RE.test(text)) return 'optional';
+    const noCommentOutKeep = text.replace(/\bcomment\s+out\b[^.;\n]*\bkeep\b/gi, '');
+    if (DEBLOAT_SOFT_KEEP_RE.test(noCommentOutKeep)) return 'keep';
+    if (DEBLOAT_WEAK_OPT_RE.test(text)) return 'optional';
+    return 'normal';
+  }
+
+  function stripDebloatDecor(s) {
+    s = s.replace(DEBLOAT_DECOR_LEAD_RE, '').replace(DEBLOAT_DECOR_TRAIL_RE, '').trim();
+    s = s.replace(/^[—–]\s*(.+?)\s*[—–]$/, '$1').trim();
+    return s;
+  }
+
+  const DEBLOAT_CHOICE_LABEL_RE = /^(?:(?:the\s+)?(?:owner['’]?s|personal|user['’]?s|user)\s+(?:checklist\s+)?choices?|by\s+(?:the\s+)?(?:owner['’]?s|personal|user['’]?s)?\s*choice)$/i;
+  const DEBLOAT_CHOICE_PREFIX_RE = /^(?:(?:the\s+)?(?:owner['’]?s|personal|user['’]?s|user)\s+(?:checklist\s+)?choices?)\s*(?::|\s+[—–-]\s+)\s*/i;
+  const DEBLOAT_UNIT_SUBJECT_RE = /(?:^|\b)(?:this|the|that|my|our|tested|second|third|other|same)\s+(?:set|unit|tv|device|box|stick|projector)(?:['’]s\s+owner)?\s+(?:has|had|have|keeps?|kept|left|leaves?|turned|puts?|sets?)\b|\b(?:unit|set|tv|device)\s+(?:has|had|have|left|kept)\s+(?:these|them|this|those)\s+(?:off|disabled|on|enabled|kept)\b|^(?:the\s+)?owner\s+(?:left|kept|has|had|turned)\s+(?:these|them|this|those)\b/i;
+  const DEBLOAT_STATUS_LEAD_RE = /^(?:(?:also|already)\s+)?(?:(?:turned|left|kept|set|still|not)\s+)?(?:off|disabled|enabled|kept|on|untouched|alone|installed)(?:\s+yet)?\b/i;
+  const DEBLOAT_STATUS_QUAL_RE = /\b(?:by\s+(?:the\s+)?(?:owner['’]?s|personal|user['’]?s)?\s*choice|(?:the\s+)?(?:owner['’]?s|personal|user['’]?s)\s+choice|on\s+purpose|on\s+(?:(?:this|the|that|my|our|a)\s+)?(?:tested\s+|second\s+|third\s+|other\s+|same\s+)?(?:set|unit|tv|device|box|stick|projector)|by\s+the\s+owner)\b/i;
+
+  function firstDebloatClause(s) {
+    let depth = 0;
+    for (let i = 0; i < s.length; i++) {
+      const ch = s[i];
+      if (ch === '(' || ch === '[') { depth++; continue; }
+      if ((ch === ')' || ch === ']') && depth > 0) { depth--; continue; }
+      if (depth > 0) continue;
+      if (ch === ':' || ch === ';') return s.slice(0, i).trim();
+      if (ch === '.' && (i + 1 === s.length || /\s/.test(s[i + 1]))) return s.slice(0, i).trim();
+      if (/\s/.test(ch)) {
+        const m = /^\s+[—–-]\s+/.exec(s.slice(i));
+        if (m) return s.slice(0, i).trim();
+      }
+    }
+    return s.trim();
+  }
+
+  function isDebloatUnitStatus(s) {
+    const t = (s || '').replace(/[\s:;,\.\-—–]+$/, '').trim();
+    if (!t) return false;
+    if (DEBLOAT_CHOICE_LABEL_RE.test(t)) return true;
+    if (DEBLOAT_UNIT_SUBJECT_RE.test(t)) return true;
+    if (DEBLOAT_STATUS_LEAD_RE.test(t) && DEBLOAT_STATUS_QUAL_RE.test(t)) return true;
+    return false;
+  }
+
+  function stripDebloatUnitStatus(raw) {
+    let s = raw;
+    let hadPrefix = false;
+    const pm = DEBLOAT_CHOICE_PREFIX_RE.exec(s);
+    if (pm) {
+      s = s.slice(pm[0].length).trim();
+      hadPrefix = true;
+    }
+    if (!s) return '';
+    if (isDebloatUnitStatus(s) || isDebloatUnitStatus(firstDebloatClause(s))) return '';
+
+    let depth = 0;
+    for (let i = 0; i < s.length; i++) {
+      const ch = s[i];
+      if (ch === '(' || ch === '[') { depth++; continue; }
+      if ((ch === ')' || ch === ']') && depth > 0) { depth--; continue; }
+      if (depth > 0) continue;
+      let sepLen = 0;
+      if (ch === ':' || ch === ';' || ch === ',') sepLen = 1;
+      else if (ch === '.' && (i + 1 === s.length || /\s/.test(s[i + 1]))) sepLen = 1;
+      else if (/\s/.test(ch)) {
+        const m = /^\s+[—–-]\s+/.exec(s.slice(i));
+        if (m) sepLen = m[0].length;
+      }
+      if (sepLen > 0) {
+        const tail = s.slice(i + sepLen).trim();
+        if (tail && (isDebloatUnitStatus(tail) || isDebloatUnitStatus(firstDebloatClause(tail)))) {
+          s = s.slice(0, i).trim();
+          break;
+        }
+      }
+    }
+
+    while (/\([^()]+\)\s*$/.test(s)) {
+      const m = /\s*\(([^()]+)\)\s*$/.exec(s);
+      if (!m) break;
+      const inner = m[1].trim();
+      if (isDebloatUnitStatus(inner) || isDebloatUnitStatus(firstDebloatClause(inner))) {
+        s = s.slice(0, m.index).trim();
+      } else {
+        break;
+      }
+    }
+
+    s = s.replace(/[\s:;,\-—–]+$/, '').trim();
+    if (!s || isDebloatUnitStatus(s)) return '';
+    if (hadPrefix && /^[a-z](?![A-Z])/.test(s)) {
+      s = s[0].toUpperCase() + s.slice(1);
+    }
+    return s;
+  }
+
+  function cleanDebloatTitle(rawBody) {
+    let s = stripDebloatDecor(rawBody);
+    s = s.replace(/^\d+[.)]\s+/, '').trim();
+    s = stripDebloatDecor(s);
+    if (DEBLOAT_EDIT_INSTR_RE.test(s)) {
+      s = s.replace(/\s*\([^)]*\b(?:uncomment|comment(?:ed)?\s+out)\b[^)]*\)/gi, '')
+           .replace(/\s*\[[^\]]*\b(?:uncomment|comment(?:ed)?\s+out)\b[^\]]*\]/gi, '')
+           .replace(/\s*\([^)]*\b(?:uncomment|comment(?:ed)?\s+out)\b.*$/i, '')
+           .trim();
+      if (DEBLOAT_EDIT_INSTR_RE.test(s)) {
+        const cut = s.replace(/(?:[:;,]|\.\s+|\s+[—–-]\s+)[^:;.]*\b(?:uncomment|comment(?:ed)?\s+out)\b.*$/i, '').trim();
+        if (cut !== s) s = cut;
+      }
+      if (DEBLOAT_EDIT_INSTR_RE.test(s)) {
+        const col = s.indexOf(':');
+        if (col >= 0) {
+          const after = s.slice(col + 1).trim();
+          s = after && !DEBLOAT_EDIT_INSTR_RE.test(after) ? after : '';
+        } else {
+          s = '';
+        }
+      }
+    }
+    s = s.replace(/[\s:;,\-—–]+$/, '').trim();
+    if (!s || isDebloatHeaderMeta(s)) return '';
+    s = stripDebloatUnitStatus(s);
+    if (!s || isDebloatHeaderMeta(s)) return '';
+    if (s.length > 80) {
+      const m = /(?::|\.(?=\s|$))/.exec(s);
+      if (m && m.index > 0) {
+        let head = s.slice(0, m.index).trim();
+        const opens = (head.match(/\(/g) || []).length;
+        const closes = (head.match(/\)/g) || []).length;
+        if (opens > closes) {
+          if (head.endsWith('(')) head = head.slice(0, -1).trim();
+          else if (head.length < 80) head += ')';
+          else head = head.replace(/\s*\([^()]*$/, '').trim();
+        }
+        if (head) s = head;
+      }
+      s = s.replace(/[\s:;,\-—–]+$/, '').trim();
+      if (s.length > 80) {
+        const cut = s.slice(0, 80);
+        const sp = cut.lastIndexOf(' ');
+        s = (sp > 20 ? cut.slice(0, sp) : cut).replace(/[\s:;,\-—–(]+$/, '').trim();
+        const opens = (s.match(/\(/g) || []).length;
+        const closes = (s.match(/\)/g) || []).length;
+        if (opens > closes) {
+          const stripped = s.replace(/\s*\([^()]*$/, '').trim();
+          if (stripped) s = stripped;
+        }
+      }
+    }
+    return s;
+  }
+
+  function parseDebloatCommentPkgs(body) {
+    if (!body || DEBLOAT_DECOR_ONLY_RE.test(body)) return null;
+    const s = body.replace(/^[-*•]\s+/, '').trim();
+    const hash = s.indexOf('#');
+    const head = (hash >= 0 ? s.slice(0, hash) : s).trim();
+    const hashNote = hash >= 0 ? s.slice(hash + 1).trim() : '';
+    if (!head) return null;
+    const toPkgs = part => {
+      const cleaned = part.replace(/,\s*$/, '').trim();
+      if (!cleaned) return null;
+      const toks = cleaned.split(/[\s,]+/).filter(Boolean);
+      if (!toks.length || !toks.every(isDebloatCommentPkg)) return null;
+      return toks;
+    };
+    let pkgs = toPkgs(head);
+    if (pkgs) return { pkgs, note: hashNote };
+    const sepM = /^(.*?)(?:\s+[-—–]\s+|:\s+)(.+)$/.exec(head);
+    if (sepM) {
+      pkgs = toPkgs(sepM[1].trim());
+      if (pkgs) {
+        const extra = sepM[2].trim();
+        return { pkgs, note: hashNote ? extra + ' · ' + hashNote : extra };
+      }
+    }
+    const parM = /^([A-Za-z0-9_.,\s]+?)\s+\(([^()]+)\)$/.exec(head);
+    if (parM) {
+      pkgs = toPkgs(parM[1].trim());
+      if (pkgs) {
+        const extra = parM[2].trim();
+        return { pkgs, note: hashNote ? extra + ' · ' + hashNote : extra };
+      }
+    }
+    return null;
+  }
+
+  function recordDebloatKept(line, keptPkgs, keptPrefixes) {
+    const wcRe = /(?:^|[^/\\A-Za-z0-9_.-])([A-Za-z][A-Za-z0-9_]*(?:\.[A-Za-z0-9_]+)*)\.\*(?![/\\A-Za-z0-9_.-])/g;
+    let m;
+    while ((m = wcRe.exec(line)) !== null) keptPrefixes.add(m[1] + '.');
+    const pkgRe = /(?:^|[^/\\A-Za-z0-9_.-])([A-Za-z][A-Za-z0-9_]*(?:\.[A-Za-z0-9_]+)+)(?![/\\A-Za-z0-9_.-])/g;
+    while ((m = pkgRe.exec(line)) !== null) {
+      if (isDebloatCommentPkg(m[1])) keptPkgs.add(m[1]);
+    }
+  }
+
   function parseDebloatFile(text) {
-    const out = [], seen = new Set();
-    let group = '';
+    const out = [], seenReq = new Set(), seenOpt = new Set();
+    const keptPkgs = new Set(), keptPrefixes = new Set();
+    const isKept = pkg => {
+      if (keptPkgs.has(pkg)) return true;
+      for (const pre of keptPrefixes) if (pkg.startsWith(pre)) return true;
+      return false;
+    };
     const splitPkg = s => {
       const hash = s.indexOf('#');
       const head = (hash >= 0 ? s.slice(0, hash) : s).trim();
@@ -1111,21 +1350,149 @@
       if (m[2] && m[2].trim()) note = note ? m[2].trim() + ' · ' + note : m[2].trim();
       return { pkg, note };
     };
+
+    const blocks = [];
+    let curComment = null;
     for (const raw of (text || '').split(/\r?\n/)) {
       const line = raw.trim();
-      if (!line) continue;
-      if (line.startsWith('#')) {
-        const body = line.replace(/^#+\s*/, '').trim();
-        if (!body || body.startsWith('===') || body.startsWith('---')) continue;
-        const p = splitPkg(body);
-        if (p) { if (!seen.has(p.pkg)) { seen.add(p.pkg); out.push({ pkg: p.pkg, group, note: p.note, optional: true }); } }
-        else if (!/^https?:/i.test(body) && body.length <= 80) group = body;
+      if (!line) {
+        curComment = null;
+        blocks.push({ type: 'blank' });
         continue;
       }
-      const p = splitPkg(line);
-      if (p && !seen.has(p.pkg)) { seen.add(p.pkg); out.push({ pkg: p.pkg, group, note: p.note, optional: false }); }
+      if (line.startsWith('#')) {
+        const body = line.replace(/^#+\s*/, '').trim();
+        if (!body) {
+          curComment = null;
+          blocks.push({ type: 'blank' });
+          continue;
+        }
+        if (!curComment) {
+          curComment = { type: 'comment', lines: [] };
+          blocks.push(curComment);
+        }
+        curComment.lines.push(body);
+        continue;
+      }
+      curComment = null;
+      blocks.push({ type: 'pkg', line });
     }
-    return out;
+
+    let group = '';
+    let sectionKind = 'header';
+    let seenAnyItem = false;
+    let groupHadItems = false;
+    let blankSinceLast = false;
+    let optionalHadItems = false;
+
+    for (const b of blocks) {
+      if (b.type === 'blank') {
+        blankSinceLast = true;
+        continue;
+      }
+      if (b.type === 'pkg') {
+        if (blankSinceLast && sectionKind === 'optional' && optionalHadItems) {
+          sectionKind = 'normal';
+        }
+        blankSinceLast = false;
+        const p = splitPkg(b.line);
+        if (p && !seenReq.has(p.pkg)) {
+          if (seenOpt.has(p.pkg)) {
+            seenOpt.delete(p.pkg);
+            const idx = out.findIndex(it => it.pkg === p.pkg);
+            if (idx >= 0) out.splice(idx, 1);
+          }
+          seenReq.add(p.pkg);
+          out.push({ pkg: p.pkg, group, note: p.note, optional: false });
+          seenAnyItem = true;
+          groupHadItems = true;
+        }
+        continue;
+      }
+
+      const nonDecor = b.lines.filter(l => !DEBLOAT_DECOR_ONLY_RE.test(l));
+      if (!nonDecor.length) continue;
+
+      let firstPkgIdx = nonDecor.length;
+      for (let i = 0; i < nonDecor.length; i++) {
+        if (parseDebloatCommentPkgs(nonDecor[i])) { firstPkgIdx = i; break; }
+      }
+      const leadIn = nonDecor.slice(0, firstPkgIdx);
+      const tail = nonDecor.slice(firstPkgIdx);
+
+      let blockKind = sectionKind;
+      if (leadIn.length > 0) {
+        const firstRaw = leadIn[0];
+        const firstCore = stripDebloatDecor(firstRaw).replace(/^\d+[.)]\s+/, '').trim();
+        const leadText = leadIn.join('\n');
+        const hasStrongOpt = DEBLOAT_STRONG_OPT_RE.test(leadText);
+        if (DEBLOAT_HARD_KEEP_RE.test(firstCore)) {
+          blockKind = 'keep';
+        } else if (DEBLOAT_KEEP_LEAD_RE.test(firstCore) && !hasStrongOpt) {
+          blockKind = 'keep';
+        } else if (isDebloatHeaderMeta(firstCore)) {
+          blockKind = 'header';
+        } else {
+          blockKind = classifyDebloatText(leadText);
+        }
+
+        if (blockKind === 'keep') {
+          group = '';
+          sectionKind = 'keep';
+          groupHadItems = false;
+          optionalHadItems = false;
+        } else if (blockKind === 'header') {
+          if (!seenAnyItem) {
+            group = '';
+            sectionKind = 'header';
+            groupHadItems = false;
+          } else if (sectionKind === 'optional') {
+            sectionKind = 'normal';
+          }
+        } else {
+          const title = cleanDebloatTitle(firstRaw);
+          if (title || groupHadItems) {
+            group = title;
+            groupHadItems = false;
+          }
+          sectionKind = blockKind;
+          optionalHadItems = false;
+        }
+      }
+      blankSinceLast = false;
+
+      if (blockKind === 'keep') {
+        for (const l of nonDecor) recordDebloatKept(l, keptPkgs, keptPrefixes);
+        continue;
+      }
+      if (blockKind === 'header') continue;
+
+      let tailMode = blockKind;
+      for (const l of tail) {
+        const parsed = parseDebloatCommentPkgs(l);
+        if (!parsed) {
+          if (classifyDebloatText(l) === 'keep') tailMode = 'keep';
+          continue;
+        }
+        const noteKind = classifyDebloatText(parsed.note);
+        if (tailMode === 'keep' || noteKind === 'keep') {
+          for (const pkg of parsed.pkgs) keptPkgs.add(pkg);
+          continue;
+        }
+        const allowOpt = tailMode === 'optional' || DEBLOAT_STRONG_OPT_RE.test(parsed.note);
+        if (!allowOpt) continue;
+        for (const pkg of parsed.pkgs) {
+          if (isKept(pkg) || seenReq.has(pkg) || seenOpt.has(pkg)) continue;
+          seenOpt.add(pkg);
+          out.push({ pkg, group, note: parsed.note, optional: true });
+          seenAnyItem = true;
+          groupHadItems = true;
+          optionalHadItems = true;
+        }
+      }
+    }
+
+    return out.filter(it => !it.optional || !isKept(it.pkg));
   }
 
   async function loadDebloatIndex(force) {

@@ -37,7 +37,7 @@ Lukt het instellen niet, dan kun je de [rechten vanaf een computer geven](../../
 4. <sub>Stel de machtigingen in op je telefoon</sub>
 5. <sub>Groen lampje: klaar</sub>
 
-### 🪶 Slechts 916 KB
+### 🪶 Slechts 920 KB
 
 Kleiner dan de meeste foto's op je telefoon: snel gedownload, en de opslag van de tv blijft vrij voor je apps. Open source, geen trackers, geen reclame.
 

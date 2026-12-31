@@ -37,7 +37,7 @@ Kdyby se nastavení nepovedlo, můžete [oprávnění udělit z počítače](../
 4. <sub>Nastavte oprávnění v telefonu</sub>
 5. <sub>Zelená kontrolka: hotovo</sub>
 
-### 🪶 Jen 916 kB
+### 🪶 Jen 920 kB
 
 Menší než většina fotek ve vašem telefonu: rychle se stáhne a úložiště TV nechá vašim aplikacím. Open source, bez sledování, bez reklam.
 

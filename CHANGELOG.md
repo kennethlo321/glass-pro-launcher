@@ -3,6 +3,17 @@
 What changed in each version. From 1.3 this is a personal fork: versions are built and installed here (see
 [RELEASING.md](RELEASING.md)); 1.2.2 and earlier are upstream Glass TV releases.
 
+## 6.1.2 · 2026-12-31
+
+### Fixed
+
+- **Debloat no longer offers apps your TV needs.** The community lists also name apps to keep, and some of those could
+  still be selected. They are no longer listed.
+- **Core TV apps can't be turned off.** The TV now refuses 42 more of them, such as Bluetooth, HDMI inputs, live TV and
+  remote pairing. If you turned one off with an earlier version, **Restore** still brings it back.
+- **Debloat lists are easier to read.** Headings no longer show warnings or file notes, and apps a list recommends turning
+  off are no longer marked as optional.
+
 ## 6.1.1 · 2026-12-29
 
 ### Fixed

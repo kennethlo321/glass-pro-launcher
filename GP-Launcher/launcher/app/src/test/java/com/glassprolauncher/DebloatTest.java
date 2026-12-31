@@ -493,4 +493,161 @@ public class DebloatTest {
         assertTrue(Debloat.load(dir).pendingDisable.isEmpty());
         assertTrue(Debloat.load(dir).pendingEnable.isEmpty());
     }
+
+    @Test public void staticProtectedIncludesCommunityNeverDisablePackages() {
+        List<String> expected = Arrays.asList(
+                "com.mediatek.tvinput",
+                "com.mediatek.tv.service",
+                "com.mediatek.wwtv.tvcenter",
+                "com.mediatek.autopair",
+                "com.tcl.tv",
+                "com.tcl.tvinput",
+                "com.tcl.tvpassthrough",
+                "com.tcl.autopair",
+                "com.tcl.settings",
+                "com.tcl.tcl_bt_rcu_service",
+                "com.tcl.providers.config",
+                "com.tcl.inputmethod.international",
+                "com.tcl.systemserver",
+                "com.tcl.system.server",
+                "com.tcl.keycustomfunctionservice",
+                "com.tcl.sourcemananger",
+                "com.tcl.framework.custom",
+                "com.android.bluetooth",
+                "com.google.android.tv.inputplayer",
+                "com.droidlogic.tvinput",
+                "com.sony.dtv.tvx",
+                "com.sony.dtv.tvapi",
+                "org.droidtv.playtv",
+                "org.droidtv.GlobalKey",
+                "org.droidtv.settings",
+                "com.smartdevice.livetv",
+                "com.smartdevice.duplebluetooth",
+                "com.realtek.dtv",
+                "com.realtek.tv",
+                "com.realtek.tv.passthrough",
+                "com.hisense.tv.inputs",
+                "com.hisense.tv.hitvinput",
+                "com.hisense.bluetoothpair",
+                "com.sdmc.bluetoothconnect",
+                "com.sdmc.btservice",
+                "com.sdmc.remotecontrolservice",
+                "com.mi.bluetooth",
+                "com.mitv.livetv",
+                "com.vt.tv.input",
+                "com.nes.tvglobalkeyhandler",
+                "com.apps.bluetoothremote",
+                "com.android.location.fused"
+        );
+        for (String pkg : expected) {
+            assertTrue("valid package name: " + pkg, Debloat.isValidPackage(pkg));
+            assertTrue("in STATIC_PROTECTED: " + pkg, Debloat.STATIC_PROTECTED.contains(pkg));
+            assertTrue("isProtected: " + pkg, Debloat.isProtected(pkg, Collections.emptySet()));
+        }
+
+        FakeTv tv = new FakeTv();
+        tv.enabled.addAll(Arrays.asList("com.tcl.tv", "com.tcl.sourcemananger", "com.mediatek.tvinput"));
+        MemoryPersistence store = new MemoryPersistence();
+        Debloat.BatchResult res = Debloat.runBatch(
+                Debloat.ACTION_DISABLE,
+                Arrays.asList("com.tcl.tv", "com.tcl.sourcemananger", "com.mediatek.tvinput"),
+                Collections.emptySet(), tv, store);
+        assertNull(res.error);
+        assertEquals(3, res.items.size());
+        for (Debloat.ItemResult item : res.items) {
+            assertEquals(Debloat.STATUS_PROTECTED, item.status);
+        }
+        assertTrue(store.state.disabled.isEmpty());
+        for (String cmd : tv.commands) {
+            assertFalse("must never disable protected pkg: " + cmd, cmd.startsWith("pm disable-user"));
+        }
+    }
+
+    @Test public void previouslyDisabledProtectedPackagesRemainListedAndRestorable() {
+        FakeTv tv = new FakeTv();
+        tv.disabled.addAll(Arrays.asList("com.tcl.tv", "com.tcl.tcl_bt_rcu_service", "com.mediatek.tvinput"));
+        tv.user0Enabled.put("com.tcl.tv", 3);
+        tv.user0Enabled.put("com.tcl.tcl_bt_rcu_service", 3);
+        tv.user0Enabled.put("com.mediatek.tvinput", 3);
+
+        MemoryPersistence store = new MemoryPersistence();
+        store.state.disabled.addAll(Arrays.asList("com.tcl.tv", "com.tcl.tcl_bt_rcu_service"));
+
+        // Sync still exposes managed protected packages in state.disabled and tvDisabled
+        Debloat.BatchResult sync = Debloat.runBatch(Debloat.ACTION_SYNC, null, Collections.emptySet(), tv, store);
+        assertNull(sync.error);
+        assertTrue(sync.state.disabled.contains("com.tcl.tv"));
+        assertTrue(sync.state.disabled.contains("com.tcl.tcl_bt_rcu_service"));
+        assertTrue(sync.tvDisabled.contains("com.tcl.tv"));
+        assertTrue(sync.tvDisabled.contains("com.tcl.tcl_bt_rcu_service"));
+
+        // Single restore of a newly protected package succeeds
+        Debloat.BatchResult one = Debloat.runBatch(
+                Debloat.ACTION_ENABLE, Collections.singletonList("com.tcl.tv"),
+                Collections.emptySet(), tv, store);
+        assertNull(one.error);
+        assertEquals(1, one.items.size());
+        assertEquals(Debloat.STATUS_OK, one.items.get(0).status);
+        assertTrue(tv.enabled.contains("com.tcl.tv"));
+        assertFalse(store.state.disabled.contains("com.tcl.tv"));
+
+        // Restore all restores remaining newly protected managed package
+        Debloat.BatchResult all = Debloat.runBatch(
+                Debloat.ACTION_ENABLE, Collections.emptyList(),
+                Collections.emptySet(), tv, store);
+        assertNull(all.error);
+        assertEquals(1, all.items.size());
+        assertEquals("com.tcl.tcl_bt_rcu_service", all.items.get(0).pkg);
+        assertEquals(Debloat.STATUS_OK, all.items.get(0).status);
+        assertTrue(tv.enabled.contains("com.tcl.tcl_bt_rcu_service"));
+        assertTrue(store.state.disabled.isEmpty());
+
+        // Externally disabled protected package is still inspectable and restorable via enable_other
+        Debloat.BatchResult inspected = Debloat.runBatch(
+                Debloat.ACTION_INSPECT_OTHER, null, Collections.emptySet(), tv, store);
+        assertNull(inspected.error);
+        assertEquals(Collections.singletonList("com.mediatek.tvinput"), inspected.otherDisabled);
+
+        Debloat.BatchResult other = Debloat.runBatch(
+                Debloat.ACTION_ENABLE_OTHER, Collections.singletonList("com.mediatek.tvinput"),
+                Collections.emptySet(), tv, store);
+        assertNull(other.error);
+        assertEquals(1, other.items.size());
+        assertEquals(Debloat.STATUS_OK, other.items.get(0).status);
+        assertTrue(tv.enabled.contains("com.mediatek.tvinput"));
+    }
+
+    @Test public void oldBackupCannotReDisableProtectedPackages() throws Exception {
+        File dir = tmp.newFolder("old_backup");
+        String oldBackupJson = "{\"device\":\"50P8M\","
+                + "\"disabled\":[\"com.tcl.tv\",\"com.bloat.ok\"],"
+                + "\"pendingDisable\":[\"com.tcl.tcl_bt_rcu_service\"],"
+                + "\"pendingEnable\":[]}";
+        assertTrue(Debloat.fromBackup(dir, oldBackupJson));
+
+        FakeTv tv = new FakeTv();
+        tv.enabled.addAll(Arrays.asList("com.tcl.tv", "com.tcl.tcl_bt_rcu_service", "com.bloat.ok"));
+
+        Debloat.Persistence persistence = Debloat.filePersistence(dir, "50P8M");
+
+        // Sync reconciles pendingDisable without disabling com.tcl.tcl_bt_rcu_service
+        Debloat.BatchResult sync = Debloat.runBatch(Debloat.ACTION_SYNC, null, Collections.emptySet(), tv, persistence);
+        assertNull(sync.error);
+        assertTrue(sync.state.pendingDisable.isEmpty());
+        assertFalse(sync.state.disabled.contains("com.tcl.tcl_bt_rcu_service"));
+        assertTrue(tv.enabled.contains("com.tcl.tcl_bt_rcu_service"));
+
+        // Reapply refuses to disable protected com.tcl.tv while still reapplying non-protected com.bloat.ok
+        Debloat.BatchResult reapply = Debloat.runBatch(Debloat.ACTION_REAPPLY, null, Collections.emptySet(), tv, persistence);
+        assertNull(reapply.error);
+        assertEquals(2, reapply.items.size());
+        assertEquals("com.tcl.tv", reapply.items.get(0).pkg);
+        assertEquals(Debloat.STATUS_PROTECTED, reapply.items.get(0).status);
+        assertEquals("com.bloat.ok", reapply.items.get(1).pkg);
+        assertEquals(Debloat.STATUS_OK, reapply.items.get(1).status);
+        assertTrue(tv.enabled.contains("com.tcl.tv"));
+        assertTrue(tv.disabled.contains("com.bloat.ok"));
+        assertFalse(tv.commands.contains("pm disable-user --user 0 com.tcl.tv"));
+        assertFalse(tv.commands.contains("pm disable-user --user 0 com.tcl.tcl_bt_rcu_service"));
+    }
 }

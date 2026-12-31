@@ -38,7 +38,7 @@ If setup ever fails, you can still give permissions [from a computer](#get-it).
 
 <p align="center"><img src="docs/setup-6.0.jpg" alt="The five setup steps on the TV and the phone" width="720"></p>
 
-### 🪶 Only 916 KB
+### 🪶 Only 920 KB
 
 Smaller than most photos on your phone: quick to download, and it leaves the TV's storage for your apps. Open source, no trackers, no ads.
 
