@@ -3,6 +3,14 @@
 What changed in each version. From 1.3 this is a personal fork: versions are built and installed here (see
 [RELEASING.md](RELEASING.md)); 1.2.2 and earlier are upstream Glass TV releases.
 
+## 6.1.4 · 2027-01-01
+
+### Fixed
+
+- **Your own widgets no longer turn into the Apple stock price.** This happened when the prompt or the whole chat was
+  pasted instead of just the AI's answer. Now the whole chat works too, and the prompt alone is never taken for a widget.
+- **Your own screensavers read pasted chats correctly too.** The page took part of the prompt for the screensaver.
+
 ## 6.1.3 · 2026-12-31
 
 ### Fixed
