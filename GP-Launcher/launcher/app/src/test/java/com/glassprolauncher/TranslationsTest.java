@@ -252,4 +252,22 @@ public class TranslationsTest {
             assertTrue("resourceConfigurations includes " + cfg, gradle.contains("'" + cfg + "'"));
         }
     }
+
+    /** All 20 languages have the App names setting strings, with consistent Chinese terminology. */
+    @Test public void hideDockNameStringsComplete() throws Exception {
+        JSONObject all = new JSONObject(new String(Files.readAllBytes(I18N.toPath()), StandardCharsets.UTF_8));
+        assertEquals(20, LANGS.length);
+        String[] keys = {"dock_name", "dock_name_show", "dock_name_hide"};
+        for (String lang : LANGS) {
+            JSONObject t = all.getJSONObject(lang);
+            for (String k : keys) {
+                assertTrue(lang + ": missing " + k, t.has(k));
+                String v = t.getString(k);
+                assertFalse(lang + ": empty " + k, v.trim().isEmpty());
+                if (lang.equals("zh-CN")) {
+                    assertFalse(lang + ": no App in " + k, v.toLowerCase(java.util.Locale.ROOT).contains("app"));
+                }
+            }
+        }
+    }
 }

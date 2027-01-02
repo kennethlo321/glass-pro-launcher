@@ -444,7 +444,10 @@ public class HomeActivity extends Activity {
         bandTop0 = ((ViewGroup.MarginLayoutParams) band.getLayoutParams()).topMargin;
         dockRowTop0 = ((ViewGroup.MarginLayoutParams) dockRow.getLayoutParams()).topMargin;
         dockTitleTop0 = ((ViewGroup.MarginLayoutParams) dockTitle.getLayoutParams()).topMargin;
-        applyColumns(Advanced.load(getFilesDir()).dockApps, false); // before the apps first load
+        Advanced initial = Advanced.load(getFilesDir());
+        hideDockName = initial.hideDockName;
+        if (hideDockName) dockTitle.setAlpha(0f);
+        applyColumns(initial.dockApps, false); // before the apps first load
 
         // The Wi-Fi pill changes width with the network name: keep the highlight on it
         header.addOnLayoutChangeListener((v, l, t, r, b, ol, ot, or, ob) -> alignClock());
@@ -1549,6 +1552,7 @@ public class HomeActivity extends Activity {
             Tiles.bind(cell, app);
             // The big title above the dock already names the focused app; a second label under it competed
             cell.findViewById(R.id.label).setVisibility(View.GONE);
+            cell.setContentDescription(app.label);
             dockRow.addView(cell);
         }
     }
@@ -1999,7 +2003,7 @@ public class HomeActivity extends Activity {
      * have its place, unless they only come when the dock goes.
      */
     private float dockTitleAlpha() {
-        return moving || dockAway || titleUnderMenu || !cardsPanel.isEmpty() && !cardsIdle ? 0f : zone == DOCK ? 1f : 0f;
+        return hideDockName || moving || dockAway || titleUnderMenu || !cardsPanel.isEmpty() && !cardsIdle ? 0f : zone == DOCK ? 1f : 0f;
     }
 
     /** A menu (or a Wi-Fi / Bluetooth peek) is open: the dock's app name has faded out under it. */
@@ -2024,12 +2028,17 @@ public class HomeActivity extends Activity {
     }
 
     private void updateDockTitle(boolean animate) {
+        updateDockTitle(animate, null);
+    }
+
+    private void updateDockTitle(boolean animate, Runnable onEnd) {
         showCards(animate ? 200 : 0); // not over the grid, nor while a tile is carried
         float alpha = dockTitleAlpha();
         if (titleFade != null) titleFade.cancel();
         glow.animate().alpha(dockAway ? 0f : zone == DOCK ? 1f : 0.5f).setDuration(animate ? 300 : 0).start();
         if (dockApps.isEmpty()) {
             dockTitle.setText("");
+            if (onEnd != null) onEnd.run();
             return;
         }
         AppInfo app = dockApps.get(dockIdx);
@@ -2044,10 +2053,12 @@ public class HomeActivity extends Activity {
             animateGlow(app.glowColor, animate);
         }
         if (animate) {
-            dockTitle.animate().alpha(alpha).translationX(0).setDuration(260).setInterpolator(ease).start();
+            dockTitle.animate().alpha(alpha).translationX(0).setDuration(260).setInterpolator(ease)
+                    .withEndAction(onEnd).start();
         } else {
             dockTitle.setAlpha(alpha);
             dockTitle.setTranslationX(0);
+            if (onEnd != null) onEnd.run();
         }
     }
 
@@ -3127,11 +3138,13 @@ public class HomeActivity extends Activity {
         alignDock = adv.alignDock;
         pillLeft = adv.pillLeft;
         cardsHeight = adv.cardsHeight;
+        boolean hideNameChange = hideDockName != adv.hideDockName;
+        hideDockName = adv.hideDockName;
         if (cardsChange) {
             showCards(400);
             if (dockAway) look.setPanelsHidden(noPanels());
-            updateDockTitle(true);
         }
+        if (cardsChange || hideNameChange) updateDockTitle(true, hideNameChange ? look::invalidateFrost : null);
         setCompact(adv.compact);
         alignBar(false); // the dock size or the clock style may have changed
         restartDockIdle();
@@ -3497,6 +3510,8 @@ public class HomeActivity extends Activity {
     private boolean cardsIdle;
     /** The cards fade away with the dock. */
     private boolean cardsFade;
+    /** The selected app's name no longer shows above the dock. */
+    private boolean hideDockName;
 
     /** The time pill and its buttons are on the left: only with the compact clock (the big clock is there). */
     private boolean barLeft() {

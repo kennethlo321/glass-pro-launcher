@@ -253,6 +253,7 @@ final class WebApi implements HttpServer.Handler {
         settings.put("tier", adv.tier);
         settings.put("dockSize", adv.dockSize);
         settings.put("dockHide", adv.dockHide);
+        settings.put("hideDockName", adv.hideDockName);
         settings.put("clockSize", adv.clockSize);
         settings.put("cardsHeight", adv.cardsHeight);
         settings.put("cardsIdle", adv.cardsIdle);
@@ -601,12 +602,13 @@ final class WebApi implements HttpServer.Handler {
         synchronized (writeLock) {
             Advanced a = Advanced.load(files);
             Properties p = a.toProperties();
-            for (String key : new String[] {"glass", "glow", "quality", "tier", "dockSize", "dockHide", "clockSize", "cardsHeight", "cardsIdle", "cardsFade", "dockApps", "fadeSeconds", "fadeClock", "compact", "foldSeconds", "alignDock", "pillSide"}) {
+            for (String key : new String[] {"glass", "glow", "quality", "tier", "dockSize", "dockHide", "hideDockName", "clockSize", "cardsHeight", "cardsIdle", "cardsFade", "dockApps", "fadeSeconds", "fadeClock", "compact", "foldSeconds", "alignDock", "pillSide"}) {
                 if (body.has(key)) p.setProperty(key, body.optString(key, ""));
             }
             Advanced updated = Advanced.fromProperties(p); // unknown values fall back to defaults
             if (body.has("tier") && !body.optString("tier", "").equals(updated.tier)) return error(422, "tier");
             if (body.has("dockSize") && !body.optString("dockSize", "").equals(String.valueOf(updated.dockSize))) return error(422, "dockSize");
+            if (body.has("hideDockName") && !body.optString("hideDockName", "").equals(updated.hideDockName ? "on" : "off")) return error(422, "hideDockName");
             if (body.has("clockSize") && !body.optString("clockSize", "").equals(String.valueOf(updated.clockSize))) return error(422, "clockSize");
             if (body.has("cardsHeight") && !body.optString("cardsHeight", "").equals(String.valueOf(updated.cardsHeight))) return error(422, "cardsHeight");
             if (body.has("cardsIdle") && !body.optString("cardsIdle", "").equals(updated.cardsIdle ? "on" : "off")) return error(422, "cardsIdle");

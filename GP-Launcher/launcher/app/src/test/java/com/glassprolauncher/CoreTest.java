@@ -146,6 +146,27 @@ public class CoreTest {
         assertFalse(Advanced.fromProperties(p).fadeClock);
     }
 
+    @Test public void advancedHideDockName() throws Exception {
+        Advanced a = Advanced.fromProperties(new Properties());
+        assertFalse(a.hideDockName);
+        assertEquals("off", a.toProperties().getProperty("hideDockName"));
+
+        File dir = tmp.newFolder();
+        Properties p = new Properties();
+        p.setProperty("hideDockName", "on");
+        Advanced.fromProperties(p).save(dir);
+        assertTrue(Advanced.load(dir).hideDockName);
+
+        p.setProperty("hideDockName", "off");
+        Advanced.fromProperties(p).save(dir);
+        assertFalse(Advanced.load(dir).hideDockName);
+
+        for (String bad : new String[] {"yes", "true", "1", "maybe", ""}) {
+            p.setProperty("hideDockName", bad);
+            assertFalse(bad, Advanced.fromProperties(p).hideDockName);
+        }
+    }
+
     @Test public void advancedClockSizeAndDockApps() throws Exception {
         Advanced a = Advanced.fromProperties(new Properties());
         assertEquals(100, a.clockSize);

@@ -53,6 +53,8 @@ final class Advanced {
     int dockApps = DOCK_APPS_MIN;
     /** idle: the dock fades away after a while without a key press (the clock stays); any key brings it back. */
     String dockHide = HIDE_OFF;
+    /** The selected app's name no longer shows above the dock. */
+    boolean hideDockName;
     /** With the idle fade: how many seconds without a key press first. */
     int fadeSeconds = FADE_DEFAULT;
     /** With the idle fade: the clock and date fade away too (otherwise they stay). */
@@ -77,6 +79,7 @@ final class Advanced {
         a.glass = pick(p.getProperty("glass"), a.glass, GLASS_BASIC, GLASS_FROST, GLASS_CLEAR);
         a.dockSize = dockSize(p);
         a.dockHide = pick(p.getProperty("dockHide"), a.dockHide, HIDE_OFF, HIDE_IDLE);
+        a.hideDockName = "on".equals(trim(p.getProperty("hideDockName")));
         a.clockSize = number(p.getProperty("clockSize"), CLOCK_MAX, Advanced::validClockSize);
         a.cardsHeight = number(p.getProperty("cardsHeight"), CARDS_MAX, Advanced::validCardsHeight);
         a.dockApps = number(p.getProperty("dockApps"), DOCK_APPS_MIN, Advanced::validDockApps);
@@ -108,6 +111,7 @@ final class Advanced {
         p.setProperty("tier", tier);
         p.setProperty("dockSize", String.valueOf(dockSize));
         p.setProperty("dockHide", dockHide);
+        p.setProperty("hideDockName", hideDockName ? "on" : "off");
         p.setProperty("clockSize", String.valueOf(clockSize));
         p.setProperty("cardsHeight", String.valueOf(cardsHeight));
         p.setProperty("dockApps", String.valueOf(dockApps));

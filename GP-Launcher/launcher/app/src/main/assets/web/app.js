@@ -921,6 +921,10 @@
       s.dockHide === 'idle' && !s.cardsIdle ? seg([
         { on: !s.cardsFade, label: t('fade_clock_stay'), onclick: () => setSetting({ cardsFade: 'off' }) },
         { on: !!s.cardsFade, label: t('fade_clock_fade'), onclick: () => setSetting({ cardsFade: 'on' }) }]) : null,
+      el('h3', { text: t('dock_name') }),
+      seg([
+        { on: !s.hideDockName, label: t('dock_name_show'), onclick: () => setSetting({ hideDockName: 'off' }) },
+        { on: !!s.hideDockName, label: t('dock_name_hide'), onclick: () => setSetting({ hideDockName: 'on' }) }]),
       // the glow is the dock's: coloured light behind it
       el('h3', { text: t('glow_title') }), el('p', { class: 'desc', text: t('glow_desc') }),
       seg([
