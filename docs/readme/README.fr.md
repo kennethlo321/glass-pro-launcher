@@ -37,7 +37,7 @@ Si la configuration échoue, vous pouvez toujours [donner les autorisations depu
 4. <sub>Configurez les autorisations sur le téléphone</sub>
 5. <sub>Voyant vert : c'est terminé</sub>
 
-### 🪶 Seulement 920 Ko
+### 🪶 Seulement 912 Ko
 
 Plus légère que la plupart des photos de votre téléphone : vite téléchargée, elle laisse le stockage de la TV à vos apps. Open source, sans pistage ni pubs.
 

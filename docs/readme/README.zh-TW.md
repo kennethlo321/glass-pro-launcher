@@ -37,7 +37,7 @@ https://github.com/user-attachments/assets/ac499329-61bc-4525-8dd3-3938fce4cd9b
 4. <sub>在手機上設定權限</sub>
 5. <sub>亮起綠燈就完成了</sub>
 
-### 🪶 只有 920 KB
+### 🪶 只有 912 KB
 
 比手機裡大部分的照片還小：下載快，也幾乎不佔用電視的儲存空間。開源，沒有追蹤，沒有廣告。
 

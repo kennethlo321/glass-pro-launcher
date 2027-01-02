@@ -37,7 +37,7 @@ Kurulum başarısız olursa [izinleri bilgisayardan verebilirsiniz](../../README
 4. <sub>İzinleri telefonunuzda ayarlayın</sub>
 5. <sub>Yeşil ışık: tamamlandı</sub>
 
-### 🪶 Yalnızca 920 KB
+### 🪶 Yalnızca 912 KB
 
 Telefonunuzdaki çoğu fotoğraftan küçük: hızla iner ve TV'nin depolama alanını uygulamalarınıza bırakır. Açık kaynak, izleyici yok, reklam yok.
 

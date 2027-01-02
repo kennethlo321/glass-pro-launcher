@@ -37,7 +37,7 @@ Se la configurazione non riesce, puoi sempre [dare i permessi da un computer](..
 4. <sub>Configura i permessi sul telefono</sub>
 5. <sub>Luce verde: fatto</sub>
 
-### 🪶 Solo 920 KB
+### 🪶 Solo 912 KB
 
 Più piccolo di gran parte delle foto sul tuo telefono: si scarica in un attimo e lascia lo spazio della TV alle tue app. Open source, senza tracciamento né pubblicità.
 

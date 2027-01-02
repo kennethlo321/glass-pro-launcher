@@ -37,7 +37,7 @@ Jika penyiapan gagal, Anda tetap bisa [memberikan izin dari komputer](../../READ
 4. <sub>Atur izin di ponsel</sub>
 5. <sub>Lampu hijau: selesai</sub>
 
-### 🪶 Hanya 920 KB
+### 🪶 Hanya 912 KB
 
 Lebih kecil daripada kebanyakan foto di ponsel Anda: cepat diunduh, dan penyimpanan TV tetap lega untuk aplikasi Anda. Open source, tanpa pelacak, tanpa iklan.
 
